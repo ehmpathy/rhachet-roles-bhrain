@@ -3,10 +3,10 @@ import { BadRequestError } from 'helpful-errors';
 import * as path from 'path';
 import { genTempDir, given, then, useBeforeAll, useThen, when } from 'test-fns';
 
-import { getAllRepoHookSites } from '@src/.test/getAllRepoHookSites';
+import { getRepoClaudeSettingsPath } from '@src/.test/getRepoClaudeSettingsPath';
+import { WHOAMI_TIMEOUT_MS } from '@src/domain.operations/route/brain/getCloneAddress';
+import { getRepoRootWithFallback } from '@src/domain.operations/route/guard/getRepoRootWithFallback';
 
-import { WHOAMI_TIMEOUT_MS } from '../brain/getCloneAddress';
-import { getRepoRootWithFallback } from '../guard/getRepoRootWithFallback';
 import { DriveBlockerState } from './DriveBlocker';
 import { getDriveBlockerState } from './getDriveBlockerState';
 import { mutateDriveBlockerState } from './mutateDriveBlockerState';
@@ -288,18 +288,28 @@ describe('mutateDriveBlockerState.integration', () => {
         () => {
           const budget = useBeforeAll(async () => {
             const repoRoot = await getRepoRootWithFallback({ from: __dirname });
+            const file = getRepoClaudeSettingsPath({ repoRoot });
             // .why guarded, verdict deferred = an absent or malformed settings file is a
             //    drift this case catches; a raw throw in `useBeforeAll` would kill the case
             //    before the row that names the repair (`rule.require.failloud`)
-            // .note = the sites span the settings and the dispatch manifest, where rhachet
-            //    1.54+ moves each role hook
-            const { file, sites, fault } = await getAllRepoHookSites({
-              repoRoot,
-            });
-            const timeouts = (sites ?? [])
+            const settings = await fs
+              .readFile(file, 'utf-8')
+              .then(
+                (source) =>
+                  JSON.parse(source) as {
+                    hooks: Record<
+                      string,
+                      { hooks: { command: string; timeout?: number }[] }[]
+                    >;
+                  },
+              )
+              .catch(() => null);
+            const timeouts = Object.values(settings?.hooks ?? {})
+              .flat()
+              .flatMap((matcher) => matcher.hooks)
               .filter((site) => site.command.includes('route.drive'))
-              .map((site) => site.timeoutSeconds);
-            return { file, fault, settings: sites, timeouts };
+              .map((site) => site.timeout);
+            return { file, settings, timeouts };
           });
 
           then('the settings declare at least one such site', () => {
@@ -311,7 +321,6 @@ describe('mutateDriveBlockerState.integration', () => {
                 'the claude hook settings could not be read or parsed',
                 {
                   expected: budget.file,
-                  fault: budget.fault,
                   hint: 'restore the repo settings layer (`rhx init --hooks` re-derives it). this case binds the lock acquire deadline to the `route.drive` hook timeouts declared there, so an absent file leaves the deadline unbound rather than merely untested',
                 },
               );
