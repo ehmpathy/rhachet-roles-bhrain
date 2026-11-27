@@ -5,9 +5,15 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
+  rhachet-brains-anthropic@0.4.3:
+    hash: b958100a7f0cbd52ae4828c639b725e6f9fbf91ca93a9ad243ee6cb770eff541
+    path: patches/rhachet-brains-anthropic@0.4.3.patch
   rhachet-brains-openrouter@0.1.4:
     hash: a4d0d889197b25b1368fbf9e97845e4962d0b5b189e9adc2795c7bdd75c52f5e
     path: patches/rhachet-brains-openrouter@0.1.4.patch
+  rhachet-roles-bhrowser@0.1.0:
+    hash: 1427d85bfed094e992cb1f83d8381643c4a29c5175ca65efa5ba1277ead1bd55
+    path: patches/rhachet-roles-bhrowser@0.1.0.patch
   test-fns@1.15.7:
     hash: 091799259f3d50b2f490685757d70addf36a9041c459cc0c7a67fabf637e40d9
     path: patches/test-fns@1.15.7.patch
@@ -166,7 +172,7 @@ importers:
         version: 1.54.1(declastruct-aws@1.5.2(@huggingface/transformers@3.8.1)(@tensorflow/tfjs@4.22.0(seedrandom@3.0.5))(zod@4.3.4))(zod@4.3.4)
       rhachet-brains-anthropic:
         specifier: 0.4.3
-        version: 0.4.3(rhachet@1.54.1(declastruct-aws@1.5.2(@huggingface/transformers@3.8.1)(@tensorflow/tfjs@4.22.0(seedrandom@3.0.5))(zod@4.3.4))(zod@4.3.4))
+        version: 0.4.3(patch_hash=b958100a7f0cbd52ae4828c639b725e6f9fbf91ca93a9ad243ee6cb770eff541)(rhachet@1.54.1(declastruct-aws@1.5.2(@huggingface/transformers@3.8.1)(@tensorflow/tfjs@4.22.0(seedrandom@3.0.5))(zod@4.3.4))(zod@4.3.4))
       rhachet-brains-fireworksai:
         specifier: 0.2.3
         version: 0.2.3(rhachet@1.54.1(declastruct-aws@1.5.2(@huggingface/transformers@3.8.1)(@tensorflow/tfjs@4.22.0(seedrandom@3.0.5))(zod@4.3.4))(zod@4.3.4))
@@ -184,7 +190,7 @@ importers:
         version: 'link:'
       rhachet-roles-bhrowser:
         specifier: 0.1.0
-        version: 0.1.0(rhachet@1.54.1(declastruct-aws@1.5.2(@huggingface/transformers@3.8.1)(@tensorflow/tfjs@4.22.0(seedrandom@3.0.5))(zod@4.3.4))(zod@4.3.4))
+        version: 0.1.0(patch_hash=1427d85bfed094e992cb1f83d8381643c4a29c5175ca65efa5ba1277ead1bd55)(rhachet@1.54.1(declastruct-aws@1.5.2(@huggingface/transformers@3.8.1)(@tensorflow/tfjs@4.22.0(seedrandom@3.0.5))(zod@4.3.4))(zod@4.3.4))
       rhachet-roles-bhuild:
         specifier: 0.24.0
         version: 0.24.0(rhachet-brains-openrouter@0.1.4(patch_hash=a4d0d889197b25b1368fbf9e97845e4962d0b5b189e9adc2795c7bdd75c52f5e)(rhachet@1.54.1(declastruct-aws@1.5.2(@huggingface/transformers@3.8.1)(@tensorflow/tfjs@4.22.0(seedrandom@3.0.5))(zod@4.3.4))(zod@4.3.4)))(rhachet-brains-xai@0.3.3(rhachet@1.54.1(declastruct-aws@1.5.2(@huggingface/transformers@3.8.1)(@tensorflow/tfjs@4.22.0(seedrandom@3.0.5))(zod@4.3.4))(zod@4.3.4)))(rhachet-roles-bhrain@)(rhachet@1.54.1(declastruct-aws@1.5.2(@huggingface/transformers@3.8.1)(@tensorflow/tfjs@4.22.0(seedrandom@3.0.5))(zod@4.3.4))(zod@4.3.4))(with-simple-cache@0.15.1)
@@ -11331,7 +11337,7 @@ snapshots:
       domain-objects: 0.31.9
       helpful-errors: 1.5.3
 
-  rhachet-brains-anthropic@0.4.3(rhachet@1.54.1(declastruct-aws@1.5.2(@huggingface/transformers@3.8.1)(@tensorflow/tfjs@4.22.0(seedrandom@3.0.5))(zod@4.3.4))(zod@4.3.4)):
+  rhachet-brains-anthropic@0.4.3(patch_hash=b958100a7f0cbd52ae4828c639b725e6f9fbf91ca93a9ad243ee6cb770eff541)(rhachet@1.54.1(declastruct-aws@1.5.2(@huggingface/transformers@3.8.1)(@tensorflow/tfjs@4.22.0(seedrandom@3.0.5))(zod@4.3.4))(zod@4.3.4)):
     dependencies:
       '@anthropic-ai/claude-agent-sdk': 0.1.76(zod@4.3.4)
       '@anthropic-ai/sdk': 0.71.2(zod@4.3.4)
@@ -11404,7 +11410,7 @@ snapshots:
     transitivePeerDependencies:
       - ws
 
-  rhachet-roles-bhrowser@0.1.0(rhachet@1.54.1(declastruct-aws@1.5.2(@huggingface/transformers@3.8.1)(@tensorflow/tfjs@4.22.0(seedrandom@3.0.5))(zod@4.3.4))(zod@4.3.4)):
+  rhachet-roles-bhrowser@0.1.0(patch_hash=1427d85bfed094e992cb1f83d8381643c4a29c5175ca65efa5ba1277ead1bd55)(rhachet@1.54.1(declastruct-aws@1.5.2(@huggingface/transformers@3.8.1)(@tensorflow/tfjs@4.22.0(seedrandom@3.0.5))(zod@4.3.4))(zod@4.3.4)):
     dependencies:
       as-procedure: 1.1.7
       domain-objects: 0.31.9
