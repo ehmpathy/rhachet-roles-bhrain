@@ -1,0 +1,22 @@
+# .what = the cost budget of each hook the learner role ships, read by rhachet's mech.yml parser
+# .why = rhachet quarantines a hook that runs past its line `breach.runs` times in `breach.window`
+# .note = inert until ehmpathy/rhachet#858 ships the parser; the role hooks in getLearnerRole.ts
+#         register this front today, and its `run:` below names the same command
+# .spawns = processes one call starts beyond its own `bash` (an `exec` counts), on its costliest tool
+# .measured = uladkasach/nheuron seat ledger 2026-11-28 (73 runs, load1 <= 12): stock cpu p95 206 ms,
+#             wall p95 270 ms; the front alone: median 6.5 ms wall, 4 ms cpu, 0 forks
+breach: { runs: 3, window: 1h }
+hook:
+  learner.memory-guard.fast:
+    on: PreToolUse Write|Edit|Bash
+    run: bash .agent/repo=bhrain/role=learner/inits/claude.hooks/memory.guard.fast.sh
+    cost:
+      pute:
+        cpu: 240
+        spawns: 2
+      time:
+        wall: 300
+    cost.toke: 0
+    replaces: rhx memory.guard --mode hook
+    safety: true
+    why: a call whose tool_input and cwd name no .claude path answers in bash; every other call runs stock

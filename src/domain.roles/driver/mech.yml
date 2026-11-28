@@ -1,0 +1,79 @@
+# .what = the cost budget of each hook the driver role ships, read by rhachet's mech.yml parser
+# .why = rhachet quarantines a hook that runs past its line `breach.runs` times in `breach.window`
+# .note = inert until ehmpathy/rhachet#858 ships the parser; the role hooks in getDriverRole.ts
+#         register these fronts today, and each `run:` below names the same command
+# .spawns = processes one call starts beyond its own `bash` (an `exec` counts), on its costliest tool
+# .headroom = each line is ~1.8x the measured p95 (wall) or per-call cpu, rounded up
+# .measured = uladkasach/nheuron grove run 20261126T193936Z, parity suites vs stock on fixtures;
+#             re-read on this repo at verification
+breach: { runs: 3, window: 1h }
+hook:
+  driver.route-drive-nudge-onboot.fast:
+    on: SessionStart
+    run: bash .agent/repo=bhrain/role=driver/inits/claude.hooks/route.drive.nudge.fast.sh --when hook.onBoot
+    timeout: 25
+    cost:
+      pute:
+        cpu: 15
+        spawns: 1
+      time:
+        wall: 28
+    cost.toke: 0
+    replaces: rhx route.drive --when hook.onBoot
+    why: bash prints the stock nudge on a route it can prove simple; any doubt goes to stock (node direct, 580 ms median, 804 ms cpu)
+
+  driver.route-drive-nudge-onstop.fast:
+    on: Stop
+    run: bash .agent/repo=bhrain/role=driver/inits/claude.hooks/route.drive.nudge.fast.sh --when hook.onStop
+    timeout: 25
+    cost:
+      pute:
+        cpu: 45
+        spawns: 3
+      time:
+        wall: 80
+    cost.toke: 0
+    replaces: rhx route.drive --when hook.onStop
+    why: as onboot, plus the stop-block count under stock's own lock file
+
+  driver.route-mutate-guard.fast:
+    on: PreToolUse Read|Write|Edit|Bash
+    run: bash .agent/repo=bhrain/role=driver/inits/claude.hooks/route.mutate.guard.fast.sh
+    cost:
+      pute:
+        cpu: 110
+        spawns: 10
+      time:
+        wall: 130
+    cost.toke: 0
+    provisional: true
+    provisional.why: priced on a delegated call (stock check, bind read in bash) on a one-route fixture x 1.9; re-read once the seat ledger has 24h of records
+    replaces: rhx route.mutate.guard --mode hook
+    safety: true
+    why: the gate of every .stone, .guard and .route write; a call with no route marker answers in bash, every other call runs stock
+
+  driver.route-foreground-guard.fast:
+    on: PreToolUse Bash
+    run: bash .agent/repo=bhrain/role=driver/inits/claude.hooks/route.foreground.guard.fast.sh
+    cost:
+      pute:
+        cpu: 50
+        spawns: 4
+      time:
+        wall: 70
+    cost.toke: 0
+    replaces: rhx route.foreground.guard --mode hook
+    why: a Bash call with no route.stone.set answers in bash; every other call runs stock
+
+  driver.route-bounce.fast:
+    on: PreToolUse Write|Edit
+    run: bash .agent/repo=bhrain/role=driver/inits/claude.hooks/route.bounce.fast.sh
+    cost:
+      pute:
+        cpu: 25
+        spawns: 4
+      time:
+        wall: 32
+    cost.toke: 0
+    replaces: rhx route.bounce --mode hook
+    why: a write no bound route protects answers in bash; any `protect:` glob runs stock
