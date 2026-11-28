@@ -1,3 +1,4 @@
+import { asDidYouKnowLines } from '@src/domain.operations/asDidYouKnowLines';
 import { getInvocationArgs } from '@src/domain.operations/cli/getInvocationArgs';
 import { getRouteBind } from '@src/domain.operations/route/bind/getRouteBind';
 import { asSkepticismDir } from '@src/domain.operations/skepticism/asSkepticismDir';
@@ -91,11 +92,10 @@ const runGet = async (input: {
   const rows = asSkepticismRecordRows(found);
 
   // a case that does not parse carries its fix, as the `--slug` refusal for it does
-  const hint =
+  const hints =
     found.faults.length > 0
-      ? 'hint: repair the case file, or write it again with: rhx skepticism.record set'
-      : null;
-  const indent = hint ? '   │  ' : '      ';
+      ? ['repair the case file, or write it again', 'rhx skepticism.record set']
+      : [];
   process.stdout.write(
     [
       '🦉 so it is',
@@ -104,12 +104,12 @@ const runGet = async (input: {
         ? `⚗️ skepticism.record get --slug ${input.call.slug}`
         : '⚗️ skepticism.record get',
       `   ├─ dir: ${path.relative(input.repoRoot, input.dir) || '.'}`,
-      `   ${hint ? '├─' : '└─'} records: ${rows.length}`,
+      `   └─ records: ${rows.length}`,
       ...rows.map(
         (row, index) =>
-          `${indent}${index === rows.length - 1 ? '└─' : '├─'} ${row}`,
+          `      ${index === rows.length - 1 ? '└─' : '├─'} ${row}`,
       ),
-      ...(hint ? [`   └─ ${hint}`] : []),
+      ...asDidYouKnowLines({ rows: hints }),
       '',
     ].join('\n'),
   );

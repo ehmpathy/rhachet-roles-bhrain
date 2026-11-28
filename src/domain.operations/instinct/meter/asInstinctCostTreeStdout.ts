@@ -1,3 +1,5 @@
+import { asDidYouKnowLines } from '@src/domain.operations/asDidYouKnowLines';
+
 import {
   asInstinctCostBuckets,
   type InstinctCostAxis,
@@ -55,8 +57,13 @@ export const asInstinctCostTreeStdout = (input: {
       '',
       '🫧 instinct._.cost --of tree',
       `   ├─ trail: ${input.trailShown}`,
-      '   ├─ asks: 0 (no instinct has asked in this tree)',
-      '   └─ hint: enable an instinct with: rhx instinct.of --role skeptic set --as enabled',
+      '   └─ asks: 0 (no instinct has asked in this tree)',
+      ...asDidYouKnowLines({
+        rows: [
+          'enable an instinct',
+          'rhx instinct.of --role skeptic set --as enabled',
+        ],
+      }),
       '',
     ].join('\n');
 

@@ -4,6 +4,7 @@ import { genMeterDirIgnored } from '@src/domain.operations/meter/genMeterDirIgno
 import { setOneFileAtomic } from '@src/infra/fs/setOneFileAtomic';
 
 import { getOneTermsHookState } from './getOneTermsHookState';
+import { withTermsHookStateHold } from './withTermsHookStateHold';
 
 /**
  * .what = turn this clone's onStop term hook on or off
@@ -13,8 +14,23 @@ import { getOneTermsHookState } from './getOneTermsHookState';
  *
  * .note = idempotent: `on` over a present file and `off` over an absent one write naught
  * .note = the file's body is a label for a human who opens it; the hook reads only presence
+ * .note = the read and the write share one hold, so two concurrent calls report one write
  */
 export const setTermsHookState = async (input: {
+  repoRoot: string;
+  mode: 'on' | 'off';
+}): Promise<{
+  outcome: 'added' | 'removed' | 'already-enabled' | 'already-disabled';
+  pathShown: string;
+}> =>
+  withTermsHookStateHold({ repoRoot: input.repoRoot }, () =>
+    setTermsHookStateUnheld(input),
+  );
+
+/**
+ * .what = the read-then-write, run only under withTermsHookStateHold
+ */
+const setTermsHookStateUnheld = async (input: {
   repoRoot: string;
   mode: 'on' | 'off';
 }): Promise<{
