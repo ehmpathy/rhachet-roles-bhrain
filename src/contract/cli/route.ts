@@ -12,10 +12,18 @@ import { isPathPresent } from '@src/domain.operations/review/isPathPresent';
 import { getOneReviewPartitionsFault } from '@src/domain.operations/review/partition/getOneReviewPartitionsFault';
 import { asRouteStoneSetExitCode } from '@src/domain.operations/route/asRouteStoneSetExitCode';
 import { asUrgentHarmSet } from '@src/domain.operations/route/asUrgentHarmSet';
+import {
+  asRouteBindCallerFromEnv,
+  type RouteBindCaller,
+} from '@src/domain.operations/route/bind/asRouteBindCallerFromEnv';
+import { assertRouteIsBoundToClone } from '@src/domain.operations/route/bind/assertRouteIsBoundToClone';
 import { delRouteBind } from '@src/domain.operations/route/bind/delRouteBind';
+import { delRouteBindOfClone } from '@src/domain.operations/route/bind/delRouteBindOfClone';
 import { getRouteBind } from '@src/domain.operations/route/bind/getRouteBind';
 import { getRouteBindByBranch } from '@src/domain.operations/route/bind/getRouteBindByBranch';
+import { getRouteBindOfClone } from '@src/domain.operations/route/bind/getRouteBindOfClone';
 import { setRouteBind } from '@src/domain.operations/route/bind/setRouteBind';
+import { setRouteBindOfClone } from '@src/domain.operations/route/bind/setRouteBindOfClone';
 import { getDecisionIsArtifactProtected } from '@src/domain.operations/route/bouncer/getDecisionIsArtifactProtected';
 import { getRouteBouncerCache } from '@src/domain.operations/route/bouncer/getRouteBouncerCache';
 import { ROUTE_INFLIGHT_FRESH_BOUND_LABEL } from '@src/domain.operations/route/drive/asRouteInflightFreshness';
@@ -78,6 +86,7 @@ import { getOneStoneGuardApproval } from '@src/domain.operations/route/judges/ge
 import { getStoneGuardLevelsPoured } from '@src/domain.operations/route/judges/getStoneGuardLevelsPoured';
 import { getStoneGuardOverruledLevels } from '@src/domain.operations/route/judges/getStoneGuardOverruledLevels';
 import { setRoutePrivilegeAsGranted } from '@src/domain.operations/route/setRoutePrivilegeAsGranted';
+import { setRouteStatusLineFileOrWarn } from '@src/domain.operations/route/statusLine/file/setRouteStatusLineFileOrWarn';
 import { stepRouteDrive } from '@src/domain.operations/route/stepRouteDrive';
 import { stepRouteReview } from '@src/domain.operations/route/stepRouteReview';
 import { stepRouteStoneAdd } from '@src/domain.operations/route/stepRouteStoneAdd';
@@ -93,6 +102,7 @@ import { enumFilesFromGlob } from '@src/utils/enumFilesFromGlob';
 
 import { asConstraintErrorHeader } from './asConstraintErrorHeader';
 import { asConstraintErrorHeadline } from './asConstraintErrorHeadline';
+import { setRouteBindKeyFromArgs } from './setRouteBindKeyFromArgs';
 
 // .note = every caller-fix refusal in this file opens with the qualified
 //         `✋ ConstraintError:` header (rule.require.qualified-error-headers), so one
@@ -248,7 +258,11 @@ const parseArgsWhole = (
     args: getCleanArgsFromArgv({ argv }),
     booleans: ROUTE_FLAGS_BOOLEAN,
   });
-  if (parsed.valueless.length === 0) return parsed;
+  if (parsed.valueless.length === 0) {
+    // a --bind-key names the driver for every bind read below this edge (#872)
+    setRouteBindKeyFromArgs({ options: parsed.options });
+    return parsed;
+  }
 
   // a value flag typed bare must not run on a default, nor on the word 'true'
   // .note = the message stays generic on purpose: the parse is shared by every route
@@ -507,18 +521,21 @@ options:
 const printBindSetHelp = (): void => {
   console.log(
     `
-route.bind.set - bind a route to the current branch
+route.bind.set - bind a route to this clone (or, from a shell, to the current branch)
 
 usage:
   route.bind.set [options]
 
 options:
   --route <path>     path to route directory to bind (required)
+  --bind-key <slug>  bind for a second driver under this clone's seat (or set ROUTE_BIND_KEY)
   --help             show this help message
 
 note:
   --route is required here alone: a route about to be bound cannot be read from a bind.
   every other route command falls back to the bound route when --route is absent.
+  a clone (a seat) binds its own pin, .route/.seats/<seat>[.<key>].route; the branch bind
+  and every other clone are untouched. a shell with no seat binds the branch.
 `.trim(),
   );
 };
@@ -529,12 +546,13 @@ note:
 const printBindGetHelp = (): void => {
   console.log(
     `
-route.bind.get - query the route bound to the current branch
+route.bind.get - query the route bound to this clone (its pin, else the branch)
 
 usage:
   route.bind.get [options]
 
 options:
+  --bind-key <slug>  read a second driver's own bind (or set ROUTE_BIND_KEY)
   --help             show this help message
 `.trim(),
   );
@@ -546,12 +564,13 @@ options:
 const printBindDelHelp = (): void => {
   console.log(
     `
-route.bind.del - remove the route bind for the current branch
+route.bind.del - remove this clone's route bind (or, from a shell, the branch bind)
 
 usage:
   route.bind.del [options]
 
 options:
+  --bind-key <slug>  drop a second driver's own bind (or set ROUTE_BIND_KEY)
   --help             show this help message
 `.trim(),
   );
@@ -832,6 +851,27 @@ export const routeBindSet = async (): Promise<void> =>
     }
 
     try {
+      // a clone binds its own pin; a shell with no seat binds the branch
+      const caller = getRouteBindCallerOrThrow();
+      if (caller.seat !== null) {
+        const result = await setRouteBindOfClone({
+          cwd: process.cwd(),
+          route: options.route,
+          caller: { ...caller, seat: caller.seat },
+        });
+
+        // render the pinned route's status file, so the clone's next repaint reads it fresh
+        // .note = 'flag' leaves the branch pointer alone: a pinned route has no branch flag
+        await setRouteStatusLineFileOrWarn({
+          route: result.route,
+          pointerAuthority: 'flag',
+        });
+        console.log(`bound route: ${result.route}`);
+        console.log(
+          `   └─ bound for this clone alone (${asCallerLabel({ caller })}: ${path.relative(process.cwd(), result.pinPath)}); the branch bind and every other clone are untouched`,
+        );
+        return;
+      }
       const result = await setRouteBind({ route: options.route });
       console.log(`bound route: ${result.route}`);
     } catch (error) {
@@ -859,12 +899,19 @@ export const routeBindGet = async (): Promise<void> =>
     }
 
     try {
+      // the bound route, and whether it came by this clone's own pin
+      const caller = getRouteBindCallerOrThrow();
       const result = await getRouteBind();
-      if (result) {
-        console.log(`bound to: ${result.route}`);
-      } else {
+      if (!result) {
         console.log('not bound');
+        return;
       }
+      console.log(`bound to: ${result.route}`);
+      const pin = await getRouteBindOfClone({ cwd: process.cwd(), caller });
+      if (pin.route !== null && pin.pinPath !== null)
+        console.log(
+          `   └─ via this clone's own bind (${asCallerLabel({ caller })}: ${path.relative(process.cwd(), pin.pinPath)})`,
+        );
     } catch (error) {
       // allowlist BadRequestError: format nicely and exit 2
       if (error instanceof BadRequestError) {
@@ -890,6 +937,20 @@ export const routeBindDel = async (): Promise<void> =>
     }
 
     try {
+      // a clone drops its own pin alone; a shell with no seat drops the branch bind
+      const caller = getRouteBindCallerOrThrow();
+      if (caller.seat !== null) {
+        const resultOfPin = await delRouteBindOfClone({
+          cwd: process.cwd(),
+          caller: { ...caller, seat: caller.seat },
+        });
+        console.log(
+          resultOfPin.deleted
+            ? `unbound route (this clone alone, ${asCallerLabel({ caller })}; the branch bind is untouched)`
+            : `not bound (no bind to remove for this clone, ${asCallerLabel({ caller })})`,
+        );
+        return;
+      }
       const result = await delRouteBind();
       if (result.deleted) {
         console.log('unbound route');
@@ -908,6 +969,36 @@ export const routeBindDel = async (): Promise<void> =>
   });
 
 /**
+ * .what = the bind caller this process names (seat, key), refused when the key is malformed
+ *         or given with no seat
+ * .why = the bind verbs choose pin or branch by the caller; a key with no seat names no pin,
+ *        so it is refused rather than silently read as the branch bind (#872)
+ */
+const getRouteBindCallerOrThrow = (): RouteBindCaller => {
+  const caller = asRouteBindCallerFromEnv({ env: process.env });
+  if (!caller.keyValid)
+    throw new BadRequestError(`--bind-key ${caller.key} is not a driver key`, {
+      hint: 'a key is 1 to 64 of [A-Za-z0-9_-]',
+    });
+  if (caller.key !== null && caller.seat === null)
+    throw new BadRequestError(
+      `--bind-key ${caller.key} given, but this shell is no clone (no seat)`,
+      {
+        hint: 'a key names a second driver under a clone seat; a shell binds the branch with no key',
+      },
+    );
+  return caller;
+};
+
+/**
+ * .what = the caller as the bind outputs name it: `seat beta`, or `seat beta, key k1`
+ */
+const asCallerLabel = (input: { caller: RouteBindCaller }): string =>
+  input.caller.key
+    ? `seat ${input.caller.seat}, key ${input.caller.key}`
+    : `seat ${input.caller.seat}`;
+
+/**
  * .what = looks up route from bind
  * .why = enables auto-detect fallback for all route.stone.* commands
  */
@@ -923,8 +1014,18 @@ const getRouteFromBindOrNull = async (): Promise<string | null> => {
  */
 const getRouteOrThrow = async (input: {
   route: string | undefined;
+  verb?: string;
 }): Promise<string> => {
-  if (input.route) return input.route;
+  // a --route acts only on the route this clone is bound to (#871)
+  if (input.route) {
+    if (input.verb)
+      await assertRouteIsBoundToClone({
+        route: input.route,
+        verb: input.verb,
+        cwd: process.cwd(),
+      });
+    return input.route;
+  }
   const routeFromBind = await getRouteFromBindOrNull();
   if (routeFromBind) return routeFromBind;
   throw new BadRequestError(
@@ -950,7 +1051,10 @@ export const routeStoneGet = async (): Promise<void> =>
         hint: '--help for usage',
       });
     }
-    const route = await getRouteOrThrow({ route: options.route });
+    const route = await getRouteOrThrow({
+      route: options.route,
+      verb: 'route.stone.get',
+    });
 
     try {
       const result = await stepRouteStoneGet({
@@ -1006,7 +1110,10 @@ export const routeStoneSet = async (): Promise<void> =>
       });
 
     // validate --route required (or get from bind)
-    const route = await getRouteOrThrow({ route: options.route });
+    const route = await getRouteOrThrow({
+      route: options.route,
+      verb: 'route.stone.set',
+    });
 
     // validate --as required and valid; a mistyped verb is the caller's to fix (rule.require.failloud)
     if (!isValidStonePassageAction({ action: options.as })) {
@@ -1133,7 +1240,10 @@ export const routeStoneDel = async (): Promise<void> => {
       });
     }
 
-    const route = await getRouteOrThrow({ route: options.route });
+    const route = await getRouteOrThrow({
+      route: options.route,
+      verb: 'route.stone.del',
+    });
 
     // parse mode with default to plan
     const mode = options.mode === 'apply' ? 'apply' : ('plan' as const);
@@ -1186,7 +1296,10 @@ export const routeStoneAdd = async (): Promise<void> => {
     }
 
     // get route from option or bind
-    const route = await getRouteOrThrow({ route: options.route });
+    const route = await getRouteOrThrow({
+      route: options.route,
+      verb: 'route.stone.add',
+    });
 
     // collect stdin if source is @stdin
     const stdin = options.from === '@stdin' ? collectStdinContent() : null;

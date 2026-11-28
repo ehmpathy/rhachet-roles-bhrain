@@ -15,11 +15,13 @@ import { PassageReport } from '@src/domain.objects/Driver/PassageReport';
 import { delRouteBind } from '@src/domain.operations/route/bind/delRouteBind';
 import { isRouteBindMultiBindFault } from '@src/domain.operations/route/bind/isRouteBindMultiBindFault';
 import { setRouteBind } from '@src/domain.operations/route/bind/setRouteBind';
+import { setRouteBindOfClone } from '@src/domain.operations/route/bind/setRouteBindOfClone';
 import { setPassageReport } from '@src/domain.operations/route/passage/setPassageReport';
 import { NAMES_OF_RENDER_LEDGERS } from '@src/domain.operations/route/statusLine/cache/NAMES_OF_RENDER_LEDGERS';
 import { asRouteStatusLinePointerPath } from '@src/domain.operations/route/statusLine/file/asRouteStatusLinePointerPath';
 import { MARK_OF_MULTI_BIND } from '@src/domain.operations/route/statusLine/file/MARK_OF_MULTI_BIND';
 import { NAME_OF_ROUTE_STATUS_LINE_FILE } from '@src/domain.operations/route/statusLine/file/NAME_OF_ROUTE_STATUS_LINE_FILE';
+import { setRouteStatusLineFileOrWarn } from '@src/domain.operations/route/statusLine/file/setRouteStatusLineFileOrWarn';
 import { stepRouteDrive } from '@src/domain.operations/route/stepRouteDrive';
 import { stepRouteStatusLine } from '@src/domain.operations/route/stepRouteStatusLine';
 import { sanitizeBranchName } from '@src/utils/git/sanitizeBranchName';
@@ -55,10 +57,11 @@ const TIMEOUT_OF_READER_MS = 10_000;
 const runReader = (input: {
   tempDir: string;
   args?: string[];
+  env?: Record<string, string>;
 }): { stdout: string; stderr: string; status: number | null } => {
   const result = spawnSync(BASH_PATH, [READER_PATH, ...(input.args ?? [])], {
     cwd: input.tempDir,
-    env: { PATH: '' },
+    env: { ...input.env, PATH: '' },
     encoding: 'utf-8',
     timeout: TIMEOUT_OF_READER_MS,
   });
@@ -1134,6 +1137,108 @@ describe('route.status.line.sh', () => {
           });
         }),
       );
+    },
+  );
+
+  given(
+    '[case16] a clone pinned to an incident route, beside the branch bind (#871, #872)',
+    () => {
+      const scene = useBeforeAll(async () => {
+        const repo = await genBoundRouteRepo({
+          slug: 'status-line-reader-pin',
+        });
+        const incident = '.route/incident.load-root-cause';
+        const incidentDir = path.join(repo.tempDir, incident);
+        fs.mkdirSync(incidentDir, { recursive: true });
+        fs.writeFileSync(
+          path.join(incidentDir, '1.diagnose.stone'),
+          '# stone: diagnose',
+        );
+        await withinTempRepo(repo, async () => {
+          await setRouteBindOfClone({
+            cwd: repo.tempDir,
+            route: incident,
+            caller: { seat: 'beta', key: null, keyValid: true },
+          });
+          await setRouteStatusLineFileOrWarn({
+            route: incident,
+            pointerAuthority: 'flag',
+          });
+        });
+        return { ...repo, incident };
+      });
+
+      when('[t0] the pinned clone repaints (seat beta, via its env)', () => {
+        const result = useThen('it runs', async () =>
+          runReader({
+            tempDir: scene.tempDir,
+            env: { RHACHET_CLONE_SERIAL: 'beta-0001' },
+          }),
+        );
+
+        then('it reads its own route, and ends with the slug', () => {
+          expect(result.status).toEqual(0);
+          expect(result.stderr).toEqual('');
+          expect(result.stdout).toEqual(
+            '🗿 1.diagnose, yield 🌾 · load-root-cause\n',
+          );
+          expect(asReaderSnap(result)).toMatchSnapshot();
+        });
+      });
+
+      when('[t1] a peer clone with no pin repaints (seat gamma)', () => {
+        const result = useThen('it runs', async () =>
+          runReader({
+            tempDir: scene.tempDir,
+            env: { RHACHET_CLONE_SERIAL: 'gamma-0002' },
+          }),
+        );
+
+        then('it reads the branch bind, no slug suffix', () => {
+          expect(result.stdout).toEqual('🗿 1.vision, yield 🌾\n');
+        });
+      });
+
+      when('[t2] a shell with no seat repaints', () => {
+        const result = useThen('it runs', async () =>
+          runReader({ tempDir: scene.tempDir }),
+        );
+
+        then('it reads the branch bind', () => {
+          expect(result.stdout).toEqual('🗿 1.vision, yield 🌾\n');
+        });
+      });
+
+      when('[t3] a keyed driver with no pin of its own repaints', () => {
+        const result = useThen('it runs', async () =>
+          runReader({
+            tempDir: scene.tempDir,
+            env: { RHACHET_CLONE_SERIAL: 'beta-0001', ROUTE_BIND_KEY: 'k1' },
+          }),
+        );
+
+        then('it reads no bind: never the seat pin, never the branch', () => {
+          expect(result.status).toEqual(0);
+          expect(result.stdout).toEqual('\n');
+        });
+      });
+
+      when('[t4] the pinned route is closed', () => {
+        const result = useThen('it runs', async () => {
+          fs.writeFileSync(
+            path.join(scene.tempDir, scene.incident, '.closed'),
+            '',
+          );
+          return runReader({
+            tempDir: scene.tempDir,
+            env: { RHACHET_CLONE_SERIAL: 'beta-0001' },
+          });
+        });
+
+        then('the pin is not live; it reads the branch bind', () => {
+          expect(result.stdout).toEqual('🗿 1.vision, yield 🌾\n');
+        });
+      });
     },
   );
 });

@@ -307,6 +307,17 @@ describe('setRouteBindOfClone', () => {
           );
         },
       );
+
+      when('[t1] a shell with no seat and no key names any --route', () => {
+        then('it passes: a shell is no clone', async () =>
+          withCwd({ cwd: repo }, async () => {
+            await assertRouteIsBoundToClone(
+              { route: INCIDENT, verb: 'route.stone.set', cwd: repo },
+              { caller: CALLER_SHELL, env: {} },
+            );
+          }),
+        );
+      });
     },
   );
 });

@@ -6,6 +6,7 @@ import { emitReviewRefusal } from '@src/domain.operations/emitReviewRefusal';
 import { stepRouteDrive } from '@src/domain.operations/route/stepRouteDrive';
 
 import { asConstraintErrorHeader } from './asConstraintErrorHeader';
+import { setRouteBindKeyFromArgs } from './setRouteBindKeyFromArgs';
 
 /**
  * .what = the route flags that take no value, as the `cli/route` barrel declares them
@@ -46,6 +47,9 @@ export const routeDrive = async (): Promise<void> => {
     }
 
     const options = parsed.options;
+
+    // a --bind-key names the driver for every bind read below this edge (#872)
+    setRouteBindKeyFromArgs({ options });
 
     // help: the barrel owns the text
     if (options.help) {

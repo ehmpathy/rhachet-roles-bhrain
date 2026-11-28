@@ -92,9 +92,9 @@ as_flat_branch() {
 
 # whether any render input in the route's state dir is newer than the status file
 is_stale() {
-  local state_dir="" status_file="" flag_name="" input=""
+  local state_dir="" status_file="" bind_path="" input=""
   local "$@"
-  for input in "$state_dir/passage.jsonl" "$state_dir/reviewPeerMeters.jsonl" "$state_dir/$flag_name" "$state_dir"/*.guard.promise.*.md; do
+  for input in "$state_dir/passage.jsonl" "$state_dir/reviewPeerMeters.jsonl" "$bind_path" "$state_dir"/*.guard.promise.*.md; do
     [[ -e "$input" && "$input" -nt "$status_file" ]] && return 0
   done
   return 1
@@ -112,6 +112,19 @@ read_line_from_status() {
   raw="${raw//\\\\/$sep}"
   raw="${raw//\\\"/\"}"
   LINE="${raw//$sep/\\}"
+}
+
+# the short name a pinned clone's line ends with: the route dir's last segment, less a
+# `vYYYY_MM_DD.` or `incident.` lead, cut at 40 chars with `…`
+as_route_slug() {
+  local route="" re_date='^v[0-9]{4}_[0-9]{2}_[0-9]{2}\.(.+)$'
+  local "$@"
+  local slug="${route%/}"
+  slug="${slug##*/}"
+  [[ "$slug" =~ $re_date ]] && slug="${BASH_REMATCH[1]}"
+  slug="${slug#incident.}"
+  [[ ${#slug} -gt 40 ]] && slug="${slug:0:40}…"
+  SLUG="$slug"
 }
 
 # the fixes the line names
@@ -163,6 +176,46 @@ while [[ ! -e ".git" && "$PWD" != "/" ]]; do
   cd .. || exit 0
 done
 
+# a clone's live pin outranks the branch bind (#871, #872): its line, then ` · <slug>`
+# .note = the seat and key come from the env the harness passes down, by the one bash bind read
+#         (route.bind.read.sh). only its builtin parts run here: seat, key, root, one pin read.
+#         a key that is not a driver key, or a pin that is a doubt, reads unknown
+BIND_READ="${BASH_SOURCE[0]%/*}/../inits/claude.hooks/route.bind.read.sh"
+if [[ -f "$BIND_READ" ]] && . "$BIND_READ"; then
+  route_bind_seat
+  if ! route_bind_key; then
+    printf '%s\n' "$LINE_OF_UNKNOWN"
+    exit 0
+  fi
+  route_bind_root
+  if [[ -n "$BIND_SEAT" && -n "$BIND_ROOT" ]]; then
+    PIN_PATH="$BIND_ROOT/.route/.seats/$BIND_SEAT${BIND_KEY:+.$BIND_KEY}.route"
+    route_bind_pin_read "$PIN_PATH" && PIN_CODE=0 || PIN_CODE=$?
+    if [[ $PIN_CODE -eq 2 ]]; then
+      printf '%s\n' "$LINE_OF_UNKNOWN"
+      exit 0
+    fi
+    if [[ $PIN_CODE -eq 0 ]]; then
+      as_route_slug route="$BIND_PIN_ROUTE"
+      STATE_DIR="$BIND_ROOT/$BIND_PIN_ROUTE/.route"
+      STATUS_FILE="$STATE_DIR/$NAME_OF_STATUS_FILE"
+      if ! read_line_from_status path="$STATUS_FILE"; then
+        printf '%s\n' "$LINE_OF_UNKNOWN · $SLUG"
+        exit 0
+      fi
+      if [[ -n "$LINE" ]] && is_stale state_dir="$STATE_DIR" status_file="$STATUS_FILE" bind_path="$PIN_PATH"; then
+        printf '%s\n' "$LINE · $SLUG$SUFFIX_OF_STALE"
+        exit 0
+      fi
+      printf '%s\n' "$LINE · $SLUG"
+      exit 0
+    fi
+  fi
+
+  # a keyed driver with no live pin reads no bind: never the seat's, never the branch's
+  [[ -n "$BIND_KEY" ]] && exit 0
+fi
+
 # find the branch; none → blank, as an unbound seat
 read_branch || exit 0
 as_flat_branch branch="$BRANCH"
@@ -197,7 +250,7 @@ if ! read_line_from_status path="$STATUS_FILE"; then
 fi
 
 # a render input newer than the file → the line, marked stale, with the fix
-if [[ -n "$LINE" ]] && is_stale state_dir="$STATE_DIR" status_file="$STATUS_FILE" flag_name="$NAME_OF_FLAG"; then
+if [[ -n "$LINE" ]] && is_stale state_dir="$STATE_DIR" status_file="$STATUS_FILE" bind_path="$STATE_DIR/$NAME_OF_FLAG"; then
   printf '%s\n' "$LINE$SUFFIX_OF_STALE"
   exit 0
 fi

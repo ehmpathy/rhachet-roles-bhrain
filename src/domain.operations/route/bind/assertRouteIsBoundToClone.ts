@@ -19,6 +19,8 @@ import { getRouteBindByBranch } from './getRouteBindByBranch';
  * .note = the bound route is the clone's live pin, else the branch bind (getRouteBindByBranch);
  *         a multi-bind of the branch surfaces as that read throws it, never as "bound none"
  * .note = a review subprocess is exempt: it reads the route of the driver that summoned it
+ * .note = a shell with no seat and no key is exempt: it is no clone, and a human (or a test
+ *         harness) names `--route` with no bind, as it always has
  * .note = the refusal names the one command that binds it; a keyed driver's carries its key
  */
 export const assertRouteIsBoundToClone = async (
@@ -29,8 +31,11 @@ export const assertRouteIsBoundToClone = async (
   const env = context.env ?? process.env;
   if (isReviewSubprocess({ env })) return;
 
-  // the route this clone is bound to; the same route passes
+  // a shell with no seat and no key is no clone; its --route stays free, as before #871
   const caller = context.caller ?? asRouteBindCallerFromEnv({ env });
+  if (caller.seat === null && caller.key === null) return;
+
+  // the route this clone is bound to; the same route passes
   const bound = await getRouteBindByBranch({ branch: null }, { caller });
   const routeRel = asRouteRelToCwd({ cwd: input.cwd, route: input.route });
   const boundRel = bound
