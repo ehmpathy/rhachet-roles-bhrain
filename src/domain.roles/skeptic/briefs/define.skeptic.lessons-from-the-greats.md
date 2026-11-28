@@ -64,7 +64,7 @@ there is no correct, only less wrong, and a question is the only way to get ther
 
 ### 10. Oliver Cromwell and Dennis Lindley: never a prior of 0 or 1
 
-- source: Cromwell, letter to the General Assembly of the Church of Scotland, 3 August 1650: "think it possible that you may be mistaken". Lindley, *Making Decisions* (1991), named Cromwell's rule: a prior of 0 or 1 leaves you unmoved by any evidence
+- source: Cromwell, letter to the General Assembly of the Church of Scotland, 3 August 1650: "I beseech you, in the bowels of Christ, think it possible that you may be mistaken". Dennis Lindley named it Cromwell's rule (per Jackman, *Bayesian Analysis for the Social Sciences*, 2009, p. 18); Lindley, *Making Decisions* (2nd ed., 1991), p. 104, gives its case: a prior of 0 that the moon is green cheese leaves you unmoved by any evidence
 - the act: hold no claim at certainty; a certainty is a claim no read can reach
 - the check: what read would move this claim? none → it was held at 1 (`rule.always.reach-less-wrong-via-questions`)
 
@@ -112,7 +112,7 @@ there is no correct, only less wrong, and a question is the only way to get ther
 
 ### 18. G. K. Chesterton: the fence
 
-- source: Chesterton, 1929: do not take down a fence until you know why it was put up
+- source: Chesterton, *The Thing* (1929), "The Drift from Domesticity": do not take down a fence until you know why it was put up
 - the act: read why a requirement stands before you delete it; with no reason on record, ask its maker once
 - the check: do I know why this fence stands? (`rule.always.ask-why-then-ask-can-we-delete`)
 
@@ -127,6 +127,9 @@ the question rules (`rule.always.skeptic-questions-all-questions`, outbound; `ru
 ## .sources
 
 read while this role was promoted (November 2026): Feynman's address, Sagan's kit, Yudkowsky's "Twelve Virtues", Huang 2023, and the Wikipedia pages named above. the rest are cited from the canon, not re-read; a reader who re-reads one owes a line here.
+
+- 2026-11-28, Wikipedia "Cromwell's rule": the date and the letter held; the claim that *Making Decisions* is where Lindley named the rule did not. the naming is sourced to Jackman (2009), and the entry now says so
+- 2026-11-28, Wikipedia "Chesterton's fence": the year held; the work, *The Thing*, was absent and is now named
 
 ---
 
