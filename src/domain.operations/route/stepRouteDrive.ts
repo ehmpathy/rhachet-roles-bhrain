@@ -92,6 +92,9 @@ export const stepRouteDrive = async (
   const route = input.route || (await getRouteBoundOrMarkMultiBind())?.route;
 
   // no route bound = not our concern, don't block
+  // .note = a hook (boot or stop) says naught on an unbound branch: the nudge has no route to name,
+  //         and it printed on every boot and stop. a hand run still says "dunno"
+  if (!route && hookContext) return { emit: null };
   if (!route)
     return {
       emit: { stdout: formatRouteDriveUnbound() },

@@ -22,6 +22,7 @@ export const getAllBindFlagsByBranch = async (input: {
     glob: flagGlob,
     cwd: process.cwd(),
     dot: true,
+    follow: false, // a symlinked route tree is not this repo's bind, and a link loop never ends (#868)
     ignore: [
       '**/node_modules/**',
       '**/.git/**', // git's own store holds no route; dot: true would walk it whole

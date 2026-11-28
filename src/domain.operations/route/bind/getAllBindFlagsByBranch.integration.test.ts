@@ -194,4 +194,71 @@ describe('getAllBindFlagsByBranch', () => {
       });
     });
   });
+
+  given(
+    '[case6] a bind flag reached only through a symlink, and a symlink loop (#868)',
+    () => {
+      const tempDir = genTempDir({ slug: 'test-bind-flags-symlink' });
+      const outsideDir = genTempDir({
+        slug: 'test-bind-flags-symlink-outside',
+      });
+
+      beforeEach(async () => {
+        // the real flag, in this repo
+        const routeDir = path.join(
+          tempDir,
+          '.behavior',
+          'my-feature',
+          '.route',
+        );
+        await fs.mkdir(routeDir, { recursive: true });
+        await fs.writeFile(
+          path.join(routeDir, '.bind.vlad.link-branch.flag'),
+          'branch: vlad/link-branch\n',
+        );
+
+        // a flag in a tree outside the repo, linked in
+        const routeOutside = path.join(outsideDir, 'shared', '.route');
+        await fs.mkdir(routeOutside, { recursive: true });
+        await fs.writeFile(
+          path.join(routeOutside, '.bind.vlad.link-branch.flag'),
+          'branch: vlad/link-branch\n',
+        );
+        await fs.rm(path.join(tempDir, 'linked'), { force: true });
+        await fs.symlink(
+          path.join(outsideDir, 'shared'),
+          path.join(tempDir, 'linked'),
+        );
+
+        // a loop: a dir that links to its own parent
+        await fs.mkdir(path.join(tempDir, 'loop'), { recursive: true });
+        await fs.rm(path.join(tempDir, 'loop', 'self'), { force: true });
+        await fs.symlink(
+          path.join(tempDir, 'loop'),
+          path.join(tempDir, 'loop', 'self'),
+        );
+      });
+
+      when('[t0] lookup executed', () => {
+        then(
+          'finds the flag in this repo alone, and the loop ends',
+          async () => {
+            const originalCwd = process.cwd();
+            process.chdir(tempDir);
+            try {
+              const result = await getAllBindFlagsByBranch({
+                branch: 'vlad/link-branch',
+              });
+              expect(result.flagFiles).toHaveLength(1);
+              expect(result.flagFiles[0]).toContain(
+                path.join('.behavior', 'my-feature'),
+              );
+            } finally {
+              process.chdir(originalCwd);
+            }
+          },
+        );
+      });
+    },
+  );
 });
