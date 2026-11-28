@@ -20,12 +20,13 @@ describe('getLearnerRole', () => {
       });
 
       then(
-        'the hook invokes the memory guard skill via rhx --mode hook',
+        'the hook invokes the memory guard via its bash front, --mode hook',
         () => {
-          // conformant registration: a skill invoked via `rhx <skill> --mode hook`
-          // (same pattern as the driver role's route.bounce), not a raw node -e eval
-          expect(onToolHooks[0]?.command).toContain('rhx memory.guard');
-          expect(onToolHooks[0]?.command).toContain('--mode hook');
+          // the front answers a call with no `.claude` path by builtins, and execs the
+          // stock memory.guard.sh on any doubt (#860); never a raw node -e eval
+          expect(onToolHooks[0]?.command).toEqual(
+            'bash .agent/repo=bhrain/role=learner/inits/claude.hooks/memory.guard.fast.sh --mode hook',
+          );
         },
       );
 

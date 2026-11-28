@@ -33,19 +33,25 @@ export const ROLE_DRIVER: Role = Role.build({
       { cmd: __dirname + '/inits/init.claude.permissions.route.sh' },
     ],
   },
+  // .why = each hook runs a bash front: it answers "allow / naught to say" with builtins and
+  //        execs the stock skill beside it, with the same stdin and args, on any doubt. so a
+  //        call that has naught to say costs a few builtins, not a node boot, and every block
+  //        and its words stay the stock skill's
   hooks: {
     onBrain: {
       onBoot: [
         // .why PT25S = this hook may probe `clone whoami` (cap 10s, p50 5.5s) and take the
         //      drive-state lock twice; `getCloneAddress.integration.test.ts [case8]` clamps it
         {
-          command: './node_modules/.bin/rhx route.drive --when hook.onBoot',
+          command:
+            'bash .agent/repo=bhrain/role=driver/inits/claude.hooks/route.drive.nudge.fast.sh --when hook.onBoot',
           timeout: 'PT25S',
         },
       ],
       onTool: [
         {
-          command: './node_modules/.bin/rhx route.bounce --mode hook',
+          command:
+            'bash .agent/repo=bhrain/role=driver/inits/claude.hooks/route.bounce.fast.sh --mode hook',
           timeout: 'PT5S',
           filter: {
             what: 'Write|Edit',
@@ -53,7 +59,8 @@ export const ROLE_DRIVER: Role = Role.build({
           },
         },
         {
-          command: './node_modules/.bin/rhx route.mutate.guard --mode hook',
+          command:
+            'bash .agent/repo=bhrain/role=driver/inits/claude.hooks/route.mutate.guard.fast.sh --mode hook',
           timeout: 'PT5S',
           filter: {
             what: 'Read|Write|Edit|Bash',
@@ -61,7 +68,8 @@ export const ROLE_DRIVER: Role = Role.build({
           },
         },
         {
-          command: './node_modules/.bin/rhx route.foreground.guard --mode hook',
+          command:
+            'bash .agent/repo=bhrain/role=driver/inits/claude.hooks/route.foreground.guard.fast.sh --mode hook',
           timeout: 'PT5S',
           filter: {
             what: 'Bash',
@@ -72,7 +80,8 @@ export const ROLE_DRIVER: Role = Role.build({
       onStop: [
         // .why PT25S = the same probe as onBoot's; see the note there
         {
-          command: './node_modules/.bin/rhx route.drive --when hook.onStop',
+          command:
+            'bash .agent/repo=bhrain/role=driver/inits/claude.hooks/route.drive.nudge.fast.sh --when hook.onStop',
           timeout: 'PT25S',
         },
       ],

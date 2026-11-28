@@ -18,15 +18,20 @@ export const ROLE_LEARNER: Role = Role.build({
   briefs: {
     dirs: [{ uri: __dirname + '/briefs' }],
   },
+  inits: {
+    dirs: [{ uri: __dirname + '/inits' }],
+  },
   hooks: {
     onBrain: {
       // onTool: halt writes to claude native memory, redirect to durable capture.
-      // registered as a skill invoked via `rhx <skill> --mode hook` (same pattern
-      // as the driver role's route.bounce) — the memory.guard.sh wrapper captures
-      // stdin and hands it to node on node's own stdin, never via an env var
+      // .why = the hook runs a bash front: it answers "allow" with builtins when the call names
+      //        no `.claude` path, and execs the stock memory.guard.sh beside it, with the same
+      //        stdin and args, on any doubt. the stock wrapper captures stdin and hands it to
+      //        node on node's own stdin, never via an env var
       onTool: [
         {
-          command: './node_modules/.bin/rhx memory.guard --mode hook',
+          command:
+            'bash .agent/repo=bhrain/role=learner/inits/claude.hooks/memory.guard.fast.sh --mode hook',
           timeout: 'PT5S',
           filter: {
             what: 'Write|Edit|Bash',

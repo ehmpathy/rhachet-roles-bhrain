@@ -27,6 +27,8 @@ roles:
       dirs: dist/domain.roles/learner/briefs
     skills:
       dirs: dist/domain.roles/learner/skills
+    inits:
+      dirs: dist/domain.roles/learner/inits
     boot: dist/domain.roles/learner/boot.yml
   - slug: librarian
     readme: dist/domain.roles/librarian/readme.md

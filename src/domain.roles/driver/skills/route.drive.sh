@@ -17,4 +17,6 @@
 ######################################################################
 set -euo pipefail
 
-exec node -e "import('rhachet-roles-bhrain/cli/route').then(m => m.routeDrive())" -- "$@"
+# .note = loads the isolated `cli/route.drive` subpath, not the `cli/route` barrel: ~114 modules,
+#         not ~1,350 (rule.require.isolated-cli-subpath-exports)
+exec node -e "import('rhachet-roles-bhrain/cli/route.drive').then(m => m.routeDrive())" -- "$@"

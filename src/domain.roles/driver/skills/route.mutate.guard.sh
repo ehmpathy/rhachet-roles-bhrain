@@ -30,6 +30,9 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/route.mutate.guard.output.sh"
 
+# source the one bash bind read (shared with the fronts): the pin first, then the branch flag
+source "$SCRIPT_DIR/../inits/claude.hooks/route.bind.read.sh"
+
 ######################################################################
 # parse stdin
 ######################################################################
@@ -66,32 +69,52 @@ if [[ -z "$BRANCH" ]]; then
   exit 0
 fi
 
-# sanitize branch name (same as sanitizeBranchName.ts)
-# replace / with ., other unsafe chars with -, collapse multiples, trim edges
-BRANCH_FLAT=$(echo "$BRANCH" | sed -E \
-  -e 's|/|.|g' \
-  -e 's|[^a-zA-Z0-9._-]|-|g' \
-  -e 's|([._-])\1+|\1|g' \
-  -e 's|^[._-]+||' \
-  -e 's|[._-]+$||')
+# sanitize branch name (same as sanitizeBranchName.ts), as the one bash bind read does it
+route_bind_flat_of "$BRANCH" || true
 
-# find bind flag for this branch (exclude node_modules)
-BIND_FLAG=$(find . -path ./node_modules -prune -o -name ".bind.${BRANCH_FLAT}.flag" -type f -print 2>/dev/null | grep '\.route/\.bind\.' | head -n1 || echo "")
+# read the bound route: this clone's pin first (keyed, then seat), then the branch flag
+# .why = the typescript bind reads pin first, so a pinned clone's passed stones stay guarded. the
+#        fronts source the same read, so front and stock cannot judge two different routes
+BIND_CODE=0
+route_bind_read || BIND_CODE=$?
+
+# a pin that cannot be read, or a key that is no driver key, fails closed: stock never guesses
+if [[ $BIND_CODE -ne 0 && "$BIND_FAULT" == "branch" ]]; then
+  exit 0
+fi
+if [[ $BIND_CODE -ne 0 ]]; then
+  {
+    echo ""
+    echo "💥 MalfunctionError: route.mutate.guard could not read the route this clone is bound to"
+    if [[ "$BIND_FAULT" == "key" ]]; then
+      echo "   ├─ cause = ROUTE_BIND_KEY=${ROUTE_BIND_KEY:-} is not a driver key"
+      echo "   ├─ the call stays blocked"
+      echo "   └─ fix: set ROUTE_BIND_KEY to 1 to 64 of [A-Za-z0-9_-], or unset it"
+    fi
+    if [[ "$BIND_FAULT" == "pin" ]]; then
+      echo "   ├─ cause = the pin file of seat ${BIND_SEAT:-} cannot be read, or names a route it should not"
+      echo "   ├─ the call stays blocked"
+      echo "   └─ fix: repair or remove the pin under ${BIND_ROOT:-.}/.route/.seats/"
+    fi
+    echo ""
+  } >&2
+  exit 2
+fi
 
 # if no bound route for this branch, allow all
-if [[ -z "$BIND_FLAG" ]]; then
+if [[ -z "$BIND_ROUTE" ]]; then
   exit 0
 fi
 
-# derive route path: flag is at $route/.route/.bind.*.flag
-ROUTE_DIR=$(dirname "$(dirname "$BIND_FLAG")")
-ROUTE_DIR="${ROUTE_DIR#./}"
+# the bound route: ROUTE_DIR as the drivers name it, ROUTE_FS_DIR as a path that works from the cwd
+ROUTE_DIR="$BIND_ROUTE"
+ROUTE_FS_DIR="$BIND_ROUTE_DIR"
 
 ######################################################################
 # check privilege
 ######################################################################
 
-PRIVILEGE_FLAG="$ROUTE_DIR/.route/.privilege.mutate.flag"
+PRIVILEGE_FLAG="$ROUTE_FS_DIR/.route/.privilege.mutate.flag"
 if [[ -f "$PRIVILEGE_FLAG" ]]; then
   # privilege granted, allow all operations on this route
   exit 0
@@ -176,10 +199,10 @@ fi
 ######################################################################
 
 # log to guardrail events (no timestamp, deterministic for git)
-EVENTS_FILE="$ROUTE_DIR/.route/.guardrail.events.jsonl"
+EVENTS_FILE="$ROUTE_FS_DIR/.route/.guardrail.events.jsonl"
 
-# ensure .route dir exists (it should, since we found bind flag)
-if [[ -d "$ROUTE_DIR/.route" ]]; then
+# ensure .route dir exists (it should, since we found the bind)
+if [[ -d "$ROUTE_FS_DIR/.route" ]]; then
   if [[ "$TOOL_NAME" == "Bash" ]]; then
     echo "{\"tool\":\"Bash\",\"command\":\"$(echo "$COMMAND" | head -c 100 | sed 's/"/\\"/g')\",\"verdict\":\"blocked\",\"reason\":\"$MATCH_REASON\"}" >> "$EVENTS_FILE"
   else
