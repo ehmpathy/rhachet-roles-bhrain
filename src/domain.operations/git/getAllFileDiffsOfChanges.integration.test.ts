@@ -279,48 +279,52 @@ describe('getAllFileDiffsOfChanges', () => {
     };
 
     /**
-     * .what = runs a read with a `git` shim first on PATH, and returns each git process it saw
-     * .why = item 21 claims process counts, so the clamp counts real processes: the shim logs
-     *        its argv count and its parent's name, then execs the real git. a spy on the module
-     *        namespace misses a named import under some transforms; a process cannot hide
-     * .note = the parent's name comes from /proc (linux); a parent of sh or bash means a shell ran
+     * .what = runs a read with git's trace2 event log on, and returns each git process it saw
+     * .why = item 21 claims process counts, so the clamp counts real processes: git itself
+     *        writes one `start` event per process (its argv) and one `cmd_ancestry` event (its
+     *        parent's name). no shim on PATH: a temp dir on a noexec mount skips a shim in
+     *        silence, and the count reads zero
+     * .note = `cmd_ancestry` needs git >= 2.34 on linux; absent, the parent reads 'unknown'
      */
     const withGitProcessLog = <T>(input: {
       repo: string;
       logic: () => T;
     }): { value: T; processes: { argc: number; parent: string }[] } => {
-      const gitReal = execSync('command -v git', { encoding: 'utf-8' }).trim();
-      const shimDir = path.join(input.repo, '.git', 'shim');
-      const logPath = path.join(shimDir, 'git.log');
-      fs.mkdirSync(shimDir, { recursive: true });
-      fs.writeFileSync(
-        path.join(shimDir, 'git'),
-        [
-          '#!/bin/sh',
-          'parent=unknown',
-          '[ -r "/proc/$PPID/comm" ] && read -r parent < "/proc/$PPID/comm"',
-          `printf '%s %s\\n' "$#" "$parent" >> '${logPath}'`,
-          `exec '${gitReal}' "$@"`,
-          '',
-        ].join('\n'),
-        { mode: 0o755 },
-      );
+      const logPath = path.join(input.repo, '.git', 'trace2.events.jsonl');
       fs.writeFileSync(logPath, '');
-      const pathOriginal = process.env.PATH;
-      process.env.PATH = `${shimDir}${path.delimiter}${pathOriginal ?? ''}`;
+      const traceOriginal = process.env.GIT_TRACE2_EVENT;
+      process.env.GIT_TRACE2_EVENT = logPath;
       try {
         const value = input.logic();
-        const processes = fs
+        const events = fs
           .readFileSync(logPath, 'utf-8')
           .split('\n')
           .filter(Boolean)
-          .map((line) => {
-            const [argc, parent] = line.split(' ');
-            return { argc: Number(argc), parent: parent ?? 'unknown' };
+          .map(
+            (line) =>
+              JSON.parse(line) as {
+                event: string;
+                sid: string;
+                argv?: string[];
+                ancestry?: string[];
+              },
+          );
+        const processes = events
+          .filter((e) => e.event === 'start')
+          .map((start) => {
+            const ancestry = events.find(
+              (e) => e.event === 'cmd_ancestry' && e.sid === start.sid,
+            );
+            return {
+              argc: (start.argv ?? []).length - 1,
+              parent: ancestry?.ancestry?.[0] ?? 'unknown',
+            };
           });
         return { value, processes };
       } finally {
-        process.env.PATH = pathOriginal;
+        if (traceOriginal === undefined) delete process.env.GIT_TRACE2_EVENT;
+        if (traceOriginal !== undefined)
+          process.env.GIT_TRACE2_EVENT = traceOriginal;
       }
     };
 
