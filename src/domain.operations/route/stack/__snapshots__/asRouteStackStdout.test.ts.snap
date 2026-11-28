@@ -1,0 +1,28 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`asRouteStackStdout a pop of a stale frame says it dropped it 1`] = `
+"🦉 back where we began
+
+🗿 route.stack pop
+   ├─ bound = .behavior/v2026_11_20.feat-x
+   ├─ dropped = a stale frame; its route was already bound
+   └─ depth = 1"
+`;
+
+exports[`asRouteStackStdout a push of the bound route says no frame was pushed 1`] = `
+"🦉 already here
+
+🗿 route.stack push
+   ├─ bound = .behavior/v2026_11_20.feat-x
+   └─ depth = 0 (already bound; no frame pushed)"
+`;
+
+exports[`asRouteStackStdout get lists saved routes nearest first, with when and why 1`] = `
+"🦉 where the path bends
+
+🗿 route.stack get
+   ├─ bound = .behavior/v2026_11_28.sub-y
+   └─ saved
+      ├─ .behavior/v2026_11_20.feat-x   (pushed 2026-11-28 — schema subgoal)
+      └─ none   (pushed 2026-11-20)"
+`;
