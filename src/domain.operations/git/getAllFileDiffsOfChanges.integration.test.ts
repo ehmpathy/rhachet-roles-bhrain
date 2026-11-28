@@ -1,4 +1,5 @@
-import { execSync } from 'child_process';
+import * as childProcess from 'child_process';
+import { execFileSync, execSync } from 'child_process';
 import * as fs from 'fs';
 import { UnexpectedCodePathError } from 'helpful-errors';
 import * as path from 'path';
@@ -208,6 +209,29 @@ describe('getAllFileDiffsOfChanges', () => {
       },
     );
 
+    when(
+      '[t2] a tracked batch is read against a base that does not exist',
+      () => {
+        then(
+          'it throws the declared class, with the command and stderr',
+          async () => {
+            const error = await getError(async () =>
+              getAllFileDiffsOfChanges({
+                changes: [
+                  { path: 'src/edit.ts', changeKind: 'edited', tracked: true },
+                  { path: 'src/edit.ts', changeKind: 'edited', tracked: true },
+                ],
+                baseArgs: 'no-such-base-ref',
+                cwd: scene.repo,
+              }),
+            );
+            expect(error).toBeInstanceOf(UnexpectedCodePathError);
+            expect(error.message).toContain('--no-renames no-such-base-ref');
+          },
+        );
+      },
+    );
+
     when('[t1] an untracked change is read from a cwd that is gone', () => {
       then(
         'it throws the declared class, never the raw execSync error',
@@ -225,6 +249,127 @@ describe('getAllFileDiffsOfChanges', () => {
           expect(error.message).toContain('a git patch read failed');
         },
       );
+    });
+  });
+
+  given('[case4] a wide branch of tracked plain paths (item 21)', () => {
+    /**
+     * .what = a repo with N committed files, each then edited, plus one glob-shaped path
+     * .why = the batch must read N paths in ceil(N / 200) git calls, byte-identical to
+     *        the per-file read; the glob path must read alone
+     */
+    const genWideRepo = (input: { slug: string; count: number }) => {
+      const repo = genTempDir({ slug: input.slug, git: true });
+      fs.mkdirSync(path.join(repo, 'src'), { recursive: true });
+      fs.mkdirSync(path.join(repo, 'docs'), { recursive: true });
+      const paths = Array.from(
+        { length: input.count },
+        (_, index) => `src/f${String(index).padStart(3, '0')}.ts`,
+      );
+      paths.forEach((p) =>
+        fs.writeFileSync(path.join(repo, p), `export const v = 1; // ${p}\n`),
+      );
+      fs.writeFileSync(path.join(repo, 'docs/a[1].md'), 'one\n');
+      execSync('git add -A', { cwd: repo });
+      execSync('git commit -q -m "initial"', { cwd: repo, env: GIT_ENV });
+      paths.forEach((p) =>
+        fs.writeFileSync(path.join(repo, p), `export const v = 2; // ${p}\n`),
+      );
+      fs.writeFileSync(path.join(repo, 'docs/a[1].md'), 'two\n');
+      return { repo, paths };
+    };
+
+    /**
+     * .what = the diff of one path via its own git read, the per-file baseline
+     * .why = the batch must match it byte for byte
+     */
+    const getDiffPerFile = (input: { repo: string; path: string }) =>
+      execFileSync('git', ['diff', 'HEAD', '--', input.path], {
+        cwd: input.repo,
+        encoding: 'utf-8',
+      });
+
+    when('[t0] 46 edited files and one glob-shaped path are read', () => {
+      const scene = usePrep(async () =>
+        genWideRepo({ slug: 'diffs-batch-46', count: 46 }),
+      );
+      const result = useThen('the read succeeds', async () => {
+        const spy = jest.spyOn(childProcess, 'execFileSync');
+        const spyShell = jest.spyOn(childProcess, 'execSync');
+        const diffs = getAllFileDiffsOfChanges({
+          changes: [
+            ...scene.paths.map((p) => ({
+              path: p,
+              changeKind: 'edited' as const,
+              tracked: true,
+            })),
+            { path: 'docs/a[1].md', changeKind: 'edited', tracked: true },
+          ],
+          baseArgs: 'HEAD',
+          cwd: scene.repo,
+        });
+        const calls = spy.mock.calls.length;
+        const callsShell = spyShell.mock.calls.length;
+        spy.mockRestore();
+        spyShell.mockRestore();
+        return { diffs, calls, callsShell };
+      });
+
+      then('two git calls: one batch, one glob path alone; no shell', () => {
+        expect(result.calls).toEqual(2);
+        expect(result.callsShell).toEqual(0);
+      });
+
+      then('every diff is byte-identical to the per-file read', () => {
+        result.diffs.forEach((d) =>
+          expect(d.diff).toEqual(
+            getDiffPerFile({ repo: scene.repo, path: d.path }),
+          ),
+        );
+      });
+
+      then('the diffs arrive in input order', () => {
+        expect(result.diffs.map((d) => d.path)).toEqual([
+          ...scene.paths,
+          'docs/a[1].md',
+        ]);
+      });
+    });
+
+    when('[t1] 450 edited files are read', () => {
+      const scene = usePrep(async () =>
+        genWideRepo({ slug: 'diffs-batch-450', count: 450 }),
+      );
+      const result = useThen('the read succeeds', async () => {
+        const spy = jest.spyOn(childProcess, 'execFileSync');
+        const diffs = getAllFileDiffsOfChanges({
+          changes: scene.paths.map((p) => ({
+            path: p,
+            changeKind: 'edited' as const,
+            tracked: true,
+          })),
+          baseArgs: 'HEAD',
+          cwd: scene.repo,
+        });
+        const argCounts = spy.mock.calls.map(
+          (call) => ((call[1] as string[]) ?? []).length,
+        );
+        spy.mockRestore();
+        return { diffs, argCounts };
+      });
+
+      then('three git calls: 200 + 200 + 50 paths', () => {
+        // each batch argv = diff --no-renames HEAD -- <paths>
+        expect(result.argCounts).toEqual([204, 204, 54]);
+      });
+
+      then('every diff is byte-identical to the per-file read', () => {
+        result.diffs.forEach((d) =>
+          expect(d.diff).toEqual(
+            getDiffPerFile({ repo: scene.repo, path: d.path }),
+          ),
+        );
+      });
     });
   });
 });
