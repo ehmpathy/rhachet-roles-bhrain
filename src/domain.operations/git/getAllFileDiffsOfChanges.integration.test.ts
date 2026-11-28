@@ -279,52 +279,32 @@ describe('getAllFileDiffsOfChanges', () => {
     };
 
     /**
-     * .what = runs a read with git's trace2 event log on, and returns each git process it saw
-     * .why = item 21 claims process counts, so the clamp counts real processes: git itself
-     *        writes one `start` event per process (its argv) and one `cmd_ancestry` event (its
-     *        parent's name). no shim on PATH: a temp dir on a noexec mount skips a shim in
-     *        silence, and the count reads zero
-     * .note = `cmd_ancestry` needs git >= 2.34 on linux; absent, the parent reads 'unknown'
+     * .what = runs a read with a pass-through spy on the real child_process module, and returns
+     *         each git process it started
+     * .why = item 21 claims process counts. each `execFileSync('git', ...)` is one process, and
+     *        `shell` unset proves no shell ran between node and git
+     * .note = the spy sits on `jest.requireActual('child_process')`, the object the code under
+     *         test calls through. a star import here is a copy (swc interop), and jest gives each
+     *         test file its own process.env, so a PATH shim or GIT_TRACE2_EVENT never reaches git
      */
     const withGitProcessLog = <T>(input: {
       repo: string;
       logic: () => T;
-    }): { value: T; processes: { argc: number; parent: string }[] } => {
-      const logPath = path.join(input.repo, '.git', 'trace2.events.jsonl');
-      fs.writeFileSync(logPath, '');
-      const traceOriginal = process.env.GIT_TRACE2_EVENT;
-      process.env.GIT_TRACE2_EVENT = logPath;
+    }): { value: T; processes: { argc: number; shell: boolean }[] } => {
+      const childProcessReal =
+        jest.requireActual<typeof import('child_process')>('child_process');
+      const spy = jest.spyOn(childProcessReal, 'execFileSync');
       try {
         const value = input.logic();
-        const events = fs
-          .readFileSync(logPath, 'utf-8')
-          .split('\n')
-          .filter(Boolean)
-          .map(
-            (line) =>
-              JSON.parse(line) as {
-                event: string;
-                sid: string;
-                argv?: string[];
-                ancestry?: string[];
-              },
-          );
-        const processes = events
-          .filter((e) => e.event === 'start')
-          .map((start) => {
-            const ancestry = events.find(
-              (e) => e.event === 'cmd_ancestry' && e.sid === start.sid,
-            );
-            return {
-              argc: (start.argv ?? []).length - 1,
-              parent: ancestry?.ancestry?.[0] ?? 'unknown',
-            };
-          });
+        const processes = spy.mock.calls
+          .filter(([file]) => file === 'git')
+          .map(([, args, options]) => ({
+            argc: Array.isArray(args) ? args.length : 0,
+            shell: Boolean((options as { shell?: unknown } | undefined)?.shell),
+          }));
         return { value, processes };
       } finally {
-        if (traceOriginal === undefined) delete process.env.GIT_TRACE2_EVENT;
-        if (traceOriginal !== undefined)
-          process.env.GIT_TRACE2_EVENT = traceOriginal;
+        spy.mockRestore();
       }
     };
 
@@ -364,11 +344,7 @@ describe('getAllFileDiffsOfChanges', () => {
 
       then('two git calls: one batch, one glob path alone; no shell', () => {
         expect(result.processes).toHaveLength(2);
-        expect(
-          result.processes.filter((p) =>
-            ['sh', 'bash', 'dash'].includes(p.parent),
-          ),
-        ).toEqual([]);
+        expect(result.processes.filter((p) => p.shell)).toEqual([]);
       });
 
       then('every diff is byte-identical to the per-file read', () => {
