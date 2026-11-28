@@ -17,3 +17,4 @@
 | F12 | the stack file is keyed by the bind's owner (branch, + seat and key when pinned), in a self-ignored `.route/.stacks/` dir | clean | best-guessed | 85% |
 | F14 | a shell with no seat and no key is exempt from the `--route` check | clean | best-guessed | 85% |
 | F15 | the bash status line takes the seat from the env it inherits, not the session json | clean | best-guessed, verified live | 75% |
+| F16 | route.drive is exempt from the `--route` check; the stone verbs carry it | clean | best-guessed | 75% |
