@@ -7,8 +7,8 @@ const FORKED: CloneTranscript = {
   actor: 'hash=affc8cb5',
   configDir: '/repo/.agent/.actors/actor.via.hash=affc8cb5/brain/.claude',
   slug: '-repo',
-  session: '28230521-39ee-4813-8d61-8680dbeb2a41',
-  path: '/repo/.agent/.actors/actor.via.hash=affc8cb5/brain/.claude/projects/-repo/28230521-39ee-4813-8d61-8680dbeb2a41.jsonl',
+  session: '11111111-1111-4111-8111-111111111111',
+  path: '/repo/.agent/.actors/actor.via.hash=affc8cb5/brain/.claude/projects/-repo/11111111-1111-4111-8111-111111111111.jsonl',
   bytes: 138_412_032,
   stats: {
     entries: 38_085,
@@ -48,7 +48,7 @@ describe('formatCloneTranscriptsTree', () => {
         });
         then('the resume line names the actor config dir', () => {
           expect(tree).toContain(
-            "resume: CLAUDE_CONFIG_DIR='/repo/.agent/.actors/actor.via.hash=affc8cb5/brain/.claude' claude --resume 28230521-39ee-4813-8d61-8680dbeb2a41",
+            "resume: CLAUDE_CONFIG_DIR='/repo/.agent/.actors/actor.via.hash=affc8cb5/brain/.claude' claude --resume 11111111-1111-4111-8111-111111111111",
           );
         });
         then('the last prompt is one line, cut at 80 chars', () => {
@@ -87,6 +87,48 @@ describe('formatCloneTranscriptsTree', () => {
       });
       then('it matches the snapshot', () => {
         expect(tree).toMatchSnapshot();
+      });
+    });
+  });
+
+  given(
+    '[case3] no session in any tree, and none under the prompt floor',
+    () => {
+      when('[t0] rendered with --all', () => {
+        const tree = formatCloneTranscriptsTree({
+          shown: [],
+          hiddenBelowMinPrompts: 0,
+          hiddenPastLimit: 0,
+          scope: 'all',
+          minPrompts: 2,
+          session: null,
+        });
+        then('it names no lever that would reveal naught', () => {
+          expect(tree).toContain('no clone of this repo has a transcript yet');
+          expect(tree).not.toContain('--min-prompts');
+          expect(tree).not.toContain('--all');
+        });
+      });
+    },
+  );
+
+  given('[case4] a session filter, which sets no prompt floor', () => {
+    when('[t0] rendered with a floor of 0', () => {
+      const tree = formatCloneTranscriptsTree({
+        shown: [],
+        hiddenBelowMinPrompts: 0,
+        hiddenPastLimit: 0,
+        scope: 'tree',
+        minPrompts: 0,
+        session: '11111111',
+      });
+      then('the hidden line names no floor of 0 prompts', () => {
+        expect(tree).toContain('hidden: 0 past the limit');
+        expect(tree).not.toContain('under 0 prompts');
+      });
+      then('the hint names only the widen lever', () => {
+        expect(tree).toContain('└─ widen with --all');
+        expect(tree).not.toContain('--min-prompts');
       });
     });
   });

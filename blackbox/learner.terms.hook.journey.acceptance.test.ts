@@ -6,7 +6,10 @@ import { genTempDirForRhachet } from './.test/genTempDirForRhachet';
 import { asChildEnv, invokeShellCommand } from './.test/invokeRouteSkill';
 
 const ASSETS_DIR = path.join(__dirname, '.test/assets/route-driver');
-const AUTHOR = 'toggle=learn.terms.hook/role=learner';
+const AUTHOR_OF_ROLE = 'repo=bhrain/role=learner';
+const STATE_PATH_SHOWN = '.meter/learn.terms.hook.json';
+const TERMS_HOOK_COMMAND =
+  './node_modules/.bin/rhx learn.domain.terms --when hook.onStop';
 
 /**
  * .what = runs one shell command in the fixture, with HOME pointed at the fixture's own home
@@ -55,6 +58,29 @@ const asFramedOutput = (input: {
  */
 const genScene = (input: { slug: string }) => {
   const tempDir = genTempDirForRhachet({ slug: input.slug, clone: ASSETS_DIR });
+
+  // rhachet syncs role hooks only into a brain an installed package supplies a hooks adapter
+  // for, and it finds brains through package.json; the shared fixture lists none, so this
+  // journey names the anthropic brain, whose package the fixture already links
+  const packageJsonPath = path.join(tempDir, 'package.json');
+  const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8')) as {
+    devDependencies?: Record<string, string>;
+  };
+  fs.writeFileSync(
+    packageJsonPath,
+    JSON.stringify(
+      {
+        ...packageJson,
+        devDependencies: {
+          ...packageJson.devDependencies,
+          'rhachet-brains-anthropic': '*',
+        },
+      },
+      null,
+      2,
+    ),
+  );
+
   const home = path.join(tempDir, '.home');
   fs.mkdirSync(path.join(home, '.claude'), { recursive: true });
   fs.writeFileSync(path.join(home, '.claude', 'settings.json'), '{}');
@@ -69,22 +95,44 @@ const asRepoLayerPath = (input: { tempDir: string }): string =>
   path.join(input.tempDir, '.claude', 'settings.of.repo.json');
 
 /**
- * .what = the Stop entries the toggle authored, as the repo layer holds them
- * .why = the clamp asserts on the file a session reads, not only on what the cli says
+ * .what = whether the clone's opt-in state file is present
+ * .why = the toggle writes only this file; the hook reads only its presence (fulcrum F063)
  */
-const getTermsHookEntries = (input: { tempDir: string }) => {
-  const settings = JSON.parse(fs.readFileSync(asRepoLayerPath(input), 'utf8')) as {
-    hooks?: Record<string, { hooks?: { author?: string; command?: string }[] }[]>;
-  };
-  return (settings.hooks?.Stop ?? [])
-    .flatMap((block) => block.hooks ?? [])
-    .filter((hook) => hook.author === AUTHOR);
-};
+const isStateFound = (input: { tempDir: string }): boolean =>
+  fs.existsSync(path.join(input.tempDir, STATE_PATH_SHOWN));
+
+/**
+ * .what = the learner's Stop commands, as the hook dispatch manifest a session reads holds them
+ * .why = rhachet >=1.54 holds each role hook in this manifest; a v1 rule is one line of `\x1f`
+ *        fields, with the event first, the author fourth, and the command ninth
+ */
+const getManifestTermsCommands = (input: { tempDir: string }): string[] =>
+  fs
+    .readFileSync(
+      path.join(input.tempDir, '.claude', 'hooks.dispatch.manifest'),
+      'utf8',
+    )
+    .split('\n')
+    .filter((line) => line.length > 0 && !line.startsWith('#'))
+    .map((line) => line.split('\x1f'))
+    .filter((fields) => fields[0] === 'Stop' && fields[3] === AUTHOR_OF_ROLE)
+    .map((fields) => fields[8] ?? '');
+
+/**
+ * .what = stop a session, as claude does: rhachet's dispatcher on the repo's own manifest
+ * .why = the promise is about sessions: a stale stop is held, a fresh or unopted one passes
+ */
+const runStop = async (input: { tempDir: string; home: string }) =>
+  runRhx({
+    cmd: "echo '{}' | bash node_modules/rhachet/bin/hooks.dispatch.sh .claude/hooks.dispatch.manifest Stop",
+    cwd: input.tempDir,
+    home: input.home,
+  });
 
 /**
  * .what = every Stop command in the repo layer that runs the term hook, under any author
- * .why = "no term hook" is a claim about every author: a toggle-author filter alone would pass
- *        a restored role `onStop`, or a hand copy, as off
+ * .why = the role declares the hook in the manifest, so a settings entry that runs it is a
+ *        legacy copy; "no term hook in the settings" is a claim about every author
  */
 const getTermsHookCommandsAnyAuthor = (input: { tempDir: string }): string[] => {
   const settings = JSON.parse(fs.readFileSync(asRepoLayerPath(input), 'utf8')) as {
@@ -100,7 +148,8 @@ const getTermsHookCommandsAnyAuthor = (input: { tempDir: string }): string[] => 
  * .what = acceptance journey: the learner's term hook toggle, through the published cli
  * .why = the wish: `rhx learn.terms.hook get | set on | set off | del`, default off, each verb
  *        idempotent. this drives the real `npx rhx` in a repo rhachet laid out, so skill
- *        discovery, the cli subpath, and the write to the committed settings file are all real
+ *        discovery, the cli subpath, the role-declared hook, and the opt-in state are all real
+ *        (fulcrum F063: the role declares the Stop hook; the toggle writes only the state)
  * .note = the layout flip under the hold (case=11) is clamped only at the integration grain:
  *         it needs an outside actor to hold rhachet's own lock while the split file appears,
  *         a race the published cli gives no seam to stage. every other refusal runs here too
@@ -126,7 +175,12 @@ describe('learner.terms.hook.journey.acceptance', () => {
         expect(result.code).toEqual(0);
       });
 
-      then('the repo layer holds no term hook under any author: the default is off', () => {
+      then('the manifest holds the term hook, declared by the role', () => {
+        expect(getManifestTermsCommands(scene)).toEqual([TERMS_HOOK_COMMAND]);
+      });
+
+      then('the default is off: no state, and no settings entry under any author', () => {
+        expect(isStateFound(scene)).toEqual(false);
         expect(getTermsHookCommandsAnyAuthor(scene)).toEqual([]);
       });
 
@@ -172,10 +226,9 @@ describe('learner.terms.hook.journey.acceptance', () => {
         expect(result.stdout).toContain('status = enabled (added)');
       });
 
-      then('the repo layer holds exactly one term hook entry', () => {
-        const entries = getTermsHookEntries(scene);
-        expect(entries).toHaveLength(1);
-        expect(entries[0]?.command).toContain('learn.domain.terms --when hook.onStop');
+      then('the state is written, and the settings hold no term hook', () => {
+        expect(isStateFound(scene)).toEqual(true);
+        expect(getTermsHookCommandsAnyAuthor(scene)).toEqual([]);
       });
 
       then('the output matches the snapshot', () => {
@@ -194,10 +247,10 @@ describe('learner.terms.hook.journey.acceptance', () => {
         }),
       );
 
-      then('it exits 0, reports already enabled, and writes no second copy', () => {
+      then('it exits 0, reports already enabled, and the state stands', () => {
         expect(result.code).toEqual(0);
         expect(result.stdout).toContain('status = already enabled');
-        expect(getTermsHookEntries(scene)).toHaveLength(1);
+        expect(isStateFound(scene)).toEqual(true);
       });
 
       then('the output matches the snapshot', () => {
@@ -214,18 +267,20 @@ describe('learner.terms.hook.journey.acceptance', () => {
           cwd: scene.tempDir,
           home: scene.home,
         });
-        const entries = getTermsHookEntries(scene);
+        const stateFound = isStateFound(scene);
+        const commands = getManifestTermsCommands(scene);
         const get = await runRhx({
           cmd: 'npx rhx learn.terms.hook get',
           cwd: scene.tempDir,
           home: scene.home,
         });
-        return { resync, entries, get };
+        return { resync, stateFound, commands, get };
       });
 
-      then('it exits 0 and the entry survives the re-sync', () => {
+      then('it exits 0; the state and the declared hook survive the re-sync', () => {
         expect(out.resync.code).toEqual(0);
-        expect(out.entries).toHaveLength(1);
+        expect(out.stateFound).toEqual(true);
+        expect(out.commands).toEqual([TERMS_HOOK_COMMAND]);
       });
 
       then('get still reports enabled', () => {
@@ -258,10 +313,10 @@ describe('learner.terms.hook.journey.acceptance', () => {
         }),
       );
 
-      then('it exits 0, reports removed, and the entry is gone', () => {
+      then('it exits 0, reports removed, and the state is gone', () => {
         expect(result.code).toEqual(0);
         expect(result.stdout).toContain('status = disabled (removed)');
-        expect(getTermsHookEntries(scene)).toEqual([]);
+        expect(isStateFound(scene)).toEqual(false);
       });
 
       then('the output matches the snapshot', () => {
@@ -307,9 +362,9 @@ describe('learner.terms.hook.journey.acceptance', () => {
         expect(result.code).toEqual(2);
         expect(result.stderr).toContain('unknown verb `toggle`');
         expect(result.stderr).toMatch(/─ get\s+report/);
-        expect(result.stderr).toMatch(/─ set on\s+add/);
-        expect(result.stderr).toMatch(/─ set off\s+remove/);
-        expect(result.stderr).toMatch(/─ del\s+remove it \(an alias of set off\)/);
+        expect(result.stderr).toMatch(/─ set on\s+turn the onStop term hook on/);
+        expect(result.stderr).toMatch(/─ set off\s+turn it off/);
+        expect(result.stderr).toMatch(/─ del\s+turn it off \(an alias of set off\)/);
       });
 
       then('the stderr matches the snapshot, its banner shown once', () => {
@@ -360,11 +415,11 @@ describe('learner.terms.hook.journey.acceptance', () => {
         return { setOn, del };
       });
 
-      then('del exits 0, reports removed, and the entry is gone', () => {
+      then('del exits 0, reports removed, and the state is gone', () => {
         expect(out.setOn.code).toEqual(0);
         expect(out.del.code).toEqual(0);
         expect(out.del.stdout).toContain('status = disabled (removed)');
-        expect(getTermsHookEntries(scene)).toEqual([]);
+        expect(isStateFound(scene)).toEqual(false);
       });
 
       then('the del output matches the snapshot', () => {
@@ -375,15 +430,21 @@ describe('learner.terms.hook.journey.acceptance', () => {
     });
   });
 
-  given('[case2] an enabled repo whose learner is later unlinked', () => {
+  given('[case2] an enabled repo whose learner rhachet later unlinks', () => {
     const scene = useBeforeAll(async () =>
       genScene({ slug: 'learner-terms-hook-unlinked' }),
     );
 
-    when('[t0] the hook command a session would run fires, with no learner link', () => {
-      const out = useThen('init, set on, unlink, then the hook fires', async () => {
+    when('[t0] rhachet unlinks the learner, and a session stops', () => {
+      // `--roles -learner` is rhachet's own unlink: it drops the role and re-syncs the hooks.
+      //   a link removed by hand is not an unlink rhachet sees; case10 drives that stale window.
+      //   the skeptic rides along, as a peer role with hooks of its own: rhachet 1.54 prunes a
+      //   departed role's hooks only while some linked role still declares hooks (its sync
+      //   returns before the prune when none do; caught as a reseed dream to rhachet). the
+      //   skeptic's own stop hook is silent with no state, so the stop below stays exact
+      const out = useThen('init, set on, unlink, then a stop', async () => {
         const init = await runRhx({
-          cmd: 'npx rhx init --roles learner --hooks',
+          cmd: 'npx rhx init --roles learner skeptic --hooks',
           cwd: scene.tempDir,
           home: scene.home,
         });
@@ -392,32 +453,36 @@ describe('learner.terms.hook.journey.acceptance', () => {
           cwd: scene.tempDir,
           home: scene.home,
         });
-        const command = getTermsHookEntries(scene)[0]?.command ?? '';
-        // rm on a link removes the link itself, never the role dir it points at
-        fs.rmSync(path.join(scene.tempDir, '.agent', 'repo=bhrain', 'role=learner'), {
-          recursive: true,
+        const resync = await runRhx({
+          cmd: 'npx rhx init --roles -learner --hooks',
+          cwd: scene.tempDir,
+          home: scene.home,
         });
-        const fired = await runRhx({ cmd: command, cwd: scene.tempDir, home: scene.home });
-        return { init, setOn, command, fired };
+        const commands = getManifestTermsCommands(scene);
+        const fired = await runStop(scene);
+        return { init, setOn, resync, commands, fired };
       });
 
-      then('the setup ran clean and the entry holds the guarded command', () => {
+      then('the setup ran clean, and the unlink dropped the declared hook', () => {
+        // the hook goes with the role: no unlinked role leaves a hook behind
         expect(out.init.code).toEqual(0);
         expect(out.setOn.code).toEqual(0);
-        expect(out.command).toContain('[ ! -e .agent/repo=bhrain/role=learner ] ||');
+        expect(out.resync.code).toEqual(0);
+        expect(out.commands).toEqual([]);
       });
 
-      then('the hook exits 0 and says naught: no stop is held', () => {
+      then('the stop passes: exit 0, no stderr, no term nudge', () => {
+        // stdout holds only the skeptic hook's run banner, which a stop at exit 0 never shows
         expect(out.fired.code).toEqual(0);
-        expect(out.fired.stdout).toEqual('');
         expect(out.fired.stderr).toEqual('');
+        expect(out.fired.stdout).not.toContain('learn.domain.terms');
       });
 
-      then('the quiet stop matches the snapshot, an empty frame', () => {
+      then('the quiet stop matches the snapshot', () => {
         expect({
           stdout: asFramedOutput({ text: out.fired.stdout, scene }),
           stderr: asFramedOutput({ text: out.fired.stderr, scene }),
-        }).toMatchSnapshot('hook command - learner unlinked, quiet');
+        }).toMatchSnapshot('stop - learner unlinked, quiet');
       });
     });
   });
@@ -599,8 +664,8 @@ describe('learner.terms.hook.journey.acceptance', () => {
       genScene({ slug: 'learner-terms-hook-held' }),
     );
 
-    when('[t0] a stop fires the entry with no fresh distillation on file', () => {
-      const out = useThen('init, set on, then the hook fires', async () => {
+    when('[t0] a session stops with no fresh distillation on file', () => {
+      const out = useThen('init, set on, then a stop', async () => {
         const init = await runRhx({
           cmd: 'npx rhx init --roles learner --hooks',
           cwd: scene.tempDir,
@@ -611,8 +676,7 @@ describe('learner.terms.hook.journey.acceptance', () => {
           cwd: scene.tempDir,
           home: scene.home,
         });
-        const command = getTermsHookEntries(scene)[0]?.command ?? '';
-        const fired = await runRhx({ cmd: command, cwd: scene.tempDir, home: scene.home });
+        const fired = await runStop(scene);
         return { init, setOn, fired };
       });
 
@@ -628,41 +692,45 @@ describe('learner.terms.hook.journey.acceptance', () => {
 
       then('the held stop matches the snapshot', () => {
         expect(asFramedOutput({ text: out.fired.stderr, scene })).toMatchSnapshot(
-          'hook command - learner linked, stale, held',
+          'stop - learner linked, stale, held',
         );
       });
     });
 
-    when('[t1] set off runs, then the Stop commands left in the repo layer are read', () => {
-      const out = useThen('set off, then collect every Stop command that runs it', async () => {
+    when('[t1] set off runs, then a session stops, still stale', () => {
+      const out = useThen('set off, then a stop', async () => {
         const setOff = await runRhx({
           cmd: 'npx rhx learn.terms.hook set off',
           cwd: scene.tempDir,
           home: scene.home,
         });
-        return { setOff, commandsLeft: getTermsHookCommandsAnyAuthor(scene) };
+        const fired = await runStop(scene);
+        return { setOff, fired };
       });
 
-      then('set off exits 0 and no Stop command runs the term hook, under any author', () => {
+      then('set off exits 0, and the stop passes: exit 0, no stderr', () => {
+        // the hook stays declared; the opt-in is the state, so its absence passes the stop
         expect(out.setOff.code).toEqual(0);
-        expect(out.commandsLeft).toEqual([]);
+        expect(out.fired.code).toEqual(0);
+        expect(out.fired.stderr).toEqual('');
       });
 
-      then('the term hook commands left match the snapshot, an empty list', () => {
-        expect(out.commandsLeft).toMatchSnapshot(
-          'stop commands after set off - none runs the term hook',
-        );
+      then('the passed stop matches the snapshot', () => {
+        expect({
+          stdout: asFramedOutput({ text: out.fired.stdout, scene }),
+          stderr: asFramedOutput({ text: out.fired.stderr, scene }),
+        }).toMatchSnapshot('stop - set off, passes');
       });
     });
   });
 
-  given('[case9] an enabled repo with a hand copy of the withdrawn hook', () => {
+  given('[case9] an enabled repo with a legacy copy of the hook in its settings', () => {
     const scene = useBeforeAll(async () =>
       genScene({ slug: 'learner-terms-hook-hand-copy' }),
     );
 
-    when('[t0] get, then set off, run over the hand copy', () => {
-      const out = useThen('init, set on, paste a hand copy, then get and set off', async () => {
+    when('[t0] get, then set off, run over the legacy copy', () => {
+      const out = useThen('init, set on, seed a legacy copy, then get and set off', async () => {
         const init = await runRhx({
           cmd: 'npx rhx init --roles learner --hooks',
           cwd: scene.tempDir,
@@ -674,7 +742,7 @@ describe('learner.terms.hook.journey.acceptance', () => {
           home: scene.home,
         });
 
-        // a human pastes the withdrawn hook back in, under the learner's own author
+        // a legacy copy, as an older toggle or a human left it, under the learner's own author
         const settings = JSON.parse(fs.readFileSync(asRepoLayerPath(scene), 'utf8')) as {
           hooks?: Record<string, unknown[]>;
         };
@@ -728,32 +796,89 @@ describe('learner.terms.hook.journey.acceptance', () => {
         expect(out.setOn.code).toEqual(0);
       });
 
-      then('get reports enabled and names the hand copy as drift, with its repair', () => {
+      then('get reports enabled and names the legacy copy as drift, with its repair', () => {
         expect(out.get.code).toEqual(0);
         expect(out.get.stdout).toContain('status = enabled');
-        expect(out.get.stdout).toContain('drift = an entry');
+        expect(out.get.stdout).toContain(
+          'drift = an entry of the legacy toggle in .claude/settings.of.repo.json; any set or del removes it',
+        );
       });
 
-      then('set off removes both entries and names the one it did not write', () => {
+      then('set off removes the state and the legacy copy, and names it', () => {
         expect(out.setOff.code).toEqual(0);
         expect(out.setOff.stdout).toContain('status = disabled (removed)');
         expect(out.setOff.stdout).toContain(
-          'also removed = an entry the toggle did not write',
+          'also removed = an entry of the legacy toggle',
         );
         expect(out.setOff.stdout).toContain('└─ by repo=bhrain/role=learner');
         expect(out.commandsLeft).toEqual([]);
+        expect(isStateFound(scene)).toEqual(false);
       });
 
       then('the get output matches the snapshot', () => {
         expect(
           asFramedOutput({ text: `${out.get.stdout}${out.get.stderr}`, scene }),
-        ).toMatchSnapshot('get - enabled, a hand copy as drift');
+        ).toMatchSnapshot('get - enabled, a legacy copy as drift');
       });
 
       then('the set off output matches the snapshot', () => {
         expect(
           asFramedOutput({ text: `${out.setOff.stdout}${out.setOff.stderr}`, scene }),
-        ).toMatchSnapshot('set off - removed, a hand copy too');
+        ).toMatchSnapshot('set off - removed, a legacy copy too');
+      });
+    });
+  });
+
+  given('[case10] an enabled repo whose learner link is removed by hand, with no re-sync', () => {
+    const scene = useBeforeAll(async () =>
+      genScene({ slug: 'learner-terms-hook-link-gone' }),
+    );
+
+    when('[t0] the link is removed by hand, and a session stops', () => {
+      // a hand removal is the stale window: the manifest still holds the declared rule, and
+      //   the state still says on, but the skill the rule names is gone from the seat
+      const out = useThen('init, set on, rm the link, then a stop', async () => {
+        const init = await runRhx({
+          cmd: 'npx rhx init --roles learner --hooks',
+          cwd: scene.tempDir,
+          home: scene.home,
+        });
+        const setOn = await runRhx({
+          cmd: 'npx rhx learn.terms.hook set on',
+          cwd: scene.tempDir,
+          home: scene.home,
+        });
+        fs.rmSync(path.join(scene.tempDir, '.agent', 'repo=bhrain', 'role=learner'), {
+          recursive: true,
+          force: true,
+        });
+        const commands = getManifestTermsCommands(scene);
+        const fired = await runStop(scene);
+        return { init, setOn, commands, stateFound: isStateFound(scene), fired };
+      });
+
+      then('the stale window is real: the rule and the state outlive the link', () => {
+        expect(out.init.code).toEqual(0);
+        expect(out.setOn.code).toEqual(0);
+        expect(out.commands).toHaveLength(1);
+        expect(out.stateFound).toEqual(true);
+      });
+
+      then('the stop is held loud, and names the skill and the fix', () => {
+        // rhachet runs a vanished rule as declared, so a guard never fails open; the rule's rhx
+        //   finds no skill and exits 2. a shell guard on the command would make the rule foreign
+        //   and boot node at every stop, so the skip belongs in rhachet's dispatcher (F069)
+        expect(out.fired.code).toEqual(2);
+        expect(out.fired.stderr).toContain('no skill "learn.domain.terms" found in any linked role');
+        expect(out.fired.stderr).toContain('npx rhachet roles link');
+        expect(`${out.fired.stdout}${out.fired.stderr}`).not.toContain('distill');
+      });
+
+      then('the stop matches the snapshot', () => {
+        expect({
+          stdout: asFramedOutput({ text: out.fired.stdout, scene }),
+          stderr: asFramedOutput({ text: out.fired.stderr, scene }),
+        }).toMatchSnapshot('stop - learner link gone by hand');
       });
     });
   });

@@ -11,7 +11,7 @@
 #   rhx reflect.on.transcripts                       # this tree
 #   rhx reflect.on.transcripts --all                 # every tree
 #   rhx reflect.on.transcripts --limit 3
-#   rhx reflect.on.transcripts --session 28230521
+#   rhx reflect.on.transcripts --session 11111111
 #
 # guarantee:
 #   - read-only; writes no file

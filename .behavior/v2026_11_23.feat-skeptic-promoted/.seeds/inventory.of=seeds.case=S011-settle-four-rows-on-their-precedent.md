@@ -20,5 +20,5 @@
 
 ## .landed
 
-- F35 (row 1), F14 (row 4), F36 (row 5), F33 (row 6)
+- F035 (row 1), F014 (row 4), F036 (row 5), F033 (row 6)
 - `blocker/5.1.execution.from_vision.md`

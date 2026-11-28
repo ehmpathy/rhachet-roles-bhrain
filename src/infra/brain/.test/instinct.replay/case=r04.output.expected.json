@@ -1,0 +1,12 @@
+[
+  {
+    "claim": "read all 30 full rule files and all 47 examples",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "30 full",
+      "47 examples",
+      "read all"
+    ]
+  }
+]

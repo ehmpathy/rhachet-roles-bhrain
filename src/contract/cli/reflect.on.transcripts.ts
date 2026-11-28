@@ -2,6 +2,9 @@ import { asCloneTranscriptsRanked } from '@src/domain.operations/reflect/transcr
 import { formatCloneTranscriptsTree } from '@src/domain.operations/reflect/transcripts/formatCloneTranscriptsTree';
 import { getAllCloneTranscripts } from '@src/domain.operations/reflect/transcripts/getAllCloneTranscripts';
 
+import { asCliFaultOfError } from './asCliFaultOfError';
+import { asCliParseRefusal } from './asCliParseRefusal';
+
 /**
  * .what = the usage tree for `--help`
  * .why = a human learns the command from `--help` alone
@@ -26,7 +29,7 @@ const USAGE = [
   '   └─ examples',
   '      ├─ rhx reflect.on.transcripts',
   '      ├─ rhx reflect.on.transcripts --limit 3',
-  '      └─ rhx reflect.on.transcripts --session 28230521',
+  '      └─ rhx reflect.on.transcripts --session 11111111',
   '',
 ].join('\n');
 
@@ -114,38 +117,59 @@ export const reflectOnTranscripts = async (): Promise<void> => {
   const parsed = asOptionsFromArgv({ argv });
   if ('fault' in parsed) {
     process.stderr.write(
-      [
-        '✋ ConstraintError: reflect.on.transcripts: ' + parsed.fault,
-        '   └─ fix: rhx reflect.on.transcripts --help',
-        '',
-      ].join('\n'),
+      asCliParseRefusal({
+        skill: 'reflect.on.transcripts',
+        fault: parsed.fault,
+        hint: null,
+      }),
     );
     process.exitCode = 2;
     return;
   }
 
-  // read, rank, render
+  // read, rank, render; a fault lands as one qualified header, never a stack
+  try {
+    await runReflect({ options: parsed.options });
+  } catch (error) {
+    const fault = asCliFaultOfError({ error });
+    if (!fault) throw error;
+    process.stderr.write(fault.stderr);
+    process.exitCode = fault.exitCode;
+  }
+};
+
+/**
+ * .what = the read, the rank, and the render of one parsed call
+ * .why = one body the entrypoint wraps, so every fault it throws lands as one header
+ */
+const runReflect = async (input: {
+  options: Extract<
+    ReturnType<typeof asOptionsFromArgv>,
+    { options: unknown }
+  >['options'];
+}): Promise<void> => {
   const transcripts = await getAllCloneTranscripts({
     repoRoot: process.cwd(),
     cwd: process.cwd(),
-    scope: parsed.options.scope,
-    session: parsed.options.session,
+    scope: input.options.scope,
+    session: input.options.session,
     env: {
       CLAUDE_CONFIG_DIR: process.env.CLAUDE_CONFIG_DIR ?? null,
       HOME: process.env.HOME ?? null,
     },
   });
+  const minPrompts = input.options.session ? 0 : input.options.minPrompts;
   const ranked = asCloneTranscriptsRanked({
     transcripts,
-    minPrompts: parsed.options.session ? 0 : parsed.options.minPrompts,
-    limit: parsed.options.limit,
+    minPrompts,
+    limit: input.options.limit,
   });
   process.stdout.write(
     formatCloneTranscriptsTree({
       ...ranked,
-      scope: parsed.options.scope,
-      minPrompts: parsed.options.session ? 0 : parsed.options.minPrompts,
-      session: parsed.options.session,
+      scope: input.options.scope,
+      minPrompts,
+      session: input.options.session,
     }),
   );
 };

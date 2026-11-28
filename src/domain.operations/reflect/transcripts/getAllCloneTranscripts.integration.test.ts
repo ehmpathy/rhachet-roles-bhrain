@@ -1,12 +1,12 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { genTempDir, given, then, useBeforeAll, when } from 'test-fns';
+import { genTempDir, given, then, useBeforeAll, useThen, when } from 'test-fns';
 
 import { computeProjectSlug } from '@src/domain.operations/transcript/computeProjectSlug';
 
 import { getAllCloneTranscripts } from './getAllCloneTranscripts';
 
-const SESSION = '28230521-39ee-4813-8d61-8680dbeb2a41';
+const SESSION = '11111111-1111-4111-8111-111111111111';
 
 /**
  * .what = writes a transcript of json lines under one actor's projects dir
@@ -83,18 +83,21 @@ describe('getAllCloneTranscripts', () => {
     });
 
     when('[t0] read with scope tree', () => {
+      const read = useThen('the transcripts are read', async () => ({
+        transcripts: await getAllCloneTranscripts({
+          repoRoot: scene.repoRoot,
+          cwd: scene.repoRoot,
+          scope: 'tree',
+          session: null,
+          env: { CLAUDE_CONFIG_DIR: null, HOME: scene.home },
+        }),
+      }));
+
       then(
         'both copies of the forked session are found, each with its actor',
-        async () => {
-          const transcripts = await getAllCloneTranscripts({
-            repoRoot: scene.repoRoot,
-            cwd: scene.repoRoot,
-            scope: 'tree',
-            session: null,
-            env: { CLAUDE_CONFIG_DIR: null, HOME: scene.home },
-          });
+        () => {
           expect(
-            transcripts
+            read.transcripts
               .map(
                 (t) =>
                   `${t.actor}:${t.session}:${t.stats?.prompts}:${t.stats?.promptLast?.text}`,
@@ -107,15 +110,10 @@ describe('getAllCloneTranscripts', () => {
         },
       );
 
-      then('each row names the config dir to resume it from', async () => {
-        const transcripts = await getAllCloneTranscripts({
-          repoRoot: scene.repoRoot,
-          cwd: scene.repoRoot,
-          scope: 'tree',
-          session: null,
-          env: { CLAUDE_CONFIG_DIR: null, HOME: scene.home },
-        });
-        const forked = transcripts.find((t) => t.actor === 'hash=affc8cb5');
+      then('each row names the config dir to resume it from', () => {
+        const forked = read.transcripts.find(
+          (t) => t.actor === 'hash=affc8cb5',
+        );
         expect(forked?.configDir).toEqual(
           path.join(
             scene.repoRoot,

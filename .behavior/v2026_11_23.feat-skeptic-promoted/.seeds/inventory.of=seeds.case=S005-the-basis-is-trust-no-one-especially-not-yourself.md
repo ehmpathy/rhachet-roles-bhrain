@@ -16,4 +16,4 @@ lead with the basis.
 ## .landed
 
 - `1.vision.yield.md` (the philosophy)
-- `.fulcrums/inventory.of=fulcrums.case=F21-trust-no-one-is-the-basis.md`
+- `.fulcrums/inventory.of=fulcrums.case=F021-trust-no-one-is-the-basis.md`

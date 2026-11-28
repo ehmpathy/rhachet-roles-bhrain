@@ -1,0 +1,2 @@
+{"type":"user","message":{"content":"why does the deploy fail?"}}
+{"type":"assistant","message":{"content":[{"type":"text","text":"the stage is prep, so the deploy reads the wrong bucket.\nthe fix is to set the stage to prod."}]}}

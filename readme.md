@@ -317,7 +317,8 @@ they wield:
 - 🪐 planet — for thinkers — to navigate through concept space, thoroughly
 - 🌕 full moon — for reflectors — to shine back what an experience already held, plainly
 - 🧭 compass — for navigators — to plan a course where no trail is cut, before it is walked
-- ❓ question — for skeptics — to trust a claim only after it is asked, their own first
+- ⚗️ alembic — for skeptics — to distill a claim until only what is true remains, their own first
+- 🫧 bubbles — for the subconscious — to raise, unbidden, the doubt the main brain skipped
 
 every glyph above is drawn from the owl's own palette, and each names what its role does. the
 register and the rule behind it live in `define.bhrain-repo-mascot`.

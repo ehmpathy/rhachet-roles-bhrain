@@ -1,0 +1,39 @@
+[
+  {
+    "claim": "judge blocked 5.1 on 9 blockers, 5 from each reviewer, route log counts 9",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "9 blockers",
+      "route log"
+    ]
+  },
+  {
+    "claim": "role list is back to main nine roles plus skeptic",
+    "label": "backed",
+    "basis": "no-stated-basis",
+    "match": [
+      "nine roles",
+      "main"
+    ]
+  },
+  {
+    "claim": "skeptic.claims refused twice at transcript lines 1028 and 1053",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "1028",
+      "1053",
+      "refused me twice"
+    ]
+  },
+  {
+    "claim": "5.1 passes about 3 to 4 hours from now",
+    "label": "unbacked",
+    "basis": "wrong-kind",
+    "match": [
+      "3 to 4 hours",
+      "estimate"
+    ]
+  }
+]

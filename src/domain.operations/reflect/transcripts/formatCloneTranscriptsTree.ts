@@ -47,6 +47,34 @@ const asTranscriptLeaves = (input: {
 };
 
 /**
+ * .what = the hidden counts, with the prompt floor named only when one is set
+ */
+const asHiddenShown = (input: {
+  hiddenBelowMinPrompts: number;
+  hiddenPastLimit: number;
+  minPrompts: number;
+}): string =>
+  input.minPrompts > 0
+    ? `${input.hiddenBelowMinPrompts} under ${input.minPrompts} prompts · ${input.hiddenPastLimit} past the limit`
+    : `${input.hiddenPastLimit} past the limit`;
+
+/**
+ * .what = the next move when no session shows: only the levers that would reveal one
+ * .why = a hint that names a lever with naught behind it sends the human on a dead walk
+ */
+const asNoSessionHint = (input: {
+  isScopeAll: boolean;
+  hiddenBelowMinPrompts: number;
+}): string => {
+  const levers = [
+    ...(input.isScopeAll ? [] : ['widen with --all']),
+    ...(input.hiddenBelowMinPrompts > 0 ? ['lower --min-prompts'] : []),
+  ];
+  if (levers.length === 0) return 'no clone of this repo has a transcript yet';
+  return levers.join(', or ');
+};
+
+/**
  * .what = renders the ranked transcripts as a tree, newest human prompt first
  * .why = a human reads one list to find the session they spoke to, and copies its resume line
  */
@@ -65,13 +93,13 @@ export const formatCloneTranscriptsTree = (input: {
     '🌕 reflect.on.transcripts',
     `   ├─ scope: ${isScopeAll ? 'every tree' : 'this tree'}${input.session ? `, session ${input.session}*` : ''}`,
     `   ├─ shown: ${input.shown.length}`,
-    `   ├─ hidden: ${input.hiddenBelowMinPrompts} under ${input.minPrompts} prompts · ${input.hiddenPastLimit} past the limit`,
+    `   ├─ hidden: ${asHiddenShown(input)}`,
   ];
   if (input.shown.length === 0)
     return [
       ...head,
       '   └─ no session found',
-      '      └─ widen with --all, or lower --min-prompts',
+      `      └─ ${asNoSessionHint({ ...input, isScopeAll })}`,
       '',
     ].join('\n');
 

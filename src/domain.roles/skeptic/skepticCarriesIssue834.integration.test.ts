@@ -33,8 +33,16 @@ describe('skepticCarriesIssue834', () => {
           // whose `.md` and min both cite it by name, so a seat meets #834 at boot and fetches the reads per kind on demand
           expect(existsSync(join(BRIEFS, `${RULE}.md.min`))).toEqual(true);
           const boot = readFileSync(join(__dirname, 'boot.yml'), 'utf-8');
-          const say = boot.slice(boot.indexOf('say:'), boot.indexOf('ref:'));
-          const ref = boot.slice(boot.indexOf('ref:'), boot.indexOf('not:'));
+          // the briefs block alone: a `skills: not:` above it holds a `not:` of its own
+          const briefs = boot.slice(boot.indexOf('  briefs:'));
+          const say = briefs.slice(
+            briefs.indexOf('say:'),
+            briefs.indexOf('ref:'),
+          );
+          const ref = briefs.slice(
+            briefs.indexOf('ref:'),
+            briefs.indexOf('not:'),
+          );
           expect(say).toContain(`briefs/${BASIS}.md`);
           expect(ref).toContain(`briefs/${RULE}.md`);
           const basisMd = readFileSync(join(BRIEFS, `${BASIS}.md`), 'utf-8');

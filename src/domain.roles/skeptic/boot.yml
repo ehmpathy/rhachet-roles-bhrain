@@ -7,6 +7,15 @@ budget:
   # multiple of 250 strictly above its seat payload, the clamp's own rule.
   tokens: 5_000
 always:
+  skills:
+    not:
+      # the hook's call and a phase toggle, reached by name from
+      # `define.skeptic.instinct-via-subconscious`; `rhx list` still names it. its path line
+      # would cost the seat 27 tokens past the cap
+      - skills/instinct.of.sh
+      # the writer of `.skepticism/`, named by its own nudge (an absent or stale record says
+      # `rhx skepticism.record set`) and by the same define; `rhx list` names it too
+      - skills/skepticism.record.sh
   briefs:
     say:
       # the persona, then the basis: every rule below applies trust-no-one
@@ -54,6 +63,9 @@ always:
       # the direction chosen: the subconscious instinct, and the durable record of skepticism
       - briefs/define.skeptic.instinct-via-subconscious.md
     not:
+      # the judge briefs and their worked cases are the instinct's prompt, read by `instinct.of`
+      # from its entry's globs; a seat that boots them reads a judge's brief as its own
+      - briefs/instincts/**
       # each case file is named by its rule's `see also`, and its path is computable from the rule:
       # <rule>.example=<slug>.md. a read on demand, never a boot
       - briefs/*.example=*.md

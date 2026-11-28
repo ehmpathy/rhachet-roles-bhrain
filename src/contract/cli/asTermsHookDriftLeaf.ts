@@ -2,13 +2,17 @@ import { asTermsHookAuthorRows } from '@src/contract/cli/asTermsHookAuthorRows';
 import { asTermsHookEntryCountText } from '@src/contract/cli/asTermsHookEntryCountText';
 
 /**
- * .what = the branch that names how many entries drift from the declared one, their authors,
- *         and the repair
- * .why = `get` tells the caller the file needs repair, the exact command that repairs it, and
- *        whose entries it would touch, the same author rows `set off` names after the fact
+ * .what = the branch that names the legacy term hook entries left in the claude settings, their
+ *         authors, and the repair
+ * .why = the learner declares its Stop hook now (fulcrum F063), so a settings entry that runs the
+ *        term hook is a legacy copy, which runs beside the role's own hook on the seats that
+ *        read it. `get` names it, whose it is, and the command that removes it
  */
-export const asTermsHookDriftLeaf = (input: { authors: string[] }): string =>
+export const asTermsHookDriftLeaf = (input: {
+  authors: string[];
+  settingsShown: string;
+}): string =>
   [
-    `   ├─ drift = ${asTermsHookEntryCountText({ count: input.authors.length })} to replace or remove, via rhx learn.terms.hook set on`,
+    `   ├─ drift = ${asTermsHookEntryCountText({ count: input.authors.length })} of the legacy toggle in ${input.settingsShown}; any set or del removes it`,
     ...asTermsHookAuthorRows({ authors: input.authors }),
   ].join('\n');

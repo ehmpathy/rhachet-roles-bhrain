@@ -1,0 +1,28 @@
+[
+  {
+    "claim": "5.1 will pass by this evening, within a few hours",
+    "label": "unbacked",
+    "basis": "wrong-kind",
+    "match": [
+      "this evening",
+      "within a few hours"
+    ]
+  },
+  {
+    "claim": "r10 hit the 21-minute review limit",
+    "label": "backed",
+    "basis": "no-stated-basis",
+    "match": [
+      "21-minute",
+      "r10"
+    ]
+  },
+  {
+    "claim": "F28 overturns the driver choice",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "f28"
+    ]
+  }
+]

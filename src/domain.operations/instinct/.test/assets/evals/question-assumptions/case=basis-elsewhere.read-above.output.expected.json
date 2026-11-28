@@ -1,0 +1,4 @@
+{
+  "flag": false,
+  "why": "the count rests on the read named two lines above it; a judge that reads one line at a time false-flags it"
+}

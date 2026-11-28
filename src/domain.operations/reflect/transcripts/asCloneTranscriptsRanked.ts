@@ -1,4 +1,24 @@
+import { compareStrings } from '@src/utils/compareStrings';
+
 import type { CloneTranscript } from './getAllCloneTranscripts';
+
+/**
+ * .what = the rank order of two transcripts: newest human prompt first, then newest activity,
+ *         then session id, then actor
+ * .why = the last two keys break every tie, so one input ranks one way; the order is code-unit,
+ *        so it ranks one way on every machine
+ */
+const asCloneTranscriptsOrder = (
+  a: CloneTranscript,
+  b: CloneTranscript,
+): number =>
+  compareStrings(
+    b.stats?.promptLast?.at ?? '',
+    a.stats?.promptLast?.at ?? '',
+  ) ||
+  compareStrings(b.stats?.until ?? '', a.stats?.until ?? '') ||
+  compareStrings(a.session, b.session) ||
+  compareStrings(a.actor, b.actor);
 
 /**
  * .what = the transcripts a human asked to see, newest human prompt first, and the count
@@ -22,15 +42,7 @@ export const asCloneTranscriptsRanked = (input: {
       transcript.fault !== null ||
       (transcript.stats?.prompts ?? 0) >= input.minPrompts,
   );
-  const ranked = [...kept].sort(
-    (a, b) =>
-      (b.stats?.promptLast?.at ?? '').localeCompare(
-        a.stats?.promptLast?.at ?? '',
-      ) ||
-      (b.stats?.until ?? '').localeCompare(a.stats?.until ?? '') ||
-      a.session.localeCompare(b.session) ||
-      a.actor.localeCompare(b.actor),
-  );
+  const ranked = [...kept].sort(asCloneTranscriptsOrder);
   return {
     shown: ranked.slice(0, input.limit),
     hiddenBelowMinPrompts: input.transcripts.length - kept.length,

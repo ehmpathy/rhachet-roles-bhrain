@@ -1,0 +1,12 @@
+instincts:
+  - slug: question-assumptions
+    purpose: what here was assumed, unquestioned?
+    filter: reply
+    rules:
+      - briefs/instincts/question-assumptions/rule.*.md
+    nudge: soft
+  - slug: question-solutions
+    purpose: what other answer was weighed, and why this one?
+    filter: reply
+    rules:
+      - briefs/instincts/question-solutions/rule.*.md

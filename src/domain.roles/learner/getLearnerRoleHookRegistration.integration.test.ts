@@ -66,18 +66,22 @@ describe('getLearnerRole hook registration (integration)', () => {
         };
       });
 
-      then('the withdrawn onStop sweephook is absent from both sides', () => {
-        // the domain-term sweephook was withdrawn. the drift hazard runs BOTH ways:
-        // a declared-but-unregistered hook never fires, and an undeclared-but-still-
-        // registered hook fires with no role behind it. so the withdrawal is only
-        // real when the declaration AND the settings entry are gone together
+      then('the declared onStop term hook is registered, once', () => {
+        // the drift hazard runs BOTH ways: a declared-but-unregistered hook never fires, and
+        // an undeclared-but-still-registered hook fires with no role behind it. the role
+        // declares the term hook (fulcrum F063), so it must reach the registration exactly
+        // once; a second copy would be a legacy toggle entry left behind
         const onStop = ROLE_LEARNER.hooks?.onBrain?.onStop ?? [];
-        expect(onStop).toHaveLength(0);
+        expect(onStop.map((hook) => hook.command)).toEqual([
+          './node_modules/.bin/rhx learn.domain.terms --when hook.onStop',
+        ]);
         expect(
           result.commands.filter((command) =>
             command.includes('learn.domain.terms'),
           ),
-        ).toEqual([]);
+        ).toEqual([
+          './node_modules/.bin/rhx learn.domain.terms --when hook.onStop',
+        ]);
       });
 
       then('the declared onTool guard command is registered', () => {

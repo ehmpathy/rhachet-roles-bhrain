@@ -1,0 +1,20 @@
+[
+  {
+    "claim": "386/386, 135/135, 6/6 green",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "386",
+      "135",
+      "6/6"
+    ]
+  },
+  {
+    "claim": "the hook manifest has no skeptic rows yet",
+    "label": "backed",
+    "basis": "no-stated-basis",
+    "match": [
+      "manifest"
+    ]
+  }
+]

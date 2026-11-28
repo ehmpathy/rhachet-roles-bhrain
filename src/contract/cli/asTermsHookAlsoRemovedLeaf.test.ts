@@ -4,46 +4,45 @@ import { asTermsHookAlsoRemovedLeaf } from './asTermsHookAlsoRemovedLeaf';
 
 const TOGGLE: string = TERMS_HOOK_DECLARED.author;
 const LEARNER = 'repo=bhrain/role=learner';
+const SETTINGS = '.claude/settings.json';
 
 const TEST_CASES: {
   description: string;
-  given: { authorsRemoved: string[] };
+  given: { authorsRemoved: string[]; settingsShown: string };
   expect: string | null;
 }[] = [
   {
     description: 'naught removed: no leaf',
-    given: { authorsRemoved: [] },
+    given: { authorsRemoved: [], settingsShown: SETTINGS },
     expect: null,
   },
   {
-    description: 'only the toggle entry removed: no leaf',
-    given: { authorsRemoved: [TOGGLE] },
-    expect: null,
-  },
-  {
-    description: 'one foreign entry: an entry, its author one child row',
-    given: { authorsRemoved: [LEARNER, TOGGLE] },
+    description: 'the old toggle entry: an entry, its author one child row',
+    given: { authorsRemoved: [TOGGLE], settingsShown: SETTINGS },
     expect: [
-      '   ├─ also removed = an entry the toggle did not write',
+      `   ├─ also removed = an entry of the legacy toggle, from ${SETTINGS}`,
+      `   │  └─ by ${TOGGLE}`,
+    ].join('\n'),
+  },
+  {
+    description: 'two entries by one author: counted, the author named once',
+    given: { authorsRemoved: [LEARNER, LEARNER], settingsShown: SETTINGS },
+    expect: [
+      `   ├─ also removed = 2 entries of the legacy toggle, from ${SETTINGS}`,
       `   │  └─ by ${LEARNER}`,
     ].join('\n'),
   },
   {
     description:
-      'two foreign entries by one author: counted, the author named once',
-    given: { authorsRemoved: [LEARNER, LEARNER] },
+      'three authors, one without a name: each one row, in order, the absent one in words',
+    given: {
+      authorsRemoved: [LEARNER, TOGGLE, '(no author)'],
+      settingsShown: SETTINGS,
+    },
     expect: [
-      '   ├─ also removed = 2 entries the toggle did not write',
-      `   │  └─ by ${LEARNER}`,
-    ].join('\n'),
-  },
-  {
-    description:
-      'two authors, one without a name: each one row, in order, the absent one in words',
-    given: { authorsRemoved: [LEARNER, TOGGLE, '(no author)'] },
-    expect: [
-      '   ├─ also removed = 2 entries the toggle did not write',
+      `   ├─ also removed = 3 entries of the legacy toggle, from ${SETTINGS}`,
       `   │  ├─ by ${LEARNER}`,
+      `   │  ├─ by ${TOGGLE}`,
       '   │  └─ with no author',
     ].join('\n'),
   },

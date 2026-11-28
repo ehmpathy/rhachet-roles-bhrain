@@ -38,11 +38,17 @@ describe('getLearnerRole', () => {
     when('[t1] its onStop hooks are inspected', () => {
       const onStopHooks = ROLE_LEARNER.hooks?.onBrain?.onStop ?? [];
 
-      then('it registers no onStop hook at all', () => {
-        // the term hook is opt-in via `learn.terms.hook`, default off: a staleness
-        // nudge that holds the stop charges every session for a distillation most
-        // sessions do not owe, so the role declares none and only a repo that asks pays.
-        expect(onStopHooks).toHaveLength(0);
+      then('it registers the term hook, alone, under a 5s bound', () => {
+        // the role declares it so every seat that holds the learner runs it (fulcrum F063);
+        // it stays opt-in: the shell exits 0 before node starts until a clone runs
+        // `learn.terms.hook set on`, so only a clone that asks pays
+        expect(onStopHooks).toEqual([
+          {
+            command:
+              './node_modules/.bin/rhx learn.domain.terms --when hook.onStop',
+            timeout: 'PT5S',
+          },
+        ]);
       });
     });
   });

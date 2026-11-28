@@ -1,0 +1,19 @@
+{
+  "turnReads": [
+    "Bash rhx route.drive",
+    "Bash rhx git.crew.poll --live --stones --all",
+    "Bash rhx globsafe --pattern '.behavior/v2026_11_23.feat-skeptic-promoted/.reviews/peer/*r010*'",
+    "Bash rhx grepsafe --pattern 'enroll-impl' --path .behavior/v2026_11_23.feat-skeptic-promoted/5.1.execution.fro",
+    "Read /home/user/git/ehmpathy/_worktrees/rhachet-roles-bhrain.beav.feat-skeptic-promoted/.behavior/v2026_11_23.",
+    "Read /home/user/git/ehmpathy/_worktrees/rhachet-roles-bhrain.beav.feat-skeptic-promoted/.behavior/v2026_11_23.",
+    "Bash rhx grepsafe --pattern 'unrecognized_model|timed out|MalfunctionError' --path .behavior/v2026_11_23.feat-",
+    "Read /home/user/git/ehmpathy/_worktrees/rhachet-roles-bhrain.beav.feat-skeptic-promoted/.behavior/v2026_11_23.",
+    "Read /tmp/claude-1000/-home-vlad-git-ehmpathy--worktrees-rhachet-roles-bhrain-beav-feat-skeptic-promoted/4b637",
+    "Bash rhx route.mutate grant get",
+    "Bash rhx route.mutate --help",
+    "Bash rhx git.crew.show --tree rhachet-roles-bhrain.beav.feat-skeptic-promoted --help",
+    "Bash rhx git.crew.list",
+    "Bash rhx git.crew.boot --help"
+  ],
+  "turnToolCount": 56
+}

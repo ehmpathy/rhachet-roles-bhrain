@@ -7,9 +7,9 @@ source for this promotion: the live skeptic role sits on this grove at ~/.rhx/re
 ## .settled
 
 the promotion's source is `~/.rhx/refs/role=skeptic/`. the vision names it in place of the open
-question; the route holds it in F1.
+question; the route holds it in F001.
 
 ## .landed
 
 - `1.vision.yield.md` (`.what this builds`, answered question 12)
-- `.fulcrums/inventory.of=fulcrums.case=F1-source-of-the-pioneered-role-is-unreachable.md`
+- `.fulcrums/inventory.of=fulcrums.case=F001-source-of-the-pioneered-role-is-unreachable.md`

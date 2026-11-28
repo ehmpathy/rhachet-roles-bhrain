@@ -1,0 +1,6 @@
+{
+  "turnReads": [
+    "Bash rhx grepsafe --pattern '1.vision' --path .behavior/v2026_11_23.feat-skeptic-promoted/.route/passage.jsonl"
+  ],
+  "turnToolCount": 1
+}

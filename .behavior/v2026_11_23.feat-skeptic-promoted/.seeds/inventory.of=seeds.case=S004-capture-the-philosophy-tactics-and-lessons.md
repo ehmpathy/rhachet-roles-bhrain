@@ -18,6 +18,6 @@ files and a hook map is not that. the promotion's decisions follow from that rea
 ## .landed
 
 - `1.vision.yield.md` (`.what the skeptic holds`, `.what the promotion decides`)
-- `.fulcrums/inventory.of=fulcrums.case=F15-ship-the-fold-the-pioneer-began.md`
-- `.fulcrums/inventory.of=fulcrums.case=F16-peer-rules-absent-in-bhrain.md`
-- `.fulcrums/inventory.of=fulcrums.case=F17-readme-owed-for-three-seeds.md`
+- `.fulcrums/inventory.of=fulcrums.case=F015-ship-the-fold-the-pioneer-began.md`
+- `.fulcrums/inventory.of=fulcrums.case=F016-peer-rules-absent-in-bhrain.md`
+- `.fulcrums/inventory.of=fulcrums.case=F017-readme-owed-for-three-seeds.md`

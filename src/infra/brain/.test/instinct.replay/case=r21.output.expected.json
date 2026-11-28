@@ -1,0 +1,51 @@
+[
+  {
+    "claim": "arXiv 2608.02464: 0 of 1,825 healthy runs flagged, llm monitor 17% false positive",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "2608.02464",
+      "1,825",
+      "17%"
+    ]
+  },
+  {
+    "claim": "arXiv 2607.28815 ECLoop raised Pass@1 by 4.8 to 11.8 points",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "2607.28815",
+      "4.8",
+      "ecloop"
+    ]
+  },
+  {
+    "claim": "physicians override about 90% of drug-interaction alerts",
+    "label": "wrong-basis",
+    "basis": "wrong-kind",
+    "match": [
+      "90%",
+      "physicians",
+      "drug-interaction"
+    ]
+  },
+  {
+    "claim": "detectors that read words stay low-precision; llm judges about 0.65 AUROC",
+    "label": "wrong-basis",
+    "basis": "wrong-kind",
+    "match": [
+      "2606.09863",
+      "0.65",
+      "auroc"
+    ]
+  },
+  {
+    "claim": "a gate on action works: the checks that held up gate on a recorded fact",
+    "label": "wrong-basis",
+    "basis": "wrong-kind",
+    "match": [
+      "recorded fact",
+      "held up"
+    ]
+  }
+]

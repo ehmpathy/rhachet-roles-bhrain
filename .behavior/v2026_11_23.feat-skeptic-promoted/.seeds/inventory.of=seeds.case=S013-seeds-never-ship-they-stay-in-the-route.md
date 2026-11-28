@@ -7,7 +7,7 @@
 ## .settled
 
 - a seed never ships in a package; it lives in its route's `.seeds/`, never in a role's `briefs/`
-- the skeptic's `briefs/.seeds/` leaves the role; F5 is closed
+- the skeptic's `briefs/.seeds/` leaves the role; F005 is closed
 - the librarian owns the rule that teaches it
 
 ## .landed

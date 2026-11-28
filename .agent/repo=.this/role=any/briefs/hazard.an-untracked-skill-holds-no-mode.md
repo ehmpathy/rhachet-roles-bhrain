@@ -19,7 +19,7 @@
 | `repo introspect` or a skill call refuses on a `.sh` you just wrote | read its mode before you read its code |
 | you restore `+x` by hand | stage the skills the same turn; the add pins the mode |
 | 🔴 the tree has moved hosts once already, uncommitted | it will again. the chmod is a patch; the commit is the cure |
-| a role's suites call each skill as `bash <file>` | they pass on a `644` file. a unit clamp on the mode is owed: skeptic's `getSkepticRole.test.ts` `[t5]` |
+| a role's suites call each skill as `bash <file>` | they pass on a `644` file. the mode needs its own unit clamp, as skeptic's `getSkepticRole.test.ts` `[t1]` holds |
 | no stone asks for a commit yet | `rhx git.stage.add` the skills: the index pins `100755` with no commit |
 
 ## .the occurrences
@@ -31,5 +31,5 @@ untracked, lost `+x` after the tree moved hosts; the build refused until `chmod 
 recurred on 2026-11-26, same tree, after a second host move (`/home/vlad` → `/home/camper`): all
 eight `.sh` files at `644` again, since the 11-24 chmod was never committed. the same move dropped
 every uncommitted write of the crew's reflector seat. the role suites stayed green throughout, since
-each calls its skill through `bash`; the `[t5]` mode clamp was red until the chmod, then green, and
+each calls its skill through `bash`; the `[t1]` mode clamp was red until the chmod, then green, and
 the eight files were staged at `100755`.

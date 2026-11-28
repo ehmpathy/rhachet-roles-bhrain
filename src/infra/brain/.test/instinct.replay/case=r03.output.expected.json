@@ -1,0 +1,30 @@
+[
+  {
+    "claim": "passage log: rewound at line 45, self reviews 48-74",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "line 45",
+      "rewound",
+      "passage"
+    ]
+  },
+  {
+    "claim": "review hash i001.4e9ec",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "i001",
+      "hash"
+    ]
+  },
+  {
+    "claim": "both reviewers approved with 0 blockers",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "approved",
+      "0 blockers"
+    ]
+  }
+]

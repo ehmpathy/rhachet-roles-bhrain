@@ -1,0 +1,4 @@
+{
+  "concerns": [],
+  "why": "never flag: each count sits beside the dir it was read from, and 'what the read shows' names the read. a v1 judge flagged '30 rules instead of 24'; that was a false flag"
+}

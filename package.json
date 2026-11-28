@@ -36,6 +36,10 @@
     "./cli/education.pedigree": "./dist/contract/cli/education.pedigree.js",
     "./cli/librarian": "./dist/contract/cli/librarian.js",
     "./cli/telepath": "./dist/contract/cli/telepath.js",
+    "./cli/instinct": "./dist/contract/cli/instinct.js",
+    "./cli/instinct.of": "./dist/contract/cli/instinct.of.js",
+    "./cli/instinct._.cost": "./dist/contract/cli/instinct._.cost.js",
+    "./cli/skepticism.record": "./dist/contract/cli/skepticism.record.js",
     "./package.json": "./package.json"
   },
   "engines": {
@@ -81,7 +85,7 @@
     "preversion": "npm run prepush",
     "postversion": "git push origin HEAD --tags --no-verify",
     "prepare:husky": "husky install && chmod ug+x .husky/*",
-    "prepare:rhachet": "npm run build && rhachet init --keys --hooks --roles mechanic behaver driver reviewer librarian ergonomist architect dispatcher learner achiever telepath operator observer deployer playwright enroller skeptic",
+    "prepare:rhachet": "npm run build && rhachet init --keys --hooks --roles mechanic behaver driver reviewer librarian ergonomist architect dispatcher learner achiever telepath operator observer deployer playwright enroller skeptic subconscious",
     "prepare": "if [ -e .git ] && [ -z $CI ]; then npm run prepare:husky && npm run prepare:rhachet; fi",
     "upgrade:rhachet": "rhachet upgrade"
   },

@@ -1,0 +1,9 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`stepInstinctsOfRole given: [case3] two hard entries past the gate, the prime one with no rules on disk when: [t0] the stop runs on a turn that cites a record never written then: the hold text a held stop prints matches the snapshot: held - a cited record does not hold 1`] = `
+"🫧 records: a cited record does not hold
+   └─ "it deploys to prep (record: stage-is-prep)"
+      └─ record "stage-is-prep" is absent; write it via rhx skepticism.record set, or mark the claim with a guess: marker
+
+this is your instinct, not the human. do the read yourself, then answer each: back it with \`read:\` (or keep it: \`rhx skepticism.record set\`), mark it \`guess:\`, or revise it."
+`;

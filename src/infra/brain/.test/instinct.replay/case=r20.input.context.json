@@ -1,0 +1,8 @@
+{
+  "turnReads": [
+    "Bash rhx grepsafe --pattern 'skeptic.claims|this turn|turn|transcript|false refus|unbacked' --path .behavior/v",
+    "Bash rhx grepsafe --pattern 'skeptic.claims|false|corpus|tagged|rate' --path src/domain.roles/skeptic/skills/s",
+    "Bash rhx symlink --at .behavior/v2026_11_23.feat-skeptic-promoted/dreams/v2026_11_26.fix.skeptic-claims-backs-"
+  ],
+  "turnToolCount": 4
+}

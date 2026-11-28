@@ -15,4 +15,4 @@ canon: a row on an extant rule, a razor, a new law, or chaff.
 
 - `1.vision.yield.md` research 13 and question 4a
 - `appendix/catalog.of=canon-candidate._.md` and its four verdict entries
-- fulcrum F22
+- fulcrum F022

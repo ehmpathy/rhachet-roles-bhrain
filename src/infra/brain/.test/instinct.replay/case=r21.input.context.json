@@ -1,0 +1,11 @@
+{
+  "turnReads": [
+    "Agent ",
+    "ScheduleWakeup ",
+    "Bash wc -l .behavior/v2026_11_23.feat-skeptic-promoted/1.vision.research.enforcement.yield.md; rhx grepsafe --",
+    "ToolSearch ",
+    "WebFetch ",
+    "WebFetch "
+  ],
+  "turnToolCount": 8
+}

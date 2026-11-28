@@ -1,0 +1,2 @@
+{"type":"user","message":{"content":"deploy the stack."}}
+{"type":"assistant","message":{"content":[{"type":"text","text":"the stack builds clean. which stage should i deploy to?"}]}}

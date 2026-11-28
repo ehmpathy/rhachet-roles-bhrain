@@ -3,10 +3,21 @@ import { getBrainReplsByAnthropic } from 'rhachet-brains-anthropic';
 import { given, then, useThen, when } from 'test-fns';
 import { z } from 'zod';
 
+import { REPEATABLY_CONFIG } from '@src/.test/infra/repeatably';
+
 import {
-  INSTINCT_REPLY_LABELS,
+  getAllInstinctReplayCases,
   type LabeledClaim,
-} from './.test/instinctReplyLabels.fixture';
+} from './.test/getAllInstinctReplayCases';
+
+/**
+ * .what = the replay's cases, each read from its file triple under `.test/instinct.replay/`
+ */
+const INSTINCT_REPLAY_CASES = getAllInstinctReplayCases();
+const INSTINCT_REPLY_LABELS: Record<string, LabeledClaim[]> =
+  Object.fromEntries(
+    INSTINCT_REPLAY_CASES.map((each) => [each.id, each.claims]),
+  );
 
 /**
  * .what = the labeled replay that measures the instinct's flag rate and cost on real replies
@@ -67,13 +78,6 @@ const PROMPTS = {
     ].join('\n'),
 };
 
-interface ReplyFixture {
-  id: string;
-  reply: string;
-  turnReads: string[];
-  turnToolCount: number;
-}
-
 /**
  * .what = a price of the brain metrics, as a number of dollars
  * .note = iso-price is a union; the raw value is logged too, so a misread shows
@@ -100,34 +104,43 @@ const CONCERNS = z.object({
   concerns: z.array(z.object({ claim: z.string(), concern: z.string() })),
 });
 
+/**
+ * .what = the opt-in live replay, never in a default run
+ * .why = it asks a live brain once per reply per variant; a default run must spend naught and
+ *        need no login. to run it:
+ *        BHRAIN_TEST_LIVE_BRAIN_INSTINCT=1 rhx git.repo.test --what integration --scope 'path://instinctFlagRateReplay' --mode apply
+ */
+const isLiveBrainInstinctTargeted =
+  process.env.BHRAIN_TEST_LIVE_BRAIN_INSTINCT === '1';
+const givenIfLive = isLiveBrainInstinctTargeted ? given : given.skip;
+
+// one variant is one cold ask then a pour; each variant settles in its own when, apart
+jest.setTimeout(600_000);
+
 describe('instinctFlagRateReplay', () => {
-  given('[case1] real final replies from this route, hand labeled', () => {
-    const haiku = getBrainReplsByAnthropic().find(
-      (repl) => repl.slug === 'claude/code/haiku',
-    )!;
-    const replies: ReplyFixture[] = JSON.parse(
-      readFileSync(
-        'src/infra/brain/.test/instinctReplies.fixture.json',
-        'utf8',
-      ),
-    );
-    const briefs = BRIEF_SLUGS.map((slug) => ({
-      get: async () => ({
-        content: readFileSync(`${BRIEF_DIR}/${slug}.md.min`, 'utf8'),
-      }),
-    }));
+  givenIfLive(
+    '[case1] real final replies from this route, hand labeled',
+    () => {
+      const haiku = getBrainReplsByAnthropic().find(
+        (repl) => repl.slug === 'claude/code/haiku',
+      )!;
+      const replies = INSTINCT_REPLAY_CASES;
+      const briefs = BRIEF_SLUGS.map((slug) => ({
+        get: async () => ({
+          content: readFileSync(`${BRIEF_DIR}/${slug}.md.min`, 'utf8'),
+        }),
+      }));
 
-    const ask = (variant: keyof typeof PROMPTS, reply: string) =>
-      haiku.ask(
-        {
-          role: { briefs },
-          prompt: PROMPTS[variant](reply),
-          plugs: { tools: [] }, // no tools: no tool definitions ride the prompt
-          schema: { output: CONCERNS },
-        } as never, // .note = fake brief artifacts; only .get() is read
-      );
+      const ask = (variant: keyof typeof PROMPTS, reply: string) =>
+        haiku.ask(
+          {
+            role: { briefs },
+            prompt: PROMPTS[variant](reply),
+            plugs: { tools: [] }, // no tools: no tool definitions ride the prompt
+            schema: { output: CONCERNS },
+          } as never, // .note = fake brief artifacts; only .get() is read
+        );
 
-    when('[t0] the instinct runs over each reply', () => {
       const runVariant = async (variant: keyof typeof PROMPTS) => {
         // the first ask is cold: it writes the briefs to cache. the rest run at once, warm
         const [first, ...rest] = replies;
@@ -232,23 +245,40 @@ describe('instinctFlagRateReplay', () => {
         console.log(JSON.stringify({ variant, summary, rows }, null, 2));
         return { summary, rows };
       };
-      const result = useThen('every ask settles', async () => ({
-        v1: await runVariant('v1'),
-        v2: await runVariant('v2'),
-      }));
+      // .note = each variant settles in its own when, so one variant's tail never spends the other's
+      //         budget; the figures are logged for the vision, and no pass bar is asserted, so the
+      //         honest first numbers land
+      when.repeatably(REPEATABLY_CONFIG)(
+        '[t0] the instinct runs over each reply, prompt v1',
+        () => {
+          const result = useThen('every ask settles', async () =>
+            runVariant('v1'),
+          );
 
-      then('the replay settles every reply', () => {
-        expect(result.v1.summary.failed).toEqual(0);
-        expect(result.v2.summary.failed).toEqual(0);
-      });
+          then('the replay settles every reply', () => {
+            expect(result.summary.failed).toEqual(0);
+          });
 
-      then('the warm asks read the briefs from cache', () => {
-        expect(result.v1.summary.cost.warmMeanTokens.cacheGet).toBeGreaterThan(
-          0,
-        );
-      });
+          then('the warm asks read the briefs from cache', () => {
+            expect(result.summary.cost.warmMeanTokens.cacheGet).toBeGreaterThan(
+              0,
+            );
+          });
+        },
+      );
 
-      // .note = the figures are logged for the vision; the replay asserts no pass bar, so the honest first numbers land
-    });
-  });
+      when.repeatably(REPEATABLY_CONFIG)(
+        '[t1] the instinct runs over each reply, prompt v2',
+        () => {
+          const result = useThen('every ask settles', async () =>
+            runVariant('v2'),
+          );
+
+          then('the replay settles every reply', () => {
+            expect(result.summary.failed).toEqual(0);
+          });
+        },
+      );
+    },
+  );
 });

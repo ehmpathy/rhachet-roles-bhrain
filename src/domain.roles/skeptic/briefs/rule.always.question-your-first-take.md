@@ -39,6 +39,10 @@ see also, the five cases:
 - `….example=a-correction-shipped-untested.md`: the corrected claim, retracted one reply later
 - `….example=a-brief-filed-by-reflex.md`: the rule itself, filed in the wrong cluster
 
+see also, the peers #834 names:
+- `rule.forbid.unanswered-exits-from-a-blocker` (bhrain/role=driver): a corrected claim shipped with no new read is a fix re-raised with no answer behind it
+- `rule.always.entool-the-skills-you-touch` (bhrain/role=learner): a hand step a tool could answer is a read the box already holds
+
 forbid twin: `rule.forbid.first-thoughts-shipped-unquestioned`
 
 ---

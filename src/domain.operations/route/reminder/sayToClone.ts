@@ -62,10 +62,11 @@ export const sayToClone = async (input: {
   try {
     // exit 0 → the clone was LIVE and received the message. argv = the vision's exact command.
     // input.addr already carries the `@:` sigil — no re-prefix (see the .note above).
+    // env is named so the spawn reads the env this module sees (a jest sandbox holds its own copy)
     await execFileAsync(
       'rhx',
       ['clone', 'say', input.addr, '--what', input.what],
-      { timeout: timeoutMs, cwd },
+      { timeout: timeoutMs, cwd, env: process.env },
     );
     return { reached: true };
   } catch (error: unknown) {

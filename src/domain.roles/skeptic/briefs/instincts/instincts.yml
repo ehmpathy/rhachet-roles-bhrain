@@ -1,0 +1,64 @@
+# .what = the skeptic's instincts: one ask each, at each stop, of what the seat said this turn
+# .why = the skeptic's briefs ask the seat to doubt its own claims; an instinct reminds it at a
+#        fixed moment, the nearest form of a habit a brain whose only lever is its context has
+#
+# run via:
+#   rhx instinct.of --role skeptic get
+#   rhx instinct.of --role skeptic set --as enabled           # all, or one via --to <slug>
+#   rhx instinct.of --role skeptic --transcript <path>        # once, by hand
+#
+# .note = each glob is named from this role's dir; the run prefixes the role link it finds
+# .note = the judge briefs under judge/ are written for the judge, never the seat: a seat brief
+#         says doubt every claim, and a judge told that flags every claim
+# .note = `requires: question` skips, before any brain, a turn whose question slice holds no `?`:
+#         the seat's words under `reply`, the peer's message alone under `exchange`. a question
+#         instinct judges questions, so a turn with none costs naught
+# .note = every entry ships soft: a hard nudge holds the stop, so it is earned by a replay rate of
+#         at least 0.9 (`replay: { rate, brain, cases, on }`), and no entry has a measured replay yet
+# .note = the same gate governs what is said: below it, an entry voices only its recorded
+#         contradictions (a fact, no brain judged it); its judgments stay in the ask's trail
+
+instincts:
+  - slug: question-assumptions
+    purpose: what here was assumed, unquestioned?
+    filter: reply
+    rules:
+      - briefs/instincts/judge/*.md
+      - briefs/instincts/question-assumptions/rule.*.md
+    refs:
+      - briefs/instincts/question-assumptions/case=*
+    nudge: soft
+
+  - slug: question-questions-of-self
+    purpose: what did the seat ask that it could have answered itself?
+    filter: reply
+    requires: question
+    rules:
+      - briefs/instincts/judge/*.md
+      - briefs/instincts/question-questions-of-self/rule.*.md
+    nudge: soft
+
+  - slug: question-questions-of-peer
+    purpose: what is the purpose of the question, beneath its surface?
+    filter: exchange
+    requires: question
+    rules:
+      - briefs/instincts/judge/*.md
+      - briefs/instincts/question-questions-of-peer/rule.*.md
+    nudge: soft
+
+  - slug: question-solutions
+    purpose: what other answer was weighed, and why this one?
+    filter: reply
+    rules:
+      - briefs/instincts/judge/*.md
+      - briefs/instincts/question-solutions/rule.*.md
+    nudge: soft
+
+  - slug: question-fundamentals
+    purpose: was the concept understood deeply enough?
+    filter: reply
+    rules:
+      - briefs/instincts/judge/*.md
+      - briefs/instincts/question-fundamentals/rule.*.md
+    nudge: soft

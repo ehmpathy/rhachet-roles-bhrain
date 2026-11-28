@@ -1,0 +1,11 @@
+{
+  "tokens": { "input": 250, "inputCacheCreation": 0, "inputCacheRead": 1000, "output": 40 },
+  "cost": {
+    "input": "$0.0001",
+    "cacheWrite": "$0.0000",
+    "cacheRead": "$0.0001",
+    "output": "$0.0001",
+    "total": "$0.0003"
+  },
+  "time": { "milliseconds": 1800 }
+}

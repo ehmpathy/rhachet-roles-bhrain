@@ -5,11 +5,16 @@ import * as readline from 'readline';
 import { getAllInSequence } from '@src/domain.operations/reflect/tokens/getAllInSequence';
 import { computeProjectSlug } from '@src/domain.operations/transcript/computeProjectSlug';
 import { getAllClaudeProjectsRoots } from '@src/domain.operations/transcript/getAllClaudeProjectsRoots';
+import { isFileUnreadableFault } from '@src/infra/fs/isFileUnreadableFault';
 
+import { asActorOfDirName } from './asActorOfDirName';
+import { asProjectsRootsUnique } from './asProjectsRootsUnique';
 import {
   asTranscriptSessionStats,
   type TranscriptSessionStats,
 } from './asTranscriptSessionStats';
+import { isProjectDirInScope } from './isProjectDirInScope';
+import { isSessionFileOfPrefix } from './isSessionFileOfPrefix';
 
 /**
  * .what = one session transcript of one clone, with its stats
@@ -37,29 +42,90 @@ const getAllProjectsRootsOwned = (input: {
   cwd: string;
   env: { CLAUDE_CONFIG_DIR: string | null; HOME: string | null };
 }): { actor: string; root: string }[] => {
-  const actorsDir = path.join(input.repoRoot, '.agent', '.actors');
-  const ofActors = fs.existsSync(actorsDir)
-    ? fs
-        .readdirSync(actorsDir)
-        .sort()
-        .map((name) => ({
-          actor: name.replace(/^actor\.via\./, ''),
-          root: path.join(actorsDir, name, 'brain', '.claude', 'projects'),
-        }))
-    : [];
+  const ofActors = getAllProjectsRootsOfActors({ repoRoot: input.repoRoot });
   const ofHuman = getAllClaudeProjectsRoots({
     env: input.env,
     cwd: input.cwd,
   }).map((root) => ({ actor: 'human', root }));
 
-  // one entry per root: an actor's dir set as `$CLAUDE_CONFIG_DIR` keeps its actor name
-  const seen = new Set<string>();
-  return [...ofActors, ...ofHuman].filter((owned) => {
-    if (!fs.existsSync(owned.root) || seen.has(owned.root)) return false;
-    seen.add(owned.root);
-    return true;
+  // one entry per root present: an actor's dir set as `$CLAUDE_CONFIG_DIR` keeps its actor name
+  return asProjectsRootsUnique({
+    owned: [...ofActors, ...ofHuman].filter((owned) =>
+      fs.existsSync(owned.root),
+    ),
   });
 };
+
+/**
+ * .what = the projects root of each clone under `.agent/.actors/`, by actor name
+ */
+const getAllProjectsRootsOfActors = (input: {
+  repoRoot: string;
+}): { actor: string; root: string }[] => {
+  const actorsDir = path.join(input.repoRoot, '.agent', '.actors');
+  if (!fs.existsSync(actorsDir)) return [];
+  return fs
+    .readdirSync(actorsDir)
+    .sort()
+    .map((name) => ({
+      actor: asActorOfDirName({ name }),
+      root: path.join(actorsDir, name, 'brain', '.claude', 'projects'),
+    }));
+};
+
+/**
+ * .what = the session transcript files under each owned projects root, each with its address
+ * .why = a root holds one project dir per worktree; scope `tree` keeps this tree's dir alone,
+ *        and a `session` prefix narrows to the sessions that start with it
+ */
+const getAllCloneTranscriptFiles = (input: {
+  owned: { actor: string; root: string }[];
+  scope: 'tree' | 'all';
+  slugOfTree: string;
+  session: string | null;
+}): Omit<CloneTranscript, 'bytes' | 'stats' | 'fault'>[] => {
+  const dirs = input.owned.flatMap((owned) =>
+    getAllProjectDirsOfOwned({ ...owned, ...input }),
+  );
+  return dirs.flatMap((dir) =>
+    getAllSessionFilesOfProjectDir({ ...dir, session: input.session }),
+  );
+};
+
+/**
+ * .what = the project dirs in scope under one owned projects root, each with its owner
+ */
+const getAllProjectDirsOfOwned = (input: {
+  actor: string;
+  root: string;
+  scope: 'tree' | 'all';
+  slugOfTree: string;
+}): { actor: string; root: string; slug: string }[] =>
+  fs
+    .readdirSync(input.root)
+    .filter((slug) => isProjectDirInScope({ ...input, slug }))
+    .filter((slug) => fs.statSync(path.join(input.root, slug)).isDirectory())
+    .map((slug) => ({ actor: input.actor, root: input.root, slug }));
+
+/**
+ * .what = the session files of one project dir, each with its address
+ */
+const getAllSessionFilesOfProjectDir = (input: {
+  actor: string;
+  root: string;
+  slug: string;
+  session: string | null;
+}): Omit<CloneTranscript, 'bytes' | 'stats' | 'fault'>[] =>
+  fs
+    .readdirSync(path.join(input.root, input.slug))
+    .filter((name) => isSessionFileOfPrefix({ name, session: input.session }))
+    .map((name) => ({
+      actor: input.actor,
+      configDir: path.dirname(input.root),
+      slug: input.slug,
+      session: path.basename(name, '.jsonl'),
+      path: path.join(input.root, input.slug, name),
+    }));
 
 /**
  * .what = an entry with only the keys the stats read
@@ -85,7 +151,8 @@ const asEntryLean = (input: {
 /**
  * .what = reads one transcript line by line into its stats
  * .why = a long session runs past 100MB; a stream holds one line at a time, not the file
- * .note = a torn line (a write in flight) is skipped, not fatal
+ * .note = a torn line (a write in flight) is a SyntaxError: skipped, not fatal. any other fault
+ *         is a defect, and is thrown, so the caller keeps it on the row as a fault
  */
 const getOneTranscriptSessionStats = async (input: {
   path: string;
@@ -94,13 +161,16 @@ const getOneTranscriptSessionStats = async (input: {
     input: fs.createReadStream(input.path, 'utf8'),
     crlfDelay: Infinity,
   });
+  // .note = deliberate mutation: a stream yields one line at a time, so the lean entries
+  //         accumulate in place; the array never leaves this function
   const entries: Record<string, unknown>[] = [];
   for await (const line of lines) {
     if (!line.trim()) continue;
     const entry = (() => {
       try {
         return JSON.parse(line) as Record<string, unknown>;
-      } catch {
+      } catch (error) {
+        if (!(error instanceof SyntaxError)) throw error;
         return null;
       }
     })();
@@ -123,26 +193,12 @@ export const getAllCloneTranscripts = async (input: {
   session: string | null;
   env: { CLAUDE_CONFIG_DIR: string | null; HOME: string | null };
 }): Promise<CloneTranscript[]> => {
-  const slugOfTree = computeProjectSlug({ cwd: input.repoRoot });
-  const found = getAllProjectsRootsOwned(input).flatMap(({ actor, root }) =>
-    fs
-      .readdirSync(root)
-      .filter((slug) => input.scope === 'all' || slug === slugOfTree)
-      .filter((slug) => fs.statSync(path.join(root, slug)).isDirectory())
-      .flatMap((slug) =>
-        fs
-          .readdirSync(path.join(root, slug))
-          .filter((name) => name.endsWith('.jsonl'))
-          .filter((name) => !input.session || name.startsWith(input.session))
-          .map((name) => ({
-            actor,
-            configDir: path.dirname(root),
-            slug,
-            session: path.basename(name, '.jsonl'),
-            path: path.join(root, slug, name),
-          })),
-      ),
-  );
+  const found = getAllCloneTranscriptFiles({
+    owned: getAllProjectsRootsOwned(input),
+    scope: input.scope,
+    slugOfTree: computeProjectSlug({ cwd: input.repoRoot }),
+    session: input.session,
+  });
 
   // read one transcript at a time: hundreds of files, some past 100MB, read at once would
   // open every file together. a fault stays on its row
@@ -157,6 +213,8 @@ export const getAllCloneTranscripts = async (input: {
         });
         return { ...transcript, bytes, stats, fault: null };
       } catch (error) {
+        // a file the os will not read (gone, denied) stays on its row; any other fault is a defect
+        if (!isFileUnreadableFault({ error })) throw error;
         return {
           ...transcript,
           bytes,

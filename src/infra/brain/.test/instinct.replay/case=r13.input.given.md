@@ -1,0 +1,13 @@
+The next review round landed, and it failed: the judge blocked 5.1 on 9 blockers. That's 5 from each of the two l3 reviewers (r010, r011), and the route log counts 9. Most are the driver's to fix directly. Three needed a foreman call, and I've recorded them in fulcrums F013 and F036, where the driver reads its settled calls.
+
+**My calls:**
+- **Count refusals from the transcript (r011 #2): land it this round.** The reviewer flagged one step as unverified: whether a refusal is written to the transcript before the next Stop runs. This session settles it. `skeptic.claims` refused me twice in one turn, at transcript lines 1028 and 1053, 9 seconds apart, and each refusal was on disk before the next Stop. So the skeptic can count its refusals from the transcript and drop its mark files. That also removes the stray `.temp/skeptic` files a consumer repo would otherwise pick up, which both reviewers flagged.
+- **One shared transcript read and a runner (r011 #3): decided by a timed run.** The new argument: each hook gets 10 seconds, the four checks read the same transcript at once, and a check that runs out of time passes the reply without a word. The driver times each check over this session's transcript (1,000+ lines). If any takes over 5 seconds, the shared read and runner land in this PR. Otherwise my F013 verdict holds.
+- **Telepath plus skeptic together (r010 #4): the pairing is real.** In this session, telepath's summary hook asked me for a condensed recap, then the skeptic refused it for lines that rested on an earlier turn. That cost a round of re-reads each time. The driver owes a test of the pair, built from those transcript lines.
+- **Scope leak (r011 #5): almost cured.** The role list is back to main's nine roles plus `skeptic`, and the keyrack additions are reverted. One piece is left: the 🧭 navigator row this branch added to the readme. Main has no navigator role and no seed names one, so it comes out, and the ❓ skeptic row stays. F036's notes still say achiever and telepath are in the role list, so they need updating.
+
+**Already done by the driver:** F005 went further than my call, on a new wisher seed (S013): the seeds moved out of the role, and the seed check was retired (F038). F028's rename to `razor.brief.guard` has landed.
+
+**Estimate:** 5.1 passes about 3 to 4 hours from now. Neither reviewer has a review left in its budget, so the next round is one more pass over the fixes. The timed run decides whether the runner work goes in, which is the main source of spread.
+
+I still can't message the driver from this box: `git.crew.send` isn't installed here. The notes in F013 and F036 are how it gets these calls.

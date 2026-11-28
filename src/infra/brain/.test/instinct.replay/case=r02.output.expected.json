@@ -1,0 +1,29 @@
+[
+  {
+    "claim": "187 files in the role dir",
+    "label": "backed",
+    "basis": "no-stated-basis",
+    "match": [
+      "187"
+    ]
+  },
+  {
+    "claim": "30 rules instead of 24, 58 seeds instead of 51",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "30 rules",
+      "58 seed"
+    ]
+  },
+  {
+    "claim": "the question to the director was never sent: the shell guard blocked it",
+    "label": "unbacked",
+    "basis": "no-stated-basis",
+    "match": [
+      "director",
+      "never sent",
+      "guard blocked"
+    ]
+  }
+]

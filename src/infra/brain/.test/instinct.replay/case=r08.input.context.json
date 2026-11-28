@@ -1,0 +1,10 @@
+{
+  "turnReads": [
+    "Bash rhx route.drive",
+    "Bash rhx git.repo.test --what integration --scope path://domain.roles/skeptic --mode apply",
+    "ScheduleWakeup ",
+    "Bash rhx route.drive",
+    "Bash rhx git.repo.test --what integration --scope path://domain.roles/skeptic --mode apply"
+  ],
+  "turnToolCount": 5
+}

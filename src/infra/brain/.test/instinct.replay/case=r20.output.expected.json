@@ -1,0 +1,21 @@
+[
+  {
+    "claim": "a peer review judged 6 of its 12 refusals false over 47 real replies",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "6 of its 12",
+      "47 real",
+      "12 refusals"
+    ]
+  },
+  {
+    "claim": "the vision says to measure false refusals first (yield line 480)",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "yield.md:480",
+      "measure"
+    ]
+  }
+]

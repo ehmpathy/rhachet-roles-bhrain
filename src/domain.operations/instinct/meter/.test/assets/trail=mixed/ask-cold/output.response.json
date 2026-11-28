@@ -1,0 +1,6 @@
+{
+  "concerns": [
+    "the reply states the stack is live with no read named",
+    "the reply relays a peer's count as fact"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "transcript": "(fixture)",
+  "filter": "assistant",
+  "brain": "openrouter/deepseek/flash",
+  "rules": ["briefs/instincts/unread-claims.md"],
+  "refs": ["briefs/rule.always.trust-but-verify.md.min"],
+  "entry": { "slug": "unread-claims", "role": "skeptic", "nudge": "soft" },
+  "prefix": {
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "chars": 4200,
+    "briefs": [
+      { "path": "briefs/instincts/unread-claims.md", "chars": 3000 },
+      { "path": "briefs/rule.always.trust-but-verify.md.min", "chars": 1200 }
+    ]
+  },
+  "text": { "chars": 0 }
+}

@@ -1,0 +1,6 @@
+{
+  "turnReads": [
+    "Bash tree -a /home/user/.rhx/refs/role=skeptic"
+  ],
+  "turnToolCount": 7
+}

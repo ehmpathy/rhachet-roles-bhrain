@@ -1,0 +1,6 @@
+{
+  "turnReads": [
+    "Bash rhx grepsafe --pattern 'state word|past|number|turn|backs|future|plan' --path src/domain.roles/skeptic/sk"
+  ],
+  "turnToolCount": 1
+}

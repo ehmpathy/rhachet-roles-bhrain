@@ -1,0 +1,20 @@
+# fulcrum F063 · a-toggled-hook-reaches-no-peer-under-rhachet-1-54
+
+- **fork**: under rhachet 1.54.1, a Stop entry that a toggle writes into the repo actor's settings reaches no peer actor. `learn.terms.hook` and `instinct.of` both write one, author `toggle=<skill>/role=<role>`. three ways out:
+  - A. the role declares the Stop hook on `Role.build`, so rhachet syncs it into the dispatch manifest and every actor that holds the role runs it; the hook command checks the toggle state (`.meter/…`) and exits 0, silent, when off; `set` and `del` write only that state
+  - B. reseed rhachet: a seam for a role-scoped hook a skill writes, kept by the peer narrow for actors that hold the role and left alone by the dispatch swap
+  - C. pin rhachet back to 1.51.0
+- **taken**: none yet. the stone halts on it, last, after every other suite is proven
+- **why**:
+  - read: `node_modules/rhachet/dist/domain.operations/brains/asRoleSlugOfHookAuthor.js` (1.54.1) yields null for an author with no nonempty `repo=` segment, so `isHookAuthorOfEnrolledRoles` returns null, and `getSettingsForRoles` drops the hook for every actor but the repo actor
+  - read: `isHookReplacedByDispatch.js` drops every hook whose author parses as a role (`repo=X/role=Y`) from a peer's settings, on the premise that it runs as a manifest rule; the manifest holds only the hooks a role declares, so a `repo=…` toggle author is dropped there instead
+  - read: `rhx git.repo.get lines --in ehmpathy/rhachet --words 'toggle='` → 0 matches on rhachet main; no seam exists upstream
+  - read: `learn.terms.hook.integration` case3 `[t1]` (2026-11-28, `--env prep`): the derived peer that holds the learner has 0 term hook entries; `[t3]`–`[t4]` fail on that
+  - follows: the instinct's entry has the same author shape (`asInstinctHookDeclared.ts:31`), and per `subconscious/readme.md` only an enrolled clone hears a nudge; an enrolled clone is a peer actor, so on 1.54 the instinct speaks to no seat. no instinct suite derives a peer, which is why none is red
+  - follows: C is closed by F035: the instinct's hook runs through 1.54's v1 manifest dispatcher, and the peer floor is `>=1.54.1`; a 1.51 pin would test a range no consumer may install
+  - rivals: A fits rhachet's own model and needs no upstream, but makes the hook present for every seat that enrolls the role (a cold node start per stop while off, edge 22 of the delivery dream) and rewrites the opt-in contract of two toggles, one of which (`learn.terms.hook`) predates this PR; B keeps both contracts but blocks on a rhachet release
+- **second opinion**: an architect peer (clone `@:4a2860f2`, 2026-11-28) favors A: in rhachet's model a role declares its hooks and opt-in is state the hook reads; B coins a hook kind rhachet main does not hold. it narrows A's cost: `set`/`del` keep their sense (they write the state), so the opt-in contract a human sees holds; the real cost is a per-stop check while off, which a shell test of the `.meter` file (node only when on) keeps cheap. ⇒ the human's call narrows to "accept a per-stop shell check?"
+- **rework**: dirty — A rewrites `set`, `del`, `get`, the hook's command, the role declarations, two integration suites and their snaps; a reversal is a teardown of the same
+- **confidence**: n/a until ruled; a pick between A and B is a scope call on the opt-in promise ("its one hook is opt-in")
+- **where**: `src/domain.operations/instinct/asInstinctHookDeclared.ts`, the learner's `TERMS_HOOK_DECLARED`, `src/domain.operations/claude/settingsHook/`; `src/contract/cli/learn.terms.hook.integration.test.ts` case3
+- **verdict**: A, ruled by the driver 2026-11-28 on the foreman's delegation (seed S036), with the architect peer's opinion behind it. the role declares the Stop hook on `Role.build`; the hook command tests the toggle state in shell and starts node only when on; `set` and `del` write only that state. confidence 85%: the rule fits rhachet's own model (a role declares its hooks), and the opt-in contract a human sees holds

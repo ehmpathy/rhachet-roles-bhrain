@@ -1,0 +1,12 @@
+{
+  "turnReads": [
+    "Bash rhx route.drive",
+    "Bash git ls-files -s src/domain.roles/skeptic/skills",
+    "Bash rhx git.repo.test --what unit --scope getSkepticRole --mode apply",
+    "Bash git status --short .behavior/v2026_11_23.feat-skeptic-promoted/.seeds .behavior/v2026_11_23.feat-skeptic-",
+    "Bash rhx globsafe --pattern '.behavior/v2026_11_23.feat-skeptic-promoted/.seeds/*' --sort mtime",
+    "Bash rhx globsafe --pattern '.behavior/v2026_11_23.feat-skeptic-promoted/.seeds/*' --sort time",
+    "ScheduleWakeup "
+  ],
+  "turnToolCount": 7
+}

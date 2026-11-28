@@ -37,6 +37,7 @@ const ROLES_BUDGET_ONLY = [
   'telepath',
   'thinker',
   'reflector',
+  'subconscious',
 ] as const;
 
 // the role dirs the registry does not hold: no seat links them, so their boot is read from the
@@ -535,7 +536,7 @@ const getAllMinsWithNoPeer = (input: { files: string[] }): string[] =>
 // the blocker items of one text: each `blocker:` line splits on ` · ` into items, and each item
 // is keyed by its first six words (a min may trim the tail of an item, never its head)
 // .why = a min joins several items under one `blocker:` mark, so a count of marks passes a min
-//        that drops an item; a match per item does not (F19)
+//        that drops an item; a match per item does not (F019)
 const asBlockerKeysOfText = (input: { text: string }): string[] =>
   input.text
     .split('\n')
@@ -713,12 +714,12 @@ describe('roleBootClamps', () => {
 
         // .note = skeptic only: the other mins rephrase their items on purpose, so a head-phrase
         //         match would flag a rephrase as a drop
-        then('no booted min drops a blocker item of its `.md`', () => {
-          if (slug !== 'skeptic') return;
-          expect(getAllBlockersDropped({ files: scene.emitted.says })).toEqual(
-            [],
-          );
-        });
+        if (slug === 'skeptic')
+          then('no booted min drops a blocker item of its `.md`', () => {
+            expect(
+              getAllBlockersDropped({ files: scene.emitted.says }),
+            ).toEqual([]);
+          });
 
         then('no booted min keeps a header whose section moved out', () => {
           expect(getAllHeadersOrphaned({ files: scene.emitted.says })).toEqual(
@@ -856,7 +857,7 @@ describe('roleBootClamps', () => {
     });
   });
 
-  given('[case4] a boot spec over its budget', () => {
+  given('[case5] a boot spec over its budget', () => {
     const scene = useBeforeAll(async () => {
       // a fixture role dir: one brief, and a budget it cannot meet
       const dir = genTempDir({ slug: 'role-boot-over-budget' });
@@ -963,14 +964,14 @@ describe('roleBootClamps', () => {
             .replace(/(payload\s+=\s+)\d+/g, '$1<n>')
             .replace(/(over by\s+=\s+)\d+( tokens\s+\()\d+%/g, '$1<n>$2<p>%')
             .trimEnd();
-        // the halt writes naught to stdout; the tree is stderr, pinned in the shape [case6] pins
+        // the halt writes naught to stdout; the tree is stderr, pinned in the shape [case7] pins
         expect(result.stdout).toEqual('');
         expect(asStable(result.stderr)).toMatchSnapshot();
       });
     });
   });
 
-  given('[case5] a boot spec whose payload equals its budget exactly', () => {
+  given('[case6] a boot spec whose payload equals its budget exactly', () => {
     // the at-limit edge: a role that reaches its budget to the token must boot, never halt
     const scene = useBeforeAll(async () => {
       const dir = genTempDir({ slug: 'role-boot-at-budget' });
@@ -1051,7 +1052,7 @@ describe('roleBootClamps', () => {
     });
   });
 
-  given('[case6] a linked seat whose role is over its budget', () => {
+  given('[case7] a linked seat whose role is over its budget', () => {
     // a seat links each role from a package (`.agent/repo=<pkg>/role=<slug>` → its dist). rhachet
     // treats a linked spec as foreign and warns rather than halts, so the halt is this repo's ci
     // and the seat sees a warn. this pins what the seat sees
@@ -1136,7 +1137,7 @@ describe('roleBootClamps', () => {
   // role boots over it, green when under, and the budget is the step its seat payload owes. an
   // unregistered role is held the same way, booted from its own dir
   [...ROLES_BUDGET_ONLY, ...ROLES_UNREGISTERED].forEach((slug, index) => {
-    given(`[case${index + 7}] the ${slug} role boot`, () => {
+    given(`[case${index + 8}] the ${slug} role boot`, () => {
       const scene = useBeforeAll(async () => {
         const spec = getOneBootSpecOfRole({ slug });
         const emitted = getOneBootEmitted({ bootUri: spec.bootUri });
