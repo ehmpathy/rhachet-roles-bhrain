@@ -823,16 +823,20 @@ describe('route.drive.nudge.fast', () => {
     });
 
     when('[t4] the hook runs with a key set', () => {
-      then('the key is dropped, as stock drops it on a hook run', () => {
-        const env = { ROUTE_OWNER_SEAT: 'beta', ROUTE_BIND_KEY: 'k9' };
-        const a = front(build(), 'hook.onBoot', env);
-        const b = stock(build(), 'hook.onBoot', env);
-        expect([a.exitCode, a.stdout, a.stderr]).toEqual([
-          b.exitCode,
-          b.stdout,
-          b.stderr,
-        ]);
-      });
+      then(
+        'the key is read, as stock reads it: no pin of its own, no nudge',
+        () => {
+          const env = { ROUTE_OWNER_SEAT: 'beta', ROUTE_BIND_KEY: 'k9' };
+          const a = front(build(), 'hook.onBoot', env);
+          const b = stock(build(), 'hook.onBoot', env);
+          expect(a.stdout).toEqual('');
+          expect([a.exitCode, a.stdout, a.stderr]).toEqual([
+            b.exitCode,
+            b.stdout,
+            b.stderr,
+          ]);
+        },
+      );
     });
   });
 
@@ -844,11 +848,11 @@ describe('route.drive.nudge.fast', () => {
       then(
         'the front exits 1 with the malfunction header that names the fix',
         () => {
-          const dir = genRepo({
-            stones: TWO_STONES,
-            passage: asPassage(['1.alpha', 'blocked']),
-          });
-          const out = run({ argv: [alone, '--when', 'hook.onBoot'], dir });
+          // `--help` is no hook shape, so the front must delegate, whatever the route has
+          // .note = a driver wall (a `blocked` with no blocker) is served by the front itself, so
+          //         it never needs stock; the args are the one input that always does
+          const dir = genRepo({ stones: TWO_STONES });
+          const out = run({ argv: [alone, '--help'], dir });
           expect(out.exitCode).toEqual(1);
           expect(out.stdout).toEqual('');
           expect(out.stderr).toEqual(

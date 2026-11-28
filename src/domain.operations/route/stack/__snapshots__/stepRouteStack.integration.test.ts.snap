@@ -1,0 +1,10 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`stepRouteStack given: [case1] a shell bound to feat-x by the branch bind when: [t0] it pushes sub-y, reads the stack, then pops then: the bind moves to sub-y and back, and the stack file is gone at the end 1`] = `
+"🦉 a step aside, then back
+
+🗿 route.stack push
+   ├─ saved = .behavior/v2026_11_20.feat-x
+   ├─ bound = .behavior/v2026_11_28.sub-y
+   └─ depth = 1"
+`;

@@ -64,7 +64,8 @@ describe('setRouteBindOfClone', () => {
                 route: INCIDENT,
                 caller: CALLER_BETA,
               });
-              expect(result.pinPath).toEqual(
+              // compare real paths: a temp repo may sit behind a symlink (genTempDir on ci)
+              expect(fs.realpathSync(result.pinPath)).toEqual(
                 path.join(
                   fs.realpathSync(repo),
                   '.route',

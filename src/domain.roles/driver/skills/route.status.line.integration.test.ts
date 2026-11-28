@@ -1141,7 +1141,7 @@ describe('route.status.line.sh', () => {
   );
 
   given(
-    '[case16] a clone pinned to an incident route, beside the branch bind (#871, #872)',
+    '[case17] a clone pinned to an incident route, beside the branch bind (#871, #872)',
     () => {
       const scene = useBeforeAll(async () => {
         const repo = await genBoundRouteRepo({
@@ -1219,7 +1219,7 @@ describe('route.status.line.sh', () => {
 
         then('it reads no bind: never the seat pin, never the branch', () => {
           expect(result.status).toEqual(0);
-          expect(result.stdout).toEqual('\n');
+          expect(result.stdout).toEqual('');
         });
       });
 

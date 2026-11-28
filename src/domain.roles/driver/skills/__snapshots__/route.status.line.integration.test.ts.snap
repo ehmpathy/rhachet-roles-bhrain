@@ -180,3 +180,12 @@ exports[`route.status.line.sh given: [case16] a second route bound by hand, then
   "stdout": "",
 }
 `;
+
+exports[`route.status.line.sh given: [case17] a clone pinned to an incident route, beside the branch bind (#871, #872) when: [t0] the pinned clone repaints (seat beta, via its env) then: it reads its own route, and ends with the slug 1`] = `
+{
+  "status": 0,
+  "stderr": "",
+  "stdout": "🗿 1.diagnose, yield 🌾 · load-root-cause
+",
+}
+`;

@@ -3,11 +3,7 @@
 exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learner role was linked by rhachet when: [t0] a write into native memory fires the hook then: it is blocked, exit 2, with the nudge 1`] = `
 {
   "exitCode": 2,
-  "stderr": "[0m[31m[0m
-[0m[31m🪨 run solid skill repo=bhrain/role=learner/skill=memory.guard[0m
-[0m[31m   └─ ✋ blocked by constraints[0m
-[0m[31m[0m
-[0m[31m🦉 hold on, friend — that memory would fade.
+  "stderr": "🦉 hold on, friend — that memory would fade.
 
 📜 memory.guard
    ├─ ✋ blocked: write to claude native memory
@@ -24,7 +20,7 @@ exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learne
    ├─ 🟡 machine-local secrets or paths?
    │  └─ generalize them — keep the raw secret or path out of durable memory
    │
-   └─ 🪷 the instinct is right — pave the path for whoever comes next[0m
+   └─ 🪷 the instinct is right — pave the path for whoever comes next
 ",
 }
 `;
@@ -33,11 +29,7 @@ exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learne
 {
   "arrow": {
     "exitCode": 2,
-    "stderr": "[0m[31m[0m
-[0m[31m🪨 run solid skill repo=bhrain/role=learner/skill=memory.guard[0m
-[0m[31m   └─ ✋ blocked by constraints[0m
-[0m[31m[0m
-[0m[31m🦉 hold on, friend — that memory would fade.
+    "stderr": "🦉 hold on, friend — that memory would fade.
 
 📜 memory.guard
    ├─ ✋ blocked: write to claude native memory
@@ -54,16 +46,12 @@ exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learne
    ├─ 🟡 machine-local secrets or paths?
    │  └─ generalize them — keep the raw secret or path out of durable memory
    │
-   └─ 🪷 the instinct is right — pave the path for whoever comes next[0m
+   └─ 🪷 the instinct is right — pave the path for whoever comes next
 ",
   },
   "fdDup": {
     "exitCode": 2,
-    "stderr": "[0m[31m[0m
-[0m[31m🪨 run solid skill repo=bhrain/role=learner/skill=memory.guard[0m
-[0m[31m   └─ ✋ blocked by constraints[0m
-[0m[31m[0m
-[0m[31m🦉 hold on, friend — that memory would fade.
+    "stderr": "🦉 hold on, friend — that memory would fade.
 
 📜 memory.guard
    ├─ ✋ blocked: write to claude native memory
@@ -80,7 +68,7 @@ exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learne
    ├─ 🟡 machine-local secrets or paths?
    │  └─ generalize them — keep the raw secret or path out of durable memory
    │
-   └─ 🪷 the instinct is right — pave the path for whoever comes next[0m
+   └─ 🪷 the instinct is right — pave the path for whoever comes next
 ",
   },
 }
@@ -129,11 +117,7 @@ exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learne
 exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learner role was linked by rhachet when: [t3] a copy into native memory behind a loop fires the hook then: it is blocked, exit 2 1`] = `
 {
   "exitCode": 2,
-  "stderr": "[0m[31m[0m
-[0m[31m🪨 run solid skill repo=bhrain/role=learner/skill=memory.guard[0m
-[0m[31m   └─ ✋ blocked by constraints[0m
-[0m[31m[0m
-[0m[31m🦉 hold on, friend — that memory would fade.
+  "stderr": "🦉 hold on, friend — that memory would fade.
 
 📜 memory.guard
    ├─ ✋ blocked: write to claude native memory
@@ -150,7 +134,7 @@ exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learne
    ├─ 🟡 machine-local secrets or paths?
    │  └─ generalize them — keep the raw secret or path out of durable memory
    │
-   └─ 🪷 the instinct is right — pave the path for whoever comes next[0m
+   └─ 🪷 the instinct is right — pave the path for whoever comes next
 ",
 }
 `;
@@ -165,11 +149,7 @@ exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learne
 exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learner role was linked by rhachet when: [t4b] a memory read redirected to a relative path, no cwd sent then: it is blocked, exit 2, with the unplaced nudge: the target may land in memory 1`] = `
 {
   "exitCode": 2,
-  "stderr": "[0m[31m[0m
-[0m[31m🪨 run solid skill repo=bhrain/role=learner/skill=memory.guard[0m
-[0m[31m   └─ ✋ blocked by constraints[0m
-[0m[31m[0m
-[0m[31m🦉 hold on, friend — that memory would fade.
+  "stderr": "🦉 hold on, friend — that memory would fade.
 
 📜 memory.guard
    ├─ ✋ blocked: an unplaced write beside claude native memory
@@ -191,7 +171,7 @@ exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learne
    ├─ 🟡 machine-local secrets or paths?
    │  └─ generalize them — keep the raw secret or path out of durable memory
    │
-   └─ 🪷 the instinct is right — pave the path for whoever comes next[0m
+   └─ 🪷 the instinct is right — pave the path for whoever comes next
 ",
 }
 `;
@@ -199,11 +179,7 @@ exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learne
 exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learner role was linked by rhachet when: [t4c] a relative write, with the memory dir sent as the cwd then: it is blocked, exit 2: the target lands in memory 1`] = `
 {
   "exitCode": 2,
-  "stderr": "[0m[31m[0m
-[0m[31m🪨 run solid skill repo=bhrain/role=learner/skill=memory.guard[0m
-[0m[31m   └─ ✋ blocked by constraints[0m
-[0m[31m[0m
-[0m[31m🦉 hold on, friend — that memory would fade.
+  "stderr": "🦉 hold on, friend — that memory would fade.
 
 📜 memory.guard
    ├─ ✋ blocked: write to claude native memory
@@ -220,7 +196,7 @@ exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learne
    ├─ 🟡 machine-local secrets or paths?
    │  └─ generalize them — keep the raw secret or path out of durable memory
    │
-   └─ 🪷 the instinct is right — pave the path for whoever comes next[0m
+   └─ 🪷 the instinct is right — pave the path for whoever comes next
 ",
 }
 `;
@@ -228,11 +204,7 @@ exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learne
 exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learner role was linked by rhachet when: [t5] a Write tool call into native memory fires the hook then: it is blocked, exit 2, with the nudge 1`] = `
 {
   "exitCode": 2,
-  "stderr": "[0m[31m[0m
-[0m[31m🪨 run solid skill repo=bhrain/role=learner/skill=memory.guard[0m
-[0m[31m   └─ ✋ blocked by constraints[0m
-[0m[31m[0m
-[0m[31m🦉 hold on, friend — that memory would fade.
+  "stderr": "🦉 hold on, friend — that memory would fade.
 
 📜 memory.guard
    ├─ ✋ blocked: write to claude native memory
@@ -249,7 +221,7 @@ exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learne
    ├─ 🟡 machine-local secrets or paths?
    │  └─ generalize them — keep the raw secret or path out of durable memory
    │
-   └─ 🪷 the instinct is right — pave the path for whoever comes next[0m
+   └─ 🪷 the instinct is right — pave the path for whoever comes next
 ",
 }
 `;
@@ -257,11 +229,7 @@ exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learne
 exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learner role was linked by rhachet when: [t6] an Edit tool call into native memory fires the hook then: it is blocked, exit 2, with the nudge 1`] = `
 {
   "exitCode": 2,
-  "stderr": "[0m[31m[0m
-[0m[31m🪨 run solid skill repo=bhrain/role=learner/skill=memory.guard[0m
-[0m[31m   └─ ✋ blocked by constraints[0m
-[0m[31m[0m
-[0m[31m🦉 hold on, friend — that memory would fade.
+  "stderr": "🦉 hold on, friend — that memory would fade.
 
 📜 memory.guard
    ├─ ✋ blocked: write to claude native memory
@@ -278,7 +246,7 @@ exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learne
    ├─ 🟡 machine-local secrets or paths?
    │  └─ generalize them — keep the raw secret or path out of durable memory
    │
-   └─ 🪷 the instinct is right — pave the path for whoever comes next[0m
+   └─ 🪷 the instinct is right — pave the path for whoever comes next
 ",
 }
 `;
@@ -286,11 +254,7 @@ exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learne
 exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learner role was linked by rhachet when: [t7] a copy out of native memory fires the hook then: it is blocked, exit 2, with the copy nudge 1`] = `
 {
   "exitCode": 2,
-  "stderr": "[0m[31m[0m
-[0m[31m🪨 run solid skill repo=bhrain/role=learner/skill=memory.guard[0m
-[0m[31m   └─ ✋ blocked by constraints[0m
-[0m[31m[0m
-[0m[31m🦉 hold on, friend — that memory would fade.
+  "stderr": "🦉 hold on, friend — that memory would fade.
 
 📜 memory.guard
    ├─ ✋ blocked: a copy beside claude native memory
@@ -311,7 +275,7 @@ exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learne
    ├─ 🟡 machine-local secrets or paths?
    │  └─ generalize them — keep the raw secret or path out of durable memory
    │
-   └─ 🪷 the instinct is right — pave the path for whoever comes next[0m
+   └─ 🪷 the instinct is right — pave the path for whoever comes next
 ",
 }
 `;
@@ -319,11 +283,7 @@ exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learne
 exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learner role was linked by rhachet when: [t8] a redirect through a var beside the memory dir fires the hook then: it is blocked, exit 2, with the unplaced nudge 1`] = `
 {
   "exitCode": 2,
-  "stderr": "[0m[31m[0m
-[0m[31m🪨 run solid skill repo=bhrain/role=learner/skill=memory.guard[0m
-[0m[31m   └─ ✋ blocked by constraints[0m
-[0m[31m[0m
-[0m[31m🦉 hold on, friend — that memory would fade.
+  "stderr": "🦉 hold on, friend — that memory would fade.
 
 📜 memory.guard
    ├─ ✋ blocked: an unplaced write beside claude native memory
@@ -345,7 +305,7 @@ exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learne
    ├─ 🟡 machine-local secrets or paths?
    │  └─ generalize them — keep the raw secret or path out of durable memory
    │
-   └─ 🪷 the instinct is right — pave the path for whoever comes next[0m
+   └─ 🪷 the instinct is right — pave the path for whoever comes next
 ",
 }
 `;
@@ -365,11 +325,7 @@ exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learne
   },
   "intoMemory": {
     "exitCode": 2,
-    "stderr": "[0m[31m[0m
-[0m[31m🪨 run solid skill repo=bhrain/role=learner/skill=memory.guard[0m
-[0m[31m   └─ ✋ blocked by constraints[0m
-[0m[31m[0m
-[0m[31m🦉 hold on, friend — that memory would fade.
+    "stderr": "🦉 hold on, friend — that memory would fade.
 
 📜 memory.guard
    ├─ ✋ blocked: write to claude native memory
@@ -386,7 +342,7 @@ exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learne
    ├─ 🟡 machine-local secrets or paths?
    │  └─ generalize them — keep the raw secret or path out of durable memory
    │
-   └─ 🪷 the instinct is right — pave the path for whoever comes next[0m
+   └─ 🪷 the instinct is right — pave the path for whoever comes next
 ",
   },
 }
@@ -407,11 +363,7 @@ exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learne
   },
   "write": {
     "exitCode": 2,
-    "stderr": "[0m[31m[0m
-[0m[31m🪨 run solid skill repo=bhrain/role=learner/skill=memory.guard[0m
-[0m[31m   └─ ✋ blocked by constraints[0m
-[0m[31m[0m
-[0m[31m🦉 hold on, friend — that memory would fade.
+    "stderr": "🦉 hold on, friend — that memory would fade.
 
 📜 memory.guard
    ├─ ✋ blocked: write to claude native memory
@@ -428,7 +380,7 @@ exports[`learner.memory-guard.hook.acceptance given: [case1] a repo whose learne
    ├─ 🟡 machine-local secrets or paths?
    │  └─ generalize them — keep the raw secret or path out of durable memory
    │
-   └─ 🪷 the instinct is right — pave the path for whoever comes next[0m
+   └─ 🪷 the instinct is right — pave the path for whoever comes next
 ",
   },
 }

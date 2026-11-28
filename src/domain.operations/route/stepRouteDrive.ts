@@ -4,7 +4,6 @@ import type { PassageReport } from '@src/domain.objects/Driver/PassageReport';
 import type { RouteStoneGuard } from '@src/domain.objects/Driver/RouteStoneGuard';
 import { isReviewSubprocess } from '@src/domain.operations/isReviewSubprocess';
 
-import { assertRouteIsBoundToClone } from './bind/assertRouteIsBoundToClone';
 import { getRouteBindByBranch } from './bind/getRouteBindByBranch';
 import { isRouteBindMultiBindFault } from './bind/isRouteBindMultiBindFault';
 import { computeRouteBouncerCache } from './bouncer/computeRouteBouncerCache';
@@ -88,15 +87,6 @@ export const stepRouteDrive = async (
   //        tactics, and the clone inherits the mark, so it names the session exactly
   if (hookContext && isReviewSubprocess({ env: process.env }))
     return { emit: null };
-
-  // a plain drive by --route names only the route this clone is bound to (#871)
-  // .note = a hook is exempt: a refusal at stop would wedge the turn
-  if (input.route && !hookContext)
-    await assertRouteIsBoundToClone({
-      route: input.route,
-      verb: 'route.drive',
-      cwd: process.cwd(),
-    });
 
   // derive route from input or bound branch
   const route = input.route || (await getRouteBoundOrMarkMultiBind())?.route;

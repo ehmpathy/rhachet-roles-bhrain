@@ -1,4 +1,3 @@
-import * as childProcess from 'child_process';
 import { execFileSync, execSync } from 'child_process';
 import * as fs from 'fs';
 import { UnexpectedCodePathError } from 'helpful-errors';
@@ -280,6 +279,52 @@ describe('getAllFileDiffsOfChanges', () => {
     };
 
     /**
+     * .what = runs a read with a `git` shim first on PATH, and returns each git process it saw
+     * .why = item 21 claims process counts, so the clamp counts real processes: the shim logs
+     *        its argv count and its parent's name, then execs the real git. a spy on the module
+     *        namespace misses a named import under some transforms; a process cannot hide
+     * .note = the parent's name comes from /proc (linux); a parent of sh or bash means a shell ran
+     */
+    const withGitProcessLog = <T>(input: {
+      repo: string;
+      logic: () => T;
+    }): { value: T; processes: { argc: number; parent: string }[] } => {
+      const gitReal = execSync('command -v git', { encoding: 'utf-8' }).trim();
+      const shimDir = path.join(input.repo, '.git', 'shim');
+      const logPath = path.join(shimDir, 'git.log');
+      fs.mkdirSync(shimDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(shimDir, 'git'),
+        [
+          '#!/bin/sh',
+          'parent=unknown',
+          '[ -r "/proc/$PPID/comm" ] && read -r parent < "/proc/$PPID/comm"',
+          `printf '%s %s\\n' "$#" "$parent" >> '${logPath}'`,
+          `exec '${gitReal}' "$@"`,
+          '',
+        ].join('\n'),
+        { mode: 0o755 },
+      );
+      fs.writeFileSync(logPath, '');
+      const pathOriginal = process.env.PATH;
+      process.env.PATH = `${shimDir}${path.delimiter}${pathOriginal ?? ''}`;
+      try {
+        const value = input.logic();
+        const processes = fs
+          .readFileSync(logPath, 'utf-8')
+          .split('\n')
+          .filter(Boolean)
+          .map((line) => {
+            const [argc, parent] = line.split(' ');
+            return { argc: Number(argc), parent: parent ?? 'unknown' };
+          });
+        return { value, processes };
+      } finally {
+        process.env.PATH = pathOriginal;
+      }
+    };
+
+    /**
      * .what = the diff of one path via its own git read, the per-file baseline
      * .why = the batch must match it byte for byte
      */
@@ -294,30 +339,32 @@ describe('getAllFileDiffsOfChanges', () => {
         genWideRepo({ slug: 'diffs-batch-46', count: 46 }),
       );
       const result = useThen('the read succeeds', async () => {
-        const spy = jest.spyOn(childProcess, 'execFileSync');
-        const spyShell = jest.spyOn(childProcess, 'execSync');
-        const diffs = getAllFileDiffsOfChanges({
-          changes: [
-            ...scene.paths.map((p) => ({
-              path: p,
-              changeKind: 'edited' as const,
-              tracked: true,
-            })),
-            { path: 'docs/a[1].md', changeKind: 'edited', tracked: true },
-          ],
-          baseArgs: 'HEAD',
-          cwd: scene.repo,
+        const logged = withGitProcessLog({
+          repo: scene.repo,
+          logic: () =>
+            getAllFileDiffsOfChanges({
+              changes: [
+                ...scene.paths.map((p) => ({
+                  path: p,
+                  changeKind: 'edited' as const,
+                  tracked: true,
+                })),
+                { path: 'docs/a[1].md', changeKind: 'edited', tracked: true },
+              ],
+              baseArgs: 'HEAD',
+              cwd: scene.repo,
+            }),
         });
-        const calls = spy.mock.calls.length;
-        const callsShell = spyShell.mock.calls.length;
-        spy.mockRestore();
-        spyShell.mockRestore();
-        return { diffs, calls, callsShell };
+        return { diffs: logged.value, processes: logged.processes };
       });
 
       then('two git calls: one batch, one glob path alone; no shell', () => {
-        expect(result.calls).toEqual(2);
-        expect(result.callsShell).toEqual(0);
+        expect(result.processes).toHaveLength(2);
+        expect(
+          result.processes.filter((p) =>
+            ['sh', 'bash', 'dash'].includes(p.parent),
+          ),
+        ).toEqual([]);
       });
 
       then('every diff is byte-identical to the per-file read', () => {
@@ -341,21 +388,23 @@ describe('getAllFileDiffsOfChanges', () => {
         genWideRepo({ slug: 'diffs-batch-450', count: 450 }),
       );
       const result = useThen('the read succeeds', async () => {
-        const spy = jest.spyOn(childProcess, 'execFileSync');
-        const diffs = getAllFileDiffsOfChanges({
-          changes: scene.paths.map((p) => ({
-            path: p,
-            changeKind: 'edited' as const,
-            tracked: true,
-          })),
-          baseArgs: 'HEAD',
-          cwd: scene.repo,
+        const logged = withGitProcessLog({
+          repo: scene.repo,
+          logic: () =>
+            getAllFileDiffsOfChanges({
+              changes: scene.paths.map((p) => ({
+                path: p,
+                changeKind: 'edited' as const,
+                tracked: true,
+              })),
+              baseArgs: 'HEAD',
+              cwd: scene.repo,
+            }),
         });
-        const argCounts = spy.mock.calls.map(
-          (call) => ((call[1] as string[]) ?? []).length,
-        );
-        spy.mockRestore();
-        return { diffs, argCounts };
+        return {
+          diffs: logged.value,
+          argCounts: logged.processes.map((p) => p.argc),
+        };
       });
 
       then('three git calls: 200 + 200 + 50 paths', () => {

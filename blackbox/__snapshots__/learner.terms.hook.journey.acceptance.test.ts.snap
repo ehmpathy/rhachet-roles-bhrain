@@ -13,10 +13,12 @@ exports[`learner.terms.hook.journey.acceptance given: [case1] a repo that links 
    │  ├─ + .agent/repo=bhrain/role=learner/readme.md
    │  ├─ + .agent/repo=bhrain/role=learner/boot.yml
    │  ├─ + .agent/repo=bhrain/role=learner/briefs
-   │  └─ + .agent/repo=bhrain/role=learner/skills
+   │  ├─ + .agent/repo=bhrain/role=learner/skills
+   │  └─ + .agent/repo=bhrain/role=learner/inits
    └─ stats
       ├─ $N brief(s)
-      └─ $N skill(s)
+      ├─ $N skill(s)
+      └─ $N init(s)
 
 ✨ 1 role(s) linked
 ✨ 1 role(s) initialized

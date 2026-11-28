@@ -11,8 +11,9 @@
 # .how  = 1. args must be exactly `--when hook.onBoot` or `--when hook.onStop`; else delegate
 #         2. a review subprocess (RHACHET_REVIEW_SUBPROCESS=1) stays silent, exit 0 (as stock)
 #         3. read the bound route as stock does (route.bind.read.sh, the one bash read: the seat
-#            pin first, else the one branch flag). ROUTE_BIND_KEY is dropped, as a hook run
-#            drops it. no route bound => exit 0, silent (an unbound branch says naught at hook time)
+#            pin first, else the one branch flag). ROUTE_BIND_KEY is read, as stock reads it: a
+#            keyed driver reads its own pin or none. no route bound => exit 0, silent (an unbound
+#            branch says naught at hook time)
 #         4. read passage.jsonl and the stone files; the next stone is the first (code-unit order)
 #            stone with no `passed` as the last non-sticky entry (approved, overruled, poured are
 #            sticky in stock and never clear a stone)
@@ -87,7 +88,6 @@ WHEN="$2"
 [[ "${RHACHET_REVIEW_SUBPROCESS-}" == "1" ]] && exit 0
 
 # --- 3. the bound route
-ROUTE_BIND_KEY=""
 route_bind_read || delegate
 [[ "$BIND_MULTI" == 0 ]] || delegate
 [[ -n "$BIND_ROUTE" ]] || exit 0 # no route bound: silent at hook time

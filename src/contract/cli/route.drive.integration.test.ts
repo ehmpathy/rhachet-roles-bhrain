@@ -86,11 +86,15 @@ describe('cli/route.drive', () => {
           'node',
           [
             '-e',
-            `require(${JSON.stringify(ENTRY)}); console.log(Object.keys(require.cache).filter((k) => /node_modules.*(@anthropic-ai|openai|rhachet-brains)/.test(k)).length)`,
+            `require(${JSON.stringify(ENTRY)}); console.log('BRAINS=' + JSON.stringify(Object.keys(require.cache).filter((k) => /node_modules.*(@anthropic-ai|openai|rhachet-brains)/.test(k)).map((k) => k.slice(k.lastIndexOf('node_modules')))))`,
           ],
           { cwd: REPO, encoding: 'utf-8' },
         );
-        expect(out.stdout.replace(/\D/g, '')).toEqual('0'); // digits only: a color env wraps numbers
+        // a marked line, so stray stdout cannot read as a count; a fault names each module
+        const brains = JSON.parse(
+          /BRAINS=(\[.*\])/.exec(out.stdout)?.[1] ?? 'null',
+        );
+        expect(brains).toEqual([]);
       });
 
       then('the barrel loads far more, which is why the entry exists', () => {
