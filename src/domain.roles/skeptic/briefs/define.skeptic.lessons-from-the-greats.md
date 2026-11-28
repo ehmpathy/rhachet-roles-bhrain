@@ -22,7 +22,7 @@ there is no correct, only less wrong, and a question is the only way to get ther
 
 ### 3. the proverb and its carrier: trust, but verify
 
-- source: the Russian proverb "doveryai, no proveryai" (trust, but verify), taught to Ronald Reagan by Suzanne Massie before the 1986 Reykjavik summit; he used it again at the INF treaty ceremony, 8 December 1987 (Massie, *Trust but Verify: Reagan, Russia and Me*, 2013)
+- source: the Russian proverb "doveryai, no proveryai" (trust, but verify), taught to Ronald Reagan by Suzanne Massie, whom he met many times from 1984 to 1987; he used it at the INF treaty ceremony, 8 December 1987 (Massie, *Trust but Verify: Reagan, Russia and Me*, 2013)
 - the act: trust a source enough to know where to read, then read it. the trust sets the order of the reads, never whether to read
 - the check: which claim in this reply rests on a read of its source, and which on trust alone? (`rule.always.trust-but-verify`)
 
@@ -34,7 +34,7 @@ there is no correct, only less wrong, and a question is the only way to get ther
 
 ### 5. Isaac Asimov and the LessWrong community: less wrong
 
-- source: Asimov, "The Relativity of Wrong", *The Skeptical Inquirer* (1989): the belief that the earth is a sphere is not exactly right, and it is far less wrong than the belief that it is flat. Eliezer Yudkowsky founded LessWrong (2009) on the same goal: a rationalist moves toward less wrong each day, and never claims correct
+- source: Asimov, "The Relativity of Wrong", *The Magazine of Fantasy & Science Fiction* (October 1986; reprinted in *The Skeptical Inquirer* 14:1, Fall 1989): the belief that the earth is a sphere is not exactly right, and it is far less wrong than the belief that it is flat. Eliezer Yudkowsky founded LessWrong (2009) on the same goal: a rationalist moves toward less wrong each day, and never claims correct
 - the act: measure each day by the claim moved, not the claim defended
 - the check: what claim of mine is less wrong today than yesterday, and which question moved it? (`rule.always.reach-less-wrong-via-questions`)
 
@@ -88,7 +88,7 @@ there is no correct, only less wrong, and a question is the only way to get ther
 
 ### 14. Richards Heuer: weigh a read by what it rules out
 
-- source: Heuer, *Psychology of Intelligence Analysis* (CIA, 1999), ch. 8, the analysis of rival hypotheses: a read consistent with every hypothesis carries no diagnostic weight
+- source: Heuer, *Psychology of Intelligence Analysis* (CIA, 1999), ch. 8, the analysis of rival hypotheses: "If an item of evidence seems consistent with all the hypotheses, it may have no diagnostic value"
 - the act: name the rival claim; count only the reads that would differ under it; seek the read that would disprove your own
 - the check: would this read have looked any different under the rival? (`rule.always.weigh-a-read-by-what-it-rules-out`)
 
@@ -130,6 +130,10 @@ read while this role was promoted (November 2026): Feynman's address, Sagan's ki
 
 - 2026-11-28, Wikipedia "Cromwell's rule": the date and the letter held; the claim that *Making Decisions* is where Lindley named the rule did not. the naming is sourced to Jackman (2009), and the entry now says so
 - 2026-11-28, Wikipedia "Chesterton's fence": the year held; the work, *The Thing*, was absent and is now named
+- 2026-11-28, Wikipedia "The Relativity of Wrong" and ISFDB: first printed in *F&SF*, October 1986, not 1989; the *Skeptical Inquirer* text is a reprint, and the entry now says so
+- 2026-11-28, Wikipedia "Trust, but verify" and "Suzanne Massie": the proverb, Massie, the INF date, and the 2013 book held; "before Reykjavik" had no read behind it and is cut
+- 2026-11-28, Heuer ch. 8 (au.af.mil edition, via search): the text says evidence consistent with all hypotheses "may have no diagnostic value"; the entry said "carries no" and now quotes him
+- 2026-11-28, Wikipedia "Marcello Truzzi": the title, journal, issue 12/13, and year held
 
 ---
 
