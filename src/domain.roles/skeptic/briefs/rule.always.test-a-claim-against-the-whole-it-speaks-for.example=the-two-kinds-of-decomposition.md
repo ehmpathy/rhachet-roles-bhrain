@@ -24,7 +24,8 @@ guess: a decomposer taught from this one build would shape later trees as linear
 
 ## .the cure in the tree
 
-the brief `howto.decompose-a-tasktree` (role=any) holds a section "two kinds". radio record eefbb49bb748e38f (feat(decomposer)) was dispatched as issue 672 of ehmpathy/rhachet-roles-bhuild.
+- in the crew's own repo: a brief `howto.decompose-a-tasktree` (its role=any) with a section "two kinds". read: the inbox record that reports it; the brief itself is not on main in any ehmpathy repo
+- upstream: radio record eefbb49bb748e38f (feat(decomposer)) was dispatched as issue 672 of ehmpathy/rhachet-roles-bhuild. read: the issue, open on 2026-11-28, so the decomposer has not yet learned both kinds
 
 ## .the law it proves
 

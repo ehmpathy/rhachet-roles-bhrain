@@ -163,8 +163,8 @@ exports[`roles.boot.consumer-seat.acceptance given: [case4] a consumer repo that
   │   └── skills = 0
   │       ├── say = 0
   │       └── ref = 0
-  ├── tokens = 4,997 (full emitted payload, o200k_base)
-  └── budget = 4,997 / 5,000 tokens (100% used)"
+  ├── tokens = 4,999 (full emitted payload, o200k_base)
+  └── budget = 4,999 / 5,000 tokens (100% used)"
 `;
 
-exports[`roles.boot.consumer-seat.acceptance given: [case4] a consumer repo that links the skeptic role when: [t1] the consumer costs its boot specs then: the linked spec reads as linked, under its budget 1`] = `"4,997 / 5,000 tokens (100%)  .agent/repo=bhrain/role=skeptic/boot.yml (linked)"`;
+exports[`roles.boot.consumer-seat.acceptance given: [case4] a consumer repo that links the skeptic role when: [t1] the consumer costs its boot specs then: the linked spec reads as linked, under its budget 1`] = `"4,999 / 5,000 tokens (100%)  .agent/repo=bhrain/role=skeptic/boot.yml (linked)"`;

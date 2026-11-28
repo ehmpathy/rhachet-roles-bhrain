@@ -1,6 +1,6 @@
 # catalog.of=forbid — the shapes this role refuses
 
-`slug`: the shape → the test. full rule: `briefs/rule.forbid.$slug.md`. seen, and a peer acted on it → blocker.
+`slug`: the shape → the test. rule: `rule.forbid.$slug.md`. razor twins: `rule.always.run-the-razors-before-a-claim`.
 
 - `first-thoughts-shipped-unquestioned`: no counter-take, no answer → what ruled out its best rival?
 - `facts-relayed-unread`: a state, owner, number, tool act from memory or a peer → which read shows it?
