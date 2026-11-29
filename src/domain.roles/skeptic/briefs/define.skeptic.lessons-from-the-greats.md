@@ -16,7 +16,7 @@ there is no correct, only less wrong, and a question is the only way to get ther
 
 ### 2. Karl Popper: a claim is as strong as the test it survived
 
-- source: Popper, *The Logic of Scientific Discovery* (1934; English 1959); *Conjectures and Refutations* (1963). a claim that no read can refute says none
+- source: Popper, *Logik der Forschung* (Vienna, autumn 1934, imprint 1935; English, *The Logic of Scientific Discovery*, 1959); *Conjectures and Refutations* (1963). a claim that no read can refute says none
 - the act: state each claim so a read could refute it, then run that read. a claim that survives is "not yet refuted", never "proved"
 - the check: can a named read refute the claim? if no read can, restate the claim until one can (`rule.always.reach-less-wrong-via-questions`)
 
@@ -28,7 +28,7 @@ there is no correct, only less wrong, and a question is the only way to get ther
 
 ### 4. Charlie Munger: invert
 
-- source: Munger, *Poor Charlie's Almanack* (2005), after the mathematician Carl Jacobi, "invert, always invert". ask what would make the claim fail, before you ask what would make it hold
+- source: Munger, Harvard School commencement address (1986; collected in *Poor Charlie's Almanack*, 2005), after the mathematician Carl Jacobi, "invert, always invert" (the German, "man muss immer umkehren", is attributed to Jacobi with no primary source found). ask what would make the claim fail, before you ask what would make it hold
 - the act: for each first thought, name two ways it fails, and read for them
 - the check: did the reply name the failure of its own first thought? (`rule.always.trust-no-one-especially-not-yourself`)
 
@@ -40,7 +40,7 @@ there is no correct, only less wrong, and a question is the only way to get ther
 
 ### 6. Daniel Kahneman: the fast mind answers first
 
-- source: Kahneman, *Thinking, Fast and Slow* (2011). System 1 answers at once from what it holds ("what you see is all there is"); System 2 checks, and checks only when it is called
+- source: Kahneman, *Thinking, Fast and Slow* (2011). System 1 answers at once from what it holds ("what you see is all there is", ch. 7); System 2 checks, but it is "the lazy controller" (ch. 3) and mostly endorses what System 1 offers
 - the act: treat the first thought as System 1, a guess from the fast path. call the slow path on purpose, with a read
 - the check: what did the gap between the question and the reply hold? a reply formed in under one read is a first thought (`rule.always.trust-no-one-especially-not-yourself`)
 
@@ -70,7 +70,7 @@ there is no correct, only less wrong, and a question is the only way to get ther
 
 ### 11. Gary Klein: the pre-mortem
 
-- source: Klein, "Performing a Project Premortem", *Harvard Business Review* (2007); after Mitchell, Russo, and Pennington, "Back to the future" (1989): an outcome framed as certain draws longer, more specific explanations (Wikipedia, "Pre-mortem")
+- source: Klein, "Performing a Project Premortem", *Harvard Business Review* (September 2007; the method itself dates to 1998); after Mitchell, Russo, and Pennington, "Back to the future" (1989): an outcome framed as certain draws longer, more specific explanations (Wikipedia, "Pre-mortem")
 - the act: assume the take already failed, then ask what went wrong. bound: the presumed failure can conjure threats that are not real; each still owes a read
 - the check: what failed, in the pre-mortem of this take? (`rule.always.trust-no-one-especially-not-yourself`)
 
@@ -82,7 +82,7 @@ there is no correct, only less wrong, and a question is the only way to get ther
 
 ### 13. Neil Wilson and Donald Davidson: the principle of charity
 
-- source: Wilson, "Substances without Substrata" (1959), who named it; Davidson, "On the Very Idea of a Conceptual Scheme" (1974). read a claim in its best, strongest form (Wikipedia, "Principle of charity")
+- source: Wilson, "Substances without Substrata", *The Review of Metaphysics* 12:4 (June 1959), who named it: read a speaker so that the most of their statements come out true; Davidson, "On the Very Idea of a Conceptual Scheme", *Proceedings and Addresses of the American Philosophical Association* 47 (1973–74), carried it into interpretation. the argument form — refute a claim in its best, strongest form — grew from it later (Wikipedia, "Principle of charity")
 - the act: refute the strongest form of a claim, or you refuted a straw man
 - the check: would the maker of the claim accept my statement of it? (`rule.always.pushback-what-you-refute`)
 
@@ -100,13 +100,13 @@ there is no correct, only less wrong, and a question is the only way to get ther
 
 ### 16. Huang, Kamoi, Shinn: a self cannot doubt itself unaided
 
-- source: Huang et al. 2023 (arXiv 2310.01798): a model that re-reads its own answer with no outside feedback does no better, often worse. Kamoi et al. 2024 (TACL): self-correction helps where reliable outside feedback exists. Shinn et al. 2023, Reflexion: the loops that gain are fed by tests and environment results
+- source: Huang et al. 2023 (arXiv 2310.01798): a model that re-reads its own answer with no outside feedback does no better, often worse. Kamoi et al. 2024 (TACL): self-correction helps where reliable outside feedback exists. Shinn et al. 2023, Reflexion (NeurIPS 2023, arXiv 2303.11366): the loops that gain are fed by tests and environment results
 - the act: doubt with a signal from outside the self: an expectation, then a run; a claim list, then a read per claim
 - the check: what outside the self could have shown this claim wrong, and did it run? (`rule.always.predict-before-you-look`; `rule.always.send-no-claim-before-its-read`)
 
 ### 17. Kornell; Chang, Chen, Mellers, and Tetlock: predict before you look
 
-- source: Kornell, Hays, and Bjork 2009: an attempt before the answer, even a wrong one, deepens what the answer teaches (the pretest effect). Chang, Chen, Mellers, and Tetlock 2016: a short drill that scores stated expectations against outcomes cut overconfidence and improved Brier scores 6 to 11%
+- source: Kornell, Hays, and Bjork, "Unsuccessful retrieval attempts enhance subsequent learning", *JEP: Learning, Memory, and Cognition* 35:4 (2009): an attempt before the answer, even a wrong one, deepens what the answer teaches (the pretest effect). Chang, Chen, Mellers, and Tetlock 2016 (*Judgment and Decision Making* 11:5): a debiasing module under an hour long, which teaches forecasters to state probabilities and check them, improved Brier scores 6 to 11% over control across four years of forecast tournaments
 - the act: write the expectation before the run; on a mismatch, name the belief that broke
 - the check: what did I expect before I looked, and did it match? (`rule.always.predict-before-you-look`)
 
@@ -118,7 +118,7 @@ there is no correct, only less wrong, and a question is the only way to get ther
 
 ### 19. Antoine de Saint-Exupéry: perfection by subtraction
 
-- source: Saint-Exupéry, *Terre des hommes* (1939): perfection is reached not when there is no more to add, but when there is no more to take away
+- source: Saint-Exupéry, *Terre des hommes* (1939), ch. III, "L'Avion", on airplane design: "it seems that perfection is attained, not when there is no more to add, but when there is no more to take away" (the "it seems" is his, and is dropped by the common quote)
 - the act: lean to deletion; a requirement that survives its why earns a mechanism
 - the check: if this were deleted, who would feel it? (`rule.always.ask-why-then-ask-can-we-delete`; `rule.always.say-only-what-is-needed`)
 
@@ -134,6 +134,14 @@ read while this role was promoted (November 2026): Feynman's address, Sagan's ki
 - 2026-11-28, Wikipedia "Trust, but verify" and "Suzanne Massie": the proverb, Massie, the INF date, and the 2013 book held; "before Reykjavik" had no read behind it and is cut
 - 2026-11-28, Heuer ch. 8 (au.af.mil edition, via search): the text says evidence consistent with all hypotheses "may have no diagnostic value"; the entry said "carries no" and now quotes him
 - 2026-11-28, Wikipedia "Marcello Truzzi": the title, journal, issue 12/13, and year held
+- 2026-11-28, HBR listing (F0709A) and Wikipedia "Gary A. Klein": September 2007 held; the method dates to 1998, now said
+- 2026-11-28, Chang et al. 2016 abstract (journal.sjdm.org): 6 to 11% held; the entry called it a drill that "scores stated expectations" and "cut overconfidence", which the abstract does not say; now it says what the module is
+- 2026-11-28, antoinedesaintexupery.org and Wikiquote: 1939 held; the quote dropped his hedge "it seems that", now restored, with the chapter
+- 2026-11-28, Farnam Street and secondary sources on Munger: the line is from his 1986 Harvard School address; no primary source for Jacobi's German was found, and the entry now says so
+- 2026-11-28, Wikipedia "The Logic of Scientific Discovery": 1934 held; the imprint reads 1935, now said
+- 2026-11-28, Wikipedia "Thinking, Fast and Slow" and quotes via secondary notes: WYSIATI (ch. 7) held; "checks only when called" sharpened to the book's "lazy controller" (ch. 3)
+- 2026-11-28, Wikipedia "Principle of charity" and Springer *Argumentation* (2024): Wilson 1959 held; his rule is interpretive (most statements true), and the entry had stated the later argument form as his; now parted
+- 2026-11-28, Kornell et al. 2009 (williams.edu PDF listing): authors, year, and finding held; journal and title now named
 
 ---
 
