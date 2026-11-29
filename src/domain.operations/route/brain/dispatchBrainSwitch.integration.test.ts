@@ -294,6 +294,9 @@ describe('dispatchBrainSwitch', () => {
             // the child is detached, so its stderr write lands after this call returns.
             // poll the log rather than sleep a fixed span — bounded, and it cannot pass
             // on an empty file.
+            // .note = poll until the refusal header lands, not until the file is non-empty:
+            //   the binary writes a blank stderr line ahead of the error, so a slow runner
+            //   reads that partial write ("\n") and a first-bytes poll returns it as the log
             const logPath = path.join(
               dir,
               '.log',
@@ -307,10 +310,11 @@ describe('dispatchBrainSwitch', () => {
                 const text = await fs
                   .readFile(logPath, 'utf-8')
                   .catch(() => '');
-                if (text.length > 0) return text;
+                if (text.includes('ConstraintError')) return text;
                 await new Promise((settle) => setTimeout(settle, 40));
               }
-              return '';
+              // the bound ran out: hand back whatever landed, so the assert names it
+              return fs.readFile(logPath, 'utf-8').catch(() => '');
             })();
             return { result, log };
           });
