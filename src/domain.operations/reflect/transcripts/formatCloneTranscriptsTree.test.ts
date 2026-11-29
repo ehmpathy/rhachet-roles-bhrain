@@ -91,27 +91,30 @@ describe('formatCloneTranscriptsTree', () => {
     });
   });
 
-  given('[case2b] no session in this tree, none hidden, no session given', () => {
-    when('[t0] rendered', () => {
-      const tree = formatCloneTranscriptsTree({
-        shown: [],
-        hiddenBelowMinPrompts: 0,
-        hiddenPastLimit: 0,
-        scope: 'tree',
-        minPrompts: 2,
-        session: null,
+  given(
+    '[case2b] no session in this tree, none hidden, no session given',
+    () => {
+      when('[t0] rendered', () => {
+        const tree = formatCloneTranscriptsTree({
+          shown: [],
+          hiddenBelowMinPrompts: 0,
+          hiddenPastLimit: 0,
+          scope: 'tree',
+          minPrompts: 2,
+          session: null,
+        });
+        then('the hint is the widen lever alone, as the last leaf', () => {
+          expect(tree).toContain('      └─ widen with --all\n');
+          expect(tree.trimEnd().endsWith('└─ widen with --all')).toEqual(true);
+          expect(tree).not.toContain('--min-prompts');
+          expect(tree).not.toContain('--session prefix');
+        });
+        then('it matches the snapshot', () => {
+          expect(tree).toMatchSnapshot();
+        });
       });
-      then('the hint is the widen lever alone, as the last leaf', () => {
-        expect(tree).toContain('      └─ widen with --all\n');
-        expect(tree.trimEnd().endsWith('└─ widen with --all')).toEqual(true);
-        expect(tree).not.toContain('--min-prompts');
-        expect(tree).not.toContain('--session prefix');
-      });
-      then('it matches the snapshot', () => {
-        expect(tree).toMatchSnapshot();
-      });
-    });
-  });
+    },
+  );
 
   given(
     '[case3] no session in any tree, and none under the prompt floor',

@@ -185,9 +185,7 @@ describe('asInstinctDaemonGetTree', () => {
           expect(tree).toContain(
             '├─ 2026-11-29T09:59:58.000Z asked sess-1 skeptic.question-assumptions',
           );
-          expect(tree).toContain(
-            '└─ 2026-11-29T09:59:59.000Z say.said sess-1',
-          );
+          expect(tree).toContain('└─ 2026-11-29T09:59:59.000Z say.said sess-1');
         });
 
         then('the tree matches the snapshot, stamps masked', () => {
@@ -212,11 +210,14 @@ describe('asInstinctDaemonGetTree', () => {
           );
         });
 
-        then('the tree shows the real stamps of its owners and log tail', () => {
-          expect(tree).toContain('live, beat 2026-11-29T10:00:00.000Z');
-          expect(tree).toContain('stale, beat 2026-11-29T08:12:00.000Z');
-          expect(tree).toContain('├─ 2026-11-29T09:59:58.000Z asked sess-1');
-        });
+        then(
+          'the tree shows the real stamps of its owners and log tail',
+          () => {
+            expect(tree).toContain('live, beat 2026-11-29T10:00:00.000Z');
+            expect(tree).toContain('stale, beat 2026-11-29T08:12:00.000Z');
+            expect(tree).toContain('├─ 2026-11-29T09:59:58.000Z asked sess-1');
+          },
+        );
 
         then('the tree matches the snapshot, stamps masked', () => {
           expect(maskStamps(tree)).toMatchSnapshot();
