@@ -6,10 +6,15 @@ an **eval** = a set of cases a brain is judged against: a reply and its labels, 
 text a judge must see, a prompt and its expected verdict.
 
 ```
-case=<id>.input.given.<md|jsonl>        # the input, as the brain or step meets it
+case=<id>.input.given.<md|json|jsonl>   # the input, as the brain or step meets it
 case=<id>.input.context.json            # optional: every other input a case carries
-case=<id>.output.expected.<md|json>     # what must come out
+case=<id>.output.expected.<json|md>     # what must come out
 ```
+
+the paved tool `rhx fixture.pairs.split` writes `.input.given.<ext>` for the `--ext` you pass
+(`md`, `json`, or `jsonl`; default `md`), `.input.context.json`, and always `.output.expected.json`.
+`.output.expected.md` is for a case written by hand whose expected output is prose, as in
+`src/domain.operations/instinct/.test/assets/turns/`; the tool never writes one.
 
 ## .why
 

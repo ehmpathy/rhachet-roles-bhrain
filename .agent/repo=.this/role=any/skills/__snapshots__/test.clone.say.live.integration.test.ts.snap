@@ -1,0 +1,124 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`test.clone.say.live.integration given: [case1] a temp dir with a stand-in rhx when: [t0] help then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "######################################################################
+# .what = run the real \`rhx clone say\` into a live clone, the opt-in gate lifted
+#
+# .why  = sayToClone's reached:true door can only be proven against a seat
+#         that is live, which no test can stand up. its case skips unless
+#         BHRAIN_TEST_LIVE_CLONE_ADDR names a live clone; an inline env
+#         prefix is not a paved command, so this names it once
+#
+# usage:
+#   rhx test.clone.say.live --addr @:<clone>               # the clone to say into
+#   rhx test.clone.say.live --addr @:<clone> --after 90    # wait 90s first
+#
+# --after: a clone's say is withheld while its screen shows a turn at work, so a
+#          seat that says into itself must wait until its own turn has ended.
+#          run this in the background, end the turn, and the say lands on the
+#          idle input box (a say into a busy screen reads \`focus-unrecognized\`)
+#
+# find a live clone's address:
+#   rhx instinct._.daemon get                  # each seat shows \`clone: @:...\`
+#
+# guarantee:
+#   - runs the sayToClone integration suite with the gate set
+#   - the say lands one 🫧 line in that clone; the instincts read 🫧 as
+#     machine-said, so the seat judges naught of it
+#   - passes git.repo.test's exit code through: 0 passed, 1 malfunction, 2 constraint
+######################################################################
+",
+}
+`;
+
+exports[`test.clone.say.live.integration given: [case1] a temp dir with a stand-in rhx when: [t1] arg-unknown then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: test.clone.say.live: unknown arg '--loud'
+   └─ fix: rhx test.clone.say.live --help
+",
+  "stdout": "",
+}
+`;
+
+exports[`test.clone.say.live.integration given: [case1] a temp dir with a stand-in rhx when: [t2] addr-bare then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: test.clone.say.live: --addr needs a value
+   └─ fix: rhx test.clone.say.live --addr @:<clone>
+",
+  "stdout": "",
+}
+`;
+
+exports[`test.clone.say.live.integration given: [case1] a temp dir with a stand-in rhx when: [t3] addr-absent then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: test.clone.say.live: --addr '' does not name a clone as @:<clone>
+   └─ fix: find one with: rhx instinct._.daemon get
+",
+  "stdout": "",
+}
+`;
+
+exports[`test.clone.say.live.integration given: [case1] a temp dir with a stand-in rhx when: [t4] addr-no-prefix then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: test.clone.say.live: --addr 'foo' does not name a clone as @:<clone>
+   └─ fix: find one with: rhx instinct._.daemon get
+",
+  "stdout": "",
+}
+`;
+
+exports[`test.clone.say.live.integration given: [case1] a temp dir with a stand-in rhx when: [t5] after-bare then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: test.clone.say.live: --after needs a value, a count of seconds
+   └─ fix: rhx test.clone.say.live --addr @:<clone> --after 90
+",
+  "stdout": "",
+}
+`;
+
+exports[`test.clone.say.live.integration given: [case1] a temp dir with a stand-in rhx when: [t6] after-not-a-count then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: test.clone.say.live: --after needs a value, a count of seconds
+   └─ fix: rhx test.clone.say.live --addr @:<clone> --after 90
+",
+  "stdout": "",
+}
+`;
+
+exports[`test.clone.say.live.integration given: [case1] a temp dir with a stand-in rhx when: [t7] run then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "🦉 patience, the clone is said into
+
+🫧 test.clone.say.live --addr @:clone --after 0
+   └─ runs: path://sayToClone, live
+
+🐚 stand-in rhx git.repo.test --what integration --mode apply --scope path://sayToClone (addr=@:clone)
+",
+}
+`;
+
+exports[`test.clone.say.live.integration given: [case1] a temp dir with a stand-in rhx when: [t8] run-after-a-wait then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "🦉 patience, the clone is said into
+
+🫧 test.clone.say.live --addr @:clone --after 1
+   ├─ wait: 1s, so the clone's own turn can end first
+   └─ runs: path://sayToClone, live
+
+🐚 stand-in rhx git.repo.test --what integration --mode apply --scope path://sayToClone (addr=@:clone)
+",
+}
+`;

@@ -3,33 +3,27 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const USAGE = [
-  '🦉 census.citations — brief names a role cites that match no file',
-  '',
-  '   usage: rhx census.citations --of <role>',
-  '   example: rhx census.citations --of skeptic',
-].join('\n');
-
-// read --of
-const argv = process.argv.slice(2);
-if (argv.includes('--help') || argv.includes('-h')) {
-  console.log(USAGE);
-  process.exit(0);
-}
-const at = argv.indexOf('--of');
-const role = at >= 0 ? argv[at + 1] : null;
-if (!role) {
-  console.error('✋ ConstraintError: census.citations needs --of\n');
-  console.error(USAGE);
+// fail with the caller's fix named
+const failConstraint = (message, fix) => {
+  process.stderr.write(`✋ ConstraintError: census.citations: ${message}\n   └─ fix: ${fix}\n`);
   process.exit(2);
+};
+
+// read --of; the help lives in census.citations.sh. rhx passes --skill, --repo, --role
+const argv = process.argv.slice(2);
+let role = null;
+for (let index = 0; index < argv.length; index += 2) {
+  const flag = argv[index];
+  if (!['--of', '--skill', '--repo', '--role'].includes(flag))
+    failConstraint(`unknown arg '${flag}'`, 'rhx census.citations --help');
+  if (flag === '--of') role = argv[index + 1] ?? null;
 }
+if (!role) failConstraint('--of needs a value', 'rhx census.citations --of skeptic');
 
 const ROOT = process.cwd();
 const DIR_OF_ROLE = path.join(ROOT, 'src/domain.roles', role);
-if (!fs.existsSync(DIR_OF_ROLE)) {
-  console.error(`✋ ConstraintError: no role dir at src/domain.roles/${role}`);
-  process.exit(2);
-}
+if (!fs.existsSync(DIR_OF_ROLE))
+  failConstraint(`no role dir at src/domain.roles/${role}`, 'name a role dir under src/domain.roles/');
 
 // every file under a dir; installs, build output, and logs left out
 // .note = links are followed: each linked role under .agent/ is a symlink into node_modules,
@@ -78,7 +72,7 @@ const cites = getAllFilesUnder(DIR_OF_ROLE)
 const isFound = (cited) =>
   setOfNames.has(cited) || names.some((name) => name.startsWith(`${cited}.`));
 
-const unresolved = [
+const absent = [
   ...new Set(
     cites
       .filter((one) => !isFound(one.cited))
@@ -86,15 +80,15 @@ const unresolved = [
   ),
 ].sort();
 
-console.log(`🦉 ${unresolved.length === 0 ? 'so it is' : 'patience, friend'}`);
+console.log(`🦉 ${absent.length === 0 ? 'so it is' : 'patience, friend'}`);
 console.log('');
 console.log(`📚 census.citations --of ${role}`);
 console.log(`   ├─ cites: ${cites.length}`);
 console.log(
   `   ├─ distinct: ${new Set(cites.map((one) => one.cited)).size}`,
 );
-console.log(`   └─ unresolved: ${unresolved.length}`);
-unresolved.forEach((row, index) =>
-  console.log(`      ${index === unresolved.length - 1 ? '└─' : '├─'} ${row}`),
+console.log(`   └─ absent: ${absent.length}`);
+absent.forEach((row, index) =>
+  console.log(`      ${index === absent.length - 1 ? '└─' : '├─'} ${row}`),
 );
-process.exit(unresolved.length === 0 ? 0 : 2);
+process.exit(absent.length === 0 ? 0 : 2);

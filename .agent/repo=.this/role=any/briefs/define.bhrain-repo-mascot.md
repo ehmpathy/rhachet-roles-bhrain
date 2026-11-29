@@ -70,5 +70,3 @@ error — a reader who sees two glyphs on one label reads two speakers.
 - `domain.terms/term=glyph._.choice.reason.md` — the palette rule, the one-concept test, and the
   measured collisions
 - `src/domain.roles/driver/briefs/im_a.bhrain_owl.md` — full owl persona brief
-- `.behavior/*/.seeds/inventory.of=seeds.case=S08-driver-is-the-moai.md` — the wisher's
-  settlement, verbatim

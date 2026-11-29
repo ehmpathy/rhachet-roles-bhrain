@@ -94,7 +94,9 @@ const runGet = async (input: {
   // a case that does not parse carries its fix, as the `--slug` refusal for it does
   const hints =
     found.faults.length > 0
-      ? ['repair the case file, or write it again', 'rhx skepticism.record set']
+      ? [
+          'repair the case file, or write it again with: rhx skepticism.record set',
+        ]
       : [];
   process.stdout.write(
     [
@@ -152,7 +154,7 @@ export const skepticismRecord = async (): Promise<void> => {
     if (parsed.call.verb === 'get')
       await runGet({ repoRoot, dir, call: parsed.call });
   } catch (error) {
-    const fault = asCliFaultOfError({ error });
+    const fault = asCliFaultOfError({ error, skill: 'skepticism.record' });
     if (!fault) throw error;
     process.stderr.write(fault.stderr);
     process.exitCode = fault.exitCode;

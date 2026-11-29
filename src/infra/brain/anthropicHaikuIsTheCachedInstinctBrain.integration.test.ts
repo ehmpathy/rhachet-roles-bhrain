@@ -10,6 +10,9 @@ import { z } from 'zod';
  *
  * .note = the patch is `patches/rhachet-brains-anthropic@0.4.3.patch`. an injected client stands in for
  *         the api (dependency injection, no network): the clamp reads the request the atom builds
+ * .note = this file proves what the atom SENDS; that the live api accepts it and reads the prefix from
+ *         cache is proven by `anthropicHaikuViaAmbientOauth.integration.test.ts`, whose second ask
+ *         asserts `cache.get > 0` against the real service (run via `rhx test.instinct.live`)
  */
 describe('anthropicHaikuIsTheCachedInstinctBrain', () => {
   given('[case1] the haiku tier the anthropic sdk registers', () => {

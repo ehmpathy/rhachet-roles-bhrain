@@ -9,44 +9,31 @@
  */
 const fs = require('fs');
 
-// the usage lines, as the shell entry header states them
-const HELP = [
-  'usage:',
-  "  rhx timestamps.decode --value 'ca-<epoch seconds>'",
-  "  rhx timestamps.decode --value '<a>' --value '<b>'",
-  '  printf %s "$text" | rhx timestamps.decode --value @stdin',
-].join('\n');
+// fail with the caller's fix named
+const failConstraint = (message, fix) => {
+  process.stderr.write(`✋ ConstraintError: timestamps.decode: ${message}\n   └─ fix: ${fix}\n`);
+  process.exit(2);
+};
 
-// parse args: each --value is one input; @stdin reads the pipe
+// parse args: each --value is one input; @stdin reads the pipe. the help lives in timestamps.decode.sh
 const args = process.argv.slice(2);
-if (args.includes('--help') || args.includes('-h')) {
-  console.log(HELP);
-  process.exit(0);
-}
 const values = [];
+const valuesAsTyped = [];
 for (let i = 0; i < args.length; i++) {
   if (['--skill', '--repo', '--role'].includes(args[i])) {
     i++;
     continue;
   }
-  if (args[i] !== '--value') {
-    console.error(`✋ ConstraintError: unknown arg '${args[i]}'`);
-    console.error(HELP);
-    process.exit(2);
-  }
+  if (args[i] !== '--value')
+    failConstraint(`unknown arg '${args[i]}'`, 'rhx timestamps.decode --help');
   const v = args[i + 1];
-  if (v === undefined) {
-    console.error('✋ ConstraintError: --value needs a value');
-    process.exit(2);
-  }
+  if (v === undefined) failConstraint('--value needs a value', "rhx timestamps.decode --value '<text>'");
   values.push(v === '@stdin' ? fs.readFileSync(0, 'utf8') : v);
+  valuesAsTyped.push(v);
   i++;
 }
-if (!values.length) {
-  console.error('✋ ConstraintError: pass at least one --value <text> (or --value @stdin)');
-  console.error(HELP);
-  process.exit(2);
-}
+if (!values.length)
+  failConstraint('--value needs a value', "rhx timestamps.decode --value '<text>', or --value @stdin");
 
 // the plausible epoch window: 2001-09-09 .. 2039-12-31, utc
 const EPOCH_S_MIN = 1e9;
@@ -95,7 +82,12 @@ const asHits = (text) =>
 // report, one tree per value
 console.log('🦉 the digits speak');
 console.log('');
-console.log('🔍 timestamps.decode');
+// the echo is the whole call, so a reader can copy it and run it again
+console.log(
+  `🔍 timestamps.decode ${valuesAsTyped
+    .map((v) => (v === '@stdin' ? '--value @stdin' : `--value '${v}'`))
+    .join(' ')}`,
+);
 values.forEach((value, vi) => {
   const lastValue = vi === values.length - 1;
   const trunk = lastValue ? '└─' : '├─';

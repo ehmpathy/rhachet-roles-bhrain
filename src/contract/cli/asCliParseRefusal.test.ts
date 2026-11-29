@@ -25,5 +25,6 @@ describe('asCliParseRefusal', () => {
       'hint: name an ask dir; list them with: rhx instinct._.cost --of tree',
     );
     expect(stderr).not.toContain('--help');
+    expect(stderr).toMatchSnapshot();
   });
 });

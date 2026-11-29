@@ -1,0 +1,186 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`sedreplace.batch.integration given: [case1] a temp repo with one file, one seed, and a stand-in sedreplace when: [t0] help then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "######################################################################
+# .what = run a list of literal find-and-replace pairs over one glob,
+#         in the order given, each through sedreplace (plan, then apply)
+#
+# .why  = a rename of N names is N sedreplace pairs, each owed a plan
+#         before its apply; a shell loop is not paved, so the batch is
+#
+# usage:
+#   printf 'oldA\\tnewA\\noldB\\tnewB\\n' | rhx sedreplace.batch --pairs @stdin --glob 'src/**/*.ts'
+#   printf 'oldA\\tnewA\\n' | rhx sedreplace.batch --pairs @stdin --glob 'src/**/*.ts' --mode apply
+#
+# input:
+#   --pairs @stdin  the pairs ride on stdin, one per line: <old><tab><new>;
+#                   a blank line is skipped (required; stdin is read only then)
+#   --glob          the files to rewrite (required), as sedreplace reads it;
+#                   refused where it reaches a route's verbatim .seeds/
+#   --mode          plan (default) prints each pair's plan; apply prints the
+#                   plan each pair applies, then rewrites
+#
+# guarantee:
+#   - every row is checked before any pair is sent; a bad row halts the batch
+#     with exit 2 and no file rewritten, and a row with a second tab is refused
+#   - pairs run in order, so put a longer name before a name it holds
+#   - each pair is a literal match, never a regex
+#   - each pair's full plan is printed, in plan and in apply, so no rewrite is blind
+#   - plan by default; exit 2 on bad input or a malformed pair
+######################################################################
+",
+}
+`;
+
+exports[`sedreplace.batch.integration given: [case1] a temp repo with one file, one seed, and a stand-in sedreplace when: [t1] arg-unknown then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: sedreplace.batch: unknown arg '--loud'
+   └─ fix: rhx sedreplace.batch --help
+",
+  "stdout": "",
+}
+`;
+
+exports[`sedreplace.batch.integration given: [case1] a temp repo with one file, one seed, and a stand-in sedreplace when: [t2] pairs-absent then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: sedreplace.batch: --pairs needs a value, @stdin
+   └─ fix: printf 'old\\tnew\\n' | rhx sedreplace.batch --pairs @stdin --glob '<glob>'
+",
+  "stdout": "",
+}
+`;
+
+exports[`sedreplace.batch.integration given: [case1] a temp repo with one file, one seed, and a stand-in sedreplace when: [t3] glob-absent then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: sedreplace.batch: --glob needs a value
+   └─ fix: rhx sedreplace.batch --pairs @stdin --glob 'src/**/*.ts'
+",
+  "stdout": "",
+}
+`;
+
+exports[`sedreplace.batch.integration given: [case1] a temp repo with one file, one seed, and a stand-in sedreplace when: [t4] glob-bare-last then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: sedreplace.batch: --glob needs a value
+   └─ fix: rhx sedreplace.batch --pairs @stdin --glob 'src/**/*.ts'
+",
+  "stdout": "",
+}
+`;
+
+exports[`sedreplace.batch.integration given: [case1] a temp repo with one file, one seed, and a stand-in sedreplace when: [t5] mode-unknown then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: sedreplace.batch: --mode 'loud' is not plan or apply
+   └─ fix: pass --mode apply to rewrite, or omit it to plan
+",
+  "stdout": "",
+}
+`;
+
+exports[`sedreplace.batch.integration given: [case1] a temp repo with one file, one seed, and a stand-in sedreplace when: [t6] seeds-by-name then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: sedreplace.batch: --glob '.behavior/**/.seeds/*.md' reaches a route's verbatim .seeds/ (by name)
+   └─ fix: narrow --glob so it names no .seeds/ dir; a seed's .said is never rewritten
+",
+  "stdout": "",
+}
+`;
+
+exports[`sedreplace.batch.integration given: [case1] a temp repo with one file, one seed, and a stand-in sedreplace when: [t7] seeds-by-match then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: sedreplace.batch: --glob '**/*.md' reaches a route's verbatim .seeds/ (.behavior/r/.seeds/s.md)
+   └─ fix: narrow --glob so it names no .seeds/ dir; a seed's .said is never rewritten
+",
+  "stdout": "",
+}
+`;
+
+exports[`sedreplace.batch.integration given: [case1] a temp repo with one file, one seed, and a stand-in sedreplace when: [t8] row-no-tab then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: sedreplace.batch: row 'alpha beta' has no <tab>
+   └─ fix: write each row as <old><tab><new>
+",
+  "stdout": "",
+}
+`;
+
+exports[`sedreplace.batch.integration given: [case1] a temp repo with one file, one seed, and a stand-in sedreplace when: [t9] old-empty then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: sedreplace.batch: row '<tab>beta' has an empty <old>
+   └─ fix: write each row as <old><tab><new>
+",
+  "stdout": "",
+}
+`;
+
+exports[`sedreplace.batch.integration given: [case1] a temp repo with one file, one seed, and a stand-in sedreplace when: [t10] new-empty then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: sedreplace.batch: row 'alpha<tab>' has an empty <new>
+   └─ fix: write each row as <old><tab><new>
+",
+  "stdout": "",
+}
+`;
+
+exports[`sedreplace.batch.integration given: [case1] a temp repo with one file, one seed, and a stand-in sedreplace when: [t11] plan then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "🦉 one pair at a time
+
+🐚 sedreplace.batch --pairs @stdin --glob 'a.txt' --mode plan
+   ├─ alpha → beta
+   │  └─ stand-in sedreplace plan: alpha>beta
+   ├─ gamma → delta (0 files)
+   └─ 2 pairs, plan
+",
+}
+`;
+
+exports[`sedreplace.batch.integration given: [case1] a temp repo with one file, one seed, and a stand-in sedreplace when: [t12] apply then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "🦉 one pair at a time
+
+🐚 sedreplace.batch --pairs @stdin --glob 'a.txt' --mode apply
+   ├─ alpha → beta
+   │  └─ stand-in sedreplace apply: alpha>beta
+   ├─ gamma → delta (0 files)
+   └─ 2 pairs, apply
+",
+}
+`;
+
+exports[`sedreplace.batch.integration given: [case1] a temp repo with one file, one seed, and a stand-in sedreplace when: [t13] row-extra-tab then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: sedreplace.batch: row 'alpha<tab>beta<tab>gamma' holds more than one <tab>
+   └─ fix: write each row as <old><tab><new>, one tab per row
+",
+  "stdout": "",
+}
+`;
+
+exports[`sedreplace.batch.integration given: [case1] a temp repo with one file, one seed, and a stand-in sedreplace when: [t14] row-trail-tab then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: sedreplace.batch: row 'alpha<tab>beta<tab>' holds more than one <tab>
+   └─ fix: write each row as <old><tab><new>, one tab per row
+",
+  "stdout": "",
+}
+`;

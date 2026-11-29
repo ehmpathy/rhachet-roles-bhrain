@@ -5,6 +5,7 @@ import { asInstinctsStateWithToggle } from './asInstinctsStateWithToggle';
 import { getOneInstinctsOfRole } from './getOneInstinctsOfRole';
 import { getOneInstinctsState } from './getOneInstinctsState';
 import { setInstinctsState } from './setInstinctsState';
+import { withInstinctsStateHold } from './withInstinctsStateHold';
 
 /**
  * .what = the slugs one call acts on: every instinct the role declares, or the one `--to` names
@@ -64,17 +65,25 @@ export const setInstinctOfToggle = async (input: {
     to: input.to,
   });
 
-  // each slug set, or the role removed
-  const { state } = await getOneInstinctsState({ repoRoot: input.repoRoot });
-  const { pathShown: stateShown } = await setInstinctsState({
-    repoRoot: input.repoRoot,
-    state: asInstinctsStateWithToggle({
-      state,
-      role: input.role,
-      slugs,
-      toggle: input.as === 'absent' ? null : input.as,
-    }),
-  });
+  // each slug set, or the role removed; one hold spans the read and the write
+  const { state, stateShown } = await withInstinctsStateHold(
+    { repoRoot: input.repoRoot },
+    async () => {
+      const { state: prior } = await getOneInstinctsState({
+        repoRoot: input.repoRoot,
+      });
+      const { pathShown } = await setInstinctsState({
+        repoRoot: input.repoRoot,
+        state: asInstinctsStateWithToggle({
+          state: prior,
+          role: input.role,
+          slugs,
+          toggle: input.as === 'absent' ? null : input.as,
+        }),
+      });
+      return { state: prior, stateShown: pathShown };
+    },
+  );
 
   // a del reports only what the state held, so a del of no state never claims a removal
   const slugsShown =

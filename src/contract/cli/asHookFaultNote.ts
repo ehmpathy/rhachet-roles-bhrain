@@ -1,5 +1,7 @@
 import { asHelpfulMessageParts } from './asHelpfulMessageParts';
 
+const LENGTH_OF_HINT_MAX = 80;
+
 /**
  * .what = the stderr note of a hook that failed open: one 💥 header, the fault's headline, its hint
  * .why = a hook fault exits 1, so its stderr is shown; the note names the class once and the fix
@@ -23,13 +25,28 @@ export const asHookFaultNote = (input: {
     '',
   );
   const leadOfScope = `${input.scope}: `;
-  const headline = headlineBare.startsWith(leadOfScope)
+  const headlineOfScope = headlineBare.startsWith(leadOfScope)
     ? headlineBare.slice(leadOfScope.length)
     : headlineBare;
+  // a camelCase function name lead (`withSimpleMutex: `) is a dependency's internal, not for a human
+  const headline = headlineOfScope.replace(/^[a-z][A-Za-z]*: /, '');
+
+  // a dependency may fold its fix into the message as a second sentence: the first names the
+  // cause, the rest is what a human does about it. a hint the error's bag carries wins
+  const [, causeOfSentence, hintOfSentence] =
+    headline.match(/^([^\n]+?)\. ([^\n]+)$/) ?? [];
+  const cause = parts.hint || !causeOfSentence ? headline : causeOfSentence;
+  const hintFull = parts.hint ?? hintOfSentence ?? null;
+  // a dependency's hint may run on past one line with its own reassurance; the first clause is the fix
+  const hint =
+    hintFull && hintFull.length > LENGTH_OF_HINT_MAX
+      ? hintFull.split(/[;.] /)[0]!.replace(/\.$/, '')
+      : hintFull;
   return [
-    `💥 MalfunctionError: ${input.scope} failed open, the stop passes: ${headline}`,
-    // the fix is a leaf under a `hint` label, never a `hint:` key (forbidConnectiveColonRows)
-    ...(parts.hint ? [`   └─ hint`, `      └─ ${parts.hint}`] : []),
+    `💥 MalfunctionError: ${input.scope} failed open, the stop passes`,
+    `   └─ cause: ${cause}`,
+    // a column-0 `hint:` after a blank line, as every ConstraintError frame lays it
+    ...(hint ? ['', `hint: ${hint}`] : []),
     '',
   ].join('\n');
 };

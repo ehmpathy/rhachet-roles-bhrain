@@ -14,6 +14,7 @@ const asInstinct = (input: {
   filter: 'reply' as const,
   rules: [],
   refs: [],
+  cites: [],
   nudge: input.nudge,
   requires: null,
   replayRate: input.replayRate,
@@ -45,14 +46,11 @@ describe('asInstinctPlansOfStop', () => {
         }),
       ];
 
-      when('[t0] the stop was never held', () => {
+      when('[t0] the plans are drawn', () => {
         then(
           'the disabled is dropped, and each enabled lands in its nudge',
           () => {
-            const plans = asInstinctPlansOfStop({
-              instincts,
-              isStopHeldBefore: false,
-            });
+            const plans = asInstinctPlansOfStop({ instincts });
             expect(plans.enabled.map((plan) => plan.instinct.slug)).toEqual([
               'quiet',
               'loud',
@@ -65,20 +63,6 @@ describe('asInstinctPlansOfStop', () => {
             ]);
           },
         );
-      });
-
-      when('[t1] the stop was held once', () => {
-        then('the hard instinct runs soft: the loop guard', () => {
-          const plans = asInstinctPlansOfStop({
-            instincts,
-            isStopHeldBefore: true,
-          });
-          expect(plans.hard).toEqual([]);
-          expect(plans.soft.map((plan) => plan.instinct.slug)).toEqual([
-            'quiet',
-            'loud',
-          ]);
-        });
       });
     },
   );

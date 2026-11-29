@@ -1,3 +1,4 @@
+import { asStringsSortedUnique } from '@src/utils/asStringsSortedUnique';
 import { enumFilesFromGlob } from '@src/utils/enumFilesFromGlob';
 
 import { asRoleLinkOfInstinctsFile } from './asRoleLinkOfInstinctsFile';
@@ -21,5 +22,5 @@ export const getAllRolesOfInstincts = async (input: {
       roleLink: asRoleLinkOfInstinctsFile({ repoRoot: input.repoRoot, file }),
     }),
   );
-  return [...new Set(slugs)].sort();
+  return asStringsSortedUnique({ lists: [slugs] });
 };

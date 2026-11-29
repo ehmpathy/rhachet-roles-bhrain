@@ -5,7 +5,6 @@ import {
   type InstinctAskArgsRecord,
   type InstinctAskFaultRecord,
   type InstinctAskMetricsRealized,
-  type InstinctAskNudgeRecord,
   type InstinctAskSkippedRecord,
   type InstinctAskUnansweredRecord,
 } from './InstinctAskRecord';
@@ -20,7 +19,6 @@ type InstinctAskArtifactContent = {
   response: unknown;
   realized: InstinctAskMetricsRealized;
   skipped: InstinctAskSkippedRecord;
-  nudge: InstinctAskNudgeRecord;
   unanswered: InstinctAskUnansweredRecord;
   fault: InstinctAskFaultRecord;
 };

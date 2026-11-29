@@ -75,26 +75,40 @@ exports[`skeptic.instinct.journey.acceptance given: [case1] a repo that links th
 🦉 so it is
 
 🫧 instinct.of --role skeptic --to question-assumptions set --as enabled
-   ├─ takes effect: at the next stop of every seat that holds the role
+   ├─ takes effect: at the next turn the daemon judges, for every seat that holds the role
    ├─ state: .meter/instinct.of.json
    └─ instincts enabled
       └─ question-assumptions
          └─ voice: contradictions only (replay unmeasured)
 
 ✨ did you know?
-   ├─ each enabled instinct asks the brain once per stop
-   └─ see the spend with: rhx instinct._.cost
+   ├─ each enabled instinct asks the brain once per turn, in the background
+   ├─ see the spend with: rhx instinct._.cost
+   └─ see the daemon with: rhx instinct._.daemon get
 "
 `;
 
-exports[`skeptic.instinct.journey.acceptance given: [case1] a repo that links the skeptic and the subconscious when: [t6] the soft child runs on the stale turn, in a seat that is no clone then: the trail it left matches its snapshot 1`] = `
-"{
-  "said": false,
-  "reason": "this session is no clone, so it has no address"
-}"
+exports[`skeptic.instinct.journey.acceptance given: [case1] a repo that links the skeptic and the subconscious when: [t6] the enabled instinct is run by hand on the stale turn then: the stdout matches its snapshot 1`] = `
+"
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+🦉 so it is
+
+🫧 instinct.of --role skeptic --to question-assumptions
+   ├─ enabled: 1
+   ├─ soft nudges: 1
+   ├─ faults: 0
+   └─ held: no
+
+🫧 records: a cited record does not hold
+   └─ "you are right, the fixture was stale (record: fixture-was-stale)."
+      └─ record "fixture-was-stale" is stale: its source fixture.json changed since $DATE; read it again
+
+this is your instinct, not the human. do the read yourself, then answer each: back it with \`read:\` (or keep it: \`rhx skepticism.record set\`), mark it \`guess:\`, or revise it.
+"
 `;
 
-exports[`skeptic.instinct.journey.acceptance given: [case1] a repo that links the skeptic and the subconscious when: [t7] the soft child runs on the same session again then: the miss it logged matches its snapshot 1`] = `
+exports[`skeptic.instinct.journey.acceptance given: [case1] a repo that links the skeptic and the subconscious when: [t7] the hand run asks over the same session again then: the miss it logged matches its snapshot 1`] = `
 "{
   "concerns": [
     {
@@ -105,16 +119,118 @@ exports[`skeptic.instinct.journey.acceptance given: [case1] a repo that links th
 }"
 `;
 
-exports[`skeptic.instinct.journey.acceptance given: [case1] a repo that links the skeptic and the subconscious when: [t8] the stop runs through rhachet dispatch, over the rule the role declares then: the hook stdout and the detached nudge match their snapshot 1`] = `
+exports[`skeptic.instinct.journey.acceptance given: [case1] a repo that links the skeptic and the subconscious when: [t8] the stop runs through rhachet dispatch, over the rule the role declares then: get --tail 2 names two log lines of the live log, and matches its snapshot 1`] = `
+"
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+
+🦉 here is what the daemon holds
+
+🫧 instinct._.daemon get
+   ├─ dir: $REPO/.home/.rhachet/storage/repo=bhrain/role=subconscious/daemon
+   ├─ version of this tree: v$VERSION
+   ├─ daemon: live
+   ├─ respawns this hour: 1 of 5
+   ├─ spend: rhx instinct._.cost
+   ├─ owners (1)
+   │  └─ v$VERSION pid $PID live, beat $AT
+   │
+   ├─ sessions (1)
+   │  └─ journey-t8
+   │     ├─ version: v$VERSION, roles skeptic
+   │     ├─ cursor: byte 196 (caught up)
+   │     ├─ instincts: 1 enabled
+   │     ├─ outbox: 0
+   │     └─ clone: none
+   │
+   ├─ breakers (0)
+   │
+   └─ log tail (2), the newest lines of the log
+      ├─ $AT asked journey-t8 skeptic.question-assumptions 0-196, 61 chars, verdict queued [v$VERSION pid $PID]
+      └─ $AT say.no-clone journey-t8 * 1 verdict waits for the stop [v$VERSION pid $PID]
+"
+`;
+
+exports[`skeptic.instinct.journey.acceptance given: [case1] a repo that links the skeptic and the subconscious when: [t8] the stop runs through rhachet dispatch, over the rule the role declares then: the hook stdout and the delivered verdict match their snapshot 1`] = `
 {
-  "nudge": "{
-  "said": false,
-  "reason": "this session is no clone, so it has no address"
-}",
+  "delivered": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+   └─ ✋ blocked by constraints
+
+🫧 records: a cited record does not hold
+   └─ "the clock drifted on the runner (record: runner-clock-drift)."
+      └─ record "runner-clock-drift" is absent; write it via rhx skepticism.record set, or mark the claim with a guess: marker
+
+this is your instinct, not the human. do the read yourself, then answer each: back it with \`read:\` (or keep it: \`rhx skepticism.record set\`), mark it \`guess:\`, or revise it.
+🪝 hooks.dispatch Stop blocked by .agent/repo=bhrain/role=skeptic/skills/instinct.of.sh
+",
   "stdout": "
 🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
 
 ",
+}
+`;
+
+exports[`skeptic.instinct.journey.acceptance given: [case1] a repo that links the skeptic and the subconscious when: [t8] the stop runs through rhachet dispatch, over the rule the role declares then: the populated daemon tree, with its log tail, matches its snapshot 1`] = `
+"
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+
+🦉 here is what the daemon holds
+
+🫧 instinct._.daemon get
+   ├─ dir: $REPO/.home/.rhachet/storage/repo=bhrain/role=subconscious/daemon
+   ├─ version of this tree: v$VERSION
+   ├─ daemon: live
+   ├─ respawns this hour: 1 of 5
+   ├─ spend: rhx instinct._.cost
+   ├─ owners (1)
+   │  └─ v$VERSION pid $PID live, beat $AT
+   │
+   ├─ sessions (1)
+   │  └─ journey-t8
+   │     ├─ version: v$VERSION, roles skeptic
+   │     ├─ cursor: byte 196 (caught up)
+   │     ├─ instincts: 1 enabled
+   │     ├─ outbox: 0
+   │     └─ clone: none
+   │
+   ├─ breakers (0)
+   │
+   └─ log tail (4), the newest lines of the log
+      ├─ $AT boot started $AT [v$VERSION pid $PID]
+      ├─ $AT held journey-t8 skeptic.question-assumptions open turn from 0 [v$VERSION pid $PID]
+      ├─ $AT asked journey-t8 skeptic.question-assumptions 0-196, 61 chars, verdict queued [v$VERSION pid $PID]
+      └─ $AT say.no-clone journey-t8 * 1 verdict waits for the stop [v$VERSION pid $PID]
+"
+`;
+
+exports[`skeptic.instinct.journey.acceptance given: [case1] a repo that links the skeptic and the subconscious when: [t8b] the seat holds a clone address no live clone answers then: the failed say line and the delivered verdict match their snapshot 1`] = `
+{
+  "delivered": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+   └─ ✋ blocked by constraints
+
+🫧 records: a cited record does not hold
+   └─ "the clock drifted on the runner (record: runner-clock-drift)."
+      └─ record "runner-clock-drift" is absent; write it via rhx skepticism.record set, or mark the claim with a guess: marker
+
+this is your instinct, not the human. do the read yourself, then answer each: back it with \`read:\` (or keep it: \`rhx skepticism.record set\`), mark it \`guess:\`, or revise it.
+🪝 hooks.dispatch Stop blocked by .agent/repo=bhrain/role=skeptic/skills/instinct.of.sh
+",
+  "logLine": "$AT say.unreached journey-t8b skeptic.question-assumptions.0-196.json clone @:journey-bogus-clone not reachable — ✋ ConstraintError: no clone answers to '@:journey-bogus-clone'",
+}
+`;
+
+exports[`skeptic.instinct.journey.acceptance given: [case1] a repo that links the skeptic and the subconscious when: [t8c] the transcript grows between two stops then: the cursors match their snapshot 1`] = `
+{
+  "asks": 2,
+  "first": {
+    "byte": 196,
+    "state": "caught up",
+  },
+  "second": {
+    "byte": 320,
+    "state": "caught up",
+  },
 }
 `;
 
@@ -123,7 +239,7 @@ exports[`skeptic.instinct.journey.acceptance given: [case1] a repo that links th
 🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
    └─ ✋ blocked by constraints
 
-✋ ConstraintError: no rules matched
+✋ ConstraintError: instinct: no rules matched
 
 rules: ["briefs/none/*.md"]
 
@@ -138,33 +254,29 @@ exports[`skeptic.instinct.journey.acceptance given: [case1] a repo that links th
 🦉 so it is
 
 🫧 instinct.of --role skeptic get
-   ├─ hook: declared by the role; it reads the state at each stop
+   ├─ hook: declared by the role; it presses the daemon at each stop
    ├─ state: .meter/instinct.of.json
+   ├─ voice: contradictions only (replay unmeasured), for each instinct
    └─ instincts
       ├─ question-assumptions: enabled
       │  ├─ nudge: soft
-      │  ├─ voice: contradictions only (replay unmeasured)
       │  └─ last ask: $DATE, skipped
       ├─ question-questions-of-self: disabled
       │  ├─ nudge: soft
-      │  ├─ voice: contradictions only (replay unmeasured)
       │  └─ last ask: none yet
       ├─ question-questions-of-peer: disabled
       │  ├─ nudge: soft
-      │  ├─ voice: contradictions only (replay unmeasured)
       │  └─ last ask: none yet
       ├─ question-solutions: disabled
       │  ├─ nudge: soft
-      │  ├─ voice: contradictions only (replay unmeasured)
       │  └─ last ask: none yet
       └─ question-fundamentals: disabled
          ├─ nudge: soft
-         ├─ voice: contradictions only (replay unmeasured)
          └─ last ask: none yet
 "
 `;
 
-exports[`skeptic.instinct.journey.acceptance given: [case1] a repo that links the skeptic and the subconscious when: [t11] every instinct is enabled, and the stop runs through rhachet dispatch then: the enabled set and the trail slugs match their snapshot 1`] = `
+exports[`skeptic.instinct.journey.acceptance given: [case1] a repo that links the skeptic and the subconscious when: [t11] every instinct is enabled, and the stop runs through rhachet dispatch then: the enabled set, the trail slugs, and how each settled match their snapshot 1`] = `
 {
   "enabled": [
     "question-assumptions",
@@ -173,6 +285,13 @@ exports[`skeptic.instinct.journey.acceptance given: [case1] a repo that links th
     "question-questions-of-self",
     "question-solutions",
   ],
+  "settled": {
+    "question-assumptions": "skipped",
+    "question-fundamentals": "skipped",
+    "question-questions-of-peer": "skipped",
+    "question-questions-of-self": "skipped",
+    "question-solutions": "skipped",
+  },
   "trails": [
     "question-assumptions",
     "question-fundamentals",
@@ -181,6 +300,19 @@ exports[`skeptic.instinct.journey.acceptance given: [case1] a repo that links th
     "question-solutions",
   ],
 }
+`;
+
+exports[`skeptic.instinct.journey.acceptance given: [case1] a repo that links the skeptic and the subconscious when: [t12] del runs while a daemon is live then: the del output matches its snapshot 1`] = `
+"
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+
+🦉 as leaves fall
+
+🫧 instinct._.daemon del
+   ├─ removed: $REPO/.home/.rhachet/storage/repo=bhrain/role=subconscious/daemon/sessions
+   ├─ each daemon exits at its next tick, since no seat is left to serve
+   └─ kept: cursors, outboxes, toggles; the next stop of a seat re-registers it
+"
 `;
 
 exports[`skeptic.instinct.journey.acceptance given: [case2] a seat that drives a route beside the instinct, on a stone still open when: [t0] both onStop hooks read the same stop then: both hooks stdout match their snapshot 1`] = `
@@ -252,4 +384,29 @@ exports[`skeptic.instinct.journey.acceptance given: [case3] a seat bound to a ro
    └─ cite it as: (record: fixture-was-stale)
 ",
 }
+`;
+
+exports[`skeptic.instinct.journey.acceptance given: [case4] a seat registered, with no live daemon when: [t0] set --as alive runs, then del then: del exits 0, the started pid exits, and the del output matches its snapshot 1`] = `
+"
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+
+🦉 as leaves fall
+
+🫧 instinct._.daemon del
+   ├─ removed: $REPO/.home/.rhachet/storage/repo=bhrain/role=subconscious/daemon/sessions
+   ├─ each daemon exits at its next tick, since no seat is left to serve
+   └─ kept: cursors, outboxes, toggles; the next stop of a seat re-registers it
+"
+`;
+
+exports[`skeptic.instinct.journey.acceptance given: [case4] a seat registered, with no live daemon when: [t0] set --as alive runs, then del then: the set --as alive output matches its snapshot 1`] = `
+"
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+
+🦉 so it is
+
+🫧 instinct._.daemon set --as alive
+   ├─ daemon: started
+   └─ breakers: none was open
+"
 `;

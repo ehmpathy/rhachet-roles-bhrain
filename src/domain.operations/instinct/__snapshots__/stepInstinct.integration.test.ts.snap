@@ -1,0 +1,12 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`stepInstinct given: [case5] a live ask on the unbacked turn when: [t0] the instinct runs on the cheap brain, attempt 1 then: it returns the capped shape and writes its trail 1`] = `
+"🦉 a ripple on the pond
+
+🫧 instinct
+   ├─ log: <logDir>
+   └─ 1 concern
+      └─ "<claim>"
+         └─ <concern>
+"
+`;

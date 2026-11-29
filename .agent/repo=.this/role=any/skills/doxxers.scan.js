@@ -3,23 +3,32 @@
  * .what = list every identity leak in the text files this branch changed
  * .why  = a tracked file ships to every clone and fork; a home dir, an email, or a
  *         transcript path names a person or a session
- * .note = read only. the host user ($USER) is checked by default; more names come via --also,
+ * .note = read only. the host username ($USER) is checked by default; more names come via --also,
  *         so this file holds no real name
  */
 const fs = require('fs');
 const os = require('os');
 const { execFileSync } = require('child_process');
 
-// parse args
-const args = process.argv.slice(2);
-const flag = (name, fallback) =>
-  args.includes(name) ? args[args.indexOf(name) + 1] : fallback;
-const base = flag('--base', 'origin/main');
-const also = flag('--also', null);
-if (also !== null && !also) {
-  console.error('✋ ConstraintError: --also needs a regex of names');
+// fail with the caller's fix named
+const failConstraint = (message, fix) => {
+  process.stderr.write(`✋ ConstraintError: doxxers.scan: ${message}\n   └─ fix: ${fix}\n`);
   process.exit(2);
+};
+
+// parse args; the help lives in doxxers.scan.sh. rhx passes --skill, --repo, --role
+const args = process.argv.slice(2);
+const flags = { base: 'origin/main', also: null };
+for (let index = 0; index < args.length; index += 2) {
+  const name = args[index];
+  const value = args[index + 1];
+  if (!['--base', '--also', '--skill', '--repo', '--role'].includes(name))
+    failConstraint(`unknown arg '${name}'`, 'rhx doxxers.scan --help');
+  if (!value) failConstraint(`${name} needs a value`, "rhx doxxers.scan --also 'name1|name2'");
+  if (name === '--base') flags.base = value;
+  if (name === '--also') flags.also = value;
 }
+const { base, also } = flags;
 
 // gather the files this branch touched: committed vs base, staged, unstaged, untracked
 const git = (argv) =>

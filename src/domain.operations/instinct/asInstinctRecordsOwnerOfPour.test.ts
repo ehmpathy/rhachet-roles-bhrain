@@ -43,7 +43,7 @@ describe('asInstinctRecordsOwnerOfPour', () => {
   TEST_CASES.map((thisCase) =>
     test(thisCase.description, () => {
       expect(
-        asInstinctRecordsOwnerOfPour({ ...thisCase.given, plansHard: PLANS }),
+        asInstinctRecordsOwnerOfPour({ ...thisCase.given, plansOfPour: PLANS }),
       ).toEqual(thisCase.expect);
     }),
   );

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 ######################################################################
-# .what = run one opt-in live instinct eval: the suite asks a real
-#         brain, so it is gated on BHRAIN_TEST_LIVE_BRAIN_INSTINCT=1
-#         and skipped in every default run
+# .what = run one opt-in live instinct eval suite, planned by default: the
+#         suite asks a real brain, so it is gated on
+#         BHRAIN_TEST_LIVE_BRAIN_INSTINCT=1 and skipped in every default run
 #
-# .why  = an env prefix on a command is not paved, and a live eval
-#         recurs: each instinct earns a hard nudge only by a measured
-#         rate, so this is the one door to that measurement
+# .why  = an env prefix is not paved. eval = one suite, planned first, run
+#         on --mode apply; test = all live suites, or a --scope, applied at
+#         once (rhx test.instinct.live). a hard nudge is earned by a measured rate
 #
 # usage:
 #   rhx eval.instinct.live --suite stepInstinct.eval                 # plan
@@ -28,23 +28,26 @@ SUITE=""
 MODE="plan"
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --suite) SUITE="${2:-}"; shift 2 ;;
-    --mode) MODE="${2:-}"; shift 2 ;;
+    # a bare value flag as the last arg reads as empty, so the checks below name it
+    --suite) SUITE="${2:-}"; shift $(( $# >= 2 ? 2 : 1 )) ;;
+    --mode) MODE="${2:-}"; shift $(( $# >= 2 ? 2 : 1 )) ;;
     --skill|--repo|--role) shift 2 ;;
-    --help|-h)
-      sed -n '3,22p' "${BASH_SOURCE[0]}"
-      exit 0
-      ;;
+    --help|-h) awk 'NR > 1 { print } NR > 2 && /^#####/ { exit }' "${BASH_SOURCE[0]}"; exit 0 ;;
     *)
-      echo "✋ ConstraintError: eval.instinct.live: unknown arg $1" >&2
-      echo "   └─ fix: rhx eval.instinct.live --suite <$SUITES_KNOWN> [--mode apply]" >&2
+      echo "✋ ConstraintError: eval.instinct.live: unknown arg '$1'" >&2
+      echo "   └─ fix: rhx eval.instinct.live --help" >&2
       exit 2
       ;;
   esac
 done
 
 # the suite: a closed set, so a typo never runs the whole integration tree live
-if [[ " $SUITES_KNOWN " != *" $SUITE "* || -z "$SUITE" ]]; then
+if [[ -z "$SUITE" ]]; then
+  echo "✋ ConstraintError: eval.instinct.live: --suite needs a value" >&2
+  echo "   └─ fix: pass --suite one of: $SUITES_KNOWN" >&2
+  exit 2
+fi
+if [[ " $SUITES_KNOWN " != *" $SUITE "* ]]; then
   echo "✋ ConstraintError: eval.instinct.live: --suite '$SUITE' is not a live instinct suite" >&2
   echo "   └─ fix: pass --suite one of: $SUITES_KNOWN" >&2
   exit 2

@@ -8,7 +8,11 @@ import { ConstraintError } from 'helpful-errors';
 export const asOnStopPayload = (input: {
   raw: string;
   skill: string;
-}): { transcript_path?: unknown; stop_hook_active?: unknown } => {
+}): {
+  transcript_path?: unknown;
+  stop_hook_active?: unknown;
+  session_id?: unknown;
+} => {
   try {
     const parsed: unknown = JSON.parse(input.raw);
     return typeof parsed === 'object' && parsed !== null ? parsed : {};

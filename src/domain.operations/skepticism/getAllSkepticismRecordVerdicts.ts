@@ -46,5 +46,7 @@ export const getAllSkepticismRecordVerdicts = async (input: {
       verdict: await getOneSkepticismRecordVerdict({ record, cwd: input.cwd }),
     })),
   );
-  return { verdicts, faults: all.faults };
+  // a named slug narrows the faults too: its own fault threw above, so a neighbour's never shows
+  const faults = input.slug === null ? all.faults : [];
+  return { verdicts, faults };
 };

@@ -1,0 +1,94 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`asInstinctDaemonGetTree given: [case1] a machine where no daemon has run when: [t0] get renders then: the tree matches the snapshot 1`] = `
+"🦉 here is what the daemon holds
+
+🫧 instinct._.daemon get
+   ├─ dir: /home/human/.rhachet/storage/repo=bhrain/role=subconscious/daemon
+   ├─ version of this tree: v0.90.0
+   ├─ daemon: none; no seat is registered, so the next stop of a seat registers it and starts the daemon
+   ├─ respawns this hour: 0 of 6
+   ├─ spend: rhx instinct._.cost
+   ├─ owners (0)
+   │
+   ├─ sessions (0)
+   │
+   ├─ breakers (0)
+   │
+   └─ log tail (0), the newest lines of the log
+"
+`;
+
+exports[`asInstinctDaemonGetTree given: [case2] a machine with a live and a stale owner, two seats, an open breaker when: [t0] get renders then: the tree matches the snapshot, stamps masked 1`] = `
+"🦉 here is what the daemon holds
+
+🫧 instinct._.daemon get
+   ├─ dir: /home/human/.rhachet/storage/repo=bhrain/role=subconscious/daemon
+   ├─ version of this tree: v0.90.0
+   ├─ daemon: live
+   ├─ respawns this hour: 2 of 6
+   ├─ spend: rhx instinct._.cost
+   ├─ owners (2)
+   │  ├─ v0.90.0 pid 4101 live, beat [timestamp]
+   │  └─ v0.89.3 pid 3907 stale, beat [timestamp]
+   │
+   ├─ sessions (2)
+   │  ├─ seat-a
+   │  │  ├─ version: v0.90.0, roles skeptic
+   │  │  ├─ cursor: byte 220,640,640 (caught up)
+   │  │  ├─ instincts: 5 enabled
+   │  │  ├─ outbox: 1
+   │  │  └─ clone: clone://seat-a
+   │  └─ seat-b
+   │     ├─ version: v0.90.0, roles skeptic, learner
+   │     ├─ cursor: byte 4,000 (behind by 6,000 bytes)
+   │     ├─ instincts: 2 enabled
+   │     ├─ outbox: 0
+   │     └─ clone: none
+   │
+   ├─ breakers (2)
+   │  ├─ default closed, 0 faults
+   │  └─ claude-b open, 5 faults
+   │
+   └─ log tail (2), the newest lines of the log
+      ├─ [timestamp] asked sess-1 skeptic.question-assumptions 0-4120, 4120 chars, verdict queued [v0.90.0 pid 4242]
+      └─ [timestamp] say.said sess-1 skeptic.question-assumptions.0-4120.json soft [v0.90.0 pid 4242]
+"
+`;
+
+exports[`asInstinctDaemonGetTree given: [case3] seats are registered, but no live owner serves this tree when: [t0] get renders for a version no owner holds then: the tree matches the snapshot, stamps masked 1`] = `
+"🦉 here is what the daemon holds
+
+🫧 instinct._.daemon get
+   ├─ dir: /home/human/.rhachet/storage/repo=bhrain/role=subconscious/daemon
+   ├─ version of this tree: v0.91.0
+   ├─ daemon: none; the next stop of a seat starts the daemon, or run: rhx instinct._.daemon set --as alive
+   ├─ respawns this hour: 2 of 6
+   ├─ spend: rhx instinct._.cost
+   ├─ owners (2)
+   │  ├─ v0.90.0 pid 4101 live, beat [timestamp]
+   │  └─ v0.89.3 pid 3907 stale, beat [timestamp]
+   │
+   ├─ sessions (2)
+   │  ├─ seat-a
+   │  │  ├─ version: v0.90.0, roles skeptic
+   │  │  ├─ cursor: byte 220,640,640 (caught up)
+   │  │  ├─ instincts: 5 enabled
+   │  │  ├─ outbox: 1
+   │  │  └─ clone: clone://seat-a
+   │  └─ seat-b
+   │     ├─ version: v0.90.0, roles skeptic, learner
+   │     ├─ cursor: byte 4,000 (behind by 6,000 bytes)
+   │     ├─ instincts: 2 enabled
+   │     ├─ outbox: 0
+   │     └─ clone: none
+   │
+   ├─ breakers (2)
+   │  ├─ default closed, 0 faults
+   │  └─ claude-b open, 5 faults
+   │
+   └─ log tail (2), the newest lines of the log
+      ├─ [timestamp] asked sess-1 skeptic.question-assumptions 0-4120, 4120 chars, verdict queued [v0.90.0 pid 4242]
+      └─ [timestamp] say.said sess-1 skeptic.question-assumptions.0-4120.json soft [v0.90.0 pid 4242]
+"
+`;

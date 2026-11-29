@@ -1,0 +1,74 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`timestamps.strip.integration given: [case1] a branch whose note and code file each hold a stamp when: [t0] help then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "######################################################################
+# .what = strip every time-of-day from the text files this branch
+#         changed (committed vs base, staged, unstaged, untracked):
+#         a stamp keeps its date, a time-only id goes, a bare clock is
+#         cut
+#
+# .why  = a timestamp in a tracked file is a privacy leak. a digit
+#         masked as \`x\` (\`T<hh>-<m>x-<ss>-<ms>Z\`) still states the hour
+#
+# usage:
+#   rhx timestamps.strip                      # plan
+#   rhx timestamps.strip --mode apply         # write
+#   rhx timestamps.strip --base origin/main   # the base to diff against
+#
+# guarantee:
+#   - plan by default; idempotent
+#   - code files (.ts, .js, .sh) are listed, never written
+#   - exit 2 on bad input
+######################################################################
+",
+}
+`;
+
+exports[`timestamps.strip.integration given: [case1] a branch whose note and code file each hold a stamp when: [t1] arg-unknown then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: timestamps.strip: unknown arg '--loud'
+   └─ fix: rhx timestamps.strip --help
+",
+  "stdout": "",
+}
+`;
+
+exports[`timestamps.strip.integration given: [case1] a branch whose note and code file each hold a stamp when: [t2] mode-bare then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: timestamps.strip: --mode needs a value
+   └─ fix: rhx timestamps.strip --mode apply --base origin/main
+",
+  "stdout": "",
+}
+`;
+
+exports[`timestamps.strip.integration given: [case1] a branch whose note and code file each hold a stamp when: [t3] mode-unknown then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: timestamps.strip: --mode 'loud' is not plan or apply
+   └─ fix: pass --mode apply to write, or omit it to plan
+",
+  "stdout": "",
+}
+`;
+
+exports[`timestamps.strip.integration given: [case1] a branch whose note and code file each hold a stamp when: [t4] plan then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "🦉 here's the plan
+
+🔍 timestamps.strip --mode plan --base HEAD
+   ├─ files scanned: 2
+   ├─ files to strip: 1
+   │  └─ note.md
+   └─ flagged for a hand look: 1
+      └─ code.ts: holds a stamp; code, left for a hand fix
+",
+}
+`;

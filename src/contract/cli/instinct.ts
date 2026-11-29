@@ -103,6 +103,8 @@ const runInstinct = async (input: {
     cwd: process.cwd(),
     entry: null,
     requires: null,
+    entries: null,
+    cites: [],
     recordsDir: asSkepticismDir({
       repoRoot: process.cwd(),
       route: (await getRouteBind())?.route ?? null,
@@ -212,7 +214,7 @@ export const instinct = async (): Promise<void> => {
   try {
     await runInstinct({ options: parsed.options });
   } catch (error) {
-    const fault = asCliFaultOfError({ error });
+    const fault = asCliFaultOfError({ error, skill: 'instinct' });
     if (!fault) throw error;
     process.stderr.write(fault.stderr);
     process.exitCode = fault.exitCode;

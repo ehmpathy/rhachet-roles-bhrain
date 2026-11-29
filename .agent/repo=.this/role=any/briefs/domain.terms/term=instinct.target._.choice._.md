@@ -1,7 +1,8 @@
 # domain.term: instinct.target
 
-term.chosen   = to
-term.kind     = noun (the cli flag `--to <slug>`)
+term.chosen   = target
+term.flag     = `--to <slug>` (the word the cli takes for it: `to` is the flag, `target` is the noun, as `--as` is to `state`)
+term.kind     = noun
 term.boundary = instinct
 term.synonyms.forbidden:
 - --slug       # names the field, not what the act aims at

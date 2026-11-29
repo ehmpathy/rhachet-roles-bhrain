@@ -1,5 +1,17 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`learn.terms.hook.integration given: [case1] a split-layout repo with the learner linked when: [t0] the layout is laid out by rhachet then: the learner Stop rules match the snapshot: derived - the repo that holds the learner 1`] = `
+[
+  {
+    "author": "repo=bhrain/role=learner",
+    "command": "./node_modules/.bin/rhx learn.domain.terms --when hook.onStop",
+    "event": "Stop",
+    "matcher": "*",
+    "timeoutSeconds": 5,
+  },
+]
+`;
+
 exports[`learn.terms.hook.integration given: [case1] a split-layout repo with the learner linked when: [t1] get runs before any set on then: the stdout matches the snapshot: get - disabled 1`] = `
 "🦉 stillness
 
@@ -22,7 +34,7 @@ exports[`learn.terms.hook.integration given: [case1] a split-layout repo with th
    ├─ reaches = every seat enrolled via rhx enroll that holds the learner, the repo actor and each peer
    ├─ plain claude = not reached; with .claude split per actor, it reads no repo settings
    ├─ takes effect = at the next stop of every seat in this clone that holds the learner
-   └─ scope = this clone only; .meter is gitignored, so each clone opts in itself
+   └─ scope = this clone only; .meter is gitignored, so each clone opts itself in
 "
 `;
 
@@ -57,7 +69,7 @@ exports[`learn.terms.hook.integration given: [case1] a split-layout repo with th
    ├─ status = disabled (removed)
    ├─ state = .meter/learn.terms.hook.json (absent)
    ├─ takes effect = at the next stop of every seat in this clone that holds the learner
-   └─ scope = this clone only; .meter is gitignored, so each clone opts in itself
+   └─ scope = this clone only; .meter is gitignored, so each clone opts itself in
 "
 `;
 
@@ -77,7 +89,7 @@ exports[`learn.terms.hook.integration given: [case1] a split-layout repo with th
    ├─ status = disabled (removed)
    ├─ state = .meter/learn.terms.hook.json (absent)
    ├─ takes effect = at the next stop of every seat in this clone that holds the learner
-   └─ scope = this clone only; .meter is gitignored, so each clone opts in itself
+   └─ scope = this clone only; .meter is gitignored, so each clone opts itself in
 "
 `;
 
@@ -134,7 +146,7 @@ exports[`learn.terms.hook.integration given: [case2] a repo with the learner lin
    ├─ effect = a session's stop is held until it distills its terms; a fresh distill quiets it for 60 min
    ├─ reaches = every claude session in this repo, while the learner is linked
    ├─ takes effect = at the next stop of every seat in this clone that holds the learner
-   └─ scope = this clone only; .meter is gitignored, so each clone opts in itself
+   └─ scope = this clone only; .meter is gitignored, so each clone opts itself in
 "
 `;
 
@@ -164,6 +176,8 @@ exports[`learn.terms.hook.integration given: [case3] an enabled repo that rhache
   },
 ]
 `;
+
+exports[`learn.terms.hook.integration given: [case3] an enabled repo that rhachet re-syncs and derives when: [t2] a peer actor without the learner is derived then: the learner Stop rules match the snapshot: derived - a peer without the learner 1`] = `[]`;
 
 exports[`learn.terms.hook.integration given: [case3] an enabled repo that rhachet re-syncs and derives when: [t3] the learner peer stops with a stale distillation then: the held stop matches the snapshot: peer stop - stale, held 1`] = `
 {
@@ -247,7 +261,7 @@ exports[`learn.terms.hook.integration given: [case5] legacy copies of the hook i
 📜 learn.terms.hook get
    ├─ status = disabled
    ├─ state = .meter/learn.terms.hook.json (absent)
-   ├─ drift = 3 entries of the legacy toggle in .claude/settings.json; any set or del removes it
+   ├─ drift = 3 entries of the legacy toggle in .claude/settings.json; any set or del clears the drift
    │  ├─ by repo=bhrain/role=learner
    │  ├─ by toggle=learn.terms.hook/role=learner
    │  └─ with no author
@@ -270,7 +284,7 @@ exports[`learn.terms.hook.integration given: [case5] legacy copies of the hook i
    │  ├─ by toggle=learn.terms.hook/role=learner
    │  └─ with no author
    ├─ takes effect = at the next stop of every seat in this clone that holds the learner
-   └─ scope = this clone only; .meter is gitignored, so each clone opts in itself
+   └─ scope = this clone only; .meter is gitignored, so each clone opts itself in
 "
 `;
 
@@ -299,7 +313,7 @@ exports[`learn.terms.hook.integration given: [case5] legacy copies of the hook i
    │  ├─ by toggle=learn.terms.hook/role=learner
    │  └─ with no author
    ├─ takes effect = at the next stop of every seat in this clone that holds the learner
-   └─ scope = this clone only; .meter is gitignored, so each clone opts in itself
+   └─ scope = this clone only; .meter is gitignored, so each clone opts itself in
 "
 `;
 
@@ -371,7 +385,7 @@ exports[`learn.terms.hook.integration given: [case7] a bad verb when: [t0] an un
    │  ├─ rhx learn.terms.hook get       # is it on here?
    │  └─ rhx learn.terms.hook set on    # turn it on
    ├─ exit = 0 done · 1 malfunction · 2 refused, with its fix
-   └─ state = .meter/learn.terms.hook.json, gitignored; each clone opts in itself
+   └─ state = .meter/learn.terms.hook.json, gitignored; each clone opts itself in
 "
 `;
 
@@ -456,6 +470,14 @@ exports[`learn.terms.hook.integration given: [case9] the hook shell, before and 
 }
 `;
 
+exports[`learn.terms.hook.integration given: [case9] the hook shell, before and after a clone opts in when: [t2] the face runs by hand, with no state file then: the by-hand face matches the snapshot: hook shell - the face by hand, no state 1`] = `
+{
+  "stderr": "",
+  "stdout": "node reached
+",
+}
+`;
+
 exports[`learn.terms.hook.integration given: [case10] a legacy cleanup while rhachet holds its own lock on the settings file when: [t0] set on starts while the key is held, then the hold ends then: the frame after the release matches the snapshot: set on - after the rhachet hold ends 1`] = `
 {
   "stderr": "⏳ another settings write holds .claude/settings.of.repo.json; learn.terms.hook waits for it, up to 2 min
@@ -472,7 +494,7 @@ exports[`learn.terms.hook.integration given: [case10] a legacy cleanup while rha
    ├─ also removed = an entry of the legacy toggle, from .claude/settings.of.repo.json
    │  └─ by toggle=learn.terms.hook/role=learner
    ├─ takes effect = at the next stop of every seat in this clone that holds the learner
-   └─ scope = this clone only; .meter is gitignored, so each clone opts in itself
+   └─ scope = this clone only; .meter is gitignored, so each clone opts itself in
 ",
 }
 `;
@@ -519,7 +541,7 @@ exports[`learn.terms.hook.integration given: [case13] two set-on calls run at on
    ├─ also removed = an entry of the legacy toggle, from .claude/settings.of.repo.json
    │  └─ by toggle=learn.terms.hook/role=learner
    ├─ takes effect = at the next stop of every seat in this clone that holds the learner
-   └─ scope = this clone only; .meter is gitignored, so each clone opts in itself
+   └─ scope = this clone only; .meter is gitignored, so each clone opts itself in
 ",
 ]
 `;
@@ -530,7 +552,7 @@ exports[`learn.terms.hook.integration given: [case14] one legacy copy of the hoo
 📜 learn.terms.hook get
    ├─ status = disabled
    ├─ state = .meter/learn.terms.hook.json (absent)
-   ├─ drift = an entry of the legacy toggle in .claude/settings.json; any set or del removes it
+   ├─ drift = an entry of the legacy toggle in .claude/settings.json; any set or del clears the drift
    │  └─ by toggle=learn.terms.hook/role=learner
    ├─ effect when on = a session's stop is held until it distills its terms; a fresh distill quiets it for 60 min
    └─ to turn it on: rhx learn.terms.hook set on
@@ -546,7 +568,7 @@ exports[`learn.terms.hook.integration given: [case14] one legacy copy of the hoo
    ├─ also removed = an entry of the legacy toggle, from .claude/settings.json
    │  └─ by toggle=learn.terms.hook/role=learner
    ├─ takes effect = at the next stop of every seat in this clone that holds the learner
-   └─ scope = this clone only; .meter is gitignored, so each clone opts in itself
+   └─ scope = this clone only; .meter is gitignored, so each clone opts itself in
 "
 `;
 
@@ -560,7 +582,7 @@ exports[`learn.terms.hook.integration given: [case14] one legacy copy of the hoo
    ├─ effect = a session's stop is held until it distills its terms; a fresh distill quiets it for 60 min
    ├─ reaches = every claude session in this repo, while the learner is linked
    ├─ takes effect = at the next stop of every seat in this clone that holds the learner
-   └─ scope = this clone only; .meter is gitignored, so each clone opts in itself
+   └─ scope = this clone only; .meter is gitignored, so each clone opts itself in
 "
 `;
 
@@ -580,3 +602,75 @@ exports[`learn.terms.hook.integration given: [case17] a cleanup that waits past 
 `;
 
 exports[`learn.terms.hook.integration given: [case18] a .claude that is a plain file, not a dir when: [t0] set on runs then: the header line matches the snapshot; the stack beneath carries host paths: set on - malfunction, .claude is a plain file 1`] = `"💥 MalfunctionError: ENOTDIR: not a directory, lstat '$REPO/.claude/settings.json'"`;
+
+exports[`learn.terms.hook.integration given: [case19] a legacy copy over an enabled state, then a del when: [t0] set on runs while the state is already enabled then: the stdout matches the snapshot: set on - already enabled, legacy removed 1`] = `
+"🦉 so it is
+
+📜 learn.terms.hook set on
+   ├─ status = already enabled
+   ├─ state = .meter/learn.terms.hook.json
+   ├─ hook = Stop → learn.domain.terms --when hook.onStop, declared by the learner role
+   ├─ effect = a session's stop is held until it distills its terms; a fresh distill quiets it for 60 min
+   ├─ reaches = every claude session in this repo, while the learner is linked
+   ├─ also removed = an entry of the legacy toggle, from .claude/settings.json
+   │  └─ by toggle=learn.terms.hook/role=learner
+   ├─ takes effect = at the next stop of every seat in this clone that holds the learner
+   └─ scope = this clone only; .meter is gitignored, so each clone opts itself in
+"
+`;
+
+exports[`learn.terms.hook.integration given: [case19] a legacy copy over an enabled state, then a del when: [t1] del runs over a fresh legacy copy then: the stdout matches the snapshot: del - removed, legacy removed 1`] = `
+"🦉 as leaves fall
+
+📜 learn.terms.hook del
+   ├─ status = disabled (removed)
+   ├─ state = .meter/learn.terms.hook.json (absent)
+   ├─ also removed = an entry of the legacy toggle, from .claude/settings.json
+   │  └─ by toggle=learn.terms.hook/role=learner
+   ├─ takes effect = at the next stop of every seat in this clone that holds the learner
+   └─ scope = this clone only; .meter is gitignored, so each clone opts itself in
+"
+`;
+
+exports[`learn.terms.hook.integration given: [case19] a legacy copy over an enabled state, then a del when: [t2] del runs again, over a legacy copy and an already disabled state then: the stdout matches the snapshot: del - already disabled, legacy removed 1`] = `
+"🦉 as leaves fall
+
+📜 learn.terms.hook del
+   ├─ status = already disabled
+   ├─ state = .meter/learn.terms.hook.json (absent)
+   ├─ also removed = an entry of the legacy toggle, from .claude/settings.json
+   │  └─ by toggle=learn.terms.hook/role=learner
+   ├─ takes effect = at the next stop of every seat in this clone that holds the learner
+   └─ scope = this clone only; .meter is gitignored, so each clone opts itself in
+"
+`;
+
+exports[`learn.terms.hook.integration given: [case20] a legacy copy over the split layout when: [t0] get runs while disabled then: the stdout matches the snapshot: get - split layout, disabled, a legacy drift 1`] = `
+"🦉 stillness
+
+📜 learn.terms.hook get
+   ├─ status = disabled
+   ├─ state = .meter/learn.terms.hook.json (absent)
+   ├─ drift = an entry of the legacy toggle in .claude/settings.of.repo.json; any set or del clears the drift
+   │  └─ by toggle=learn.terms.hook/role=learner
+   ├─ effect when on = a session's stop is held until it distills its terms; a fresh distill quiets it for 60 min
+   └─ to turn it on: rhx learn.terms.hook set on
+"
+`;
+
+exports[`learn.terms.hook.integration given: [case20] a legacy copy over the split layout when: [t1] set on runs while already enabled then: the stdout matches the snapshot: set on - split layout, already enabled, legacy removed 1`] = `
+"🦉 so it is
+
+📜 learn.terms.hook set on
+   ├─ status = already enabled
+   ├─ state = .meter/learn.terms.hook.json
+   ├─ hook = Stop → learn.domain.terms --when hook.onStop, declared by the learner role
+   ├─ effect = a session's stop is held until it distills its terms; a fresh distill quiets it for 60 min
+   ├─ reaches = every seat enrolled via rhx enroll that holds the learner, the repo actor and each peer
+   ├─ plain claude = not reached; with .claude split per actor, it reads no repo settings
+   ├─ also removed = an entry of the legacy toggle, from .claude/settings.of.repo.json
+   │  └─ by toggle=learn.terms.hook/role=learner
+   ├─ takes effect = at the next stop of every seat in this clone that holds the learner
+   └─ scope = this clone only; .meter is gitignored, so each clone opts itself in
+"
+`;

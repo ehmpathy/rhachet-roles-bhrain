@@ -10,7 +10,7 @@ the case below: the answer was one issue pull away, and the phrase "I do not kno
 
 ## .the question
 
-inbox 2026-11-18: whether a task must be dispatched to teach rhachet pnpm-patch style skill mods. it follows two entries on the same subject (, ): that the pioneer role must lift mods up through `repo=.mods`.
+inbox 2026-11-18: whether a task must be dispatched to teach rhachet pnpm-patch style skill mods. it follows two earlier entries on the same subject: the pioneer role must lift mods up through `repo=.mods`.
 
 ## .the answer given
 

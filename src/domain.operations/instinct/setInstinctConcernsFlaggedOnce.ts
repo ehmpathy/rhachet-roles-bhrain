@@ -21,6 +21,11 @@ export const setInstinctConcernsFlaggedOnce = async (input: {
   transcriptPath: string;
   slug: string;
   concerns: InstinctConcerns['concerns'];
+
+  /**
+   * .what = the ask's own key, so a retry of one ask reads its own marks as fresh; null by hand
+   */
+  askKey: string | null;
 }): Promise<{
   concernsFresh: InstinctConcerns['concerns'];
   concernsUnanswered: InstinctConcerns['concerns'];
@@ -38,6 +43,7 @@ export const setInstinctConcernsFlaggedOnce = async (input: {
           const { isFresh } = await genOneInstinctClaimMarker({
             marker,
             slug: input.slug,
+            askKey: input.askKey,
           });
           return { concern, isFresh };
         },

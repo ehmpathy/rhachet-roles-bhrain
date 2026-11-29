@@ -15,5 +15,5 @@ the origins are found and persisted. the search covered the inbox of the surdire
 
 - briefs/rule.always.persist-each-origin-in-the-seeds.md
 - briefs/rule.always.persist-each-origin-in-the-seeds.example=the-fifty-asks.md
-- briefs/.seeds/inventory.of=seeds._.md
+- .behavior/v2026_11_23.feat-skeptic-promoted/.seeds/inventory.of=seeds._.md
 - skills/skeptic.seeds.check.sh

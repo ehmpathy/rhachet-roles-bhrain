@@ -1,10 +1,10 @@
 # rule.forbid.unbounded-recursive-globs
 
-recursive globs (`**`) must exclude `node_modules`.
+recursive globs (`**`) must exclude `node_modules`, and a `**` walk from the repo root must not follow links (`isLinkFollowed: false`) unless its targets sit behind one.
 
 ## .why
 
-`**` with `cwd: process.cwd()` traverses node_modules (50k+ files) = OOM.
+`**` with `cwd: process.cwd()` traverses node_modules (50k+ files) = OOM. a followed link can lead out of the tree or back up it; the instinct cites glob, so walked, killed the daemon by heap exhaustion each boot.
 
 ## .pattern
 
@@ -22,4 +22,4 @@ scoped globs ok: `enumFilesFromGlob({ glob: '*.md', cwd: input.route })`
 
 ## .enforcement
 
-unbounded `**` glob without ignore = **BLOCKER**
+unbounded `**` glob without ignore = **BLOCKER** · a `**` glob from the repo root that follows links, where its targets never sit behind one = **BLOCKER**

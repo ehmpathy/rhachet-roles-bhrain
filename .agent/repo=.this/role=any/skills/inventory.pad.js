@@ -33,36 +33,23 @@ const flags = { dir: null, width: 3, mode: 'plan' };
 for (let index = 0; index < args.length; index += 1) {
   const flag = args[index];
   const value = args[index + 1];
-  if (flag === '--help' || flag === '-h') {
-    process.stdout.write(
-      [
-        '🦉 inventory.pad — pad the case= ordinals of one inventory dir',
-        '   ├─ usage: rhx inventory.pad --dir <dir> [--width 3] [--mode plan|apply]',
-        '   ├─ --dir    the dir that holds the inventory summary and its entries (required)',
-        '   ├─ --width  the least digit count (default 3)',
-        '   ├─ --mode   plan prints the renames (default); apply makes them',
-        '   └─ example: rhx inventory.pad --dir .behavior/<route>/.fulcrums --mode apply',
-        '',
-      ].join('\n'),
-    );
-    process.exit(0);
-  }
-  if (!value) failConstraint(`flag ${flag} has no value`, 'pass a value after each flag');
+  // the help lives in inventory.pad.sh, the one convention every skill here shares
+  if (!['--dir', '--width', '--mode', '--skill', '--repo', '--role'].includes(flag))
+    failConstraint(`unknown arg '${flag}'`, 'rhx inventory.pad --help');
+  if (!value) failConstraint(`${flag} needs a value`, 'rhx inventory.pad --dir <dir>');
   if (flag === '--dir') flags.dir = value;
   else if (flag === '--width') flags.width = Number(value);
   else if (flag === '--mode') flags.mode = value;
-  else if (['--skill', '--repo', '--role'].includes(flag)) {
-    // the flags rhx passes to name the skill it ran
-  } else failConstraint(`unknown flag ${flag}`, 'see rhx inventory.pad --help');
+  // else: --skill, --repo, --role, the flags rhx passes to name the skill it ran
   index += 1;
 }
-if (!flags.dir) failConstraint('no --dir named', 'rhx inventory.pad --dir <dir>');
+if (!flags.dir) failConstraint('--dir needs a value', 'rhx inventory.pad --dir <dir>');
 if (!fs.existsSync(flags.dir) || !fs.statSync(flags.dir).isDirectory())
   failConstraint(`--dir ${flags.dir} is not a dir`, 'name the dir that holds the inventory');
 if (!Number.isInteger(flags.width) || flags.width < 1)
   failConstraint(`--width ${flags.width} is not a whole number of 1 or more`, '--width 3');
 if (!['plan', 'apply'].includes(flags.mode))
-  failConstraint(`--mode ${flags.mode} is neither plan nor apply`, '--mode plan or --mode apply');
+  failConstraint(`--mode '${flags.mode}' is not plan or apply`, 'pass --mode apply to rename, or omit it to plan');
 
 // find each entry whose ordinal is short of the width
 const entryPattern = /(case=)([A-Z]+)(\d+)(-)/;
@@ -87,17 +74,24 @@ const asLineWithIdsPadded = (line) =>
   );
 
 // report the plan
-process.stdout.write(`🦉 inventory.pad --dir ${flags.dir} --mode ${flags.mode}\n`);
+// the frame every repo skill shares: the owl's phrase, a blank, the command, its tree
+process.stdout.write('🦉 one ordinal at a time\n\n');
+process.stdout.write(
+  `📚 inventory.pad --dir ${flags.dir} --width ${flags.width} --mode ${flags.mode}\n`,
+);
 if (renames.length === 0) {
   process.stdout.write('   └─ every ordinal holds its width; none to pad\n');
   process.exit(0);
 }
+// in plan mode the last leaf names the apply, so each rename is a peer above it
 renames.forEach((rename, index) => {
-  const glyph = index === renames.length - 1 ? '└─' : '├─';
-  process.stdout.write(`   ${glyph} ${rename.nameFrom} → ${rename.nameInto}\n`);
+  const isLast = index === renames.length - 1 && flags.mode === 'apply';
+  process.stdout.write(`   ${isLast ? '└─' : '├─'} ${rename.nameFrom} → ${rename.nameInto}\n`);
 });
 if (flags.mode === 'plan') {
-  process.stdout.write('\n🥥 run with --mode apply to rename and rewrite the ids\n');
+  process.stdout.write(
+    `   └─ next: rhx inventory.pad --dir ${flags.dir} --width ${flags.width} --mode apply\n`,
+  );
   process.exit(0);
 }
 

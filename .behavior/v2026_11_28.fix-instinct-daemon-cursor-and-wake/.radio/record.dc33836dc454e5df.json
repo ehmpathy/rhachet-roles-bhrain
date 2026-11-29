@@ -1,0 +1,19 @@
+{
+  "key": "dc33836dc454e5df",
+  "kind": "create",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "rhachet"
+  },
+  "exid": null,
+  "title": "fix(run): stop the run parse at -- in dist AND the bun .bc bundle (tested cure for #848)",
+  "description": "🐢 a tested cure, from ehmpathy/rhachet-roles-bhrain#855 (shipped there as a `pnpm patch` of rhachet@1.54.1, commit f2a06335)\n\n## the cause\n\n`asRunTargetFromArgs` walks every arg after `run`, the `--` terminator included. a `--role` past `--` sets `target.role` (last-wins), and `invokeRun` lets the target override the parsed opts.\n\n## the fix, two halves, both required\n\n1. **`src/contract/cli/asRunTargetFromArgs.ts`**: return at the terminator\n\n   ```diff\n        const [token, ...rest] = input.args;\n        if (token === undefined)\n            return target;\n   +    // stop at the `--` terminator: all past it is the skill's, never run's\n   +    if (token === '--')\n   +        return target;\n   ```\n\n2. **🔴 the bun bundle.** `bin/run` sends `run` to `run.bun`, which execs `run.bun.rhachet-run.bc`. that compiled bundle carries its own copy of the parser, so a fix to `dist/` alone changes naught for `rhx`. measured: with only half 1 applied, `rhx review.by --repo bhrain --role reviewer -- --role ghost` still looked up role `ghost`.\n\n   upstream, rebuild the `.bc` with half 1 in it. the downstream patch could not rebuild it, so it routes a `run` that holds `--` to `run.jit`:\n\n   ```diff\n      run)\n   +    for arg in \"$@\"; do\n   +      if [ \"$arg\" = \"--\" ]; then\n   +        exec \"$SCRIPT_DIR/run.jit\" \"$@\"\n   +      fi\n   +    done\n        exec \"$SCRIPT_DIR/run.bun.rhachet-run.bc\" \"$@\"\n   ```\n\n## proof, downstream\n\n`blackbox/review.by.dispatch.acceptance.test.ts`: before, 5 passed / 19 failed. dist half only: 5 / 19 (unchanged). both halves: rhx1 (`-- --role ghost` → role-not-found from the skill) and rhx2 (`--rool` typo named by the skill) green.\n\n## the clamp owed upstream\n\n- a unit case on `asRunTargetFromArgs`: `['--skill','x','--role','A','--','--role','B']` → `role: 'A'`\n- an acceptance case through the **built** `rhx` (the `.bc` path, not `dist`), so a bundle that drifts from `dist` turns it red",
+  "status": null,
+  "via": "gh.issues",
+  "auth": "as-human",
+  "idem": "findsert",
+  "heldSeq": 54,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "deliveredExid": "871"
+}

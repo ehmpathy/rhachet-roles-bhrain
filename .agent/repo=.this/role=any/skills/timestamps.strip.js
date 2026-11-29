@@ -10,14 +10,27 @@
 const fs = require('fs');
 const { execFileSync } = require('child_process');
 
-// parse args
-const args = process.argv.slice(2);
-const mode = args.includes('--mode') ? args[args.indexOf('--mode') + 1] : 'plan';
-const base = args.includes('--base') ? args[args.indexOf('--base') + 1] : 'origin/main';
-if (!['plan', 'apply'].includes(mode)) {
-  console.error('✋ ConstraintError: --mode must be plan or apply');
+// fail with the caller's fix named
+const failConstraint = (message, fix) => {
+  process.stderr.write(`✋ ConstraintError: timestamps.strip: ${message}\n   └─ fix: ${fix}\n`);
   process.exit(2);
+};
+
+// parse args; the help lives in timestamps.strip.sh. rhx passes --skill, --repo, --role
+const args = process.argv.slice(2);
+const flags = { mode: 'plan', base: 'origin/main' };
+for (let index = 0; index < args.length; index += 2) {
+  const flag = args[index];
+  const value = args[index + 1];
+  if (!['--mode', '--base', '--skill', '--repo', '--role'].includes(flag))
+    failConstraint(`unknown arg '${flag}'`, 'rhx timestamps.strip --help');
+  if (!value) failConstraint(`${flag} needs a value`, 'rhx timestamps.strip --mode apply --base origin/main');
+  if (flag === '--mode') flags.mode = value;
+  if (flag === '--base') flags.base = value;
 }
+const { mode, base } = flags;
+if (!['plan', 'apply'].includes(mode))
+  failConstraint(`--mode '${mode}' is not plan or apply`, 'pass --mode apply to write, or omit it to plan');
 
 // gather the files this branch touched: committed vs base, staged, unstaged, untracked
 const git = (argv) =>
@@ -69,7 +82,7 @@ for (const file of files) {
 }
 
 // report
-console.log(`🦉 ${mode === 'apply' ? 'so it is' : 'heres the plan'}`);
+console.log(`🦉 ${mode === 'apply' ? 'so it is' : "here's the plan"}`);
 console.log('');
 console.log(`🔍 timestamps.strip --mode ${mode} --base ${base}`);
 console.log(`   ├─ files scanned: ${files.length}`);

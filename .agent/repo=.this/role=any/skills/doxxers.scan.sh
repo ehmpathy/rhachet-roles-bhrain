@@ -2,7 +2,7 @@
 ######################################################################
 # .what = list every identity leak in the text files this branch
 #         changed (committed vs base, staged, unstaged, untracked):
-#         emails, home dirs, session transcript paths, the host user,
+#         emails, home dirs, session transcript paths, the host username,
 #         and any extra names passed via --also
 #
 # .why  = a tracked file ships to every clone and fork. a home dir or
@@ -19,6 +19,14 @@
 #   - exit 0 when clean, exit 2 when any leak is found or on bad input
 ######################################################################
 set -euo pipefail
+
+# the help is this header, the one convention every skill here shares
+for ARG in "$@"; do
+  if [[ "$ARG" == "--help" || "$ARG" == "-h" ]]; then
+    awk 'NR > 1 { print } NR > 2 && /^#####/ { exit }' "${BASH_SOURCE[0]}"
+    exit 0
+  fi
+done
 
 SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 exec node "$SKILL_DIR/doxxers.scan.js" "$@"

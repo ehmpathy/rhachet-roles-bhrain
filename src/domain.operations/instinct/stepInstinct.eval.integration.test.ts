@@ -100,6 +100,8 @@ const askOnce = async (input: {
     rules: input.scene.entry.rules,
     refs: input.scene.entry.refs,
     optionalRules: false,
+    entries: null,
+    cites: [],
     transcriptPath: input.scene.transcriptOf(input.slug),
     filter: input.scene.entry.filter,
     brain: INSTINCT_BRAIN_DEFAULT,

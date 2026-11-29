@@ -18,6 +18,7 @@ const asEnableRefusalShown = (input: {
         error: new ConstraintError(`instinct.of: ${input.fault.fault}`, {
           hint: input.fault.hint,
         }),
+        skill: 'instinct.of',
       })?.stderr ?? null)
     : null;
 
@@ -51,7 +52,7 @@ describe('getOneInstinctBrainStackFault', () => {
       then('it names the install', () => {
         const fault = getOneInstinctBrainStackFault(
           { slug: 'claude/code/haiku' },
-          { getBrains: () => null },
+          { brains: null },
         );
         expect(fault?.fault).toContain('is not installed');
         expect(fault?.hint).toContain('npm install');
@@ -67,7 +68,7 @@ describe('getOneInstinctBrainStackFault', () => {
       then('it names the slug', () => {
         const fault = getOneInstinctBrainStackFault(
           { slug: 'claude/code/haiku' },
-          { getBrains: () => genBrains({ repls: [], haikuContext: null }) },
+          { brains: genBrains({ repls: [], haikuContext: null }) },
         );
         expect(fault?.fault).toContain('claude/code/haiku is not registered');
         expect(asEnableRefusalShown({ fault })).toMatchSnapshot(
@@ -83,11 +84,10 @@ describe('getOneInstinctBrainStackFault', () => {
         const fault = getOneInstinctBrainStackFault(
           { slug: 'claude/code/haiku' },
           {
-            getBrains: () =>
-              genBrains({
-                repls: ['claude/code/haiku'],
-                haikuContext: 200_000,
-              }),
+            brains: genBrains({
+              repls: ['claude/code/haiku'],
+              haikuContext: 200_000,
+            }),
           },
         );
         expect(fault?.fault).toContain('to an older haiku than the 5.5');
@@ -104,11 +104,10 @@ describe('getOneInstinctBrainStackFault', () => {
         const fault = getOneInstinctBrainStackFault(
           { slug: 'claude/code/haiku' },
           {
-            getBrains: () =>
-              genBrains({
-                repls: ['claude/code/haiku'],
-                haikuContext: 1_000_000,
-              }),
+            brains: genBrains({
+              repls: ['claude/code/haiku'],
+              haikuContext: 1_000_000,
+            }),
           },
         );
         expect(fault).toBeNull();

@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`learner.terms.hook.journey.acceptance given: [case1] a repo that links the learner when: [t0] rhx init --roles learner --hooks runs then: the framed init block matches the snapshot: rhx init --roles learner --hooks - no term hook 1`] = `
+exports[`learner.terms.hook.journey.acceptance given: [case1] a repo that links the learner when: [t0] rhx init --roles learner --hooks runs then: the framed init block matches the snapshot: rhx init --roles learner --hooks - no state, no settings term hook 1`] = `
 "
 🔧 init 1 role(s)...
 
@@ -78,7 +78,7 @@ exports[`learner.terms.hook.journey.acceptance given: [case1] a repo that links 
    ├─ reaches = every seat enrolled via rhx enroll that holds the learner, the repo actor and each peer
    ├─ plain claude = not reached; with .claude split per actor, it reads no repo settings
    ├─ takes effect = at the next stop of every seat in this clone that holds the learner
-   └─ scope = this clone only; .meter is gitignored, so each clone opts in itself
+   └─ scope = this clone only; .meter is gitignored, so each clone opts itself in
 "
 `;
 
@@ -134,7 +134,7 @@ exports[`learner.terms.hook.journey.acceptance given: [case1] a repo that links 
    ├─ status = disabled (removed)
    ├─ state = .meter/learn.terms.hook.json (absent)
    ├─ takes effect = at the next stop of every seat in this clone that holds the learner
-   └─ scope = this clone only; .meter is gitignored, so each clone opts in itself
+   └─ scope = this clone only; .meter is gitignored, so each clone opts itself in
 "
 `;
 
@@ -185,7 +185,7 @@ exports[`learner.terms.hook.journey.acceptance given: [case1] a repo that links 
    │  ├─ rhx learn.terms.hook get       # is it on here?
    │  └─ rhx learn.terms.hook set on    # turn it on
    ├─ exit = 0 done · 1 malfunction · 2 refused, with its fix
-   └─ state = .meter/learn.terms.hook.json, gitignored; each clone opts in itself
+   └─ state = .meter/learn.terms.hook.json, gitignored; each clone opts itself in
 "
 `;
 
@@ -199,11 +199,11 @@ exports[`learner.terms.hook.journey.acceptance given: [case1] a repo that links 
    ├─ status = disabled (removed)
    ├─ state = .meter/learn.terms.hook.json (absent)
    ├─ takes effect = at the next stop of every seat in this clone that holds the learner
-   └─ scope = this clone only; .meter is gitignored, so each clone opts in itself
+   └─ scope = this clone only; .meter is gitignored, so each clone opts itself in
 "
 `;
 
-exports[`learner.terms.hook.journey.acceptance given: [case2] an enabled repo whose learner rhachet later unlinks when: [t0] rhachet unlinks the learner, and a session stops then: the quiet stop matches the snapshot: stop - learner unlinked, quiet 1`] = `
+exports[`learner.terms.hook.journey.acceptance given: [case2] an enabled repo whose learner rhachet later unlinks when: [t0] rhachet unlinks the learner, and a session stops then: the learner is quiet: the only stdout is the skeptic hook banner: stop - learner unlinked, skeptic banner alone on stdout 1`] = `
 {
   "stderr": "",
   "stdout": "
@@ -346,7 +346,7 @@ exports[`learner.terms.hook.journey.acceptance given: [case9] an enabled repo wi
    ├─ effect = a session's stop is held until it distills its terms; a fresh distill quiets it for 60 min
    ├─ reaches = every seat enrolled via rhx enroll that holds the learner, the repo actor and each peer
    ├─ plain claude = not reached; with .claude split per actor, it reads no repo settings
-   ├─ drift = an entry of the legacy toggle in .claude/settings.of.repo.json; any set or del removes it
+   ├─ drift = an entry of the legacy toggle in .claude/settings.of.repo.json; any set or del clears the drift
    │  └─ by repo=bhrain/role=learner
    ├─ takes effect = at the next stop of every seat in this clone that holds the learner
    └─ to turn it off: rhx learn.terms.hook set off
@@ -365,24 +365,20 @@ exports[`learner.terms.hook.journey.acceptance given: [case9] an enabled repo wi
    ├─ also removed = an entry of the legacy toggle, from .claude/settings.of.repo.json
    │  └─ by repo=bhrain/role=learner
    ├─ takes effect = at the next stop of every seat in this clone that holds the learner
-   └─ scope = this clone only; .meter is gitignored, so each clone opts in itself
+   └─ scope = this clone only; .meter is gitignored, so each clone opts itself in
 "
 `;
 
-exports[`learner.terms.hook.journey.acceptance given: [case10] an enabled repo whose learner link is removed by hand, with no re-sync when: [t0] the link is removed by hand, and a session stops then: the stop matches the snapshot: stop - learner link gone by hand 1`] = `
+exports[`learner.terms.hook.journey.acceptance given: [case10] an enabled repo whose learner link is removed by hand, with no re-sync when: [t0] the link is removed by hand, and a session stops then: the whole loud stop matches the snapshot, the dispatch tail masked: stop - learner link gone by hand, dispatch tail masked 1`] = `
 {
   "stderr": "
 ✋ ConstraintError: no skill "learn.domain.terms" found in any linked role
 
 tip: did you \`npx rhachet roles link\` the --role this skill comes from?
 
-{
-  "input": {
-    "slugSkill": "learn.domain.terms"
-  }
-}
+$DISPATCH_INPUT
 
-[args] run,--skill,learn.domain.terms,--when,hook.onStop
+$DISPATCH_ARGS
 
 🪝 hooks.dispatch Stop blocked by .agent/repo=bhrain/role=learner/skills/learn.domain.terms.sh
 ",

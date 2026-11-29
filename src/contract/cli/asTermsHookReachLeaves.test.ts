@@ -25,8 +25,8 @@ const TEST_CASES: {
 ];
 
 describe('asTermsHookReachLeaves', () => {
-  TEST_CASES.forEach((thisCase) =>
-    given(`[case] ${thisCase.description}`, () => {
+  TEST_CASES.forEach((thisCase, index) =>
+    given(`[case${index + 1}] ${thisCase.description}`, () => {
       when('[t0] the leaves are rendered', () => {
         then('they name the reach of that layout', () => {
           expect(asTermsHookReachLeaves({ layout: thisCase.layout })).toEqual(

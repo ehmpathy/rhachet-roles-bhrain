@@ -62,5 +62,35 @@ describe('withDeadline', () => {
         expect(seen.signal?.aborted).toBe(true);
       });
     });
+
+    when(
+      '[t3] a whole bound is passed beside the share left to this call',
+      () => {
+        then('the factory names the whole bound, not the share', async () => {
+          const error = await getError(
+            withDeadline(
+              { operation: asOperationHung(), timeoutMs: 10 },
+              {
+                msOfBound: 180_000,
+                asError: ({ timeoutMs }) =>
+                  new Error(`the ask timed out after ${timeoutMs}ms`),
+              },
+            ),
+          );
+          expect(error.message).toEqual('the ask timed out after 180000ms');
+        });
+
+        then('the default timeout names the whole bound too', async () => {
+          const error = await getError(
+            withDeadline(
+              { operation: asOperationHung(), timeoutMs: 10 },
+              { msOfBound: 180_000 },
+            ),
+          );
+          expect(error).toBeInstanceOf(ReviewTimeoutError);
+          expect(error.message).toContain('180000');
+        });
+      },
+    );
   });
 });

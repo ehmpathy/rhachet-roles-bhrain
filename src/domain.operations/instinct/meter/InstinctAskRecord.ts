@@ -19,14 +19,13 @@ export const INSTINCT_ASK_ARTIFACT = {
   response: 'output.response.json',
   realized: 'metrics.realized.json',
   skipped: 'output.skipped.json',
-  nudge: 'output.nudge.json',
   unanswered: 'output.unanswered.json',
   fault: 'output.fault.json',
 } as const;
 
 /**
  * .what = `output.fault.json`: an ask that faulted after its trail opened, by class and headline
- * .why = a soft child runs with no terminal, so a dead instinct (an expired login, a timeout, a
+ * .why = the daemon asks with no terminal, so a dead instinct (an expired login, a timeout, a
  *        broken reply) would read the same as one that found naught; this file tells them apart
  */
 export interface InstinctAskFaultRecord {
@@ -52,15 +51,6 @@ export interface InstinctAskUnansweredRecord {
 }
 
 /**
- * .what = `output.nudge.json`: whether a soft nudge reached the seat, and if not, why
- * .why = the soft child runs after the hook returned, so no terminal reads it; this file is the
- *        one place an unsaid nudge leaves a trace
- */
-export type InstinctAskNudgeRecord =
-  | { said: true; address: string }
-  | { said: false; reason: string };
-
-/**
  * .what = `input.args.json`: what the ask was told, written BEFORE the brain is called
  * .why = an ask whose brain faults after it billed still leaves this, so the meter grades it
  *        `unknown`, never absent; the prefix hash and the char census are what let the meter
@@ -72,6 +62,13 @@ export interface InstinctAskArgsRecord {
   brain: string;
   rules: string[];
   refs: string[];
+
+  /**
+   * .what = path cites in the judged text that no cites glob matched, so the judge never read them
+   * .why = a cite the judge could not open is a basis it could not doubt; the trail names each, so
+   *        a narrow glob shows as a row rather than a quiet miss (vision case 30)
+   */
+  citesOutsideGlob: string[];
 
   /**
    * .what = the instinct entry that asked, or null for a hand run of `rhx instinct`

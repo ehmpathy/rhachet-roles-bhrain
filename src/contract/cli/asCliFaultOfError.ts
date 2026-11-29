@@ -16,10 +16,14 @@ import { asHelpfulMessageParts } from './asHelpfulMessageParts';
  */
 export const asCliFaultOfError = (input: {
   error: unknown;
+  skill: string;
 }): { stderr: string; exitCode: 1 | 2 } | null => {
   if (input.error instanceof BadRequestError)
     return {
-      stderr: `${asConstraintErrorHeader({ error: input.error })}\n`,
+      stderr: `${asConstraintErrorHeaderOfSkill({
+        header: asConstraintErrorHeader({ error: input.error }),
+        skill: input.skill,
+      })}\n`,
       exitCode: 2,
     };
   if (!(input.error instanceof MalfunctionError)) return null;
@@ -31,4 +35,20 @@ export const asCliFaultOfError = (input: {
     stderr: `💥 MalfunctionError: ${parts.headline}${hintBlock}\n`,
     exitCode: 1,
   };
+};
+
+/**
+ * .what = a constraint header that names the skill which refused, `✋ ConstraintError: <skill>: <what>`
+ * .why = a domain operation is shared by every cli that composes it, so it cannot know which
+ *        skill a human ran; the cli boundary can. a lead that already names a skill keeps it
+ */
+const asConstraintErrorHeaderOfSkill = (input: {
+  header: string;
+  skill: string;
+}): string => {
+  const lead = '✋ ConstraintError: ';
+  const what = input.header.slice(lead.length);
+  const isSkillNamed = /^[a-z][a-z0-9_.]*: /.test(what);
+  if (isSkillNamed) return input.header;
+  return `${lead}${input.skill}: ${what}`;
 };

@@ -27,6 +27,7 @@ describe('asInstinctsConfig', () => {
         filter: 'reply',
         rules: ['briefs/instincts/a.md'],
         refs: [],
+        cites: [],
         nudge: 'hard',
         requires: null,
         replayRate: null,
@@ -37,6 +38,7 @@ describe('asInstinctsConfig', () => {
         filter: 'exchange',
         rules: ['briefs/instincts/b.md'],
         refs: ['briefs/instincts/b.example=*.md'],
+        cites: [],
         nudge: 'soft',
         requires: 'question',
         replayRate: 0.92,
@@ -49,6 +51,11 @@ describe('asInstinctsConfig', () => {
       description: 'an empty list',
       raw: 'instincts: []',
       message: 'instincts.yml declares no instincts',
+    },
+    {
+      description: 'a slug that would escape its state dir',
+      raw: 'instincts:\n  - slug: ../a\n    purpose: p\n    rules: [r]',
+      message: 'instinct "../a" has a slug that is not kebab-case',
     },
     {
       description: 'an entry with no rules',

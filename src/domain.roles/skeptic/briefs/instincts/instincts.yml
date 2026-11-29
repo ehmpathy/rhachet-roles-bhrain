@@ -17,6 +17,9 @@
 #         at least 0.9 (`replay: { rate, brain, cases, on }`), and no entry has a measured replay yet
 # .note = the same gate governs what is said: below it, an entry voices only its recorded
 #         contradictions (a fact, no brain judged it); its judgments stay in the ask's trail
+# .note = `cites` names repo-root globs a reply may cite, by a path or by `(record: $slug)`;
+#         a file under them joins the ask's refs only where the judged text cites it, so a judge
+#         reads the record a claim leans on, and never the whole `.skepticism/` dir
 
 instincts:
   - slug: question-assumptions
@@ -28,6 +31,8 @@ instincts:
     refs:
       - briefs/instincts/question-assumptions/case=*
     nudge: soft
+    cites:
+      - '**/.skepticism/**'
 
   - slug: question-questions-of-self
     purpose: what did the seat ask that it could have answered itself?
@@ -37,6 +42,8 @@ instincts:
       - briefs/instincts/judge/*.md
       - briefs/instincts/question-questions-of-self/rule.*.md
     nudge: soft
+    cites:
+      - '**/.skepticism/**'
 
   - slug: question-questions-of-peer
     purpose: what is the purpose of the question, beneath its surface?
@@ -46,6 +53,8 @@ instincts:
       - briefs/instincts/judge/*.md
       - briefs/instincts/question-questions-of-peer/rule.*.md
     nudge: soft
+    cites:
+      - '**/.skepticism/**'
 
   - slug: question-solutions
     purpose: what other answer was weighed, and why this one?
@@ -54,6 +63,8 @@ instincts:
       - briefs/instincts/judge/*.md
       - briefs/instincts/question-solutions/rule.*.md
     nudge: soft
+    cites:
+      - '**/.skepticism/**'
 
   - slug: question-fundamentals
     purpose: was the concept understood deeply enough?
@@ -62,3 +73,5 @@ instincts:
       - briefs/instincts/judge/*.md
       - briefs/instincts/question-fundamentals/rule.*.md
     nudge: soft
+    cites:
+      - '**/.skepticism/**'

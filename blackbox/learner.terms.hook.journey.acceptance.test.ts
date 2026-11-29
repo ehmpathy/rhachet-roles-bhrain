@@ -2,6 +2,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { genTempDir, given, then, useBeforeAll, useThen, when } from 'test-fns';
 
+import { asDispatcherMetadataMasked } from './.test/asDispatcherMetadataMasked';
 import { genTempDirForRhachet } from './.test/genTempDirForRhachet';
 import { asChildEnv, invokeShellCommand } from './.test/invokeRouteSkill';
 
@@ -152,7 +153,12 @@ const getTermsHookCommandsAnyAuthor = (input: { tempDir: string }): string[] => 
  *        (fulcrum F063: the role declares the Stop hook; the toggle writes only the state)
  * .note = the layout flip under the hold (case=11) is clamped only at the integration grain:
  *         it needs an outside actor to hold rhachet's own lock while the split file appears,
- *         a race the published cli gives no seam to stage. every other refusal runs here too
+ *         a race the published cli gives no seam to stage
+ * .note = the parse refusals (no verb, `set` bare or with an unknown value, a stray arg, a flag
+ *         a verb does not read) and the settings faults (an unreadable target, a hold past its
+ *         wait, a `.claude` that is a file) run at the integration grain through the same cli
+ *         wrapper (`learn.terms.hook.integration.test.ts` case7, case16-18); this journey runs
+ *         the unknown verb and the five unwalkable-target refusals through `npx rhx`
  * .note = every scene runs on the split layout `rhx init` lays out; the old layout (a real
  *         `.claude/settings.json`) is clamped at integration through the same cli (F24)
  */
@@ -187,7 +193,9 @@ describe('learner.terms.hook.journey.acceptance', () => {
       then('the framed init block matches the snapshot', () => {
         expect(
           asFramedOutput({ text: `${result.stdout}${result.stderr}`, scene }),
-        ).toMatchSnapshot('rhx init --roles learner --hooks - no term hook');
+        ).toMatchSnapshot(
+          'rhx init --roles learner --hooks - no state, no settings term hook',
+        );
       });
     });
 
@@ -478,11 +486,11 @@ describe('learner.terms.hook.journey.acceptance', () => {
         expect(out.fired.stdout).not.toContain('learn.domain.terms');
       });
 
-      then('the quiet stop matches the snapshot', () => {
+      then('the learner is quiet: the only stdout is the skeptic hook banner', () => {
         expect({
           stdout: asFramedOutput({ text: out.fired.stdout, scene }),
           stderr: asFramedOutput({ text: out.fired.stderr, scene }),
-        }).toMatchSnapshot('stop - learner unlinked, quiet');
+        }).toMatchSnapshot('stop - learner unlinked, skeptic banner alone on stdout');
       });
     });
   });
@@ -800,7 +808,7 @@ describe('learner.terms.hook.journey.acceptance', () => {
         expect(out.get.code).toEqual(0);
         expect(out.get.stdout).toContain('status = enabled');
         expect(out.get.stdout).toContain(
-          'drift = an entry of the legacy toggle in .claude/settings.of.repo.json; any set or del removes it',
+          'drift = an entry of the legacy toggle in .claude/settings.of.repo.json; any set or del clears the drift',
         );
       });
 
@@ -874,11 +882,25 @@ describe('learner.terms.hook.journey.acceptance', () => {
         expect(`${out.fired.stdout}${out.fired.stderr}`).not.toContain('distill');
       });
 
-      then('the stop matches the snapshot', () => {
+      then('the whole loud stop matches the snapshot, the dispatch tail masked', () => {
+        // every line is snapped; only rhachet's debug tail (the json input blob and the `[args]`
+        //   line) is masked to a named token, since those bytes are rhachet's, named in a reseed
+        const stderrMasked = asDispatcherMetadataMasked({ text: out.fired.stderr });
+        expect(out.fired.code).toEqual(2);
+        expect(stderrMasked).toContain('$DISPATCH_INPUT');
+        expect(stderrMasked).toContain('$DISPATCH_ARGS');
+        // the mask hides the bytes from the snapshot, never from the test: the `[args]` line still
+        //   pins which skill the dispatcher ran, and when
+        expect(
+          out.fired.stderr
+            .replace(/\x1b\[[0-9;]*m/g, '')
+            .split('\n')
+            .filter((line) => line.includes('[args]')),
+        ).toEqual(['[args] run,--skill,learn.domain.terms,--when,hook.onStop']);
         expect({
           stdout: asFramedOutput({ text: out.fired.stdout, scene }),
-          stderr: asFramedOutput({ text: out.fired.stderr, scene }),
-        }).toMatchSnapshot('stop - learner link gone by hand');
+          stderr: asFramedOutput({ text: stderrMasked, scene }),
+        }).toMatchSnapshot('stop - learner link gone by hand, dispatch tail masked');
       });
     });
   });

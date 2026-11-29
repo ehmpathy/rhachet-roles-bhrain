@@ -11,5 +11,5 @@ minute offset it declares in `ASKS_OF_TRAIL_MIXED`, so no committed name carries
 | `ask-skip` | 1 | refused | — | the prefilter left no text; 1 recorded contradiction |
 | `ask-lapsed` | 2 | metered | 0% · lapsed | the last ask with this prefix was past the reach |
 | `ask-unknown` | 2 | unknown | — | it reached a brain and left no usage; the test tears its reply in the temp copy, since a torn json here would fail the lint scan |
-| `ask-missed` | 2 | metered | 0% · missed | an ask sent this prefix 5 min before, and still no read |
+| `ask-missed` | 2 | metered | 0% · missed | an ask sent this prefix 3 min before, clear inside the 5 min reach, and still no read |
 | `scratch` | — | — | — | not a minted name, so the meter skips it |

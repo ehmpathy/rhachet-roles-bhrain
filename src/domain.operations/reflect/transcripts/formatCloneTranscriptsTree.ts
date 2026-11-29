@@ -36,7 +36,7 @@ const asTranscriptLeaves = (input: {
           ? `prompt last: ${stats.promptLast.at} · "${asPromptSnippet({ text: stats.promptLast.text })}"`
           : 'prompt last: none',
         `activity: ${stats?.since ?? '?'} → ${stats?.until ?? '?'}`,
-        `size: ${stats?.prompts ?? 0} prompts · ${stats?.entries ?? 0} entries · ${asSizeLabel({ bytes: transcript.bytes })}`,
+        `size: ${stats?.prompts ?? 0} prompts · ${(stats?.entries ?? 0).toLocaleString('en-US')} entries · ${asSizeLabel({ bytes: transcript.bytes })}`,
       ];
   return [
     `actor: ${transcript.actor}`,
@@ -65,8 +65,10 @@ const asHiddenShown = (input: {
 const asNoSessionHint = (input: {
   isScopeAll: boolean;
   hiddenBelowMinPrompts: number;
+  session: string | null;
 }): string => {
   const levers = [
+    ...(input.session ? [`check the --session prefix ${input.session}`] : []),
     ...(input.isScopeAll ? [] : ['widen with --all']),
     ...(input.hiddenBelowMinPrompts > 0 ? ['lower --min-prompts'] : []),
   ];

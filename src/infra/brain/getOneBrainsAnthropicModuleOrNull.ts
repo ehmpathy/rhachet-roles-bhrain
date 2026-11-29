@@ -1,5 +1,7 @@
 import type * as BrainsAnthropic from 'rhachet-brains-anthropic';
 
+import { isModuleNotFoundOf } from './isModuleNotFoundOf';
+
 /**
  * .what = the `rhachet-brains-anthropic` module, or null where the consumer has not installed it
  * .why = the package ships as this repo's devDependency, so a consumer may lack it; a static
@@ -15,12 +17,8 @@ export const getOneBrainsAnthropicModuleOrNull = ():
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     return require('rhachet-brains-anthropic');
   } catch (error) {
-    const isThisModuleAbsent =
-      error instanceof Error &&
-      'code' in error &&
-      error.code === 'MODULE_NOT_FOUND' &&
-      error.message.includes("'rhachet-brains-anthropic'");
-    if (!isThisModuleAbsent) throw error;
+    if (!isModuleNotFoundOf({ error, name: 'rhachet-brains-anthropic' }))
+      throw error;
     return null;
   }
 };

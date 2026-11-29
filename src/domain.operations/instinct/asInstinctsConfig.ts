@@ -24,6 +24,13 @@ export interface InstinctOfRole {
   filter: InstinctFilter;
   rules: string[];
   refs: string[];
+
+  /**
+   * .what = repo-root globs whose files the judge reads only where the turn cites them
+   * .why = a record the seat cites is the basis a flag would doubt; refs ride every ask, so a
+   *        cited basis rides apart, loaded on its cite alone (fulcrum F004)
+   */
+  cites: string[];
   nudge: InstinctNudge;
 
   /**
@@ -76,6 +83,15 @@ const asInstinct = (input: {
       hint: 'add slug: <kebab-case act>',
     });
   const slug = entry.slug;
+
+  // a slug is a file name in the daemon's state (a cursor, an outbox entry), so it holds no path
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug))
+    throw new ConstraintError(
+      `instinct "${slug}" has a slug that is not kebab-case`,
+      {
+        hint: 'use lowercase words joined by hyphens, e.g. question-assumptions',
+      },
+    );
   if (typeof entry.purpose !== 'string' || entry.purpose === '')
     throw new ConstraintError(`instinct "${slug}" lacks a purpose`, {
       hint: 'add purpose: the one question the instinct asks',
@@ -93,6 +109,14 @@ const asInstinct = (input: {
       `instinct "${slug}" has refs that are not a list`,
       {
         hint: 'set refs: [<glob>, ...], or omit it',
+      },
+    );
+  const cites = entry.cites === undefined ? [] : asStringList(entry.cites);
+  if (!cites)
+    throw new ConstraintError(
+      `instinct "${slug}" has cites that are not a list`,
+      {
+        hint: 'set cites: [<repo-root glob>, ...], or omit it',
       },
     );
 
@@ -125,6 +149,7 @@ const asInstinct = (input: {
     filter,
     rules,
     refs,
+    cites,
     nudge,
     requires,
     replayRate,

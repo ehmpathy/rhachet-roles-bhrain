@@ -8,11 +8,13 @@ import { isHumanTurn } from '@src/domain.operations/transcript/isHumanTurn';
 import { getOneBrainReplOfAnthropic } from '@src/infra/brain/getOneBrainReplOfAnthropic';
 import { getOneInstinctBrainStackFault } from '@src/infra/brain/getOneInstinctBrainStackFault';
 import { isErrnoOfCode } from '@src/infra/fs/isErrnoOfCode';
+import { asStringsSortedUnique } from '@src/utils/asStringsSortedUnique';
 import { enumFilesFromGlob } from '@src/utils/enumFilesFromGlob';
 
 import { createReadStream } from 'node:fs';
 import * as path from 'node:path';
 import * as readline from 'node:readline';
+import { asInstinctCitesOfText } from './asInstinctCitesOfText';
 import { asInstinctConcernsDropped } from './asInstinctConcernsDropped';
 import { asInstinctConcernsOffMarkedLines } from './asInstinctConcernsOffMarkedLines';
 import { asInstinctEntryLean } from './asInstinctEntryLean';
@@ -27,6 +29,7 @@ import {
 } from './asInstinctTextFromTranscript';
 import { asInstinctTextPrefiltered } from './asInstinctTextPrefiltered';
 import { asInstinctTextQuestioned } from './asInstinctTextQuestioned';
+import { asTranscriptEntryOrNull } from './asTranscriptEntryOrNull';
 import { getAllInstinctBriefsRead } from './getAllInstinctBriefsRead';
 import {
   INSTINCT_CONCERNS_SCHEMA,
@@ -90,6 +93,13 @@ export type InstinctResult =
        */
       contradictions: InstinctConcerns['concerns'];
       logDir: string;
+
+      /**
+       * .what = whether the brain ask faulted, so `concerns` holds the record-check contradictions alone
+       * .why = the free facts still ship, yet a caller that counts brain health (the daemon breaker)
+       *        must see the fault, never a clean ask
+       */
+      isBrainFaulted: boolean;
     };
 
 /**
@@ -99,17 +109,28 @@ export type InstinctResult =
  */
 export interface InstinctAskContext {
   getBrain: typeof getOneBrainReplOfAnthropic;
+
+  /**
+   * .what = how long one brain call may run; `INSTINCT_ASK_TIMEOUT_MS` when absent
+   * .why = that default derives from the Stop hook's kill clock; the daemon runs under no hook,
+   *        so it passes its own deadline, or a large batch would time out forever
+   */
+  askTimeoutMs?: number;
 }
-const INSTINCT_ASK_CONTEXT_DEFAULT: InstinctAskContext = {
+export const INSTINCT_ASK_CONTEXT_DEFAULT: InstinctAskContext = {
   getBrain: getOneBrainReplOfAnthropic,
 };
 
 /**
  * .what = the files a set of globs names, from the repo root
+ * .note = rules and refs sit behind the role link, so their walk follows links; a cites glob is a
+ *         `**` walk over the whole repo, whose records live in real `.skepticism/` dirs, so its
+ *         walk never follows one (a followed link there exhausted the daemon's heap)
  */
 const getAllFilesOfGlobs = async (input: {
   globs: string[];
   cwd: string;
+  isLinkFollowed: boolean;
 }): Promise<string[]> => {
   const found = await Promise.all(
     input.globs.map((glob) =>
@@ -117,26 +138,11 @@ const getAllFilesOfGlobs = async (input: {
         glob,
         cwd: input.cwd,
         ignore: ['**/node_modules/**'],
+        isLinkFollowed: input.isLinkFollowed,
       }),
     ),
   );
-  return [...new Set(found.flat())].sort();
-};
-
-/**
- * .what = one line of a jsonl transcript as an entry, or null for a torn line
- * .why = a transcript may end mid-write; one torn line must not hide the turn before it, so a
- *        SyntaxError is tolerated. any other fault is a defect, and is thrown
- */
-const asTranscriptEntryOrNull = (input: {
-  line: string;
-}): Record<string, unknown> | null => {
-  try {
-    return JSON.parse(input.line) as Record<string, unknown>;
-  } catch (error) {
-    if (!(error instanceof SyntaxError)) throw error;
-    return null;
-  }
+  return asStringsSortedUnique({ lists: found });
 };
 
 /**
@@ -183,7 +189,7 @@ const getAllTranscriptEntries = async (input: {
         ? String(error.message)
         : String(error);
     if (isPathWrong)
-      throw new ConstraintError('the transcript cannot be read', {
+      throw new ConstraintError('no transcript to read at that path', {
         transcriptPath: input.transcriptPath,
         fault,
         hint: 'pass --transcript <path to a .jsonl session transcript>',
@@ -230,9 +236,9 @@ export const stepInstinct = async (
     recordsDir: string | null;
 
     /**
-     * .what = the trail dir a caller already minted, or null to mint one here
-     * .why = a caller whose own steps can fault before the ask (a soft child's status read) opens
-     *        the trail first, so its fault lands in the same dir the ask would write
+     * .what = the trail dir a caller names up front, or null to mint one here
+     * .why = an ask that rejects returns no `logDir`, so a caller that must read the fault it
+     *        left (`output.fault.json`) names the dir before the ask
      */
     logDir: string | null;
 
@@ -245,6 +251,21 @@ export const stepInstinct = async (
      * .what = what the turn must hold before the brain is called; `question` skips a turn with no `?`
      */
     requires: InstinctRequires;
+
+    /**
+     * .what = the entries to judge, already sliced by the daemon, or null to read the last turn
+     *         of `transcriptPath` here
+     * .why = the daemon judges a batch past its cursor, never the whole last turn; the hand run
+     *        keeps its own read (vision t18)
+     */
+    entries: Record<string, unknown>[] | null;
+
+    /**
+     * .what = globs whose files load only where the judged text cites them (fulcrum F004)
+     * .why = a record cited by `(record: $slug)` or a `path:line` cite is the basis a flag would
+     *        doubt, so the judge reads it; an uncited file costs prefix and earns naught
+     */
+    cites: string[];
   },
   context: InstinctAskContext = INSTINCT_ASK_CONTEXT_DEFAULT,
 ): Promise<InstinctResult> => {
@@ -274,8 +295,13 @@ const stepInstinctBody = async (
   const rules = await getAllFilesOfGlobs({
     globs: input.rules,
     cwd: input.cwd,
+    isLinkFollowed: true,
   });
-  const refs = await getAllFilesOfGlobs({ globs: input.refs, cwd: input.cwd });
+  const refs = await getAllFilesOfGlobs({
+    globs: input.refs,
+    cwd: input.cwd,
+    isLinkFollowed: true,
+  });
   if (rules.length === 0 && input.optionalRules)
     return {
       status: 'skipped',
@@ -290,20 +316,39 @@ const stepInstinctBody = async (
       hint: 'pass --rules <glob> that matches at least one brief, or --optional rules',
     });
 
-  // the turn's words, as the filter keeps them
-  const { entries, linesTorn } = await getAllTranscriptEntries({
-    transcriptPath: input.transcriptPath,
-  });
+  // the turn's words, as the filter keeps them: the daemon's batch, else the last turn on disk
+  const { entries, linesTorn } =
+    input.entries === null
+      ? await getAllTranscriptEntries({ transcriptPath: input.transcriptPath })
+      : {
+          entries: input.entries.map((entry) => asInstinctEntryLean({ entry })),
+          linesTorn: 0,
+        };
   const textFiltered = asInstinctTextFromTranscript({
     entries,
     filter: input.filter,
+  });
+
+  // the cited files: what the cites globs match, kept only where the text cites it
+  const citesMatched = await getAllFilesOfGlobs({
+    globs: input.cites,
+    cwd: input.cwd,
+    isLinkFollowed: false,
+  });
+  const citesOfText = asInstinctCitesOfText({
+    text: textFiltered,
+    cwd: input.cwd,
+    matched: citesMatched,
+  });
+  const refsWithCites = asStringsSortedUnique({
+    lists: [refs, citesOfText.inGlob],
   });
 
   // the plan: the lines a flag could land on, with no read of the records. it decides whether
   // to ask; the brain still reads the whole of `textFiltered`, so each basis sits by its claim
   const text = asInstinctTextPrefiltered({ text: textFiltered });
   if (input.mode === 'plan' || input.logDir === null)
-    return { status: 'planned', text, rules, refs };
+    return { status: 'planned', text, rules, refs: refsWithCites };
   const logDir = input.logDir;
 
   // the record check, before the prefilter drops each cited line: the prefilter trusts a
@@ -320,7 +365,7 @@ const stepInstinctBody = async (
 
   // the briefs: rules then refs, read once, byte-stable, as the cached system prefix
   const briefsRead = await getAllInstinctBriefsRead({
-    files: [...rules, ...refs],
+    files: [...rules, ...refsWithCites],
   });
 
   // whether the brain is asked at all
@@ -343,7 +388,8 @@ const stepInstinctBody = async (
       filter: input.filter,
       brain: input.brain,
       rules,
-      refs,
+      refs: refsWithCites,
+      citesOutsideGlob: citesOfText.outGlob,
       entry: input.entry,
       prefix: asInstinctAskPrefix({ briefs: briefsRead }),
       text: { chars: skipReason ? 0 : textFiltered.length },
@@ -379,6 +425,7 @@ const stepInstinctBody = async (
       concerns: [...contradictions, ...concerns],
       contradictions,
       logDir,
+      isBrainFaulted: false,
     };
   } catch (error) {
     if (contradictions.length === 0) throw error;
@@ -392,6 +439,7 @@ const stepInstinctBody = async (
       concerns: contradictions,
       contradictions,
       logDir,
+      isBrainFaulted: true,
     };
   }
 };
@@ -448,8 +496,8 @@ const getAllInstinctConcernsOfBrain = async (
           prompt,
           plugs: { tools: [] },
           schema: { output: INSTINCT_CONCERNS_SCHEMA },
-        } as never), // .note = briefs are plain readers; the repl reads only .get()
-      timeoutMs: INSTINCT_ASK_TIMEOUT_MS,
+        } as never), // .note = external boundary: rhachet types a brief as its Artifact, while the repl reads only .get(); remove once its ask input takes a plain brief reader
+      timeoutMs: context.askTimeoutMs ?? INSTINCT_ASK_TIMEOUT_MS,
     },
     {
       asError: ({ timeoutMs }) =>
@@ -479,6 +527,7 @@ const getAllInstinctConcernsOfBrain = async (
       brain: input.brain,
       issues: parsed.error.issues,
       logDir,
+      hint: 'read the reply in the logDir trail; a repeat on one brain means pick another via the instinct brain choice',
     });
 
   // a marked line names its own basis, so a concern the brain raised on it is dropped; the trail

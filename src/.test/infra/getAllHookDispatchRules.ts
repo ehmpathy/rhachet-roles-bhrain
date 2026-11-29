@@ -1,4 +1,5 @@
 import { readFileSync } from 'fs';
+import { MalfunctionError } from 'helpful-errors';
 
 import { isErrorOfAbsence } from '@src/utils/fs/isErrorOfAbsence';
 
@@ -36,12 +37,34 @@ export const getAllHookDispatchRules = (input: {
   return text
     .split('\n')
     .filter((line) => line.length > 0 && !line.startsWith('#'))
-    .map((line) => line.split('\x1f'))
-    .map((fields) => ({
-      event: fields[0] ?? '',
-      matcher: fields[1] ?? '',
-      timeoutSeconds: Number(fields[2]),
-      author: fields[3] ?? '',
-      command: fields[8] ?? '',
-    }));
+    .map((line) => asHookDispatchRuleOfLine({ line }));
+};
+
+/**
+ * .what = one manifest line as a rule; a torn line fails loud, never a NaN timeout
+ */
+const asHookDispatchRuleOfLine = (input: {
+  line: string;
+}): {
+  event: string;
+  matcher: string;
+  timeoutSeconds: number;
+  author: string;
+  command: string;
+} => {
+  const fields = input.line.split('\x1f');
+  const timeoutSeconds = Number(fields[2]);
+  if (fields.length < 9 || !Number.isFinite(timeoutSeconds))
+    throw new MalfunctionError('a hook dispatch manifest line is torn', {
+      line: input.line,
+      fields: fields.length,
+      hint: 'rerun rhx init so rhachet rewrites the manifest; a v1 rule holds ten \\x1f fields',
+    });
+  return {
+    event: fields[0] ?? '',
+    matcher: fields[1] ?? '',
+    timeoutSeconds,
+    author: fields[3] ?? '',
+    command: fields[8] ?? '',
+  };
 };

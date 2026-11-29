@@ -126,9 +126,9 @@ produces
       └─ estimate: $0.3290
 
 🪵 logs
-   ├─ scope: .log/bhrain/review/2025-12-23/input.scope.json
-   ├─ metrics: .log/bhrain/review/2025-12-23/metrics.expected.json
-   └─ tokens: .log/bhrain/review/2025-12-23/tokens.expected.md
+   ├─ scope: .log/bhrain/review/<ts>/input.scope.json
+   ├─ metrics: .log/bhrain/review/<ts>/metrics.expected.json
+   └─ tokens: .log/bhrain/review/<ts>/tokens.expected.md
 
 🦉 let's review!
    └─ elapsed: 85s ✓
@@ -147,8 +147,8 @@ produces
       └─ total: $0.5629
 
 🌊 output
-   ├─ logs: .log/bhrain/review/2025-12-23
-   └─ review: .review/bhrain/v2025-12-23/[feedback].[given].by_robot.md
+   ├─ logs: .log/bhrain/review/<ts>
+   └─ review: .review/bhrain/v<ts>/[feedback].[given].by_robot.md
 ```
 
 ## `run --repo bhrain --skill reflect`
@@ -192,9 +192,9 @@ produces
       └─ total: $0.2036
 
 🌊 output
-   ├─ draft: .draft/v2025-12-26
-   ├─ pure: .draft/v2025-12-26/pure
-   └─ sync: .draft/v2025-12-26/sync
+   ├─ draft: .draft/v<ts>
+   ├─ pure: .draft/v<ts>/pure
+   └─ sync: .draft/v<ts>/sync
 
 🪨 results
    ├─ created: 5

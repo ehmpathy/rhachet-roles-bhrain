@@ -6,7 +6,7 @@ import { setInstinctAskArtifact } from './setInstinctAskArtifact';
 
 /**
  * .what = run one ask's body; on a throw, write `output.fault.json`, then rethrow
- * .why = the fault still reaches its caller (a hard ask fails open loud, a soft child exits);
+ * .why = the fault still reaches its caller (the hand run prints it; the daemon logs it);
  *        the trail just keeps a copy, so `get` and the meter can name an instinct that died
  * .note = a write that fails too is never swallowed: one MalfunctionError carries both, the
  *         ask's fault named and the write's fault as its cause

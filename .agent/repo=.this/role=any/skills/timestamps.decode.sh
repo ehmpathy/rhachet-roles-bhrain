@@ -21,5 +21,13 @@
 ######################################################################
 set -euo pipefail
 
+# the help is this header, the one convention every skill here shares
+for ARG in "$@"; do
+  if [[ "$ARG" == "--help" || "$ARG" == "-h" ]]; then
+    awk 'NR > 1 { print } NR > 2 && /^#####/ { exit }' "${BASH_SOURCE[0]}"
+    exit 0
+  fi
+done
+
 SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 exec node "$SKILL_DIR/timestamps.decode.js" "$@"

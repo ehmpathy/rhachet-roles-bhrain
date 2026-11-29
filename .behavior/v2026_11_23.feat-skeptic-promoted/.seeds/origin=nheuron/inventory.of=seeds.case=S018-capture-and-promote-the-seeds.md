@@ -14,4 +14,4 @@ a mechanism, never a promise: an inventory of seeds in the role (`briefs/.seeds/
 
 - skills/skeptic.seeds.check.sh
 - skills/skeptic.seeds.check.integration.test.ts
-- briefs/.seeds/inventory.of=seeds._.md
+- .behavior/v2026_11_23.feat-skeptic-promoted/.seeds/inventory.of=seeds._.md

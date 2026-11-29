@@ -11,8 +11,8 @@ import { INSTINCTS_STATE_PATH_SHOWN } from './getOneInstinctsState';
  *        one, never a torn write
  *
  * .note = an empty state removes no file; it writes `{}`, which reads the same as absent
- * .note = no lock: two concurrent `set` calls on one clone may lose one update, which the next
- *         `get` shows and a rerun repairs; no harm ships from a lost toggle
+ * .note = the read-then-write it ends must sit under `withInstinctsStateHold`, so two `set`
+ *         calls on one clone never drop one another's toggle
  */
 export const setInstinctsState = async (input: {
   repoRoot: string;

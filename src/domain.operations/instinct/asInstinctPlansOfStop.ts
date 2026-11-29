@@ -12,21 +12,17 @@ export interface InstinctPlan {
 
 /**
  * .what = the enabled instincts of a stop, split by the nudge each runs at
- * .why = a disabled instinct never runs, and the gate (replay rate, a stop held once) decides
- *        soft or hard; the run spawns the soft and asks the hard, so it needs the two apart
+ * .why = a disabled instinct never runs, and the replay gate decides soft or hard; a hard
+ *        verdict holds and a soft one is only voiced, so the caller needs the two apart
  */
 export const asInstinctPlansOfStop = (input: {
   instincts: Array<InstinctOfRole & { toggle: InstinctToggle }>;
-  isStopHeldBefore: boolean;
 }): { enabled: InstinctPlan[]; soft: InstinctPlan[]; hard: InstinctPlan[] } => {
   const enabled = input.instincts
     .filter((instinct) => instinct.toggle === 'enabled')
     .map((instinct) => ({
       instinct,
-      nudge: asInstinctNudgeEffective({
-        instinct,
-        isStopHeldBefore: input.isStopHeldBefore,
-      }).nudge,
+      nudge: asInstinctNudgeEffective({ instinct }).nudge,
     }));
   return {
     enabled,

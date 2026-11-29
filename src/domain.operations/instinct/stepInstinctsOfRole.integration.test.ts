@@ -5,24 +5,17 @@ import * as path from 'node:path';
 import type { InstinctOfRole } from './asInstinctsConfig';
 import { setInstinctOfToggle } from './setInstinctOfToggle';
 import type { InstinctAskContext } from './stepInstinct';
-import {
-  stepInstinctOfEntry,
-  stepInstinctsOfRole,
-} from './stepInstinctsOfRole';
+import { stepInstinctOfEntry } from './stepInstinctOfEntry';
+import { stepInstinctsOfRole } from './stepInstinctsOfRole';
 
 const ROLE_LINK = '.agent/repo=bhrain/role=skeptic';
 const ASSETS = path.join(__dirname, '.test', 'assets');
 
 /**
  * .what = a temp repo whose skeptic role declares the case-file instincts, on the old layout
- * .note = `rhx: 'stub'` writes a `node_modules/.bin/rhx` that exits 0, so a soft spawn lands and
- *         asks naught; `rhx: 'absent'` writes none, so a soft spawn must surface as a fault
  */
 const genSceneRepo = async (
-  input: { instincts: string; rhx: 'stub' | 'absent' } = {
-    instincts: 'instincts.yml',
-    rhx: 'stub',
-  },
+  input: { instincts: string } = { instincts: 'instincts.yml' },
 ): Promise<{ repoRoot: string }> => {
   const repoRoot = genTempDir({ slug: 'instinct-of-run' });
   await fs.mkdir(path.join(repoRoot, ROLE_LINK, 'briefs', 'instincts'), {
@@ -34,17 +27,32 @@ const genSceneRepo = async (
   );
   await fs.mkdir(path.join(repoRoot, '.claude'), { recursive: true });
   await fs.writeFile(path.join(repoRoot, '.claude', 'settings.json'), '{}\n');
-  if (input.rhx === 'stub') {
-    await fs.mkdir(path.join(repoRoot, 'node_modules', '.bin'), {
-      recursive: true,
-    });
-    await fs.writeFile(
-      path.join(repoRoot, 'node_modules', '.bin', 'rhx'),
-      '#!/usr/bin/env sh\nexit 0\n',
-      { mode: 0o755 },
-    );
-  }
   return { repoRoot };
+};
+
+/**
+ * .what = copy the one fixture rule into the rules dir of each named instinct
+ */
+const setRulesOfInstincts = async (input: {
+  repoRoot: string;
+  slugs: string[];
+}): Promise<void> => {
+  await Promise.all(
+    input.slugs.map(async (slug) => {
+      const dirRules = path.join(
+        input.repoRoot,
+        ROLE_LINK,
+        'briefs',
+        'instincts',
+        slug,
+      );
+      await fs.mkdir(dirRules, { recursive: true });
+      await fs.cp(
+        path.join(ASSETS, 'rules', 'rule.always.state-the-basis.md'),
+        path.join(dirRules, 'rule.always.state-the-basis.md'),
+      );
+    }),
+  );
 };
 
 const TRANSCRIPT = path.join(
@@ -53,23 +61,67 @@ const TRANSCRIPT = path.join(
   'case=one-unbacked-one-backed.input.given.jsonl',
 );
 
+/**
+ * .what = an ask context whose brain replays the recorded reply beside the turn it judges
+ * .note = a test stub at the brain boundary: it implements only `ask`, which is all stepInstinct
+ *         reads; the full repl type carries the live provider's surface
+ */
+const genContextReplay = async (): Promise<InstinctAskContext> => {
+  const recorded: unknown = JSON.parse(
+    await fs.readFile(
+      path.join(
+        ASSETS,
+        'turns',
+        'case=one-unbacked-one-backed.output.response.json',
+      ),
+      'utf8',
+    ),
+  );
+  const brain = {
+    ask: async () => ({ output: recorded, metrics: null }),
+  } as unknown as ReturnType<InstinctAskContext['getBrain']>;
+  return { getBrain: () => brain };
+};
+
+/**
+ * .what = the slug of each instinct asked in this repo, one per ask trail, read from its args
+ * .why = an ask count alone cannot tell which instinct ran; the trail names the rules it read
+ */
+const getAllAskedSlugs = async (input: {
+  repoRoot: string;
+}): Promise<string[]> => {
+  const dirLogs = path.join(input.repoRoot, '.log', 'bhrain', 'instinct');
+  const names = await fs.readdir(dirLogs).catch(() => [] as string[]);
+  const slugs = await Promise.all(
+    names.map(async (name) => {
+      const args: { rules: string[] } = JSON.parse(
+        await fs.readFile(path.join(dirLogs, name, 'input.args.json'), 'utf8'),
+      );
+      const found = args.rules
+        .map((rule) => rule.match(/instincts\/([^/]+)\//)?.[1] ?? null)
+        .find((slug) => slug !== null);
+      return found ?? '(no slug)';
+    }),
+  );
+  return slugs.sort();
+};
+
 describe('stepInstinctsOfRole', () => {
   given('[case1] a role whose instincts were never enabled', () => {
     const scene = useBeforeAll(genSceneRepo);
 
     when('[t0] the stop runs', () => {
-      then('no instinct runs: none spawned, none held', async () => {
+      then('no instinct runs: none asked, none held', async () => {
         const result = await stepInstinctsOfRole({
           repoRoot: scene.repoRoot,
           role: 'skeptic',
           to: null,
           transcriptPath: TRANSCRIPT,
-          isStopHeldBefore: false,
           route: null,
         });
         expect(result).toEqual({
           enabled: 0,
-          spawned: [],
+          nudges: [],
           held: null,
           faults: [],
         });
@@ -80,6 +132,10 @@ describe('stepInstinctsOfRole', () => {
   given('[case2] a role enabled whose entries have no replay rate', () => {
     const scene = useBeforeAll(async () => {
       const repo = await genSceneRepo();
+      await setRulesOfInstincts({
+        repoRoot: repo.repoRoot,
+        slugs: ['question-assumptions', 'question-solutions'],
+      });
       await setInstinctOfToggle({
         repoRoot: repo.repoRoot,
         role: 'skeptic',
@@ -89,110 +145,197 @@ describe('stepInstinctsOfRole', () => {
       return repo;
     });
 
-    when('[t0] the stop runs', () => {
+    when('[t0] the hand run asks them', () => {
       then(
-        'each runs soft: spawned, never held, no brain awaited',
+        'each is asked soft, in-process: no nudge and no hold, and each leaves one ask trail by name',
         async () => {
-          const result = await stepInstinctsOfRole({
-            repoRoot: scene.repoRoot,
-            role: 'skeptic',
-            to: null,
-            transcriptPath: TRANSCRIPT,
-            isStopHeldBefore: false,
-            route: null,
-          });
+          const result = await stepInstinctsOfRole(
+            {
+              repoRoot: scene.repoRoot,
+              role: 'skeptic',
+              to: null,
+              transcriptPath: TRANSCRIPT,
+              route: null,
+            },
+            await genContextReplay(),
+          );
           expect(result).toEqual({
             enabled: 2,
-            spawned: ['question-assumptions', 'question-solutions'],
+            nudges: [],
             held: null,
             faults: [],
           });
+
+          // each enabled instinct left exactly one ask trail, by name
+          expect(await getAllAskedSlugs({ repoRoot: scene.repoRoot })).toEqual([
+            'question-assumptions',
+            'question-solutions',
+          ]);
         },
       );
     });
 
     when('[t1] one instinct is disabled', () => {
-      then('only the other spawns', async () => {
+      then('only the other is asked', async () => {
+        const askedBefore = await getAllAskedSlugs({
+          repoRoot: scene.repoRoot,
+        });
         await setInstinctOfToggle({
           repoRoot: scene.repoRoot,
           role: 'skeptic',
           as: 'disabled',
           to: 'question-solutions',
         });
-        const result = await stepInstinctsOfRole({
-          repoRoot: scene.repoRoot,
-          role: 'skeptic',
-          to: null,
-          transcriptPath: TRANSCRIPT,
-          isStopHeldBefore: false,
-          route: null,
-        });
-        expect(result.spawned).toEqual(['question-assumptions']);
-      });
-    });
-  });
-
-  given('[case2b] a role enabled in a repo with no rhx installed', () => {
-    const scene = useBeforeAll(async () => {
-      const repo = await genSceneRepo({
-        instincts: 'instincts.yml',
-        rhx: 'absent',
-      });
-      await setInstinctOfToggle({
-        repoRoot: repo.repoRoot,
-        role: 'skeptic',
-        as: 'enabled',
-        to: null,
-      });
-      return repo;
-    });
-
-    when('[t0] the stop runs', () => {
-      then(
-        'no soft child spawns, and each loss is a named fault, never silent',
-        async () => {
-          const result = await stepInstinctsOfRole({
+        const result = await stepInstinctsOfRole(
+          {
             repoRoot: scene.repoRoot,
             role: 'skeptic',
             to: null,
             transcriptPath: TRANSCRIPT,
-            isStopHeldBefore: false,
             route: null,
-          });
-          expect(result.spawned).toEqual([]);
-          expect(result.held).toBeNull();
-          expect(result.faults.map((fault) => fault.slug)).toEqual([
-            'question-assumptions',
-            'question-solutions',
-          ]);
-          expect(result.faults[0]!.fault).toEqual(
-            'no rhx at node_modules/.bin/rhx, so the soft child cannot spawn; run npm install',
+          },
+          await genContextReplay(),
+        );
+        expect(result.enabled).toEqual(1);
+        expect(result.faults).toEqual([]);
+
+        // the one new ask trail is the instinct still enabled; the disabled one is never asked
+        const askedAfter = await getAllAskedSlugs({ repoRoot: scene.repoRoot });
+        const askedNew = [...askedAfter];
+        askedBefore.forEach((slug) =>
+          askedNew.splice(askedNew.indexOf(slug), 1),
+        );
+        expect(askedNew).toEqual(['question-assumptions']);
+      });
+    });
+
+    when('[t2] the brain never answers, under a caller clock of 50ms', () => {
+      then(
+        "the ask faults at the caller's clock, not the hook's 25s default",
+        async () => {
+          const silent = {
+            ask: () => new Promise<never>(() => undefined),
+          } as unknown as ReturnType<InstinctAskContext['getBrain']>; // .note = a test stub: a brain that never settles
+          const startedAt = Date.now();
+          const result = await stepInstinctsOfRole(
+            {
+              repoRoot: scene.repoRoot,
+              role: 'skeptic',
+              to: null,
+              transcriptPath: TRANSCRIPT,
+              route: null,
+            },
+            { getBrain: () => silent, askTimeoutMs: 50 },
           );
+          expect(Date.now() - startedAt).toBeLessThan(10_000);
+          expect(JSON.stringify(result.faults)).toContain('timed out');
         },
       );
     });
   });
 
   given(
+    '[case2b] a role enabled whose soft entries have no rules on disk',
+    () => {
+      const scene = useBeforeAll(async () => {
+        const repo = await genSceneRepo();
+        await setInstinctOfToggle({
+          repoRoot: repo.repoRoot,
+          role: 'skeptic',
+          as: 'enabled',
+          to: null,
+        });
+        return repo;
+      });
+
+      when('[t0] the hand run asks them', () => {
+        then(
+          'each loss is a named fault, never silent, and naught holds',
+          async () => {
+            const result = await stepInstinctsOfRole(
+              {
+                repoRoot: scene.repoRoot,
+                role: 'skeptic',
+                to: null,
+                transcriptPath: TRANSCRIPT,
+                route: null,
+              },
+              await genContextReplay(),
+            );
+            expect(result.nudges).toEqual([]);
+            expect(result.held).toBeNull();
+            expect(result.faults.map((fault) => fault.slug)).toEqual([
+              'question-assumptions',
+              'question-solutions',
+            ]);
+            // each fault is the review's exact refusal, which names the glob it could not match
+            const genFaultOfNoRules = (slug: string): string =>
+              [
+                '✋ ConstraintError: no rules matched',
+                '',
+                JSON.stringify(
+                  {
+                    rules: [
+                      `.agent/repo=bhrain/role=skeptic/briefs/instincts/${slug}/rule.*.md`,
+                    ],
+                    hint: 'pass --rules <glob> that matches at least one brief, or --optional rules',
+                  },
+                  null,
+                  2,
+                ),
+              ].join('\n');
+            expect(result.faults.map((fault) => fault.fault)).toEqual([
+              genFaultOfNoRules('question-assumptions'),
+              genFaultOfNoRules('question-solutions'),
+            ]);
+          },
+        );
+      });
+    },
+  );
+
+  given(
+    '[case2c] one soft entry declared first, one hard entry declared second, each with no rules on disk',
+    () => {
+      const scene = useBeforeAll(async () => {
+        const repo = await genSceneRepo({ instincts: 'instincts.mixed.yml' });
+        await setInstinctOfToggle({
+          repoRoot: repo.repoRoot,
+          role: 'skeptic',
+          as: 'enabled',
+          to: null,
+        });
+        return repo;
+      });
+
+      when('[t0] the stop runs', () => {
+        then('the faults list the hard one before the soft one', async () => {
+          const result = await stepInstinctsOfRole({
+            repoRoot: scene.repoRoot,
+            role: 'skeptic',
+            to: null,
+            transcriptPath: TRANSCRIPT,
+            route: null,
+          });
+          expect(result.enabled).toEqual(2);
+          expect(result.faults.map((fault) => fault.slug)).toEqual([
+            'question-solutions',
+            'question-assumptions',
+          ]);
+        });
+      });
+    },
+  );
+
+  given(
     '[case3] two hard entries past the gate, the prime one with no rules on disk',
     () => {
       const scene = useBeforeAll(async () => {
-        const repo = await genSceneRepo({
-          instincts: 'instincts.hard.yml',
-          rhx: 'stub',
+        const repo = await genSceneRepo({ instincts: 'instincts.hard.yml' });
+        await setRulesOfInstincts({
+          repoRoot: repo.repoRoot,
+          slugs: ['question-assumptions'],
         });
-        const dirRules = path.join(
-          repo.repoRoot,
-          ROLE_LINK,
-          'briefs',
-          'instincts',
-          'question-assumptions',
-        );
-        await fs.mkdir(dirRules, { recursive: true });
-        await fs.cp(
-          path.join(ASSETS, 'rules', 'rule.always.state-the-basis.md'),
-          path.join(dirRules, 'rule.always.state-the-basis.md'),
-        );
         await setInstinctOfToggle({
           repoRoot: repo.repoRoot,
           role: 'skeptic',
@@ -217,14 +360,13 @@ describe('stepInstinctsOfRole', () => {
                 'turns',
                 'case=cites-an-absent-record.input.given.jsonl',
               ),
-              isStopHeldBefore: false,
               route: null,
             }),
           );
 
-          then('none spawn: both run hard', () => {
+          then('both run hard: no soft nudge', () => {
             expect(result.enabled).toEqual(2);
-            expect(result.spawned).toEqual([]);
+            expect(result.nudges).toEqual([]);
           });
 
           then('the prime ask faults, named, and fails open', () => {
@@ -271,26 +413,6 @@ describe('stepInstinctsOfRole', () => {
         return repo;
       });
 
-      // the recorded reply, a pr-reviewable fixture beside the turn it judges
-      const genContextReplay = async (): Promise<InstinctAskContext> => {
-        const recorded: unknown = JSON.parse(
-          await fs.readFile(
-            path.join(
-              ASSETS,
-              'turns',
-              'case=one-unbacked-one-backed.output.response.json',
-            ),
-            'utf8',
-          ),
-        );
-        // .note = a test stub at the brain boundary: it implements only `ask`, which is all
-        //         stepInstinct reads; the full repl type carries the live provider's surface
-        const brain = {
-          ask: async () => ({ output: recorded, metrics: null }),
-        } as unknown as ReturnType<InstinctAskContext['getBrain']>;
-        return { getBrain: () => brain };
-      };
-
       const genInstinct = (input: {
         slug: string;
         replayRate: number | null;
@@ -300,6 +422,7 @@ describe('stepInstinctsOfRole', () => {
         filter: 'reply',
         rules: ['briefs/rules/*.md'],
         refs: [],
+        cites: [],
         nudge: 'hard',
         requires: null,
         replayRate: input.replayRate,
@@ -325,6 +448,8 @@ describe('stepInstinctsOfRole', () => {
                   nudge: 'hard',
                   isRecordsOwner: true,
                   logDir: null,
+                  entries: null,
+                  askKey: null,
                 },
                 context,
               );
@@ -362,6 +487,8 @@ describe('stepInstinctsOfRole', () => {
                 nudge: 'soft',
                 isRecordsOwner: true,
                 logDir: null,
+                entries: null,
+                askKey: null,
               },
               context,
             );

@@ -25,6 +25,13 @@ const FLAGS_VALUED = new Set([
   'source-exit',
 ]);
 const FLAGS_DISPATCH = new Set(['skill', 'repo', 'role']);
+const FLAGS_OF_SET_ONLY = [
+  'claim',
+  'read',
+  'source-path',
+  'source-command',
+  'source-exit',
+];
 
 /**
  * .what = the first value of a flag, or null
@@ -107,6 +114,15 @@ export const asSkepticismRecordCallFromArgv = (input: {
     return { fault: `one verb at most; found ${words.join(', ')}` };
   const word = words[0] ?? 'get';
   const slug = asFlagValue({ argv, name: 'slug' });
+
+  // get reads --slug alone; a set-only flag on get (or on the bare default) is a set that forgot its verb
+  const setOnly = FLAGS_OF_SET_ONLY.filter(
+    (name) => asFlagValue({ argv, name }) !== null,
+  );
+  if (word === 'get' && setOnly.length > 0)
+    return {
+      fault: `get reads only --slug, but ${setOnly.map((name) => `--${name}`).join(', ')} ${setOnly.length === 1 ? 'is a flag' : 'are flags'} of set; add the word set to write a record`,
+    };
   if (word === 'get') return { call: { verb: 'get', slug } };
   if (word !== 'set')
     return { fault: `unknown verb "${word}"; use set or get` };
@@ -115,7 +131,10 @@ export const asSkepticismRecordCallFromArgv = (input: {
   const claim = asFlagValue({ argv, name: 'claim' });
   const read = asFlagValue({ argv, name: 'read' });
   if (!slug || !claim || !read)
-    return { fault: 'set needs --slug, --claim, and --read' };
+    return {
+      fault:
+        'set needs --slug, --claim, --read, and a source: --source-path <file>, or --source-command <cmd> --source-exit <code>',
+    };
   const source = asSource({ argv });
   if ('fault' in source) return source;
   return { call: { verb: 'set', slug, claim, read, source: source.source } };

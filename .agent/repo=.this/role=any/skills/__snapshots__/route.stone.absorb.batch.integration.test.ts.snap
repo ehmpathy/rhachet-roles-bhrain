@@ -1,0 +1,215 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`route.stone.absorb.batch.integration given: [case1] a temp dir with a stand-in route.stone.set when: [t0] help then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "######################################################################
+# .what = absorb many review concerns of one stone, one row per concern,
+#         each through \`rhx route.stone.set --as conceded|disputed\`
+#
+# .why  = a round owes one disposition per concern; a shell loop is not
+#         paved, so the batch is. each row's full route.stone.set output
+#         is printed beneath its row, so no absorption is blind
+#
+# usage:
+#   printf 'repo-rules\\tconceded\\tblocker.1\\tbetter\\n' | rhx route.stone.absorb.batch --stone 5.3.verification --rows @stdin
+#   printf 'repo-rules\\tdisputed\\tnitpick.2\\t<fulcrum path>\\n' | rhx route.stone.absorb.batch --stone 5.3.verification --rows @stdin
+#   rhx route.stone.absorb.batch --stone 5.3.verification --rows ./rows.a.tsv --rows ./rows.b.tsv
+#
+# input:
+#   --stone          the stone (required)
+#   --rows <source>  where the rows ride, one per line (required, repeatable):
+#                    @stdin, or a file path. each source is read on its own,
+#                    so a file whose last row ends with no newline keeps it apart:
+#                    <reviewer><tab><conceded|disputed><tab><about><tab><last>
+#                    last = the severity (better|urgent) for conceded,
+#                    the fulcrum path (--why) for disputed; a blank line is skipped
+#
+# guarantee:
+#   - every row is checked before any is sent; exit 2 on a malformed row,
+#     with the empty or bad field named
+#   - rows run in order; the first row route.stone.set refuses halts the batch
+######################################################################
+",
+}
+`;
+
+exports[`route.stone.absorb.batch.integration given: [case1] a temp dir with a stand-in route.stone.set when: [t1] arg-unknown then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: route.stone.absorb.batch: unknown arg '--loud'
+   └─ fix: rhx route.stone.absorb.batch --help
+",
+  "stdout": "",
+}
+`;
+
+exports[`route.stone.absorb.batch.integration given: [case1] a temp dir with a stand-in route.stone.set when: [t2] stone-absent then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: route.stone.absorb.batch: --stone needs a value
+   └─ fix: rhx route.stone.absorb.batch --stone <stone> --rows @stdin
+",
+  "stdout": "",
+}
+`;
+
+exports[`route.stone.absorb.batch.integration given: [case1] a temp dir with a stand-in route.stone.set when: [t3] stone-bare-last then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: route.stone.absorb.batch: --stone needs a value
+   └─ fix: rhx route.stone.absorb.batch --stone <stone> --rows @stdin
+",
+  "stdout": "",
+}
+`;
+
+exports[`route.stone.absorb.batch.integration given: [case1] a temp dir with a stand-in route.stone.set when: [t4] rows-absent then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: route.stone.absorb.batch: --rows needs a value, @stdin or a file path
+   └─ fix: printf '<reviewer>\\tconceded\\t<about>\\tbetter\\n' | rhx route.stone.absorb.batch --stone 5.3.verification --rows @stdin
+",
+  "stdout": "",
+}
+`;
+
+exports[`route.stone.absorb.batch.integration given: [case1] a temp dir with a stand-in route.stone.set when: [t5] row-empty-about then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: route.stone.absorb.batch: row 'lane<tab>conceded<tab><tab>better' has an empty <about>
+   └─ fix: write each row as <reviewer><tab><conceded|disputed><tab><about><tab><last>
+",
+  "stdout": "",
+}
+`;
+
+exports[`route.stone.absorb.batch.integration given: [case1] a temp dir with a stand-in route.stone.set when: [t6] row-about-bare-ordinal then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: route.stone.absorb.batch: row 'lane<tab>conceded<tab>1<tab>better' has <about> '1'; use blocker.N or nitpick.N
+   └─ fix: write each row as <reviewer><tab><conceded|disputed><tab><about><tab><last>
+",
+  "stdout": "",
+}
+`;
+
+exports[`route.stone.absorb.batch.integration given: [case1] a temp dir with a stand-in route.stone.set when: [t7] row-empty-reviewer then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: route.stone.absorb.batch: row '<tab>conceded<tab>blocker.1<tab>better' has an empty <reviewer>
+   └─ fix: write each row as <reviewer><tab><conceded|disputed><tab><about><tab><last>
+",
+  "stdout": "",
+}
+`;
+
+exports[`route.stone.absorb.batch.integration given: [case1] a temp dir with a stand-in route.stone.set when: [t8] row-as-unknown then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: route.stone.absorb.batch: row 'lane<tab>agreed<tab>blocker.1<tab>better' has <as> 'agreed'; use conceded or disputed
+   └─ fix: write each row as <reviewer><tab><conceded|disputed><tab><about><tab><last>
+",
+  "stdout": "",
+}
+`;
+
+exports[`route.stone.absorb.batch.integration given: [case1] a temp dir with a stand-in route.stone.set when: [t9] row-severity-unknown then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: route.stone.absorb.batch: row 'lane<tab>conceded<tab>blocker.1<tab>severe' concedes with severity 'severe'; use better or urgent
+   └─ fix: write each row as <reviewer><tab><conceded|disputed><tab><about><tab><last>
+",
+  "stdout": "",
+}
+`;
+
+exports[`route.stone.absorb.batch.integration given: [case1] a temp dir with a stand-in route.stone.set when: [t10] row-empty-last then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: route.stone.absorb.batch: row 'lane<tab>disputed<tab>nitpick.1' has an empty <last>
+   └─ fix: write each row as <reviewer><tab><conceded|disputed><tab><about><tab><last>
+",
+  "stdout": "",
+}
+`;
+
+exports[`route.stone.absorb.batch.integration given: [case1] a temp dir with a stand-in route.stone.set when: [t11] row-extra-field then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: route.stone.absorb.batch: row 'lane<tab>conceded<tab>blocker.1<tab>better<tab>extra' holds more than four fields
+   └─ fix: write each row as <reviewer><tab><conceded|disputed><tab><about><tab><last>
+",
+  "stdout": "",
+}
+`;
+
+exports[`route.stone.absorb.batch.integration given: [case1] a temp dir with a stand-in route.stone.set when: [t12] a-bad-row-sends-naught then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: route.stone.absorb.batch: row 'lane<tab>conceded<tab><tab>better' has an empty <about>
+   └─ fix: write each row as <reviewer><tab><conceded|disputed><tab><about><tab><last>
+",
+  "stdout": "",
+}
+`;
+
+exports[`route.stone.absorb.batch.integration given: [case1] a temp dir with a stand-in route.stone.set when: [t13] batch-lands then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "🦉 one concern at a time
+
+🗿 route.stone.absorb.batch --stone 5.3.verification --rows @stdin
+   ├─ lane blocker.1 → conceded
+   │  🗿 stand-in route.stone.set --stone 5.3.verification --as conceded --with lane --about blocker.1 --severity better
+   │     └─ absorbed
+   ├─ lane nitpick.1 → disputed
+   │  🗿 stand-in route.stone.set --stone 5.3.verification --as disputed --with lane --about nitpick.1 --why .behavior/r/.fulcrums/inventory.of=fulcrums.case=F001-x.md
+   │     └─ absorbed
+   └─ 2 concerns absorbed
+",
+}
+`;
+
+exports[`route.stone.absorb.batch.integration given: [case1] a temp dir with a stand-in route.stone.set when: [t14] two-row-files-one-with-no-final-newline then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "🦉 one concern at a time
+
+🗿 route.stone.absorb.batch --stone 5.3.verification --rows rows.a.tsv --rows rows.b.tsv
+   ├─ lane blocker.1 → conceded
+   │  🗿 stand-in route.stone.set --stone 5.3.verification --as conceded --with lane --about blocker.1 --severity better
+   │     └─ absorbed
+   ├─ other blocker.2 → conceded
+   │  🗿 stand-in route.stone.set --stone 5.3.verification --as conceded --with other --about blocker.2 --severity better
+   │     └─ absorbed
+   └─ 2 concerns absorbed
+",
+}
+`;
+
+exports[`route.stone.absorb.batch.integration given: [case1] a temp dir with a stand-in route.stone.set when: [t15] row-file-absent then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: route.stone.absorb.batch: --rows file 'rows.none.tsv' not found
+   └─ fix: pass a path to a file of rows, or @stdin
+",
+  "stdout": "",
+}
+`;
+
+exports[`route.stone.absorb.batch.integration given: [case1] a temp dir with a stand-in route.stone.set when: [t16] a-refused-row-halts-the-batch then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ stand-in refused blocker.9
+",
+  "stdout": "🦉 one concern at a time
+
+🗿 route.stone.absorb.batch --stone 5.3.verification --rows @stdin
+   ├─ lane blocker.9 → conceded
+",
+}
+`;

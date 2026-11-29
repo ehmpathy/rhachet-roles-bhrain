@@ -1,0 +1,11 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`asInstinctDaemonDelTree given: [case1] the sessions dir was removed when: [t0] del renders then: the tree matches the snapshot 1`] = `
+"🦉 as leaves fall
+
+🫧 instinct._.daemon del
+   ├─ removed: /h/daemon/sessions
+   ├─ each daemon exits at its next tick, since no seat is left to serve
+   └─ kept: cursors, outboxes, toggles; the next stop of a seat re-registers it
+"
+`;

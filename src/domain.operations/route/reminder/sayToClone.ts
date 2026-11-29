@@ -45,6 +45,12 @@ export const sayToClone = async (input: {
   addr: string;
   what: string;
   timeoutMs?: number;
+
+  /**
+   * .what = where the say resolves its git root from; the process cwd when absent
+   * .why = a machine-wide caller (the instinct daemon) serves many repos from one process
+   */
+  cwd?: string;
 }): Promise<{ reached: true } | { reached: false; reason: string }> => {
   // the wall-clock bound on this `rhx clone say` call. a hung inject must NOT wedge the daemon tick
   // forever — without a bound, a stuck call (a network stall, a jammed pty) would block the tick
@@ -57,7 +63,7 @@ export const sayToClone = async (input: {
 
   // run `rhx` from the git root so its `.agent/` skill resolution is predictable — a subprocess
   // must never inherit a cwd outside the git root (rule.forbid.cwd-outside-gitroot).
-  const cwd = await getGitRepoRoot({ from: process.cwd() });
+  const cwd = await getGitRepoRoot({ from: input.cwd ?? process.cwd() });
 
   try {
     // exit 0 → the clone was LIVE and received the message. argv = the vision's exact command.

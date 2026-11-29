@@ -1,0 +1,98 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`census.citations.integration given: [case1] two roles: one whose cites are all found, one with a phantom when: [t0] help then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "######################################################################
+# .what = list each brief name a role's briefs cite in backticks that
+#         matches no brief or skill file under src/domain.roles/ or
+#         .agent/
+#
+# .why  = a phantom citation is a claim with no read behind it
+#         (skeptic rule.always.trust-but-verify); a reader who follows
+#         it finds naught, and no test reads prose for it
+#
+# usage:
+#   rhx census.citations --of skeptic
+#   rhx census.citations --of learner
+#
+# note: the flag is --of, never --role; rhx claims --role for itself
+#
+# guarantee:
+#   - read-only; prints the count, then one row per unresolved name
+#   - a stem that a cluster root or a peer file opens on counts as found
+#   - exit 0 when every name resolves, 2 when one does not or on bad input
+######################################################################
+",
+}
+`;
+
+exports[`census.citations.integration given: [case1] two roles: one whose cites are all found, one with a phantom when: [t1] arg-unknown then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: census.citations: unknown arg '--loud'
+   └─ fix: rhx census.citations --help
+",
+  "stdout": "",
+}
+`;
+
+exports[`census.citations.integration given: [case1] two roles: one whose cites are all found, one with a phantom when: [t2] of-absent then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: census.citations: --of needs a value
+   └─ fix: rhx census.citations --of skeptic
+",
+  "stdout": "",
+}
+`;
+
+exports[`census.citations.integration given: [case1] two roles: one whose cites are all found, one with a phantom when: [t3] of-bare then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: census.citations: --of needs a value
+   └─ fix: rhx census.citations --of skeptic
+",
+  "stdout": "",
+}
+`;
+
+exports[`census.citations.integration given: [case1] two roles: one whose cites are all found, one with a phantom when: [t4] role-absent then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: census.citations: no role dir at src/domain.roles/nobody
+   └─ fix: name a role dir under src/domain.roles/
+",
+  "stdout": "",
+}
+`;
+
+exports[`census.citations.integration given: [case1] two roles: one whose cites are all found, one with a phantom when: [t5] every-cite-found then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "🦉 so it is
+
+📚 census.citations --of tidy
+   ├─ cites: 2
+   ├─ distinct: 2
+   └─ absent: 0
+",
+}
+`;
+
+exports[`census.citations.integration given: [case1] two roles: one whose cites are all found, one with a phantom when: [t6] a-phantom-cite then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "",
+  "stdout": "🦉 patience, friend
+
+📚 census.citations --of loose
+   ├─ cites: 1
+   ├─ distinct: 1
+   └─ absent: 1
+      └─ rule.forbid.phantom  ← src/domain.roles/loose/briefs/a.md
+",
+}
+`;

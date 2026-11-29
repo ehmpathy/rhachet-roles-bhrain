@@ -14,4 +14,4 @@ the origins of every pioneered role are persisted the same way, not the skeptic 
 ## .landed
 
 - briefs/rule.always.persist-each-origin-in-the-seeds.md
-- briefs/.seeds/inventory.of=seeds._.md
+- .behavior/v2026_11_23.feat-skeptic-promoted/.seeds/inventory.of=seeds._.md

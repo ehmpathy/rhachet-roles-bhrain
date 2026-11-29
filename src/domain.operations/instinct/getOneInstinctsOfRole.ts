@@ -1,10 +1,11 @@
 import { ConstraintError } from 'helpful-errors';
 
+import { asOnlyItem } from '@src/utils/asOnlyItem';
 import { enumFilesFromGlob } from '@src/utils/enumFilesFromGlob';
 
 import * as fs from 'node:fs/promises';
-import * as path from 'node:path';
 import { asInstinctsConfig, type InstinctOfRole } from './asInstinctsConfig';
+import { asInstinctsFilesShown } from './asInstinctsFilesShown';
 import { asRoleLinkOfInstinctsFile } from './asRoleLinkOfInstinctsFile';
 
 /**
@@ -40,12 +41,15 @@ export const getOneInstinctsOfRole = async (input: {
     throw new ConstraintError(
       `more than one linked role "${input.role}" declares instincts`,
       {
-        found: found.map((file) => path.relative(input.repoRoot, file)),
+        found: asInstinctsFilesShown({
+          repoRoot: input.repoRoot,
+          files: found,
+        }),
         hint: 'unlink all but one, so the hook runs one set of instincts',
       },
     );
 
-  const [file] = found as [string];
+  const file = asOnlyItem({ items: found });
   const roleLink = asRoleLinkOfInstinctsFile({
     repoRoot: input.repoRoot,
     file,

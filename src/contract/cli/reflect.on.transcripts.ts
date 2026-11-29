@@ -1,6 +1,7 @@
 import { asCloneTranscriptsRanked } from '@src/domain.operations/reflect/transcripts/asCloneTranscriptsRanked';
 import { formatCloneTranscriptsTree } from '@src/domain.operations/reflect/transcripts/formatCloneTranscriptsTree';
 import { getAllCloneTranscripts } from '@src/domain.operations/reflect/transcripts/getAllCloneTranscripts';
+import { getRepoRootWithFallback } from '@src/domain.operations/route/guard/getRepoRootWithFallback';
 
 import { asCliFaultOfError } from './asCliFaultOfError';
 import { asCliParseRefusal } from './asCliParseRefusal';
@@ -24,6 +25,7 @@ const USAGE = [
   '   │  └─ --help, -h          show this usage',
   '   ├─ notes',
   '   │  ├─ a human prompt is a turn the human typed; hook output and tool results are not',
+  '   │  ├─ --session shows its session whatever its prompt count, unless --min-prompts is given',
   '   │  ├─ each clone runs under .agent/.actors/<actor>/brain/.claude; the human under ~/.claude',
   '   │  └─ one session id can sit under two actors after a fork; the resume line names the dir',
   '   └─ examples',
@@ -52,7 +54,7 @@ const asOptionsFromArgv = (input: {
       options: {
         scope: 'tree' | 'all';
         limit: number;
-        minPrompts: number;
+        minPrompts: number | null;
         session: string | null;
       };
     }
@@ -71,13 +73,34 @@ const asOptionsFromArgv = (input: {
   if (unknown.length > 0)
     return { fault: `unrecognized flag(s): ${unknown.join(', ')}` };
 
+  // a word that is no flag and no flag's value halts: a bare session id or a `-limit` typo
+  // must never fall back to the default list in silence. argv[0] is the node binary, since the
+  // skill runs as `node -e <code> -- "$@"`, so the words start at index 1
+  const stray = input.argv.filter((arg, index) => {
+    if (index === 0) return false;
+    if (arg.startsWith('--') || arg === '-h') return false;
+    const before = input.argv[index - 1] ?? '';
+    const isValueOfFlag =
+      before.startsWith('--') &&
+      (FLAGS_VALUED.has(before.slice(2)) ||
+        FLAGS_DISPATCH.has(before.slice(2)));
+    return !isValueOfFlag;
+  });
+  if (stray.length > 0)
+    return {
+      fault: `unexpected word(s): ${stray.join(', ')}; a session id goes with --session <id>, and every flag takes two dashes`,
+    };
+
   const asFlagValue = (name: string): string | null => {
     const index = input.argv.indexOf(`--${name}`);
     if (index < 0) return null;
     const value = input.argv[index + 1];
     return value && !value.startsWith('--') ? value : '';
   };
-  const asCount = (name: string, fallback: number): number | string => {
+  const asCount = (
+    name: string,
+    fallback: number | null,
+  ): number | string | null => {
     const value = asFlagValue(name);
     if (value === null) return fallback;
     if (!/^[0-9]+$/.test(value))
@@ -85,9 +108,9 @@ const asOptionsFromArgv = (input: {
     return Number(value);
   };
 
-  const limit = asCount('limit', 10);
+  const limit = asCount('limit', 10) as number | string;
   if (typeof limit === 'string') return { fault: limit };
-  const minPrompts = asCount('min-prompts', 2);
+  const minPrompts = asCount('min-prompts', null);
   if (typeof minPrompts === 'string') return { fault: minPrompts };
   const session = asFlagValue('session');
   if (session === '') return { fault: '--session needs an id or an id prefix' };
@@ -131,7 +154,7 @@ export const reflectOnTranscripts = async (): Promise<void> => {
   try {
     await runReflect({ options: parsed.options });
   } catch (error) {
-    const fault = asCliFaultOfError({ error });
+    const fault = asCliFaultOfError({ error, skill: 'reflect.on.transcripts' });
     if (!fault) throw error;
     process.stderr.write(fault.stderr);
     process.exitCode = fault.exitCode;
@@ -148,9 +171,11 @@ const runReflect = async (input: {
     { options: unknown }
   >['options'];
 }): Promise<void> => {
+  // anchor at the git root, never the cwd: a call from a subdir must still find the repo's clones
+  const repoRoot = await getRepoRootWithFallback({ from: process.cwd() });
   const transcripts = await getAllCloneTranscripts({
-    repoRoot: process.cwd(),
-    cwd: process.cwd(),
+    repoRoot,
+    cwd: repoRoot,
     scope: input.options.scope,
     session: input.options.session,
     env: {
@@ -158,7 +183,9 @@ const runReflect = async (input: {
       HOME: process.env.HOME ?? null,
     },
   });
-  const minPrompts = input.options.session ? 0 : input.options.minPrompts;
+  // --session shows its session whatever its prompt count, unless --min-prompts was typed
+  const minPrompts =
+    input.options.minPrompts ?? (input.options.session ? 0 : 2);
   const ranked = asCloneTranscriptsRanked({
     transcripts,
     minPrompts,

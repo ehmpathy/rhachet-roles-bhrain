@@ -1,5 +1,12 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`asCliParseRefusal a named hint replaces the --help fallback 1`] = `
+"✋ ConstraintError: instinct._.cost: --at needs a value
+
+hint: name an ask dir; list them with: rhx instinct._.cost --of tree
+"
+`;
+
 exports[`asCliParseRefusal a parse refusal renders as one ConstraintError header, its fix under hint 1`] = `
 "✋ ConstraintError: instinct.of: unrecognized flag(s): --rol
 

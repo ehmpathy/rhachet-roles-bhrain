@@ -14,7 +14,7 @@ const TEST_CASES: {
       'one entry reads as an entry, with the file, the repair, and its author',
     authors: [TOGGLE],
     expected: [
-      `   ├─ drift = an entry of the legacy toggle in ${SETTINGS}; any set or del removes it`,
+      `   ├─ drift = an entry of the legacy toggle in ${SETTINGS}; any set or del clears the drift`,
       `   │  └─ by ${TOGGLE}`,
     ].join('\n'),
   },
@@ -23,7 +23,7 @@ const TEST_CASES: {
       'more than one reads as their count, each author once, an absent one in words',
     authors: [LEARNER, TOGGLE, '(no author)'],
     expected: [
-      `   ├─ drift = 3 entries of the legacy toggle in ${SETTINGS}; any set or del removes it`,
+      `   ├─ drift = 3 entries of the legacy toggle in ${SETTINGS}; any set or del clears the drift`,
       `   │  ├─ by ${LEARNER}`,
       `   │  ├─ by ${TOGGLE}`,
       '   │  └─ with no author',

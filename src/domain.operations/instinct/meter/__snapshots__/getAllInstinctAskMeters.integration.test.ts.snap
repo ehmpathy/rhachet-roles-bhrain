@@ -84,3 +84,69 @@ exports[`getAllInstinctAskMeters given: [case1] a trail with a metered, a refuse
    └─ cache: — (refused)
 "
 `;
+
+exports[`getAllInstinctAskMeters given: [case1] a trail with a metered, a refused, and an unknown ask when: [t6] the ask breadth is rendered for each other cache cause then: the ask past the reach reads as lapsed: ask breadth - lapsed 1`] = `
+"🦉 so it is
+
+🫧 instinct._.cost --of ask
+   ├─ at: fixture/ask-lapsed
+   ├─ entry: unread-claims (role skeptic, nudge hard)
+   ├─ brain: openrouter/deepseek/flash
+   ├─ grade: metered
+   ├─ spend
+   │  ├─ cash: $0.000800
+   │  ├─ tokens: input 1,350 · cache read 0 · cache write 1,000 · output 90
+   │  └─ ms: 3,900
+   ├─ yield: 1 flag
+   ├─ prompt
+   │  ├─ prefix: 4,200 chars, sha256 aaaaaaaaaaaa
+   │  │  ├─ briefs/instincts/unread-claims.md: 3,000
+   │  │  └─ briefs/rule.always.trust-but-verify.md.min: 1,200
+   │  └─ text: 1,000 chars
+   └─ cache: 0% read (lapsed: the last ask that sent this prefix was past the cache reach)
+"
+`;
+
+exports[`getAllInstinctAskMeters given: [case1] a trail with a metered, a refused, and an unknown ask when: [t6] the ask breadth is rendered for each other cache cause then: the first ask reads as cold: ask breadth - cold 1`] = `
+"🦉 so it is
+
+🫧 instinct._.cost --of ask
+   ├─ at: fixture/ask-cold
+   ├─ entry: unread-claims (role skeptic, nudge soft)
+   ├─ brain: openrouter/deepseek/flash
+   ├─ grade: metered
+   ├─ spend
+   │  ├─ cash: $0.000800
+   │  ├─ tokens: input 1,300 · cache read 0 · cache write 1,000 · output 120
+   │  └─ ms: 4,200
+   ├─ yield: 2 flags
+   ├─ prompt
+   │  ├─ prefix: 4,200 chars, sha256 aaaaaaaaaaaa
+   │  │  ├─ briefs/instincts/unread-claims.md: 3,000
+   │  │  └─ briefs/rule.always.trust-but-verify.md.min: 1,200
+   │  └─ text: 800 chars
+   └─ cache: 0% read (cold: no earlier ask in this trail sent this prefix)
+"
+`;
+
+exports[`getAllInstinctAskMeters given: [case1] a trail with a metered, a refused, and an unknown ask when: [t6] the ask breadth is rendered for each other cache cause then: the warm ask names the share of input it read: ask breadth - a cache read 1`] = `
+"🦉 so it is
+
+🫧 instinct._.cost --of ask
+   ├─ at: fixture/ask-warm
+   ├─ entry: unread-claims (role skeptic, nudge soft)
+   ├─ brain: openrouter/deepseek/flash
+   ├─ grade: metered
+   ├─ spend
+   │  ├─ cash: $0.000300
+   │  ├─ tokens: input 250 · cache read 1,000 · cache write 0 · output 40
+   │  └─ ms: 1,800
+   ├─ yield: 0 flags
+   ├─ prompt
+   │  ├─ prefix: 4,200 chars, sha256 aaaaaaaaaaaa
+   │  │  ├─ briefs/instincts/unread-claims.md: 3,000
+   │  │  └─ briefs/rule.always.trust-but-verify.md.min: 1,200
+   │  └─ text: 600 chars
+   └─ cache: 80% of input tokens read
+"
+`;

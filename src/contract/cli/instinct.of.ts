@@ -3,7 +3,6 @@ import { ConstraintError } from 'helpful-errors';
 import { asDidYouKnowLines } from '@src/domain.operations/asDidYouKnowLines';
 import { getInvocationArgs } from '@src/domain.operations/cli/getInvocationArgs';
 import { asInstinctNudgeEffective } from '@src/domain.operations/instinct/asInstinctNudgeEffective';
-import { asInstinctNudgeText } from '@src/domain.operations/instinct/asInstinctNudgeText';
 import {
   asInstinctOfCallFromArgv,
   INSTINCT_OF_FAULT_OF_ROLE_ABSENT,
@@ -12,59 +11,60 @@ import {
 import { asInstinctOfCallShown } from '@src/domain.operations/instinct/asInstinctOfCallShown';
 import { asInstinctOfRoleAbsentHint } from '@src/domain.operations/instinct/asInstinctOfRoleAbsentHint';
 import { asInstinctVoiceShown } from '@src/domain.operations/instinct/asInstinctVoiceShown';
-import { delInstinctConcernsFlagged } from '@src/domain.operations/instinct/delInstinctConcernsFlagged';
+import { asInstinctDaemonSessionKey } from '@src/domain.operations/instinct/daemon/asInstinctDaemonSessionKey';
+import { getAllInstinctDaemonBreakersOpen } from '@src/domain.operations/instinct/daemon/getAllInstinctDaemonBreakersOpen';
+import { getOneBhrainVersion } from '@src/domain.operations/instinct/daemon/getOneBhrainVersion';
+import { isInstinctDaemonDoorbellDelivery } from '@src/domain.operations/instinct/daemon/isInstinctDaemonDoorbellDelivery';
+import { setAllInstinctDaemonBreakersClosed } from '@src/domain.operations/instinct/daemon/setAllInstinctDaemonBreakersClosed';
+import { setInstinctDaemonDoorbellPressed } from '@src/domain.operations/instinct/daemon/setInstinctDaemonDoorbellPressed';
 import { getAllRolesOfInstincts } from '@src/domain.operations/instinct/getAllRolesOfInstincts';
 import { getOneInstinctOfStatus } from '@src/domain.operations/instinct/getOneInstinctOfStatus';
-import { isInstinctRecordsOwner } from '@src/domain.operations/instinct/isInstinctRecordsOwner';
 import { asInstinctLastAskOfSlug } from '@src/domain.operations/instinct/meter/asInstinctLastAskOfSlug';
 import { asInstinctLastAskShown } from '@src/domain.operations/instinct/meter/asInstinctLastAskShown';
 import { getAllInstinctAskMeters } from '@src/domain.operations/instinct/meter/getAllInstinctAskMeters';
-import { DIR_OF_INSTINCT_LOGS } from '@src/domain.operations/instinct/meter/InstinctAskRecord';
-import { withInstinctAskFaultRecorded } from '@src/domain.operations/instinct/meter/withInstinctAskFaultRecorded';
-import { setInstinctAsksPrimedThenPoured } from '@src/domain.operations/instinct/setInstinctAsksPrimedThenPoured';
-import { setInstinctNudgeSaid } from '@src/domain.operations/instinct/setInstinctNudgeSaid';
 import { setInstinctOfToggle } from '@src/domain.operations/instinct/setInstinctOfToggle';
 import { INSTINCT_BRAIN_DEFAULT } from '@src/domain.operations/instinct/stepInstinct';
-import {
-  stepInstinctOfEntry,
-  stepInstinctsOfRole,
-} from '@src/domain.operations/instinct/stepInstinctsOfRole';
-import { genLogDirName } from '@src/domain.operations/review/genLogDirName';
+import { stepInstinctsOfRole } from '@src/domain.operations/instinct/stepInstinctsOfRole';
+import { isReviewSubprocess } from '@src/domain.operations/isReviewSubprocess';
 import { getRouteBind } from '@src/domain.operations/route/bind/getRouteBind';
 import { getRouteDriverCloneAddr } from '@src/domain.operations/route/reminder/getRouteDriverCloneAddr';
 import { getOneInstinctBrainStackFault } from '@src/infra/brain/getOneInstinctBrainStackFault';
 
 import { readFileSync } from 'node:fs';
-import * as path from 'node:path';
 import { asCliFaultOfError } from './asCliFaultOfError';
 import { asCliParseRefusal } from './asCliParseRefusal';
 import { asHookFaultNote } from './asHookFaultNote';
+import { asInstinctOfRunTree } from './asInstinctOfRunTree';
 import { asOnStopPayload } from './asOnStopPayload';
+import { INSTINCT_DAEMON_CLI_ENTRY } from './INSTINCT_DAEMON_CLI_ENTRY';
 
 /**
  * .what = the usage tree for `--help`
  * .why = a human learns the command from `--help` alone
  */
 const USAGE = [
-  '🦉 the instincts a role declares, run at each stop',
+  '🦉 the instincts a role declares, judged in the background by the instinct daemon',
   '',
   '🫧 instinct.of',
   '   ├─ .what = run, report, or toggle the instincts one role declares in briefs/instincts/instincts.yml',
   '   ├─ usage',
   '   │  ├─ rhx instinct.of --role <role> get                    report each instinct: enabled or disabled',
-  '   │  ├─ rhx instinct.of --role <role> set --as enabled       enable each instinct; the role hook asks at each stop',
-  '   │  ├─ rhx instinct.of --role <role> set --as disabled      the role hook exits before any ask',
+  '   │  ├─ rhx instinct.of --role <role> set --as enabled       enable each instinct; the daemon judges each turn',
+  '   │  ├─ rhx instinct.of --role <role> set --as disabled      no instinct of the role is asked',
   '   │  ├─ rhx instinct.of --role <role> del                    remove the role from the state',
   '   │  └─ rhx instinct.of --role <role> --transcript <path>    run each enabled instinct once, by hand',
   '   ├─ options',
   '   │  ├─ --role <role>         the role whose instincts.yml to read (required)',
   '   │  ├─ --as <status>         with set: enabled or disabled (required by set)',
   '   │  ├─ --to <slug>           narrow get, set, or a run to one instinct',
-  '   │  ├─ --transcript <path>   a .jsonl session transcript (default: the onStop payload on stdin)',
-  '   │  ├─ --when hook.onStop    the hook call: hold on a hard nudge, spawn the soft, fail open',
+  '   │  ├─ --transcript <path>   with the hand run: a .jsonl session transcript',
+  "   │  ├─ --when <hook>         hook.onBoot or hook.onStop: press the daemon's doorbell, fail open",
   '   │  └─ --help, -h            show this usage',
   '   └─ notes',
+  '      ├─ only --when reads stdin: a hook cannot add a flag, so its payload rides stdin by the hook protocol',
   '      ├─ disabled is the default: no repo pays for an ask until it enables one',
+  '      ├─ a turn is judged once it closes, or after ~3 min open; a verdict reaches the seat by say, else at its next stop',
+  '      ├─ see what the daemon does: rhx instinct._.daemon get',
   '      ├─ below a replay rate of 0.9, an instinct says only its recorded contradictions; its judgments stay in the trail',
   '      ├─ a hard nudge holds the stop only once its replay rate clears 0.9; below it, it runs soft',
   '      └─ the state lives in .meter/instinct.of.json, local to the clone',
@@ -76,20 +76,99 @@ const USAGE = [
  */
 const getStopPayloadFromStdin = (): {
   transcriptPath: string | null;
+  sessionId: string | null;
   isStopHeldBefore: boolean;
 } => {
-  if (process.stdin.isTTY)
-    return { transcriptPath: null, isStopHeldBefore: false };
+  const none = {
+    transcriptPath: null,
+    sessionId: null,
+    isStopHeldBefore: false,
+  };
+  if (process.stdin.isTTY) return none;
   const raw = readFileSync(0, 'utf-8').trim();
-  if (!raw) return { transcriptPath: null, isStopHeldBefore: false };
+  if (!raw) return none;
   const payload = asOnStopPayload({ raw, skill: 'instinct.of' });
   return {
     transcriptPath:
       typeof payload.transcript_path === 'string'
         ? payload.transcript_path
         : null,
+    sessionId:
+      typeof payload.session_id === 'string' ? payload.session_id : null,
     isStopHeldBefore: payload.stop_hook_active === true,
   };
+};
+
+/**
+ * .what = the hook: press the daemon's doorbell, and at a stop deliver what its outbox owes
+ * .why = the hook never judges and never waits on a brain: the daemon judges past each cursor and
+ *        wakes the seat by `rhx clone say`. a stop holds (exit 2) only to hand over verdicts a say
+ *        could not land, or a hard verdict, which a stop always delivers
+ *
+ * .note = a doorbell fault fails open loud: the stop passes (exit 1) and the fault shows
+ * .note = a review's child is silent here, as at `stepRouteDrive`: its final message IS the review,
+ *         so a hold would empty it, and a say would speak into a session no human watches
+ */
+const runDoorbell = async (input: {
+  repoRoot: string;
+  call: InstinctOfCall;
+}): Promise<void> => {
+  // a review's child: no press, no hold, no say
+  if (isReviewSubprocess({ env: process.env })) return;
+
+  const payload = getStopPayloadFromStdin();
+  const transcriptPath = payload.transcriptPath;
+  if (!transcriptPath) return;
+  const isStop = isInstinctDaemonDoorbellDelivery({
+    when: input.call.when === 'hook.onBoot' ? 'hook.onBoot' : 'hook.onStop',
+    isStopHeldBefore: payload.isStopHeldBefore,
+  });
+
+  try {
+    const result = await setInstinctDaemonDoorbellPressed({
+      home: null,
+      now: new Date().toJSON(),
+      isStop,
+      entry: INSTINCT_DAEMON_CLI_ENTRY,
+      press: {
+        sessionKey: asInstinctDaemonSessionKey({
+          sessionId: payload.sessionId,
+          transcriptPath,
+        }),
+        transcriptPath,
+        repoRoot: input.repoRoot,
+        roles: [input.call.role],
+        brainEnv: process.env.CLAUDE_CONFIG_DIR ?? null,
+        cloneAddr: getRouteDriverCloneAddr()?.cloneAddr ?? null,
+        route: (await getRouteBind())?.route ?? null,
+        version: getOneBhrainVersion({ from: __dirname }),
+      },
+    });
+    if (result.delivered.length === 0) return;
+    process.stderr.write(`${result.delivered.join('\n\n')}\n`);
+    process.exitCode = 2;
+  } catch (error) {
+    // one render for every hook fault, so the hint the error carries reaches the human
+    process.stderr.write(
+      asHookFaultNote({ scope: 'instinct daemon doorbell', error }),
+    );
+    process.exitCode = 1;
+  }
+};
+
+/**
+ * .what = the voice every instinct of the list shares, or null when two differ or the list is short
+ * .why = the voice is the replay gate's word, and it reads the same under each instinct until one
+ *        earns its replay; printed once, the one that differs is the one a human sees
+ */
+const asVoiceShared = (input: {
+  instincts: Parameters<typeof asInstinctVoiceShown>[0]['instinct'][];
+}): string | null => {
+  if (input.instincts.length < 2) return null;
+  const voices = new Set(
+    input.instincts.map((instinct) => asInstinctVoiceShown({ instinct })),
+  );
+  return voices.size === 1 ? [...voices][0]! : null;
 };
 
 /**
@@ -106,19 +185,21 @@ const runGet = async (input: {
   });
   const meters = await getAllInstinctAskMeters({ repoRoot: input.repoRoot });
   const last = status.instincts.length - 1;
+  // one voice for every instinct reads once, above the list, not under each
+  const voiceShared = asVoiceShared({ instincts: status.instincts });
   process.stdout.write(
     [
       '🦉 so it is',
       '',
       `🫧 ${asInstinctOfCallShown({ role: input.call.role, to: input.call.to, verb: 'get' })}`,
-      `   ├─ hook: declared by the role; it reads the state at each stop`,
+      `   ├─ hook: declared by the role; it presses the daemon at each stop`,
       `   ├─ state: ${status.stateShown}`,
+      ...(voiceShared
+        ? [`   ├─ voice: ${voiceShared}, for each instinct`]
+        : []),
       '   └─ instincts',
       ...status.instincts.flatMap((instinct, index) => {
-        const effective = asInstinctNudgeEffective({
-          instinct,
-          isStopHeldBefore: false,
-        });
+        const effective = asInstinctNudgeEffective({ instinct });
         const branch = index === last ? '└─' : '├─';
         const trunk = index === last ? '   ' : '│  ';
         return [
@@ -128,7 +209,11 @@ const runGet = async (input: {
               ? `, runs ${effective.nudge} (${effective.reason})`
               : ''
           }`,
-          `      ${trunk}├─ voice: ${asInstinctVoiceShown({ instinct })}`,
+          ...(voiceShared
+            ? []
+            : [
+                `      ${trunk}├─ voice: ${asInstinctVoiceShown({ instinct })}`,
+              ]),
           `      ${trunk}└─ last ask: ${asInstinctLastAskShown({
             last: asInstinctLastAskOfSlug({ meters, slug: instinct.slug }),
           })}`,
@@ -166,7 +251,22 @@ const runToggle = async (input: {
   const verbShown = input.as === 'absent' ? 'del' : `set --as ${input.as}`;
   const last = result.slugs.length - 1;
 
-  // an enable names what each instinct will say aloud, since each asks the brain at every stop
+  // a re-enable is a human's word that the login works again, so it closes each open breaker
+  // (vision dimensions: only `set --as alive` or a toggle re-enable closes one); a clone's
+  // re-enable closes none, since only a human may reset a breaker
+  const isCloneEnable =
+    input.as === 'enabled' && getRouteDriverCloneAddr() !== null;
+  const breakers =
+    input.as === 'enabled' && !isCloneEnable
+      ? await setAllInstinctDaemonBreakersClosed({ home: null })
+      : { closed: [] };
+
+  // a clone's enable says so, when a breaker stands open, so no one reads it as a reset
+  const breakersLeftOpen = isCloneEnable
+    ? await getAllInstinctDaemonBreakersOpen({ home: null })
+    : [];
+
+  // an enable names what each instinct will say aloud, since each asks the brain once per turn
   const voiceBySlug =
     input.as === 'enabled'
       ? new Map(
@@ -182,20 +282,38 @@ const runToggle = async (input: {
           ]),
         )
       : null;
+  const voiceValues = voiceBySlug ? [...voiceBySlug.values()] : [];
+  const voiceShared =
+    voiceValues.length > 1 && new Set(voiceValues).size === 1
+      ? voiceValues[0]!
+      : null;
   process.stdout.write(
     [
       '🦉 so it is',
       '',
       `🫧 ${asInstinctOfCallShown({ role: input.call.role, to: input.call.to, verb: verbShown })}`,
-      '   ├─ takes effect: at the next stop of every seat that holds the role',
+      '   ├─ takes effect: at the next turn the daemon judges, for every seat that holds the role',
       `   ├─ state: ${result.stateShown}`,
+      ...(breakers.closed.length > 0
+        ? [
+            `   ├─ breakers closed (${breakers.closed.length}): ${breakers.closed.join(', ')}`,
+          ]
+        : []),
+      ...(breakersLeftOpen.length > 0
+        ? [
+            `   ├─ breakers left open: ${breakersLeftOpen.length}; a human closes them at their own terminal: rhx instinct._.daemon set --as alive`,
+          ]
+        : []),
+      ...(voiceShared
+        ? [`   ├─ voice: ${voiceShared}, for each instinct`]
+        : []),
       result.slugs.length === 0
         ? '   └─ instincts removed: none; the role held no state'
         : `   └─ instincts ${input.as === 'absent' ? 'removed' : input.as}`,
       ...result.slugs.flatMap((slug, index) => {
         const branch = index === last ? '└─' : '├─';
         const trunk = index === last ? '   ' : '│  ';
-        const voice = voiceBySlug?.get(slug) ?? null;
+        const voice = voiceShared ? null : (voiceBySlug?.get(slug) ?? null);
         return [
           `      ${branch} ${slug}`,
           ...(voice ? [`      ${trunk}└─ voice: ${voice}`] : []),
@@ -204,8 +322,9 @@ const runToggle = async (input: {
       ...(voiceBySlug
         ? asDidYouKnowLines({
             rows: [
-              'each enabled instinct asks the brain once per stop',
+              'each enabled instinct asks the brain once per turn, in the background',
               'see the spend with: rhx instinct._.cost',
+              'see the daemon with: rhx instinct._.daemon get',
             ],
           })
         : []),
@@ -215,116 +334,18 @@ const runToggle = async (input: {
 };
 
 /**
- * .what = the detached soft child of one stop: ask the first instinct, then pour the rest
- * .why = it runs after the hook returned, so no terminal reads it; an unsaid nudge is advice
- *        lost, never a stop held. the first ask writes the shared judge prefix to the cache, so
- *        the pour behind it reads that prefix (rule.require.prime-the-shared-prefix-before-a-pour)
- * .note = each ask records its own fault in its trail, and the prime settles, so a fault in the
- *         prime never blocks the pour
- */
-const runSoftChild = async (input: {
-  repoRoot: string;
-  call: InstinctOfCall;
-}): Promise<void> => {
-  const first = input.call.to;
-  const transcriptPath = input.call.transcript;
-  if (!first || !transcriptPath) return;
-  const role = input.call.role;
-  await setInstinctAsksPrimedThenPoured({
-    slugs: [first, ...input.call.then],
-    ask: ({ slug }) =>
-      runSoftOne({ repoRoot: input.repoRoot, role, slug, transcriptPath }),
-  });
-};
-
-/**
- * .what = one soft instinct of a soft child: ask, then say the nudge into the seat
- */
-const runSoftOne = async (input: {
-  repoRoot: string;
-  role: string;
-  slug: string;
-  transcriptPath: string;
-}): Promise<void> => {
-  // the trail opens first: the child has no terminal, so a fault in any step below, its status
-  // read included, lands in `output.fault.json`, never in a stderr no one reads
-  const { slug, transcriptPath } = input;
-  const entry = { slug, role: input.role, nudge: 'soft' as const };
-  const logDir = path.join(
-    input.repoRoot,
-    DIR_OF_INSTINCT_LOGS,
-    genLogDirName(),
-  );
-  await withInstinctAskFaultRecorded({ logDir, entry }, async () => {
-    // the role's instincts, whole: the record check's owner is fixed across every child
-    const status = await getOneInstinctOfStatus({
-      repoRoot: input.repoRoot,
-      role: input.role,
-      to: null,
-    });
-    const instinct = status.instincts.find((each) => each.slug === slug);
-    if (!instinct || instinct.toggle !== 'enabled') return;
-    const result = await stepInstinctOfEntry({
-      repoRoot: input.repoRoot,
-      roleLink: status.roleLink,
-      role: input.role,
-      instinct,
-      nudge: 'soft',
-      transcriptPath,
-      route: (await getRouteBind())?.route ?? null,
-      isRecordsOwner: isInstinctRecordsOwner({
-        instincts: status.instincts,
-        slug,
-      }),
-      logDir,
-    });
-    if (result.status === 'planned' || result.concerns.length === 0) return;
-
-    // say it; a say a clone missed releases its claim markers, so the next stop flags again. a
-    // seat that is no clone can never be said into, so its markers stay: the loop guard holds
-    const releaseUnsaid = async () => {
-      if (!getRouteDriverCloneAddr()) return;
-      await delInstinctConcernsFlagged({
-        repoRoot: input.repoRoot,
-        transcriptPath,
-        concerns: result.concerns,
-      });
-    };
-    const outcome = await setInstinctNudgeSaid({
-      text: asInstinctNudgeText({
-        instinct,
-        concerns: result.concerns,
-        contradictions: result.contradictions,
-      }),
-      logDir: result.logDir,
-    }).catch(async (error: unknown) => {
-      await releaseUnsaid();
-      throw error;
-    });
-    if (!outcome.said) await releaseUnsaid();
-  });
-};
-
-/**
- * .what = the run: by hook (payload on stdin) or by hand (--transcript)
- * .why = the hook holds on a hard nudge (exit 2) and passes in silence otherwise; a hand run
- *        prints what it found
+ * .what = the hand run (--transcript): judge the last turn now, and print what it found
+ * .why = a human who runs an instinct by hand wants its verdict at once, so this path stays
+ *        synchronous; the hooks press the daemon's doorbell instead (`runDoorbell`)
  */
 const runRun = async (input: {
   repoRoot: string;
   call: InstinctOfCall;
 }): Promise<void> => {
-  const isHook = input.call.when === 'hook.onStop';
-  const payload = isHook
-    ? getStopPayloadFromStdin()
-    : { transcriptPath: null, isStopHeldBefore: false };
-  const transcriptPath = input.call.transcript ?? payload.transcriptPath;
-
-  // a hook payload with no transcript holds naught to judge, so the stop passes
-  if (!transcriptPath && isHook) return;
+  const transcriptPath = input.call.transcript;
   if (!transcriptPath)
     throw new ConstraintError('instinct.of: no transcript to read', {
-      hint: 'pass --transcript <path>, or run it from the onStop hook',
+      hint: 'pass --transcript <path>: a .jsonl session transcript',
     });
 
   const result = await stepInstinctsOfRole({
@@ -332,48 +353,20 @@ const runRun = async (input: {
     role: input.call.role,
     to: input.call.to,
     transcriptPath,
-    isStopHeldBefore: payload.isStopHeldBefore,
     route: (await getRouteBind())?.route ?? null,
   });
 
-  // the hook: a fault is named behind its class, and fails open loud
-  if (isHook && result.faults.length > 0)
-    process.stderr.write(
-      result.faults
-        .map(
-          (fault) =>
-            `💥 MalfunctionError: instinct ${fault.slug} failed open, the stop passes: ${fault.fault}\n`,
-        )
-        .join(''),
-    );
-
-  // the hook: hold on a hard nudge (exit 2); else a fault exits 1, which passes the stop and
-  // shows the stderr; a clean pass exits 0
-  if (isHook && result.held) {
-    process.stderr.write(`${result.held}\n`);
-    process.exitCode = 2;
-    return;
-  }
-  if (isHook && result.faults.length > 0) {
-    process.exitCode = 1;
-    return;
-  }
-  if (isHook) return;
-
-  // by hand: report it all
+  // report it all
   process.stdout.write(
-    [
-      '🦉 so it is',
-      '',
-      `🫧 ${asInstinctOfCallShown({ role: input.call.role, to: input.call.to, verb: null })}`,
-      `   ├─ enabled: ${result.enabled}`,
-      `   ├─ spawned soft: ${result.spawned.length > 0 ? result.spawned.join(', ') : 'none'}`,
-      `   ├─ faults: ${result.faults.length}`,
-      ...result.faults.map((fault) => `   │  └─ ${fault.slug}: ${fault.fault}`),
-      `   └─ held: ${result.held ? 'yes' : 'no'}`,
-      ...(result.held ? ['', result.held] : []),
-      '',
-    ].join('\n'),
+    asInstinctOfRunTree({
+      shown: asInstinctOfCallShown({
+        role: input.call.role,
+        to: input.call.to,
+        verb: null,
+      }),
+      role: input.call.role,
+      result,
+    }),
   );
 };
 
@@ -389,7 +382,8 @@ const runCall = async (input: {
   if (call.verb.kind === 'set')
     return runToggle({ ...input, as: call.verb.as });
   if (call.verb.kind === 'del') return runToggle({ ...input, as: 'absent' });
-  if (call.when === 'hook.onStop.say') return runSoftChild(input);
+  if (call.when === 'hook.onStop' || call.when === 'hook.onBoot')
+    return runDoorbell(input);
   return runRun(input);
 };
 
@@ -434,7 +428,7 @@ export const instinctOf = async (): Promise<void> => {
       process.exitCode = 1;
       return;
     }
-    const fault = asCliFaultOfError({ error });
+    const fault = asCliFaultOfError({ error, skill: 'instinct.of' });
     if (!fault) throw error;
     process.stderr.write(fault.stderr);
     process.exitCode = fault.exitCode;

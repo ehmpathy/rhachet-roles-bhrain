@@ -22,7 +22,8 @@ const DIR_OF_TRAIL_MIXED = path.join(
  *         was minted at
  * .why = a minted dir name holds a clock stamp, and no committed file may; so the fixture dirs
  *        carry only their slug, and the test mints each name at copy time. the offsets keep the
- *        clock order and the gaps the cache causes read (20 min, then past the reach, then 5 min)
+ *        clock order and the gaps the cache causes read (20 min, then past the reach, then 3 min,
+ *        clear inside the 5 min reach, so its strict `>` edge never decides the case)
  */
 const ASKS_OF_TRAIL_MIXED: { slug: string; minutesAfter: number }[] = [
   { slug: 'ask-cold', minutesAfter: 600 },
@@ -30,7 +31,7 @@ const ASKS_OF_TRAIL_MIXED: { slug: string; minutesAfter: number }[] = [
   { slug: 'ask-skip', minutesAfter: 630 },
   { slug: 'ask-lapsed', minutesAfter: 1980 },
   { slug: 'ask-unknown', minutesAfter: 1990 },
-  { slug: 'ask-missed', minutesAfter: 1995 },
+  { slug: 'ask-missed', minutesAfter: 1993 },
 ];
 
 /**
@@ -187,6 +188,33 @@ describe('getAllInstinctAskMeters', () => {
           expect(stdout).toMatchSnapshot();
         },
       );
+    });
+
+    when('[t6] the ask breadth is rendered for each other cache cause', () => {
+      const asShown = (input: { index: number; slug: string }): string =>
+        asInstinctCostAskStdout({
+          ask: scene.asks[input.index]!,
+          asksBefore: scene.asks.slice(0, input.index),
+          atShown: `fixture/${input.slug}`,
+        });
+
+      then('the first ask reads as cold', () => {
+        const stdout = asShown({ index: 0, slug: 'ask-cold' });
+        expect(stdout).toContain('cache: 0% read (');
+        expect(stdout).toMatchSnapshot('ask breadth - cold');
+      });
+
+      then('the warm ask names the share of input it read', () => {
+        const stdout = asShown({ index: 1, slug: 'ask-warm' });
+        expect(stdout).toContain('of input tokens read');
+        expect(stdout).toMatchSnapshot('ask breadth - a cache read');
+      });
+
+      then('the ask past the reach reads as lapsed', () => {
+        const stdout = asShown({ index: 3, slug: 'ask-lapsed' });
+        expect(stdout).toContain('cache: 0% read (');
+        expect(stdout).toMatchSnapshot('ask breadth - lapsed');
+      });
     });
   });
 

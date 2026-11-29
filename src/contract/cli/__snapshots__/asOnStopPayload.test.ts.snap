@@ -1,0 +1,9 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`asOnStopPayload given: [case2] a pipe that is not json when: [t0] the payload is parsed then: a constraint names the skill, the cause, and the fix 1`] = `
+"✋ ConstraintError: instinct.of: the stdin payload is not json
+
+{
+  "hint": "pipe an onStop payload, e.g. {\\"transcript_path\\":\\"<path>\\"}"
+}"
+`;

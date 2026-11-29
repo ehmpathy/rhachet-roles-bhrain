@@ -12,7 +12,7 @@ exports[`formatCloneTranscriptsTree given: [case1] a forked session and a transc
       │  ├─ actor: hash=affc8cb5
       │  ├─ prompt last: 2026-11-26 · "pave a tool to transform timestamps into a form a human can read, so the logs..."
       │  ├─ activity: 2026-11-23 → 2026-11-27
-      │  ├─ size: 122 prompts · 38085 entries · 132.0MB
+      │  ├─ size: 122 prompts · 38,085 entries · 132.0MB
       │  └─ resume: CLAUDE_CONFIG_DIR='/repo/.agent/.actors/actor.via.hash=affc8cb5/brain/.claude' claude --resume 11111111-1111-4111-8111-111111111111
       │
       └─ ffffffff-ffff-4fff-8fff-ffffffffffff
@@ -31,5 +31,103 @@ exports[`formatCloneTranscriptsTree given: [case2] no session left after the fil
    ├─ hidden: 3 under 2 prompts · 0 past the limit
    └─ no session found
       └─ widen with --all, or lower --min-prompts
+"
+`;
+
+exports[`formatCloneTranscriptsTree given: [case2b] no session in this tree, none hidden, no session given when: [t0] rendered then: it matches the snapshot 1`] = `
+"🦉 who spoke last?
+
+🌕 reflect.on.transcripts
+   ├─ scope: this tree
+   ├─ shown: 0
+   ├─ hidden: 0 under 2 prompts · 0 past the limit
+   └─ no session found
+      └─ widen with --all
+"
+`;
+
+exports[`formatCloneTranscriptsTree given: [case3] no session in any tree, and none under the prompt floor when: [t0] rendered with --all then: it matches the snapshot 1`] = `
+"🦉 who spoke last?
+
+🌕 reflect.on.transcripts
+   ├─ scope: every tree
+   ├─ shown: 0
+   ├─ hidden: 0 under 2 prompts · 0 past the limit
+   └─ no session found
+      └─ no clone of this repo has a transcript yet
+"
+`;
+
+exports[`formatCloneTranscriptsTree given: [case4] a session filter, which sets no prompt floor when: [t0] rendered with a floor of 0 then: it matches the snapshot 1`] = `
+"🦉 who spoke last?
+
+🌕 reflect.on.transcripts
+   ├─ scope: this tree, session 11111111*
+   ├─ shown: 0
+   ├─ hidden: 0 past the limit
+   └─ no session found
+      └─ check the --session prefix 11111111, or widen with --all
+"
+`;
+
+exports[`formatCloneTranscriptsTree given: [case5] a session prefix that matches no transcript, in every tree when: [t0] rendered with --all and a floor of 0 then: it matches the snapshot 1`] = `
+"🦉 who spoke last?
+
+🌕 reflect.on.transcripts
+   ├─ scope: every tree, session nope*
+   ├─ shown: 0
+   ├─ hidden: 0 past the limit
+   └─ no session found
+      └─ check the --session prefix nope
+"
+`;
+
+exports[`formatCloneTranscriptsTree given: [case6] --all, and every session under the prompt floor when: [t0] rendered with the default floor of 2 then: it matches the snapshot 1`] = `
+"🦉 who spoke last?
+
+🌕 reflect.on.transcripts
+   ├─ scope: every tree
+   ├─ shown: 0
+   ├─ hidden: 4 under 2 prompts · 0 past the limit
+   └─ no session found
+      └─ lower --min-prompts
+"
+`;
+
+exports[`formatCloneTranscriptsTree given: [case7] a session prefix whose session sits under a given floor when: [t0] rendered with --min-prompts 5 then: it matches the snapshot 1`] = `
+"🦉 who spoke last?
+
+🌕 reflect.on.transcripts
+   ├─ scope: every tree, session 11111111*
+   ├─ shown: 0
+   ├─ hidden: 1 under 5 prompts · 0 past the limit
+   └─ no session found
+      └─ check the --session prefix 11111111, or lower --min-prompts
+"
+`;
+
+exports[`formatCloneTranscriptsTree given: [case8] a sparse row and a short prompt, with --all and a session when: [t0] rendered then: it matches the snapshot 1`] = `
+"🦉 who spoke last?
+
+🌕 reflect.on.transcripts
+   ├─ scope: every tree, session 2222*
+   ├─ shown: 2
+   ├─ hidden: 0 past the limit
+   └─ sessions, newest human prompt first
+      ├─ 22222222-2222-4222-8222-222222222222
+      │  ├─ actor: hash=affc8cb5
+      │  ├─ tree: -repo
+      │  ├─ prompt last: 2026-11-27 · "ship it"
+      │  ├─ activity: 2026-11-27 → 2026-11-27
+      │  ├─ size: 1 prompts · 4 entries · 1KB
+      │  └─ resume: CLAUDE_CONFIG_DIR='/repo/.agent/.actors/actor.via.hash=affc8cb5/brain/.claude' claude --resume 22222222-2222-4222-8222-222222222222
+      │
+      └─ 11111111-1111-4111-8111-111111111111
+         ├─ actor: hash=affc8cb5
+         ├─ tree: -elsewhere
+         ├─ prompt last: none
+         ├─ activity: ? → ?
+         ├─ size: 0 prompts · 3 entries · 3KB
+         └─ resume: CLAUDE_CONFIG_DIR='/repo/.agent/.actors/actor.via.hash=affc8cb5/brain/.claude' claude --resume 11111111-1111-4111-8111-111111111111
 "
 `;

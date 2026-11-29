@@ -24,7 +24,7 @@
 
 - the breadths are `--of ask | clone | tree | grove`: `ask` in place of review's `run`; `clone` added, since an instinct's spend and act rate accrue per clone
 
-- efficiency is read by `rhx instinct._.cost --of run | tree | grove`, shaped as `rhx review._.cost`, from the log trail only
+- efficiency is read by `rhx instinct._.cost --of ask | clone | tree | grove` (the breadths above), shaped as `rhx review._.cost`, from the log trail only
 - it reports spend and yield, each with a trend and a locus; yield is the act rate, so cash per acted flag
 - `instinct._.cost` is confirmed, in symmetry with `review._.cost`
 - per ask, in this route: an output cap and a timeout

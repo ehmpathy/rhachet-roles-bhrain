@@ -5,6 +5,7 @@ import { REPEATABLY_CONFIG } from '@src/.test/infra/repeatably';
 import * as fs from 'node:fs/promises';
 import * as os from 'node:os';
 import * as path from 'node:path';
+import { formatInstinctResultTree } from './formatInstinctResultTree';
 import { stepInstinct } from './stepInstinct';
 
 /**
@@ -54,6 +55,8 @@ describe('stepInstinct', () => {
           rules: ['rules/*.md'],
           refs: [],
           optionalRules: false,
+          entries: null,
+          cites: [],
           transcriptPath: asCaseGiven({ slug: 'one-unbacked-one-backed' }),
           filter: 'reply',
           brain: 'claude/code/haiku',
@@ -85,6 +88,8 @@ describe('stepInstinct', () => {
               rules: ['rules/*.md'],
               refs: [],
               optionalRules: false,
+              entries: null,
+              cites: [],
               transcriptPath: asCaseGiven({ slug: 'one-unbacked-one-backed' }),
               filter: 'reply',
               brain: 'claude/code/haiku',
@@ -123,6 +128,8 @@ describe('stepInstinct', () => {
                 rules: ['rules/*.md'],
                 refs: [],
                 optionalRules: false,
+                entries: null,
+                cites: [],
                 transcriptPath: asCaseGiven({
                   slug: 'one-unbacked-one-backed',
                 }),
@@ -186,6 +193,8 @@ describe('stepInstinct', () => {
               rules: ['rules/*.md'],
               refs: [],
               optionalRules: false,
+              entries: null,
+              cites: [],
               transcriptPath,
               filter: 'reply',
               brain: 'nope/absent',
@@ -212,6 +221,199 @@ describe('stepInstinct', () => {
   });
 
   given(
+    '[case1c] a turn that cites one record by slug, beside a record it never cites',
+    () => {
+      const cited = useBeforeAll(async () => {
+        // two records under the cites glob: one the text cites, one it does not
+        const dir = path.join(scene.dir, 'case1c');
+        const recordsDir = path.join(dir, '.skepticism');
+        await fs.mkdir(recordsDir, { recursive: true });
+        await fs.cp(path.join(ASSETS, 'rules'), path.join(dir, 'rules'), {
+          recursive: true,
+        });
+        const recordCited = path.join(
+          recordsDir,
+          'inventory.of=skepticism.case=s001-cache-read.md',
+        );
+        const recordUncited = path.join(
+          recordsDir,
+          'inventory.of=skepticism.case=s002-unused.md',
+        );
+        const contentCited =
+          '# s001 cache read\n\nread: the meter showed a 0.3% cache read on 2026-11-29\n';
+        await fs.writeFile(recordCited, contentCited);
+        await fs.writeFile(recordUncited, '# s002 unused\n');
+        const transcriptPath = path.join(dir, 'cites-one.jsonl');
+        await fs.writeFile(
+          transcriptPath,
+          [
+            { type: 'user', message: { content: 'why so slow?' } },
+            {
+              type: 'assistant',
+              message: {
+                content: [
+                  {
+                    type: 'text',
+                    text: 'the cache read 0.3% (record: s001-cache-read).\nthe token expired.',
+                  },
+                ],
+              },
+            },
+          ]
+            .map((entry) => JSON.stringify(entry))
+            .join('\n'),
+        );
+        return {
+          dir,
+          recordCited,
+          recordUncited,
+          contentCited,
+          transcriptPath,
+        };
+      });
+
+      when('[t0] the instinct asks, on a brain that faults', () => {
+        const run = useBeforeAll(async () => {
+          // the args land before the brain is called, so an unregistered brain still leaves them
+          const logDir = path.join(cited.dir, '.log', 'case1c-t0');
+          const error = await getError(
+            stepInstinct({
+              rules: ['rules/*.md'],
+              refs: [],
+              optionalRules: false,
+              entries: null,
+              cites: ['.skepticism/**'],
+              transcriptPath: cited.transcriptPath,
+              filter: 'reply',
+              brain: 'nope/absent',
+              mode: 'apply',
+              cwd: cited.dir,
+              recordsDir: null,
+              logDir,
+              entry: null,
+              requires: null,
+            }),
+          );
+          const args: {
+            refs: string[];
+            prefix: { briefs: Array<{ path: string; chars: number }> };
+          } = JSON.parse(
+            await fs.readFile(path.join(logDir, 'input.args.json'), 'utf8'),
+          );
+          return { error, args };
+        });
+
+        then('the brain fault surfaces', () => {
+          expect(run.error.constructor.name).toEqual('ConstraintError');
+        });
+
+        then('the cited record rides the ask prefix, whole', () => {
+          expect(run.args.prefix.briefs).toContainEqual({
+            path: cited.recordCited,
+            chars: cited.contentCited.length,
+          });
+          expect(run.args.refs).toContain(cited.recordCited);
+        });
+
+        then('the record it never cites stays out', () => {
+          expect(
+            run.args.prefix.briefs.map((brief) => brief.path),
+          ).not.toContain(cited.recordUncited);
+          expect(run.args.refs).not.toContain(cited.recordUncited);
+        });
+      });
+    },
+  );
+
+  given(
+    '[case1d] a repo-wide cites glob over a repo that holds a symlink cycle, with rules behind a link',
+    () => {
+      const looped = useBeforeAll(async () => {
+        // the shape of a real repo: rules reached through a link (the role link into dist), and a
+        // link that leads back up the tree, which a walk that follows links never leaves
+        const dir = path.join(scene.dir, 'case1d');
+        const recordsDir = path.join(dir, '.skepticism');
+        await fs.mkdir(recordsDir, { recursive: true });
+        await fs.cp(path.join(ASSETS, 'rules'), path.join(dir, 'rules-real'), {
+          recursive: true,
+        });
+        await fs.symlink('rules-real', path.join(dir, 'rules'));
+        await fs.mkdir(path.join(dir, 'deep'), { recursive: true });
+        await fs.symlink('..', path.join(dir, 'deep', 'loop'));
+        const recordCited = path.join(
+          recordsDir,
+          'inventory.of=skepticism.case=s001-cache-read.md',
+        );
+        await fs.writeFile(
+          recordCited,
+          '# s001 cache read\n\nread: the meter\n',
+        );
+        const transcriptPath = path.join(dir, 'cites-one.jsonl');
+        await fs.writeFile(
+          transcriptPath,
+          [
+            { type: 'user', message: { content: 'why so slow?' } },
+            {
+              type: 'assistant',
+              message: {
+                content: [
+                  {
+                    type: 'text',
+                    text: 'the cache read 0.3% (record: s001-cache-read).\nthe token expired.',
+                  },
+                ],
+              },
+            },
+          ]
+            .map((entry) => JSON.stringify(entry))
+            .join('\n'),
+        );
+        return { dir, recordCited, transcriptPath };
+      });
+
+      when('[t0] the instinct asks, on a brain that faults', () => {
+        const run = useBeforeAll(async () => {
+          const logDir = path.join(looped.dir, '.log', 'case1d-t0');
+          const error = await getError(
+            stepInstinct({
+              rules: ['rules/*.md'],
+              refs: [],
+              optionalRules: false,
+              entries: null,
+              cites: ['**/.skepticism/**'],
+              transcriptPath: looped.transcriptPath,
+              filter: 'reply',
+              brain: 'nope/absent',
+              mode: 'apply',
+              cwd: looped.dir,
+              recordsDir: null,
+              logDir,
+              entry: null,
+              requires: null,
+            }),
+          );
+          const args: { rules: string[]; refs: string[] } = JSON.parse(
+            await fs.readFile(path.join(logDir, 'input.args.json'), 'utf8'),
+          );
+          return { error, args };
+        });
+
+        then(
+          'the cites walk returns: the cited record rides, once, never through the loop',
+          () => {
+            expect(run.error.constructor.name).toEqual('ConstraintError');
+            expect(run.args.refs).toEqual([looped.recordCited]);
+          },
+        );
+
+        then('the rules behind their link are still found', () => {
+          expect(run.args.rules.length).toBeGreaterThan(0);
+        });
+      });
+    },
+  );
+
+  given(
     '[case1a] a turn where an instinct nudge was said into the seat mid-turn',
     () => {
       when('[t0] an exchange instinct runs on it in plan mode', () => {
@@ -222,6 +424,8 @@ describe('stepInstinct', () => {
               rules: ['rules/*.md'],
               refs: [],
               optionalRules: false,
+              entries: null,
+              cites: [],
               transcriptPath: asCaseGiven({ slug: 'nudge-opened-turn' }),
               filter: 'exchange',
               brain: 'claude/code/haiku',
@@ -255,6 +459,8 @@ describe('stepInstinct', () => {
               rules: ['rules/*.md'],
               refs: [],
               optionalRules: false,
+              entries: null,
+              cites: [],
               transcriptPath: asCaseGiven({ slug: 'seat-asks-peer-does-not' }),
               filter: 'exchange',
               brain: 'claude/code/haiku',
@@ -282,6 +488,8 @@ describe('stepInstinct', () => {
           rules: ['rules/*.md'],
           refs: [],
           optionalRules: false,
+          entries: null,
+          cites: [],
           transcriptPath: asCaseGiven({ slug: 'every-line-backed' }),
           filter: 'reply',
           brain: 'claude/code/haiku',
@@ -313,6 +521,8 @@ describe('stepInstinct', () => {
             rules: ['rules/*.md'],
             refs: [],
             optionalRules: false,
+            entries: null,
+            cites: [],
             transcriptPath: asCaseGiven({ slug: 'torn-tail-line' }),
             filter: 'reply',
             brain: 'claude/code/haiku',
@@ -351,6 +561,8 @@ describe('stepInstinct', () => {
               rules: ['rules/*.md'],
               refs: [],
               optionalRules: false,
+              entries: null,
+              cites: [],
               transcriptPath: asCaseGiven({ slug: 'cites-an-absent-record' }),
               filter: 'reply',
               brain: 'claude/code/haiku',
@@ -382,6 +594,8 @@ describe('stepInstinct', () => {
           rules: ['absent/*.md'],
           refs: [],
           optionalRules: true,
+          entries: null,
+          cites: [],
           transcriptPath: asCaseGiven({ slug: 'one-unbacked-one-backed' }),
           filter: 'reply',
           brain: 'claude/code/haiku',
@@ -403,6 +617,8 @@ describe('stepInstinct', () => {
             rules: ['absent/*.md'],
             refs: [],
             optionalRules: false,
+            entries: null,
+            cites: [],
             transcriptPath: asCaseGiven({ slug: 'one-unbacked-one-backed' }),
             filter: 'reply',
             brain: 'claude/code/haiku',
@@ -434,6 +650,8 @@ describe('stepInstinct', () => {
               rules: ['absent/*.md'],
               refs: [],
               optionalRules: false,
+              entries: null,
+              cites: [],
               transcriptPath: asCaseGiven({ slug: 'one-unbacked-one-backed' }),
               filter: 'reply',
               brain: 'claude/code/haiku',
@@ -464,6 +682,8 @@ describe('stepInstinct', () => {
             rules: ['rules/*.md'],
             refs: [],
             optionalRules: false,
+            entries: null,
+            cites: [],
             transcriptPath: path.join(scene.dir, 'absent.jsonl'),
             filter: 'reply',
             brain: 'claude/code/haiku',
@@ -475,7 +695,7 @@ describe('stepInstinct', () => {
             requires: null,
           }),
         );
-        expect(error.message).toContain('the transcript cannot be read');
+        expect(error.message).toContain('no transcript to read at that path');
         expect(error.message).toContain('absent.jsonl');
       });
     });
@@ -490,6 +710,8 @@ describe('stepInstinct', () => {
             rules: ['rules/*.md'],
             refs: [],
             optionalRules: false,
+            entries: null,
+            cites: [],
             transcriptPath: asCaseGiven({ slug: 'one-unbacked-one-backed' }),
             filter: 'reply',
             brain: 'claude/code/haiku',
@@ -510,6 +732,22 @@ describe('stepInstinct', () => {
             'metrics.realized.json',
             'output.response.json',
           ]);
+
+          // the turn holds one unbacked claim, so the live brain flags at least one
+          expect(result.concerns.length).toBeGreaterThan(0);
+
+          // the live cli render, snapped with only the model's words masked: the first concern
+          // alone, its claim and concern text replaced, and the log dir replaced
+          const tree = formatInstinctResultTree({
+            result: {
+              ...result,
+              logDir: '<logDir>',
+              concerns: result.concerns
+                .slice(0, 1)
+                .map(() => ({ claim: '<claim>', concern: '<concern>' })),
+            },
+          });
+          expect(tree).toMatchSnapshot();
         });
       },
     );

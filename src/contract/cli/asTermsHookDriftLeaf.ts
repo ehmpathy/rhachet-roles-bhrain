@@ -13,6 +13,6 @@ export const asTermsHookDriftLeaf = (input: {
   settingsShown: string;
 }): string =>
   [
-    `   ├─ drift = ${asTermsHookEntryCountText({ count: input.authors.length })} of the legacy toggle in ${input.settingsShown}; any set or del removes it`,
+    `   ├─ drift = ${asTermsHookEntryCountText({ count: input.authors.length })} of the legacy toggle in ${input.settingsShown}; any set or del clears the drift`,
     ...asTermsHookAuthorRows({ authors: input.authors }),
   ].join('\n');

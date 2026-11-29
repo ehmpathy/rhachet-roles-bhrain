@@ -3,6 +3,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { given, then, useBeforeAll, useThen, when } from 'test-fns';
 
+import { asDispatcherMetadataMasked } from './.test/asDispatcherMetadataMasked';
 import { genTempDirForRhachet } from './.test/genTempDirForRhachet';
 import { asChildEnv, invokeShellCommand } from './.test/invokeRouteSkill';
 
@@ -23,10 +24,19 @@ type SurfaceCase = {
   code: number;
   /** a line the stderr must hold, asserted beside the snapshot; absent where the snap suffices */
   stderrHas?: string;
+  /**
+   * the raw `[args]` line rhachet's dispatcher prints, asserted whole beside the snapshot, which masks it
+   * to `$DISPATCH_ARGS`; the mask hides the bytes from the snap, never from the test
+   */
+  stderrArgsLine?: string;
   /** a line the stdout must hold, asserted beside the snapshot; absent where the snap suffices */
   stdoutHas?: string;
+  /** a text the stdout must not hold, where a leak from a neighbour is the defect */
+  stdoutLacks?: string;
   /** a second command whose stdout this one must equal byte for byte; e.g. `-h` against `--help` */
   stdoutSameAs?: string;
+  /** a run that says naught: an empty stderr, and a stdout of the dispatcher's header line alone */
+  silent?: boolean;
 };
 const CASES: SurfaceCase[] = fs
   .readFileSync(CASES_FILE, 'utf-8')
@@ -86,6 +96,12 @@ const CASES_OF_FULL: SurfaceCase[] = [
     stdoutHas: '11111111-1111-4111-8111-111111111111',
   },
   {
+    slug: 'reflect.on.transcripts.session-min-prompts-honored',
+    cmd: 'npx rhx reflect.on.transcripts --all --session 11111111 --min-prompts 4',
+    code: 0,
+    stdoutHas: 'session 11111111',
+  },
+  {
     slug: 'reflect.on.transcripts.session-absent',
     cmd: 'npx rhx reflect.on.transcripts --all --session nope',
     code: 0,
@@ -102,6 +118,13 @@ const CASES_OF_FULL: SurfaceCase[] = [
     cmd: 'npx rhx skepticism.record get --slug torn-case',
     code: 2,
     stderrHas: 'record "torn-case" does not parse',
+  },
+  {
+    slug: 'skepticism.record.get-slug-beside-torn',
+    cmd: 'npx rhx skepticism.record get --slug whole-case',
+    code: 0,
+    stdoutHas: 'records: 1',
+    stdoutLacks: 'torn-case',
   },
 ];
 
@@ -201,11 +224,19 @@ const PROMPTS_OF_FIXTURE_OLDER = [
 const ANSI_COLOR =new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`, 'g');
 
 /**
+ * .what = this package's version, so a surface that names it snaps the same across releases
+ */
+const VERSION_OF_PACKAGE: string = JSON.parse(
+  fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf-8'),
+).version;
+
+/**
  * .what = one stream of output, with the bytes that vary per run tokenized
  */
 const asFramedOutput = (input: { text: string; tempDir: string }): string =>
-  input.text
-    .replace(ANSI_COLOR, '')
+  asDispatcherMetadataMasked({ text: input.text.replace(ANSI_COLOR, '') })
+    .split(`v${VERSION_OF_PACKAGE}`)
+    .join('v$VERSION')
     .split(fs.realpathSync(input.tempDir))
     .join('$REPO')
     .split(input.tempDir)
@@ -231,7 +262,14 @@ describe('skeptic.cli.surfaces.acceptance', () => {
       fs.mkdirSync(path.join(home, '.claude'), { recursive: true });
       fs.writeFileSync(path.join(home, '.claude', 'settings.json'), '{}');
       const env = asChildEnv({
-        overrides: { HOME: home, CLAUDE_CONFIG_DIR: undefined },
+        // a human at a terminal: no clone serial, so the breaker gate reads the same here as in ci
+        overrides: {
+          HOME: home,
+          CLAUDE_CONFIG_DIR: undefined,
+          RHACHET_CLONE_SERIAL: undefined,
+          // where a row finds the preload that makes the brain package read as not installed
+          DIR_OF_SURFACES_ASSETS: path.dirname(CASES_FILE),
+        },
       });
       const init = await invokeShellCommand({
         cmd: 'npx rhx init --roles skeptic,subconscious,reflector --hooks',
@@ -284,9 +322,32 @@ describe('skeptic.cli.surfaces.acceptance', () => {
             expect(result.stderr).toContain(thisCase.stderrHas);
           });
 
+        if (thisCase.stderrArgsLine)
+          then('its raw dispatcher `[args]` line pins which skill ran', () => {
+            expect(
+              result.stderr
+                .replace(ANSI_COLOR, '')
+                .split('\n')
+                .filter((line) => line.includes('[args]')),
+            ).toEqual([thisCase.stderrArgsLine]);
+          });
+
         if (thisCase.stdoutHas)
           then(`its stdout holds: ${thisCase.stdoutHas}`, () => {
             expect(result.stdout).toContain(thisCase.stdoutHas);
+          });
+
+        if (thisCase.silent)
+          then('it says naught: empty stderr, and a header line alone on stdout', () => {
+            expect(result.stderr).toEqual('');
+            const lines = asFramedOutput({
+              text: result.stdout,
+              tempDir: scene.tempDir,
+            })
+              .split('\n')
+              .filter((line) => line.trim());
+            expect(lines).toHaveLength(1);
+            expect(lines[0]).toMatch(/^🪨 run solid skill /);
           });
 
         const stdoutSameAs = thisCase.stdoutSameAs;
@@ -326,7 +387,12 @@ describe('skeptic.cli.surfaces.acceptance', () => {
       fs.mkdirSync(path.join(home, '.claude'), { recursive: true });
       fs.writeFileSync(path.join(home, '.claude', 'settings.json'), '{}');
       const env = asChildEnv({
-        overrides: { HOME: home, CLAUDE_CONFIG_DIR: undefined },
+        // a human at a terminal: no clone serial, so the breaker gate reads the same here as in ci
+        overrides: {
+          HOME: home,
+          CLAUDE_CONFIG_DIR: undefined,
+          RHACHET_CLONE_SERIAL: undefined,
+        },
       });
       const init = await invokeShellCommand({
         cmd: 'npx rhx init --roles skeptic,subconscious,reflector --hooks',
@@ -370,6 +436,15 @@ describe('skeptic.cli.surfaces.acceptance', () => {
             .join('\n') + '\n',
         );
 
+      // a whole record beside the torn one, so a `get --slug` of it shows whether the torn one leaks
+      const setWhole = await invokeShellCommand({
+        cmd: "npx rhx skepticism.record set --slug whole-case --claim 'the fixture holds' --read 'read package.json' --source-path package.json",
+        cwd: tempDir,
+        env,
+      });
+      if (setWhole.code !== 0)
+        throw new MalfunctionError(`record set failed: ${setWhole.stderr || setWhole.stdout}`, { hint: 'run npm run build, then rerun' });
+
       // a record written by the skill, then torn, so `get` meets a case file that does not parse
       const set = await invokeShellCommand({
         cmd: "npx rhx skepticism.record set --slug torn-case --claim 'the fixture holds' --read 'read package.json' --source-path package.json",
@@ -410,6 +485,11 @@ describe('skeptic.cli.surfaces.acceptance', () => {
             expect(result.stdout).toContain(thisCase.stdoutHas);
           });
 
+        if (thisCase.stdoutLacks)
+          then(`its stdout lacks: ${thisCase.stdoutLacks}`, () => {
+            expect(result.stdout).not.toContain(thisCase.stdoutLacks);
+          });
+
         if (thisCase.stderrHas)
           then(`its stderr holds: ${thisCase.stderrHas}`, () => {
             expect(result.stderr).toContain(thisCase.stderrHas);
@@ -441,7 +521,12 @@ describe('skeptic.cli.surfaces.acceptance', () => {
       fs.mkdirSync(path.join(home, '.claude'), { recursive: true });
       fs.writeFileSync(path.join(home, '.claude', 'settings.json'), '{}');
       const env = asChildEnv({
-        overrides: { HOME: home, CLAUDE_CONFIG_DIR: undefined },
+        // a human at a terminal: no clone serial, so the breaker gate reads the same here as in ci
+        overrides: {
+          HOME: home,
+          CLAUDE_CONFIG_DIR: undefined,
+          RHACHET_CLONE_SERIAL: undefined,
+        },
       });
       const init = await invokeShellCommand({
         cmd: 'npx rhx init --roles skeptic,subconscious --hooks',

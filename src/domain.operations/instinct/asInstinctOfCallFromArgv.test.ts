@@ -13,7 +13,6 @@ const TEST_CASES: {
         call: {
           role: 'skeptic',
           to: null,
-          then: [],
           transcript: null,
           when: null,
           verb: { kind: 'run' },
@@ -40,7 +39,6 @@ const TEST_CASES: {
         call: {
           role: 'skeptic',
           to: null,
-          then: [],
           transcript: null,
           when: 'hook.onStop',
           verb: { kind: 'run' },
@@ -66,7 +64,6 @@ const TEST_CASES: {
         call: {
           role: 'skeptic',
           to: 'question-solutions',
-          then: [],
           transcript: null,
           when: null,
           verb: { kind: 'set', as: 'enabled' },
@@ -125,106 +122,45 @@ const TEST_CASES: {
     expect: { output: { fault: '--when goes with a run, never with del' } },
   },
   {
-    description: 'the soft child, narrowed to one instinct over one turn',
+    description: 'the retired soft-child when halts, with the two it takes',
     given: {
-      argv: [
-        '--role',
-        'skeptic',
-        '--to',
-        'question-assumptions',
-        '--when',
-        'hook.onStop.say',
-        '--transcript',
-        '/t.jsonl',
-      ],
+      argv: ['--role', 'skeptic', '--when', 'hook.onStop.say'],
     },
     expect: {
       output: {
-        call: {
-          role: 'skeptic',
-          to: 'question-assumptions',
-          then: [],
-          transcript: '/t.jsonl',
-          when: 'hook.onStop.say',
-          verb: { kind: 'run' },
-        },
+        fault: '--when takes hook.onBoot or hook.onStop, got "hook.onStop.say"',
       },
     },
   },
   {
-    description:
-      'the soft child of a stop: the first instinct primes, the rest pour after it',
-    given: {
-      argv: [
-        '--role',
-        'skeptic',
-        '--to',
-        'question-assumptions',
-        '--then',
-        'question-solutions,question-fundamentals',
-        '--when',
-        'hook.onStop.say',
-        '--transcript',
-        '/t.jsonl',
-      ],
-    },
-    expect: {
-      output: {
-        call: {
-          role: 'skeptic',
-          to: 'question-assumptions',
-          then: ['question-solutions', 'question-fundamentals'],
-          transcript: '/t.jsonl',
-          when: 'hook.onStop.say',
-          verb: { kind: 'run' },
-        },
-      },
-    },
-  },
-  {
-    description: 'a --then outside the soft child halts',
+    description: 'the retired --then flag halts as unrecognized',
     given: {
       argv: ['--role', 'skeptic', '--then', 'question-solutions'],
     },
-    expect: {
-      output: { fault: '--then goes with --when hook.onStop.say only' },
-    },
+    expect: { output: { fault: 'unrecognized flag(s): --then' } },
   },
   {
-    description: 'a soft child with no --to halts, never asks only the first',
+    description:
+      'the hand run reads its --transcript path and its --to slug into the call',
     given: {
       argv: [
         '--role',
         'skeptic',
-        '--when',
-        'hook.onStop.say',
         '--transcript',
-        '/t.jsonl',
-      ],
-    },
-    expect: {
-      output: {
-        fault:
-          '--when hook.onStop.say is the soft child of one instinct: it needs --to <slug> and --transcript <path>',
-      },
-    },
-  },
-  {
-    description: 'a soft child with no --transcript halts',
-    given: {
-      argv: [
-        '--role',
-        'skeptic',
+        '/tmp/turn.jsonl',
         '--to',
-        'question-assumptions',
-        '--when',
-        'hook.onStop.say',
+        'question-solutions',
       ],
     },
     expect: {
       output: {
-        fault:
-          '--when hook.onStop.say is the soft child of one instinct: it needs --to <slug> and --transcript <path>',
+        call: {
+          role: 'skeptic',
+          to: 'question-solutions',
+          transcript: '/tmp/turn.jsonl',
+          when: null,
+          verb: { kind: 'run' },
+        },
       },
     },
   },

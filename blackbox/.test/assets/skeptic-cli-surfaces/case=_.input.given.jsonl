@@ -16,11 +16,12 @@
 {"slug":"instinct.of.del","cmd":"npx rhx instinct.of --role skeptic del","code":0}
 {"slug":"instinct.of.del-no-state","cmd":"npx rhx instinct.of --role skeptic del","code":0,"stdoutHas":"instincts removed: none; the role held no state"}
 {"slug":"instinct.of.get-to-unknown","cmd":"npx rhx instinct.of --role skeptic --to nope get","code":2,"stderrHas":"declares no instinct \"nope\""}
-{"slug":"instinct.of.when-unknown","cmd":"npx rhx instinct.of --role skeptic --when hook.onStart","code":2,"stderrHas":"--when takes hook.onStop, got \"hook.onStart\""}
+{"slug":"instinct.of.when-unknown","cmd":"npx rhx instinct.of --role skeptic --when hook.onStart","code":2,"stderrHas":"--when takes hook.onBoot or hook.onStop, got \"hook.onStart\""}
 {"slug":"instinct.of.run-by-hand","cmd":"npx rhx instinct.of --role skeptic --transcript turns/case=cites-the-record.input.given.jsonl","code":0}
 {"slug":"instinct.of.run-by-hand-no-transcript","cmd":"npx rhx instinct.of --role skeptic","code":2}
 {"slug":"instinct.of.hook-stdin-not-json","cmd":"echo nope | npx rhx instinct.of --role skeptic --when hook.onStop","code":1}
-{"slug":"instinct.of.soft-child-no-to","cmd":"npx rhx instinct.of --role skeptic --when hook.onStop.say --transcript t.jsonl","code":2}
+{"slug":"instinct.of.hook-in-a-review-child","cmd":"echo nope | RHACHET_REVIEW_SUBPROCESS=1 npx rhx instinct.of --role skeptic --when hook.onStop","code":0}
+{"slug":"instinct.of.when-retired","cmd":"npx rhx instinct.of --role skeptic --when hook.onStop.say --transcript t.jsonl","code":2,"stderrHas":"--when takes hook.onBoot or hook.onStop, got \"hook.onStop.say\""}
 {"slug":"instinct.cost.help","cmd":"npx rhx instinct._.cost --help","code":0}
 {"slug":"instinct.cost.of-bare","cmd":"npx rhx instinct._.cost --of","code":2}
 {"slug":"instinct.cost.at-bare","cmd":"npx rhx instinct._.cost --of ask --at","code":2}
@@ -47,7 +48,7 @@
 {"slug":"instinct.of.get-after-enable","cmd":"npx rhx instinct.of --role skeptic get","code":0}
 {"slug":"instinct.of.set-as-unknown","cmd":"npx rhx instinct.of --role skeptic set --as loud","code":2}
 {"slug":"instinct.of.get-no-role","cmd":"npx rhx instinct.of get","code":2,"stderrHas":"pass one of: skeptic; e.g. rhx instinct.of --role skeptic get"}
-{"slug":"instinct.output-writable","cmd":"npx rhx instinct --rules '.agent/repo=bhrain/role=skeptic/briefs/instincts/judge/*.md' --transcript turns/case=cites-the-record.input.given.jsonl --mode plan --output out/instinct.plan.md > /dev/null && cat out/instinct.plan.md","code":0,"stdoutHas":"rules: 3"}
+{"slug":"instinct.output-writable","cmd":"npx rhx instinct --rules '.agent/repo=bhrain/role=skeptic/briefs/instincts/judge/*.md' --transcript turns/case=cites-the-record.input.given.jsonl --mode plan --output out/instinct.plan.md && echo && echo 'the file at out/instinct.plan.md, as written:' && echo && cat out/instinct.plan.md","code":0,"stdoutHas":"as written:\n\n🦉 here's what the instinct would read\n\n🫧 instinct --mode plan\n   ├─ rules: 3"}
 {"slug":"instinct.optional-rules-skip","cmd":"npx rhx instinct --rules 'briefs/none/*.md' --optional rules --transcript turns/case=cites-the-record.input.given.jsonl --mode plan","code":0,"stdoutHas":"no rules matched (--optional rules)"}
 {"slug":"instinct.cost.of-clone","cmd":"npx rhx instinct._.cost --of clone","code":2,"stderrHas":"it keys on the clone and reads the act rate"}
 {"slug":"instinct.help-short","cmd":"npx rhx instinct -h","code":0,"stdoutSameAs":"npx rhx instinct --help"}
@@ -67,6 +68,50 @@
 {"slug":"instinct.cost.tree-empty","cmd":"npx rhx instinct._.cost","code":0,"stdoutHas":"asks: 0"}
 {"slug":"instinct.stdin-payload","cmd":"echo '{\"transcript_path\":\"turns/case=cites-the-record.input.given.jsonl\"}' | npx rhx instinct --rules '.agent/repo=bhrain/role=skeptic/briefs/instincts/judge/*.md' --transcript @stdin --mode plan","code":0,"stdoutHas":"rules: 3"}
 {"slug":"instinct.stdin-payload-no-transcript","cmd":"echo '{}' | npx rhx instinct --rules '.agent/repo=bhrain/role=skeptic/briefs/instincts/judge/*.md' --transcript @stdin --mode plan","code":2,"stderrHas":"pipe an onStop payload that holds transcript_path"}
-{"slug":"instinct.of.get-role-unlinked","cmd":"npx rhx instinct.of --role learner get","code":2,"stderrHas":"no skill \"instinct.of\" found with --role learner"}
+{"slug":"instinct.of.get-role-unlinked","cmd":"npx rhx instinct.of --role learner get","code":2,"stderrHas":"no skill \"instinct.of\" found with --role learner","stderrArgsLine":"[args] run,--skill,instinct.of,--role,learner,get"}
 {"slug":"instinct.brain-unregistered","cmd":"npx rhx instinct --rules '.agent/repo=bhrain/role=skeptic/briefs/instincts/judge/*.md' --transcript turns/case=claims-with-no-basis.input.given.jsonl --brain nowhere/x/y","code":2,"stderrHas":"not registered"}
 {"slug":"instinct.plan-exchange","cmd":"npx rhx instinct --rules '.agent/repo=bhrain/role=skeptic/briefs/instincts/judge/*.md' --transcript turns/case=claims-with-no-basis.input.given.jsonl --filter exchange --mode plan","code":0,"stdoutHas":"the stage is prep, so the deploy reads the wrong bucket."}
+{"slug":"instinct._.daemon.help","cmd":"npx rhx instinct._.daemon --help","code":0,"stdoutHas":"--tail <n>"}
+{"slug":"instinct._.daemon.get-empty","cmd":"npx rhx instinct._.daemon get","code":0,"stdoutHas":"owners (0)"}
+{"slug":"instinct._.daemon.get-tail","cmd":"npx rhx instinct._.daemon get --tail 3","code":0,"stdoutHas":"log tail (0)"}
+{"slug":"instinct._.daemon.get-tail-zero","cmd":"npx rhx instinct._.daemon get --tail 0","code":2,"stderrHas":"--tail must be a positive integer, got \"0\""}
+{"slug":"instinct._.daemon.set-alive-not-owed","cmd":"npx rhx instinct._.daemon set --as alive","code":0,"stdoutHas":"daemon: none started; no registered seat of this version has an instinct on; the next stop of a seat registers it"}
+{"slug":"instinct._.daemon.set-alive-by-a-clone","cmd":"RHACHET_CLONE_SERIAL=test-clone npx rhx instinct._.daemon set --as alive","code":0,"stdoutHas":"breakers: left as they stand; a clone cannot close one"}
+{"slug":"instinct._.daemon.del","cmd":"npx rhx instinct._.daemon del","code":0,"stdoutHas":"kept: cursors, outboxes, toggles"}
+{"slug":"instinct._.daemon.get-tail-bare","cmd":"npx rhx instinct._.daemon get --tail","code":2,"stderrHas":"--tail must be a positive integer, got \"\""}
+{"slug":"instinct._.daemon.no-verb","cmd":"npx rhx instinct._.daemon","code":2,"stderrHas":"no verb given"}
+{"slug":"instinct._.daemon.unknown-verb","cmd":"npx rhx instinct._.daemon wake","code":2,"stderrHas":"unknown verb \"wake\""}
+{"slug":"instinct._.daemon.set-as-absent","cmd":"npx rhx instinct._.daemon set","code":2,"stderrHas":"--as is required"}
+{"slug":"instinct._.daemon.set-as-unknown","cmd":"npx rhx instinct._.daemon set --as loud","code":2,"stderrHas":"unknown --as \"loud\""}
+{"slug":"instinct._.daemon.del-flag-unread","cmd":"npx rhx instinct._.daemon del --tail 5","code":2,"stderrHas":"del takes no --tail"}
+{"slug":"instinct._.daemon.run-by-hand","cmd":"npx rhx instinct._.daemon run","code":2,"stderrHas":"run is the daemon loop the hooks spawn"}
+{"slug":"instinct.of.flag-unknown","cmd":"npx rhx instinct.of --role skeptic --loud get","code":2}
+{"slug":"instinct.of.to-bare","cmd":"npx rhx instinct.of --role skeptic get --to","code":2}
+{"slug":"instinct.of.word-unexpected","cmd":"npx rhx instinct.of --role skeptic get now","code":2}
+{"slug":"instinct.of.as-with-get","cmd":"npx rhx instinct.of --role skeptic get --as enabled","code":2}
+{"slug":"instinct.of.verb-unknown","cmd":"npx rhx instinct.of --role skeptic wake","code":2}
+{"slug":"instinct.flag-unknown","cmd":"npx rhx instinct --rules 'briefs/none/*.md' --loud","code":2}
+{"slug":"instinct.mode-unknown","cmd":"npx rhx instinct --rules '.agent/repo=bhrain/role=skeptic/briefs/instincts/judge/*.md' --transcript turns/case=cites-the-record.input.given.jsonl --mode loud","code":2}
+{"slug":"instinct.filter-unknown","cmd":"npx rhx instinct --rules '.agent/repo=bhrain/role=skeptic/briefs/instincts/judge/*.md' --transcript turns/case=cites-the-record.input.given.jsonl --filter loud --mode plan","code":2}
+{"slug":"skepticism.record.flag-unknown","cmd":"npx rhx skepticism.record get --loud","code":2}
+{"slug":"skepticism.record.verb-unknown","cmd":"npx rhx skepticism.record wake","code":2}
+{"slug":"skepticism.record.verb-two","cmd":"npx rhx skepticism.record get set","code":2}
+{"slug":"skepticism.record.set-bare","cmd":"npx rhx skepticism.record set","code":2}
+{"slug":"reflect.on.transcripts.empty","cmd":"npx rhx reflect.on.transcripts","code":0}
+{"slug":"reflect.on.transcripts.flag-typo","cmd":"npx rhx reflect.on.transcripts --limt 3","code":2,"stderrHas":"unrecognized flag(s): --limt"}
+{"slug":"reflect.on.transcripts.limit-abc","cmd":"npx rhx reflect.on.transcripts --limit abc","code":2,"stderrHas":"--limit needs a whole number, got \"abc\""}
+{"slug":"instinct.of.hook-onboot-payload","cmd":"npx rhx instinct.of --role skeptic del > /dev/null && echo '{\"session_id\":\"sess-boot\",\"transcript_path\":\"turns/case=cites-the-record.input.given.jsonl\"}' | npx rhx instinct.of --role skeptic --when hook.onBoot && npx rhx instinct._.daemon get","code":0,"stdoutHas":"owners (0)"}
+{"slug":"skepticism.record.set-exit-not-integer","cmd":"npx rhx skepticism.record set --slug bad-exit --claim 'a claim' --read 'a read' --source-command 'npm test' --source-exit ok","code":2,"stderrHas":"--source-exit \"ok\" is not an integer"}
+{"slug":"skepticism.record.set-source-climbs","cmd":"npx rhx skepticism.record set --slug climbs --claim 'a claim' --read 'a read' --source-path ../x","code":2,"stderrHas":"--source-path leaves the repo root"}
+{"slug":"skepticism.record.set-no-source","cmd":"npx rhx skepticism.record set --slug no-source --claim 'a claim' --read 'a read'","code":2,"stderrHas":"set needs a source"}
+{"slug":"skepticism.record.get-with-set-flags","cmd":"npx rhx skepticism.record --slug s --claim 'a claim' --read 'a read' --source-path x","code":2,"stderrHas":"get reads only --slug, but --"}
+{"slug":"reflect.on.transcripts.stray-word","cmd":"npx rhx reflect.on.transcripts 11111111","code":2,"stderrHas":"unexpected word(s): 11111111"}
+{"slug":"reflect.on.transcripts.single-dash","cmd":"npx rhx reflect.on.transcripts -limit 5","code":2,"stderrHas":"unexpected word(s): -limit, 5"}
+{"slug":"instinct.transcript-stdin","cmd":"echo '{\"transcript_path\":\"turns/case=cites-the-record.input.given.jsonl\"}' | npx rhx instinct --rules '.agent/repo=bhrain/role=skeptic/briefs/instincts/judge/*.md' --transcript @stdin --mode plan","code":0,"stdoutHas":"rules: 3"}
+{"slug":"instinct.transcript-stdin-no-path","cmd":"echo '{}' | npx rhx instinct --rules '.agent/repo=bhrain/role=skeptic/briefs/instincts/judge/*.md' --transcript @stdin --mode plan","code":2}
+{"slug":"instinct.of.enable-by-clone-leaves-breaker-open","cmd":"mkdir -p \"$HOME/.rhachet/storage/repo=bhrain/role=subconscious/daemon/breakers\" && printf '{\"schema\":1,\"faults\":3,\"open\":true,\"faultedAt\":null,\"noticed\":[]}\\n' > \"$HOME/.rhachet/storage/repo=bhrain/role=subconscious/daemon/breakers/default.json\" && RHACHET_CLONE_SERIAL=surfaces npx rhx instinct.of --role skeptic set --as enabled","code":0,"stdoutHas":"breakers left open: 1","stdoutLacks":"breakers closed"}
+{"slug":"instinct.of.enable-by-human-closes-breaker","cmd":"npx rhx instinct.of --role skeptic set --as enabled","code":0,"stdoutHas":"breakers closed (1): default","stdoutLacks":"breakers left open"}
+{"slug":"reflect.on.transcripts.from-subdir","cmd":"mkdir -p \".agent/.actors/actor.via.repo=ambient/brain/.claude/projects/$(pwd | tr '/_.' '---')\" sub/deeper && S1=$(date -u -d @1793696400 +%Y-%m-%dT%H:%M:%S.000Z) && S2=$(date -u -d @1793696700 +%Y-%m-%dT%H:%M:%S.000Z) && printf '{\"type\":\"user\",\"timestamp\":\"%s\",\"message\":{\"content\":\"is the vision up to date?\"}}\\n{\"type\":\"user\",\"timestamp\":\"%s\",\"message\":{\"content\":\"and the plan?\"}}\\n' \"$S1\" \"$S2\" >\".agent/.actors/actor.via.repo=ambient/brain/.claude/projects/$(pwd | tr '/_.' '---')/11111111-1111-4111-8111-111111111111.jsonl\" && cd sub/deeper && bash ../../.agent/repo=bhrain/role=reflector/skills/reflect.on.transcripts.sh","code":0,"stdoutHas":"11111111"}
+{"slug":"instinct.of.hook-doorbell-fault-fails-open","cmd":"D=\"$HOME/.rhachet/storage/repo=bhrain/role=subconscious\" && mv \"$D/daemon\" \"$D/daemon.aside\" && touch \"$D/daemon\" && { echo '{\"transcript_path\":\"t.jsonl\",\"session_id\":\"s1\"}' | npx rhx instinct.of --role skeptic --when hook.onStop; code=$?; rm \"$D/daemon\"; mv \"$D/daemon.aside\" \"$D/daemon\"; exit $code; }","code":1,"stderrHas":"instinct daemon doorbell"}
+{"slug":"instinct.of.enable-brain-stack-absent","cmd":"npx rhx instinct.of --role skeptic del > /dev/null; B=\"$(cat .meter/instinct.of.json 2>/dev/null)\"; NODE_OPTIONS=\"--require $DIR_OF_SURFACES_ASSETS/preload.absent-brains-anthropic.js\" npx rhx instinct.of --role skeptic set --as enabled; code=$?; A=\"$(cat .meter/instinct.of.json 2>/dev/null)\"; test \"$A\" = \"$B\" && echo 'the state file is unchanged'; exit $code","code":2,"stderrHas":"the brain package rhachet-brains-anthropic is not installed","stdoutHas":"the state file is unchanged"}
+{"slug":"instinct.of.hook-stdin-empty-object","cmd":"echo '{}' | npx rhx instinct.of --role skeptic --when hook.onStop","code":0,"silent":true}

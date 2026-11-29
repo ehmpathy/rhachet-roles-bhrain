@@ -14,7 +14,7 @@ import * as path from 'node:path';
  * .what = integration clamps for `rhx learn.terms.hook get | set on | set off | del`
  * .why = the learner declares its Stop hook on the role, and the toggle writes only the opt-in
  *        state the hook reads (fulcrum F063). so each verb is driven through the real skill
- *        wrapper, in a fixture repo the REAL rhachet cli lays out, re-syncs, and derives; the
+ *        wrapper, in a fixture repo the real rhachet cli lays out, re-syncs, and derives; the
  *        clamps prove the hook reaches every seat that holds the learner, and stays silent until
  *        a clone opts in
  *
@@ -458,6 +458,12 @@ describe('learn.terms.hook.integration', () => {
           }),
         ).toEqual([]);
       });
+
+      then('the learner Stop rules match the snapshot', () => {
+        expect(
+          (out.rules ?? []).filter((rule) => rule.author === AUTHOR_OF_ROLE),
+        ).toMatchSnapshot('derived - the repo that holds the learner');
+      });
     });
 
     when('[t1] get runs before any set on', () => {
@@ -522,7 +528,7 @@ describe('learn.terms.hook.integration', () => {
 
       then('stdout says the state is this clone own, never a commit', () => {
         expect(out.stdout).toContain(
-          'scope = this clone only; .meter is gitignored, so each clone opts in itself',
+          'scope = this clone only; .meter is gitignored, so each clone opts itself in',
         );
         expect(out.stdout).not.toContain('share it');
       });
@@ -707,9 +713,21 @@ describe('learn.terms.hook.integration', () => {
         ...runToggle({ scene, args: ['set', 'off'] }),
         claudeDirFound: fs.existsSync(path.join(scene.repo, '.claude')),
         meterDirFound: fs.existsSync(path.join(scene.repo, '.meter')),
-        locksDirFound: fs.existsSync(
+        rhachetLocksDirFound: fs.existsSync(
           path.join(scene.repo, '.agent', '.actors', '.locks'),
         ),
+        stateHoldDirFound: fs.existsSync(
+          path.join(
+            scene.repo,
+            '.agent',
+            '.cache',
+            'repo=bhrain',
+            'role=learner',
+            'skill=learn.terms.hook',
+            'locks',
+          ),
+        ),
+        stateFound: isStateFound(scene),
       }));
 
       then('it exits 0, already disabled, and creates naught', () => {
@@ -719,9 +737,16 @@ describe('learn.terms.hook.integration', () => {
         expect(out.meterDirFound).toEqual(false);
       });
 
-      then('the no-op takes no lock, so no lock dir appears', () => {
-        expect(out.locksDirFound).toEqual(false);
-      });
+      then(
+        'the no-op takes the state hold, but writes no state and takes no settings lock',
+        () => {
+          // every set reads the state under its own hold, so the hold's dir appears; the
+          //   settings lock of rhachet (.agent/.actors/.locks) is for a settings write alone
+          expect(out.stateHoldDirFound).toEqual(true);
+          expect(out.rhachetLocksDirFound).toEqual(false);
+          expect(out.stateFound).toEqual(false);
+        },
+      );
 
       then('the stdout matches the snapshot', () => {
         expect(out.stdout).toMatchSnapshot(
@@ -907,6 +932,12 @@ describe('learn.terms.hook.integration', () => {
           (out.rules ?? []).filter((rule) => rule.author === AUTHOR_OF_ROLE),
         ).toEqual([]);
       });
+
+      then('the learner Stop rules match the snapshot', () => {
+        expect(
+          (out.rules ?? []).filter((rule) => rule.author === AUTHOR_OF_ROLE),
+        ).toMatchSnapshot('derived - a peer without the learner');
+      });
     });
 
     when('[t3] the learner peer stops with a stale distillation', () => {
@@ -1041,7 +1072,7 @@ describe('learn.terms.hook.integration', () => {
       then('it reports disabled and names the legacy drift', () => {
         expect(out.stdout).toContain('status = disabled');
         expect(out.stdout).toContain(
-          'drift = 3 entries of the legacy toggle in .claude/settings.json; any set or del removes it',
+          'drift = 3 entries of the legacy toggle in .claude/settings.json; any set or del clears the drift',
         );
       });
 
@@ -1250,6 +1281,176 @@ describe('learn.terms.hook.integration', () => {
         expect(out.stdout).toMatchSnapshot('set on - old layout');
       });
     });
+  });
+
+  given('[case20] a legacy copy over the split layout', () => {
+    // case14 and case19 drive the legacy paths over the old layout; the split layout is
+    //   rhachet's default, and its drift path and reach lines render different bytes
+    const scene = useBeforeAll(async () => {
+      const fixture = genFixture({
+        slug: 'terms-hook-case20',
+        layout: 'split',
+      });
+      setLegacyEntries({
+        repo: fixture.repo,
+        file: 'settings.of.repo.json',
+        hooks: [{ ...TERMS_HOOK_DECLARED.hook }],
+      });
+      return fixture;
+    });
+
+    when('[t0] get runs while disabled', () => {
+      const out = useBeforeAll(async () => runToggle({ scene, args: ['get'] }));
+
+      then('it names the drift at the split settings path', () => {
+        expect(out.exitCode).toEqual(0);
+        expect(out.stdout).toContain('drift = an entry of the legacy toggle');
+        expect(out.stdout).toContain('settings.of.repo.json');
+      });
+
+      then('the stdout matches the snapshot', () => {
+        expect(out.stdout).toMatchSnapshot(
+          'get - split layout, disabled, a legacy drift',
+        );
+      });
+    });
+
+    when('[t1] set on runs while already enabled', () => {
+      const out = useBeforeAll(async () => {
+        const enabled = runToggle({ scene, args: ['set', 'on'] });
+        expect(enabled.exitCode).toEqual(0);
+        setLegacyEntries({
+          repo: scene.repo,
+          file: 'settings.of.repo.json',
+          hooks: [{ ...TERMS_HOOK_DECLARED.hook }],
+        });
+        return {
+          ...runToggle({ scene, args: ['set', 'on'] }),
+          after: getSettings({
+            repo: scene.repo,
+            file: 'settings.of.repo.json',
+          }),
+        };
+      });
+
+      then('it removes the legacy entry, and the state stays enabled', () => {
+        expect(out.exitCode).toEqual(0);
+        expect(out.stdout).toContain('status = already enabled');
+        expect(out.stdout).toContain(
+          'also removed = an entry of the legacy toggle',
+        );
+        expect(getTermsHooks({ settings: out.after })).toEqual([]);
+        expect(isStateFound(scene)).toEqual(true);
+      });
+
+      then('the stdout matches the snapshot', () => {
+        expect(out.stdout).toMatchSnapshot(
+          'set on - split layout, already enabled, legacy removed',
+        );
+      });
+    });
+  });
+
+  given('[case19] a legacy copy over an enabled state, then a del', () => {
+    // case14 drives `set off` over a legacy copy; this drives the other two paths of the
+    //   write path: `set on` where the state is already enabled, and the `del` alias
+    const scene = useBeforeAll(async () => {
+      const fixture = genFixture({ slug: 'terms-hook-case19', layout: 'old' });
+      const enabled = runToggle({ scene: fixture, args: ['set', 'on'] });
+      expect(enabled.exitCode).toEqual(0);
+      setLegacyEntries({
+        repo: fixture.repo,
+        file: 'settings.json',
+        hooks: [{ ...TERMS_HOOK_DECLARED.hook }],
+      });
+      return fixture;
+    });
+
+    when('[t0] set on runs while the state is already enabled', () => {
+      const out = useBeforeAll(async () => ({
+        ...runToggle({ scene, args: ['set', 'on'] }),
+        after: getSettings({ repo: scene.repo, file: 'settings.json' }),
+      }));
+
+      then('it removes the legacy entry, and the state stays enabled', () => {
+        expect(out.exitCode).toEqual(0);
+        expect(out.stdout).toContain('status = already enabled');
+        expect(out.stdout).toContain(
+          'also removed = an entry of the legacy toggle',
+        );
+        expect(getTermsHooks({ settings: out.after })).toEqual([]);
+        expect(isStateFound(scene)).toEqual(true);
+      });
+
+      then('the stdout matches the snapshot', () => {
+        expect(out.stdout).toMatchSnapshot(
+          'set on - already enabled, legacy removed',
+        );
+      });
+    });
+
+    when('[t1] del runs over a fresh legacy copy', () => {
+      const out = useBeforeAll(async () => {
+        setLegacyEntries({
+          repo: scene.repo,
+          file: 'settings.json',
+          hooks: [{ ...TERMS_HOOK_DECLARED.hook }],
+        });
+        const result = runToggle({ scene, args: ['del'] });
+        return {
+          ...result,
+          after: getSettings({ repo: scene.repo, file: 'settings.json' }),
+        };
+      });
+
+      then('it removes the legacy entry and the state', () => {
+        expect(out.exitCode).toEqual(0);
+        expect(out.stdout).toContain('status = disabled (removed)');
+        expect(out.stdout).toContain(
+          'also removed = an entry of the legacy toggle',
+        );
+        expect(getTermsHooks({ settings: out.after })).toEqual([]);
+        expect(isStateFound(scene)).toEqual(false);
+      });
+
+      then('the stdout matches the snapshot', () => {
+        expect(out.stdout).toMatchSnapshot('del - removed, legacy removed');
+      });
+    });
+
+    when(
+      '[t2] del runs again, over a legacy copy and an already disabled state',
+      () => {
+        const out = useBeforeAll(async () => {
+          setLegacyEntries({
+            repo: scene.repo,
+            file: 'settings.json',
+            hooks: [{ ...TERMS_HOOK_DECLARED.hook }],
+          });
+          const result = runToggle({ scene, args: ['del'] });
+          return {
+            ...result,
+            after: getSettings({ repo: scene.repo, file: 'settings.json' }),
+          };
+        });
+
+        then('it removes the legacy entry; the state stays absent', () => {
+          expect(out.exitCode).toEqual(0);
+          expect(out.stdout).toContain('status = already disabled');
+          expect(out.stdout).toContain(
+            'also removed = an entry of the legacy toggle',
+          );
+          expect(getTermsHooks({ settings: out.after })).toEqual([]);
+          expect(isStateFound(scene)).toEqual(false);
+        });
+
+        then('the stdout matches the snapshot', () => {
+          expect(out.stdout).toMatchSnapshot(
+            'del - already disabled, legacy removed',
+          );
+        });
+      },
+    );
   });
 
   given('[case6] a settings target it cannot safely touch', () => {
@@ -1670,6 +1871,12 @@ describe('learn.terms.hook.integration', () => {
       then('it reaches node, so the guide runs', () => {
         expect(out.exitCode).toEqual(0);
         expect(out.stdout).toEqual('node reached\n');
+      });
+
+      then('the by-hand face matches the snapshot', () => {
+        expect({ stdout: out.stdout, stderr: out.stderr }).toMatchSnapshot(
+          'hook shell - the face by hand, no state',
+        );
       });
     });
   });

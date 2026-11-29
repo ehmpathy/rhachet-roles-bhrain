@@ -8,22 +8,22 @@ const fs = require('node:fs');
 const path = require('node:path');
 const Module = require('node:module');
 
-/** .what = fail loud as a constraint, exit 2 */
-const failConstraint = (message, hint) => {
-  process.stderr.write(
-    `✋ ConstraintError: fixture.pairs.split: ${message}\n${hint ? `   └─ fix: ${hint}\n` : ''}`,
-  );
+/** .what = fail loud as a constraint, exit 2, with the fix named */
+const failConstraint = (message, fix = 'rhx fixture.pairs.split --help') => {
+  process.stderr.write(`✋ ConstraintError: fixture.pairs.split: ${message}\n   └─ fix: ${fix}\n`);
   process.exit(2);
 };
 
-/** .what = the value of each `--flag value` pair */
+/** .what = the value of each `--flag value` pair; the help lives in fixture.pairs.split.sh */
+const FLAGS_KNOWN = ['given', 'id', 'field', 'ext', 'expected', 'export', 'into', 'mode', 'skill', 'repo', 'role'];
 const asArgs = (argv) => {
   const args = {};
-  for (let index = 0; index < argv.length; index += 1) {
+  for (let index = 0; index < argv.length; index += 2) {
     const arg = argv[index];
-    if (!arg.startsWith('--')) continue;
+    if (!arg.startsWith('--') || !FLAGS_KNOWN.includes(arg.slice(2)))
+      failConstraint(`unknown arg '${arg}'`);
+    if (!argv[index + 1]) failConstraint(`${arg} needs a value`);
     args[arg.slice(2)] = argv[index + 1];
-    index += 1;
   }
   return args;
 };
@@ -46,7 +46,7 @@ const getModuleExportsOfTs = (file) => {
 const getExpectedById = (input) => {
   if (input.file.endsWith('.json'))
     return JSON.parse(fs.readFileSync(input.file, 'utf-8'));
-  if (!input.exportName) failConstraint('--export is required for a .ts module', '--export <name>');
+  if (!input.exportName) failConstraint('--export needs a value for a .ts module', '--export <name>');
   const found = getModuleExportsOfTs(input.file)[input.exportName];
   if (!found || typeof found !== 'object')
     failConstraint(`${input.file} exports no map named ${input.exportName}`);
@@ -73,9 +73,11 @@ const main = () => {
   const mode = args.mode ?? 'plan';
   const ext = args.ext ?? 'md';
   for (const key of ['given', 'id', 'field', 'expected', 'into'])
-    if (!args[key]) failConstraint(`--${key} is required`, 'rhx fixture.pairs.split --help');
-  if (mode !== 'plan' && mode !== 'apply') failConstraint('--mode takes plan or apply');
-  if (!['md', 'json', 'jsonl'].includes(ext)) failConstraint('--ext takes md, json, or jsonl');
+    if (!args[key]) failConstraint(`--${key} needs a value`);
+  if (mode !== 'plan' && mode !== 'apply')
+    failConstraint(`--mode '${mode}' is not plan or apply`, 'pass --mode apply to write, or omit it to plan');
+  if (!['md', 'json', 'jsonl'].includes(ext))
+    failConstraint(`--ext '${ext}' is not md, json, or jsonl`, '--ext md');
 
   // read both halves
   const cases = JSON.parse(fs.readFileSync(args.given, 'utf-8'));
@@ -94,7 +96,18 @@ const main = () => {
   // write or show each pair
   console.log('🦉 one case, one pair');
   console.log('');
-  console.log(`🐚 fixture.pairs.split --into ${args.into} --mode ${mode}`);
+  // the echo is the whole call, so a reader can copy it and run it again
+  const flagsEchoed = [
+    `--given ${args.given}`,
+    `--id ${args.id}`,
+    `--field ${args.field}`,
+    `--ext ${ext}`,
+    `--expected ${args.expected}`,
+    ...(args.export ? [`--export ${args.export}`] : []),
+    `--into ${args.into}`,
+    `--mode ${mode}`,
+  ];
+  console.log(`🐚 fixture.pairs.split ${flagsEchoed.join(' ')}`);
   if (mode === 'apply') fs.mkdirSync(args.into, { recursive: true });
   cases.forEach((each, index) => {
     const id = String(each[args.id]);

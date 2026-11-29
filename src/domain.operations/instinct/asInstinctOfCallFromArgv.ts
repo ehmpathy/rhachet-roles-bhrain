@@ -4,15 +4,8 @@
 export type InstinctOfCall = {
   role: string;
   to: string | null;
-
-  /**
-   * .what = the soft instincts a soft child asks after `to`, concurrently, once `to` settles
-   * .why = every instinct's prefix leads with the same judge briefs; the first ask writes them
-   *        to the cache, so the rest read them (rule.require.prime-the-shared-prefix-before-a-pour)
-   */
-  then: string[];
   transcript: string | null;
-  when: 'hook.onStop' | 'hook.onStop.say' | null;
+  when: 'hook.onBoot' | 'hook.onStop' | null;
   verb:
     | { kind: 'get' }
     | { kind: 'set'; as: 'enabled' | 'disabled' }
@@ -31,14 +24,7 @@ export const INSTINCT_OF_FAULT_OF_ROLE_ABSENT = '--role <role> is required';
  * .why = `rhachet run --skill <x> --repo <y> --role <z>` forwards its argv whole; `--role` is
  *        both the dispatcher's and this skill's, and names the same role in each
  */
-const FLAGS_VALUED = new Set([
-  'role',
-  'to',
-  'then',
-  'transcript',
-  'when',
-  'as',
-]);
+const FLAGS_VALUED = new Set(['role', 'to', 'transcript', 'when', 'as']);
 const FLAGS_DISPATCH = new Set(['skill', 'repo']);
 
 /**
@@ -120,8 +106,8 @@ export const asInstinctOfCallFromArgv = (input: {
 
   // the when, a closed set
   const when = asFlagValue({ argv, name: 'when' });
-  if (when !== null && when !== 'hook.onStop' && when !== 'hook.onStop.say')
-    return { fault: `--when takes hook.onStop, got "${when}"` };
+  if (when !== null && when !== 'hook.onBoot' && when !== 'hook.onStop')
+    return { fault: `--when takes hook.onBoot or hook.onStop, got "${when}"` };
 
   // the verb: at most one word
   const words = asWords({ argv });
@@ -134,21 +120,7 @@ export const asInstinctOfCallFromArgv = (input: {
   if (verb.kind !== 'run' && when !== null)
     return { fault: `--when goes with a run, never with ${verb.kind}` };
 
-  // the soft child asks one instinct over one turn, so it names both; else it would ask only
-  // the first enabled instinct and drop the rest in silence
   const to = asFlagValue({ argv, name: 'to' });
   const transcript = asFlagValue({ argv, name: 'transcript' });
-  if (when === 'hook.onStop.say' && (!to || !transcript))
-    return {
-      fault:
-        '--when hook.onStop.say is the soft child of one instinct: it needs --to <slug> and --transcript <path>',
-    };
-
-  // the instincts a soft child pours after its first; only the soft child reads them
-  const thenRaw = asFlagValue({ argv, name: 'then' });
-  if (thenRaw !== null && when !== 'hook.onStop.say')
-    return { fault: '--then goes with --when hook.onStop.say only' };
-  const then = thenRaw === null ? [] : thenRaw.split(',').filter(Boolean);
-
-  return { call: { role, to, then, transcript, when, verb } };
+  return { call: { role, to, transcript, when, verb } };
 };

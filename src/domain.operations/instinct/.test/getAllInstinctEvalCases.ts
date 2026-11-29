@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import * as path from 'node:path';
 
+import { asInstinctEvalCaseSlugs } from './asInstinctEvalCaseSlugs';
+
 /**
  * .what = one eval case: the reply the instinct judges, and whether it earns a flag
  */
@@ -27,10 +29,7 @@ export const getAllInstinctEvalCases = (input: {
   instinct: string;
 }): InstinctEvalCase[] => {
   const dir = asInstinctEvalDir(input);
-  const slugs = readdirSync(dir)
-    .map((name) => /^case=(.+)\.input\.given\.md$/.exec(name)?.[1])
-    .filter((slug): slug is string => slug !== undefined)
-    .sort();
+  const slugs = asInstinctEvalCaseSlugs({ names: readdirSync(dir) });
   return slugs.map((slug) => {
     const at = (suffix: string): string =>
       path.join(dir, `case=${slug}.${suffix}`);

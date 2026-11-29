@@ -1,0 +1,111 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`review.concerns.list.integration given: [case1] a route whose round holds two lane reports when: [t0] help then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "######################################################################
+# .what = list every concern of one stone's review round, by lane and
+#         lane-wide ordinal, so each can be absorbed by --about
+#
+# .why  = a partitioned lane's merged report numbers concerns per
+#         partition (blocker.1 repeats), while --about takes the
+#         lane-wide ordinal. this list is that map, read from the reports
+#
+# usage:
+#   rhx review.concerns.list --route <route> --stone 5.3.verification --iter i001
+#
+# guarantee:
+#   - read-only; one row per concern: lane | ordinal | partition | title
+#   - exit 2 on bad input, or when no report matches
+######################################################################
+",
+}
+`;
+
+exports[`review.concerns.list.integration given: [case1] a route whose round holds two lane reports when: [t1] arg-unknown then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: review.concerns.list: unknown arg '--loud'
+   └─ fix: rhx review.concerns.list --help
+",
+  "stdout": "",
+}
+`;
+
+exports[`review.concerns.list.integration given: [case1] a route whose round holds two lane reports when: [t2] route-bare then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: review.concerns.list: --route needs a value
+   └─ fix: rhx review.concerns.list --route <route> --stone <stone> --iter i001
+",
+  "stdout": "",
+}
+`;
+
+exports[`review.concerns.list.integration given: [case1] a route whose round holds two lane reports when: [t3] stone-absent then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: review.concerns.list: --stone needs a value
+   └─ fix: rhx review.concerns.list --route <route> --stone <stone> --iter i001
+",
+  "stdout": "",
+}
+`;
+
+exports[`review.concerns.list.integration given: [case1] a route whose round holds two lane reports when: [t4] iter-not-a-round then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: review.concerns.list: --iter 'one' is not a round, as iNNN
+   └─ fix: rhx review.concerns.list --route <route> --stone <stone> --iter i001
+",
+  "stdout": "",
+}
+`;
+
+exports[`review.concerns.list.integration given: [case1] a route whose round holds two lane reports when: [t5] no-report then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: review.concerns.list: no i009 report of 5.3.verification under route/.reviews/peer
+   └─ fix: check --route, --stone, and --iter against the reviews dir
+",
+  "stdout": "",
+}
+`;
+
+exports[`review.concerns.list.integration given: [case1] a route whose round holds two lane reports when: [t6] a-round then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "🦉 the concerns of 5.3.verification i001
+
+🔍 review.concerns.list --route route --stone 5.3.verification --iter i001
+   ├─ concerns: 4
+   └─ rows: lane | ordinal | partition | title
+      ├─ r001 lane-a | blocker.1 | alpha | the first
+      ├─ r001 lane-a | nitpick.1 | alpha | the second
+      ├─ r001 lane-a | blocker.2 | beta | the third
+      └─ r002 lane-b | nitpick.1 | - | the only one
+",
+}
+`;
+
+exports[`review.concerns.list.integration given: [case1] a route whose round holds two lane reports when: [t7] iter-absent then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: review.concerns.list: --iter needs a value
+   └─ fix: rhx review.concerns.list --route <route> --stone <stone> --iter i001
+",
+  "stdout": "",
+}
+`;
+
+exports[`review.concerns.list.integration given: [case1] a route whose round holds two lane reports when: [t8] iter-bare-last then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: review.concerns.list: --iter needs a value
+   └─ fix: rhx review.concerns.list --route <route> --stone <stone> --iter i001
+",
+  "stdout": "",
+}
+`;

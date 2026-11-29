@@ -96,7 +96,10 @@ const TEST_CASES = [
     given: {
       argv: ['set', '--slug', 's', '--claim', 'a', '--source-path', 'x'],
     },
-    expect: { fault: 'set needs --slug, --claim, and --read' },
+    expect: {
+      fault:
+        'set needs --slug, --claim, --read, and a source: --source-path <file>, or --source-command <cmd> --source-exit <code>',
+    },
   },
   {
     description: 'an exit that is not an integer halts',
@@ -126,6 +129,23 @@ const TEST_CASES = [
     description: 'an unknown verb halts',
     given: { argv: ['del', '--slug', 's'] },
     expect: { fault: 'unknown verb "del"; use set or get' },
+  },
+  {
+    description:
+      'a set-only flag on get halts, so a forgot verb never reads as a get',
+    given: { argv: ['get', '--claim', 'a', '--read', 'b'] },
+    expect: {
+      fault:
+        'get reads only --slug, but --claim, --read are flags of set; add the word set to write a record',
+    },
+  },
+  {
+    description: 'a set-only flag on the bare default halts the same way',
+    given: { argv: ['--slug', 's', '--source-path', 'p'] },
+    expect: {
+      fault:
+        'get reads only --slug, but --source-path is a flag of set; add the word set to write a record',
+    },
   },
 ];
 

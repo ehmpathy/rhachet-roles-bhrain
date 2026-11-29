@@ -133,7 +133,7 @@ const TAKES_EFFECT_LEAF =
  *        everywhere has each clone opt in (fulcrum F065)
  */
 const SCOPE_LEAF =
-  '   └─ scope = this clone only; .meter is gitignored, so each clone opts in itself';
+  '   └─ scope = this clone only; .meter is gitignored, so each clone opts itself in';
 
 /**
  * .what = the leaves that name the hook, its cost, and whose stops it reaches
@@ -301,7 +301,7 @@ const emitHelp = (): void => {
   console.log('   │  └─ rhx learn.terms.hook set on    # turn it on');
   console.log('   ├─ exit = 0 done · 1 malfunction · 2 refused, with its fix');
   console.log(
-    `   └─ state = ${TERMS_HOOK_STATE_PATH_SHOWN}, gitignored; each clone opts in itself`,
+    `   └─ state = ${TERMS_HOOK_STATE_PATH_SHOWN}, gitignored; each clone opts itself in`,
   );
 };
 

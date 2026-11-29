@@ -59,9 +59,9 @@ export const asInstinctCostTreeStdout = (input: {
       `   ├─ trail: ${input.trailShown}`,
       '   └─ asks: 0 (no instinct has asked in this tree)',
       ...asDidYouKnowLines({
+        // one row: the label and its command stay together, never split into two peers
         rows: [
-          'enable an instinct',
-          'rhx instinct.of --role skeptic set --as enabled',
+          'enable an instinct with: rhx instinct.of --role skeptic set --as enabled',
         ],
       }),
       '',

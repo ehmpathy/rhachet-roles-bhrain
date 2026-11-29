@@ -53,6 +53,9 @@ describe('formatInstinctResultTree', () => {
       then('it says the text is empty', () => {
         expect(tree).toContain('(empty after the prefilter)');
       });
+      then('it matches the snapshot', () => {
+        expect(tree).toMatchSnapshot();
+      });
     });
   });
 
@@ -85,6 +88,7 @@ describe('formatInstinctResultTree', () => {
           concerns: CONCERNS,
           contradictions: CONCERNS.slice(1),
           logDir: '.log/bhrain/instinct/run=example',
+          isBrainFaulted: false,
         },
       });
       then('it names the log and each concern under the count', () => {
@@ -107,11 +111,15 @@ describe('formatInstinctResultTree', () => {
           concerns: [],
           contradictions: [],
           logDir: '.log/bhrain/instinct/x',
+          isBrainFaulted: false,
         },
       });
       then('it reads still, with zero concerns', () => {
         expect(tree).toContain('🦉 the pond is still');
         expect(tree).toContain('└─ 0 concerns');
+      });
+      then('it matches the snapshot', () => {
+        expect(tree).toMatchSnapshot();
       });
     });
   });

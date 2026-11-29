@@ -1,4 +1,4 @@
-import { getOneFileTextOrNull } from '@src/domain.operations/claude/settingsHook/getOneFileTextOrNull';
+import { getOneFileTextOrNull } from '@src/utils/fs/getOneFileTextOrNull';
 
 import * as path from 'node:path';
 import {

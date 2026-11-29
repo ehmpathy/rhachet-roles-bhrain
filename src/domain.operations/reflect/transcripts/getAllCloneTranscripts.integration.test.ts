@@ -155,4 +155,52 @@ describe('getAllCloneTranscripts', () => {
       });
     });
   });
+
+  given('[case2] a transcript the os will not read', () => {
+    const scene = useBeforeAll(async () => {
+      const repoRoot = genTempDir({ slug: 'reflect-on-transcripts-denied' });
+      const slug = computeProjectSlug({ cwd: repoRoot });
+      setTranscript({
+        repoRoot,
+        actorDir: 'actor.via.repo=ambient',
+        slug,
+        session: SESSION,
+        lines: [asPromptLine({ at: '2026-11-03', text: 'a prompt' })],
+      });
+      const file = path.join(
+        repoRoot,
+        '.agent',
+        '.actors',
+        'actor.via.repo=ambient',
+        'brain',
+        '.claude',
+        'projects',
+        slug,
+        `${SESSION}.jsonl`,
+      );
+      fs.chmodSync(file, 0o000);
+      const home = path.join(repoRoot, '.home');
+      fs.mkdirSync(home, { recursive: true });
+      return { repoRoot, home, file };
+    });
+    afterAll(() => fs.chmodSync(scene.file, 0o644));
+
+    when('[t0] read with scope tree', () => {
+      const read = useThen('the transcripts are read', async () => ({
+        transcripts: await getAllCloneTranscripts({
+          repoRoot: scene.repoRoot,
+          cwd: scene.repoRoot,
+          scope: 'tree',
+          session: null,
+          env: { CLAUDE_CONFIG_DIR: null, HOME: scene.home },
+        }),
+      }));
+
+      then('the row is kept with its fault, never dropped or thrown', () => {
+        expect(read.transcripts).toHaveLength(1);
+        expect(read.transcripts[0]?.stats).toEqual(null);
+        expect(read.transcripts[0]?.fault).toContain('EACCES');
+      });
+    });
+  });
 });

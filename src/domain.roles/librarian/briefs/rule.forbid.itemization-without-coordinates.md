@@ -17,7 +17,7 @@ entry *carries*; the coordinates decide where each entry *sits*:
 
 ```
 inventory.of=fulcrums._.md              catalog.of=archetype._.md
-inventory.of=fulcrums.case=F14.md       catalog.of=archetype.kind=article.md
+inventory.of=fulcrums.case=F014-slug.md catalog.of=archetype.kind=article.md
 ```
 
 **both files are owed, always.** a summary with no entries is a list wearing a manifest's name; an
@@ -82,8 +82,8 @@ an incident, a review round — the dimension is `case`:
 
 ```
 inventory.of=fulcrums._.md          # the axes: id, rework, status. the counts. the gaps
-inventory.of=fulcrums.case=F14.md   # one occurrence, its full record
-inventory.of=fulcrums.case=F15.md
+inventory.of=fulcrums.case=F014-slug.md   # one occurrence, its full record
+inventory.of=fulcrums.case=F015-slug.md
 ```
 
 `case=` names the axis explicitly, so the id is an address rather than a bare label. `*.case=*.md`
@@ -93,7 +93,7 @@ returns every occurrence.
 
 ```
 👎  case=F14                                        # F14 of WHAT?
-👍  case=F14-entoolment-ladder-is-fluid-rigid-solid
+👍  case=F014-entoolment-ladder-is-fluid-rigid-solid
 ```
 
 the two halves do different jobs, and to drop either costs a real property:

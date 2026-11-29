@@ -1,0 +1,68 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`asInstinctDaemonSetAliveTree given: [case1] the findsert settled spawned, no breaker open when: [t0] set --as alive renders then: the tree matches the snapshot 1`] = `
+"🦉 so it is
+
+🫧 instinct._.daemon set --as alive
+   ├─ daemon: started
+   └─ breakers: none was open
+"
+`;
+
+exports[`asInstinctDaemonSetAliveTree given: [case2] the findsert settled owner-live, no breaker open when: [t0] set --as alive renders then: the tree matches the snapshot 1`] = `
+"🦉 so it is
+
+🫧 instinct._.daemon set --as alive
+   ├─ daemon: already live
+   └─ breakers: none was open
+"
+`;
+
+exports[`asInstinctDaemonSetAliveTree given: [case3] the findsert settled launch-inflight, no breaker open when: [t0] set --as alive renders then: the tree matches the snapshot 1`] = `
+"🦉 so it is
+
+🫧 instinct._.daemon set --as alive
+   ├─ daemon: start under way; a daemon launched moments ago
+   └─ breakers: none was open
+"
+`;
+
+exports[`asInstinctDaemonSetAliveTree given: [case4] the findsert settled not-owed, no breaker open when: [t0] set --as alive renders then: the tree matches the snapshot 1`] = `
+"🦉 so it is
+
+🫧 instinct._.daemon set --as alive
+   ├─ daemon: none started; no registered seat of this version has an instinct on; the next stop of a seat registers it
+   ├─ breakers: none was open
+   └─ next: enable an instinct with: rhx instinct.of --role <role> set --as enabled
+"
+`;
+
+exports[`asInstinctDaemonSetAliveTree given: [case5] the findsert settled budget-spent, no breaker open when: [t0] set --as alive renders then: the tree matches the snapshot 1`] = `
+"🦉 so it is
+
+🫧 instinct._.daemon set --as alive
+   ├─ daemon: none started; the respawn budget is spent this hour, see daemon.log
+   └─ breakers: none was open
+"
+`;
+
+exports[`asInstinctDaemonSetAliveTree given: [case6] two breakers were open and closed when: [t0] set --as alive renders then: the tree matches the snapshot 1`] = `
+"🦉 the logins breathe again
+
+🫧 instinct._.daemon set --as alive
+   ├─ daemon: started
+   └─ breakers closed (2)
+      ├─ claude-b
+      └─ default
+"
+`;
+
+exports[`asInstinctDaemonSetAliveTree given: [case7] a clone ran it, so no breaker was touched when: [t0] set --as alive renders then: the tree matches the snapshot 1`] = `
+"🦉 the breakers wait for a human
+
+🫧 instinct._.daemon set --as alive
+   ├─ daemon: already live
+   └─ breakers: left as they stand; a clone cannot close one
+      └─ a human runs this at their own terminal, once the brain login (claude) works
+"
+`;

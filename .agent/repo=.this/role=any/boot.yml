@@ -19,11 +19,15 @@ always:
       - skills/pr.body.set.sh
       # a done-gate aid, reached by name where a dependency needs an upstream pr's fix early
       - skills/gen.patch.from.pr.sh
+      # a done-gate aid, reached by name where a commit's timestamps hook refuses; it lists every hit
+      - skills/timestamps.staged.scan.sh
       # the skills' own collocated tests: a file in skills/ that no glob names boots as a skill
       # ref, so a test and its snapshot would charge every session a path
       # (rule.require.agent-skill-tests-collocated)
       - skills/*.test.ts
       - skills/__snapshots__/**
+      # the one helper those tests share; a test aid, never a skill
+      - skills/.test/**
   briefs:
     say:
       # identity

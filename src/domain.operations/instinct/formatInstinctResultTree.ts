@@ -24,7 +24,8 @@ export const formatInstinctResultTree = (input: {
       '      ├─',
       ...(result.text || '(empty after the prefilter)')
         .split('\n')
-        .map((line) => `      │  ${line}`),
+        // a blank text line rides as the bare bar, so no row ends in a space
+        .map((line) => (line === '' ? '      │' : `      │  ${line}`)),
       '      └─',
       '',
     ].join('\n');

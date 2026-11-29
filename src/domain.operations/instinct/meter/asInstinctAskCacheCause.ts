@@ -1,5 +1,4 @@
-import { MINUTES_OF_CACHE_REACH } from '@src/domain.operations/review/MINUTES_OF_CACHE_REACH';
-
+import { MINUTES_OF_INSTINCT_CACHE_REACH } from '../MINUTES_OF_INSTINCT_CACHE_REACH';
 import type { InstinctAskMeter } from './InstinctAskMeter';
 
 /**
@@ -33,5 +32,5 @@ export const asInstinctAskCacheCause = (input: {
   const minutes =
     (new Date(ask.mintedAt).getTime() - new Date(prior.mintedAt).getTime()) /
     60_000;
-  return minutes > MINUTES_OF_CACHE_REACH ? 'lapsed' : 'missed';
+  return minutes > MINUTES_OF_INSTINCT_CACHE_REACH ? 'lapsed' : 'missed';
 };

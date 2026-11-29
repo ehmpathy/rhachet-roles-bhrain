@@ -121,5 +121,28 @@ describe('setSkepticismRecord', () => {
         expect(error.message).toMatch(/--slug is not kebab-case/);
       });
     });
+
+    when('[t4] eight records are set in the same instant', () => {
+      then(
+        'the index holds every row: the hold serializes each re-render',
+        async () => {
+          const slugs = [...Array(8).keys()].map((i) => `claim-${i}`);
+          const results = await Promise.all(
+            slugs.map((slug) =>
+              setSkepticismRecord({
+                ...scene,
+                slug,
+                claim: `the claim ${slug}`,
+                read: 'a read',
+                source: { command: 'true', exit: 0 },
+              }),
+            ),
+          );
+          const indexText = await fs.readFile(results[0]!.indexFile, 'utf-8');
+          expect(indexText).toContain('records: 10');
+          slugs.map((slug) => expect(indexText).toContain(`the claim ${slug}`));
+        },
+      );
+    });
   });
 });

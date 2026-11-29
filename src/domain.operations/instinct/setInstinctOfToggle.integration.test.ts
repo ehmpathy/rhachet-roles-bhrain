@@ -168,6 +168,53 @@ describe('setInstinctOfToggle', () => {
     });
   });
 
+  given('[case3] two set calls on one clone race, each on its own slug', () => {
+    const scene = useBeforeAll(genSceneRepo);
+
+    when('[t0] twenty rounds each pour both calls at once', () => {
+      then(
+        'every round keeps both toggles; neither write drops the other',
+        async () => {
+          const rounds: Array<'enabled' | 'disabled'> = Array.from(
+            { length: 20 },
+            (_, index) => (index % 2 === 0 ? 'enabled' : 'disabled'),
+          );
+          const none = async (): Promise<
+            Array<Array<{ slug: string; toggle: string }>>
+          > => [];
+          const kept = await rounds.reduce(async (prior, as) => {
+            const seen = await prior;
+            await Promise.all(
+              ['question-assumptions', 'question-solutions'].map((to) =>
+                setInstinctOfToggle({
+                  repoRoot: scene.repoRoot,
+                  role: 'skeptic',
+                  as,
+                  to,
+                }),
+              ),
+            );
+            const status = await getOneInstinctOfStatus({
+              repoRoot: scene.repoRoot,
+              role: 'skeptic',
+              to: null,
+            });
+            return [
+              ...seen,
+              status.instincts.map(({ slug, toggle }) => ({ slug, toggle })),
+            ];
+          }, none());
+          expect(kept).toEqual(
+            rounds.map((as) => [
+              { slug: 'question-assumptions', toggle: as },
+              { slug: 'question-solutions', toggle: as },
+            ]),
+          );
+        },
+      );
+    });
+  });
+
   given('[case2] a call that names what the role does not hold', () => {
     const scene = useBeforeAll(genSceneRepo);
 
