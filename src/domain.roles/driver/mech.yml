@@ -9,7 +9,7 @@
 breach: { runs: 3, window: 1h }
 hook:
   driver.route-drive-nudge-onboot.fast:
-    on: SessionStart
+    on: onBoot
     run: bash .agent/repo=bhrain/role=driver/inits/claude.hooks/route.drive.nudge.fast.sh --when hook.onBoot
     timeout: 25
     cost:
@@ -23,7 +23,7 @@ hook:
     why: bash prints the stock nudge on a route it can prove simple; any doubt goes to stock (node direct, 580 ms median, 804 ms cpu)
 
   driver.route-drive-nudge-onstop.fast:
-    on: Stop
+    on: onStop
     run: bash .agent/repo=bhrain/role=driver/inits/claude.hooks/route.drive.nudge.fast.sh --when hook.onStop
     timeout: 25
     cost:
@@ -37,8 +37,9 @@ hook:
     why: as onboot, plus the stop-block count under stock's own lock file
 
   driver.route-mutate-guard.fast:
-    on: PreToolUse Read|Write|Edit|Bash
-    run: bash .agent/repo=bhrain/role=driver/inits/claude.hooks/route.mutate.guard.fast.sh
+    on: onTool
+    filter: { what: Read|Write|Edit|Bash, when: before }
+    run: bash .agent/repo=bhrain/role=driver/inits/claude.hooks/route.mutate.guard.fast.sh --mode hook
     cost:
       pute:
         cpu: 110
@@ -53,8 +54,9 @@ hook:
     why: the gate of every .stone, .guard and .route write; a call with no route marker answers in bash, every other call runs stock
 
   driver.route-foreground-guard.fast:
-    on: PreToolUse Bash
-    run: bash .agent/repo=bhrain/role=driver/inits/claude.hooks/route.foreground.guard.fast.sh
+    on: onTool
+    filter: { what: Bash, when: before }
+    run: bash .agent/repo=bhrain/role=driver/inits/claude.hooks/route.foreground.guard.fast.sh --mode hook
     cost:
       pute:
         cpu: 50
@@ -66,8 +68,9 @@ hook:
     why: a Bash call with no route.stone.set answers in bash; every other call runs stock
 
   driver.route-bounce.fast:
-    on: PreToolUse Write|Edit
-    run: bash .agent/repo=bhrain/role=driver/inits/claude.hooks/route.bounce.fast.sh
+    on: onTool
+    filter: { what: Write|Edit, when: before }
+    run: bash .agent/repo=bhrain/role=driver/inits/claude.hooks/route.bounce.fast.sh --mode hook
     cost:
       pute:
         cpu: 25

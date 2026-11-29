@@ -8,8 +8,9 @@
 breach: { runs: 3, window: 1h }
 hook:
   learner.memory-guard.fast:
-    on: PreToolUse Write|Edit|Bash
-    run: bash .agent/repo=bhrain/role=learner/inits/claude.hooks/memory.guard.fast.sh
+    on: onTool
+    filter: { what: Write|Edit|Bash, when: before }
+    run: bash .agent/repo=bhrain/role=learner/inits/claude.hooks/memory.guard.fast.sh --mode hook
     cost:
       pute:
         cpu: 240
