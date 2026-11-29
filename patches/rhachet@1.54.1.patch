@@ -1,0 +1,32 @@
+diff --git a/bin/run.bun b/bin/run.bun
+index fc6908b1903b1d77daa1fdc4841a45cd4715c55b..ac8890c3262f993180facdd05f8fa13827100783 100755
+--- a/bin/run.bun
++++ b/bin/run.bun
+@@ -16,6 +16,13 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ 
+ case "$1" in
+   run)
++    # a `--` terminator routes to jit, whose dist parser stops at it (rhachet#848);
++    #   the compiled .bc bundles the unpatched parser
++    for arg in "$@"; do
++      if [ "$arg" = "--" ]; then
++        exec "$SCRIPT_DIR/run.jit" "$@"
++      fi
++    done
+     exec "$SCRIPT_DIR/run.bun.rhachet-run.bc" "$@"
+     ;;
+   roles)
+diff --git a/dist/contract/cli/asRunTargetFromArgs.js b/dist/contract/cli/asRunTargetFromArgs.js
+index 5680304e5350ef8c8fcb1a73f7941f626fc085ce..4c7647154203599fe50d313aaaf755fe07e6af77 100644
+--- a/dist/contract/cli/asRunTargetFromArgs.js
++++ b/dist/contract/cli/asRunTargetFromArgs.js
+@@ -39,6 +39,9 @@ const asRunTargetFromArgs = (input) => {
+     const [token, ...rest] = input.args;
+     if (token === undefined)
+         return target;
++    // stop at the `--` terminator: all past it is the skill's, never run's (rhachet#848)
++    if (token === '--')
++        return target;
+     // split an inline value off a long flag
+     const [flag, valueInline] = token.startsWith('--')
+         ? token.split(/=(.*)/s)

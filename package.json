@@ -175,7 +175,8 @@
       "rhachet-brains-openrouter@0.1.4": "patches/rhachet-brains-openrouter@0.1.4.patch",
       "test-fns@1.15.7": "patches/test-fns@1.15.7.patch",
       "rhachet-roles-bhrowser@0.1.0": "patches/rhachet-roles-bhrowser@0.1.0.patch",
-      "rhachet-brains-anthropic@0.4.3": "patches/rhachet-brains-anthropic@0.4.3.patch"
+      "rhachet-brains-anthropic@0.4.3": "patches/rhachet-brains-anthropic@0.4.3.patch",
+      "rhachet@1.54.1": "patches/rhachet@1.54.1.patch"
     }
   },
   "packageManager": "pnpm@10.24.0"
