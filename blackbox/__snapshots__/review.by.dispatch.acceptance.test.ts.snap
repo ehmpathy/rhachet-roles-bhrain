@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`review.by.dispatch.acceptance given: [case-rhx1] the base dispatched via rhx against an absent target role (🔴 F26, reseed: .dream/v2026_11_27.reseed.rhachet-run-reads-role-past-the-separator.md) when: [t0] rhx review.by --repo bhrain --role reviewer -- --role ghost runs then: the refusal message renders whole (snapshot) 1`] = `"✋ ConstraintError: no skill "review.by" found with --repo bhrain --role ghost"`;
+exports[`review.by.dispatch.acceptance given: [case-rhx1] the base dispatched via rhx against an absent target role when: [t0] rhx review.by --repo bhrain --role reviewer -- --role ghost runs then: the refusal message renders whole (snapshot) 1`] = `"✋ ConstraintError: role not found at .agent/repo=*/role=ghost"`;
 
 exports[`review.by.dispatch.acceptance given: [case-rhx1-base] the base handed the argv rhx owes it: the dispatch flags, then \`-- --role ghost\` when: [t0] review.by.sh --skill review.by --repo bhrain --role reviewer -- --role ghost runs then: the refusal message renders whole (snapshot) 1`] = `"✋ ConstraintError: role not found at .agent/repo=*/role=ghost"`;
 
