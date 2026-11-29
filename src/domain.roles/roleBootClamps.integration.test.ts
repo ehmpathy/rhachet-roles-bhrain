@@ -72,10 +72,12 @@ const SAYS_REQUIRED: Record<(typeof ROLES_CONDENSED)[number], string[]> = {
   librarian: [],
   // the basis (whose move carries #834; `skepticCarriesIssue834` pins the cite), its first
   // application, and the forbid catalog, whose rows boot the two acts that give a self an
-  // outside signal (predictions-written-after-the-look, unmarked-claims)
+  // outside signal (predictions-written-after-the-look, unmarked-claims), and the cite rule that
+  // lets a peer and the subconscious open the basis of each claim
   skeptic: [
     'skeptic/briefs/rule.always.trust-no-one-especially-not-yourself.md.min',
     'skeptic/briefs/rule.always.trust-but-verify.md.min',
+    'skeptic/briefs/rule.always.cite-the-basis-of-each-claim.md.min',
     'skeptic/briefs/catalog.of=forbid._.md',
   ],
 };

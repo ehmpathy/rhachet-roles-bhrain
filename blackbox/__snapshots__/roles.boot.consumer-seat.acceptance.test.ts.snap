@@ -140,7 +140,7 @@ exports[`roles.boot.consumer-seat.acceptance given: [case4] a consumer repo that
   "briefs": [
     ".agent/repo=bhrain/role=skeptic/briefs/catalog.of=forbid._.md",
     ".agent/repo=bhrain/role=skeptic/briefs/im_a.skeptic.md.min",
-    ".agent/repo=bhrain/role=skeptic/briefs/rule.always.ask-why-then-ask-can-we-delete.md.min",
+    ".agent/repo=bhrain/role=skeptic/briefs/rule.always.cite-the-basis-of-each-claim.md.min",
     ".agent/repo=bhrain/role=skeptic/briefs/rule.always.pushback-what-you-refute.md.min",
     ".agent/repo=bhrain/role=skeptic/briefs/rule.always.question-the-need-behind-an-ask.md.min",
     ".agent/repo=bhrain/role=skeptic/briefs/rule.always.reach-less-wrong-via-questions.md.min",
@@ -156,15 +156,15 @@ exports[`roles.boot.consumer-seat.acceptance given: [case4] a consumer repo that
 
 exports[`roles.boot.consumer-seat.acceptance given: [case4] a consumer repo that links the skeptic role when: [t0] the consumer boots the linked role then: its stats block, as the consumer reads it, matches the snapshot 1`] = `
 "quant
-  ├── files = 28
-  │   ├── briefs = 27
+  ├── files = 29
+  │   ├── briefs = 28
   │   │   ├── say = 11
-  │   │   └── ref = 16
+  │   │   └── ref = 17
   │   └── skills = 0
   │       ├── say = 0
   │       └── ref = 0
-  ├── tokens = 4,999 (full emitted payload, o200k_base)
-  └── budget = 4,999 / 5,000 tokens (100% used)"
+  ├── tokens = 4,873 (full emitted payload, o200k_base)
+  └── budget = 4,873 / 5,000 tokens (97% used)"
 `;
 
-exports[`roles.boot.consumer-seat.acceptance given: [case4] a consumer repo that links the skeptic role when: [t1] the consumer costs its boot specs then: the linked spec reads as linked, under its budget 1`] = `"4,999 / 5,000 tokens (100%)  .agent/repo=bhrain/role=skeptic/boot.yml (linked)"`;
+exports[`roles.boot.consumer-seat.acceptance given: [case4] a consumer repo that links the skeptic role when: [t1] the consumer costs its boot specs then: the linked spec reads as linked, under its budget 1`] = `"4,873 / 5,000 tokens (97%)  .agent/repo=bhrain/role=skeptic/boot.yml (linked)"`;

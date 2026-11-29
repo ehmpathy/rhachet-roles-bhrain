@@ -1906,17 +1906,14 @@ exports[`roleBootClamps given: [case4] the skeptic role boot when: [t1] the brie
     ],
   },
   {
-    "file": "skeptic/briefs/rule.always.ask-why-then-ask-can-we-delete.md.min",
+    "file": "skeptic/briefs/rule.always.cite-the-basis-of-each-claim.md.min",
     "lines": [
-      "# rule.always.ask-why-then-ask-can-we-delete",
+      "# rule.always.cite-the-basis-of-each-claim",
       "",
-      "> **before you build, keep, or ship a mechanism: why is this a problem, then can we delete the requirement or the feature? lean to deletion.**",
+      "> **a mark says what kind of basis; a cite says where it opens: \`path:line\`, a command and its output line, or \`(record: $slug)\`. a peer doubts from the cite; the subconscious loads only cited files in its refs glob.**",
       "",
-      "a requirement is a claim that a cost is owed, doubted whoever made it, your own draft first. the purpose decides, never the rank of the asker.",
-      "move: name the root cause you and the asker both state · ask what deletes · only a requirement that survives earns a mechanism · keep the must-haves · push back on a bolt-on, your own drafts too · a fix deletes the patch beside it · a fence, or a gap a peer left: read why it stands; no reason on record → ask the maker once; no answer → delete it and say so.",
-      "test: **if this were deleted, who would feel it, and how?** none → delete.",
-      "blocker: a mechanism built for a requirement no one can state the why of · a fence removed with its reason on record unread",
-      "nitpick: a bolt-on or a nice-to-have passed unquestioned · a requirement kept because of who asked, with its purpose unread",
+      "test: **could a peer open the basis from the words alone?** no → cite it, record it, or mark it \`guess:\`.",
+      "blocker: a \`read:\` claim a peer acted on, with no cite to open",
     ],
   },
   {
@@ -2020,7 +2017,6 @@ exports[`roleBootClamps given: [case4] the skeptic role boot when: [t1] the brie
       "| where a link or flow lands | the live link or the handler; a name is a lead |",
       "| a number | source, method, hour, denominator; control first; state the weakest axis |",
       "| an inferred state (acked, done, understood, awake) | lean unproven; close only on a quote or a read; absent read = unproven, never false |",
-      "| a fact about to leave your reply | its read, or \`guess:\` |",
       "| a read that "confirms" your claim | would it look the same under a named rival? it tests a bundle |",
       "| a yield | each claim with its proof or \`guess:\`; prove what it implies; causes ruled out; a second source where cheap |",
       "| a render that prescribes a costly act | read the cause it assumes before you act |",
@@ -2071,6 +2067,7 @@ exports[`roleBootClamps given: [case4] the skeptic role boot when: [t3] the real
   "skeptic/briefs/define.skeptic.instinct-via-subconscious.md",
   "skeptic/briefs/define.skeptic.lessons-from-the-greats.md",
   "skeptic/briefs/define.skeptic.mechanisms-ruled-out.md",
+  "skeptic/briefs/rule.always.ask-why-then-ask-can-we-delete.md",
   "skeptic/briefs/rule.always.file-an-incident-for-a-defect-you-name-in-yourself.md",
   "skeptic/briefs/rule.always.predict-before-you-look.md",
   "skeptic/briefs/rule.always.question-your-first-take.md",
@@ -2088,7 +2085,7 @@ exports[`roleBootClamps given: [case4] the skeptic role boot when: [t3] the real
 exports[`roleBootClamps given: [case4] the skeptic role boot when: [t4] it boots in the form a seat boots it then: its seat payload is pinned, so growth is a snapshot diff 1`] = `
 {
   "budget": 5000,
-  "payload": 4999,
+  "payload": 4873,
 }
 `;
 

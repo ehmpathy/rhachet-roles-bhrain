@@ -1,0 +1,7 @@
+# rule.always.cite-the-basis-of-each-claim
+
+> **a mark says what kind of basis; a cite says where it opens: `path:line`, a command and its output line, or `(record: $slug)`. a peer doubts from the cite; the subconscious loads only cited files in its refs glob.**
+
+test: **could a peer open the basis from the words alone?** no → cite it, record it, or mark it `guess:`.
+blocker: a `read:` claim a peer acted on, with no cite to open
+

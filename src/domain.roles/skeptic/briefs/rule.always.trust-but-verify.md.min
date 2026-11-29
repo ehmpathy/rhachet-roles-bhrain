@@ -15,7 +15,6 @@ the basis applied to facts. superset of mechanic `rule.require.trust-but-verify`
 | where a link or flow lands | the live link or the handler; a name is a lead |
 | a number | source, method, hour, denominator; control first; state the weakest axis |
 | an inferred state (acked, done, understood, awake) | lean unproven; close only on a quote or a read; absent read = unproven, never false |
-| a fact about to leave your reply | its read, or `guess:` |
 | a read that "confirms" your claim | would it look the same under a named rival? it tests a bundle |
 | a yield | each claim with its proof or `guess:`; prove what it implies; causes ruled out; a second source where cheap |
 | a render that prescribes a costly act | read the cause it assumes before you act |

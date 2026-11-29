@@ -23,15 +23,16 @@ always:
       - briefs/rule.always.trust-no-one-especially-not-yourself.md
       # its first application, scoped to facts: a fact moves work only after a read of its source
       - briefs/rule.always.trust-but-verify.md
+      # the cite that lets a peer, and the subconscious, open the basis of each claim
+      - briefs/rule.always.cite-the-basis-of-each-claim.md
       # how an answer is weighed against its rivals, and how a claim moves by it
       - briefs/rule.always.weigh-a-read-by-what-it-rules-out.md
       - briefs/rule.always.reach-less-wrong-via-questions.md
       # questions, both ways: the read before one leaves, the need behind one that arrives
       - briefs/rule.always.skeptic-questions-all-questions.md
       - briefs/rule.always.question-the-need-behind-an-ask.md
-      # a claim from one case speaks for a whole; a requirement owes its why; a refuted claim owes its maker a word
+      # a claim from one case speaks for a whole; a refuted claim owes its maker a word
       - briefs/rule.always.test-a-claim-against-the-whole-it-speaks-for.md
-      - briefs/rule.always.ask-why-then-ask-can-we-delete.md
       - briefs/rule.always.pushback-what-you-refute.md
       # every forbid as one row: the shape a reviewer can point at; each rule one Read away
       - briefs/catalog.of=forbid._.md
@@ -43,6 +44,7 @@ always:
       - briefs/rule.always.question-your-first-take.md
       # each named by a stance line of `im_a.skeptic.md`, which boots its cue; the rule is one Read away
       - briefs/rule.always.weigh-each-claim-with-one-burden.md
+      - briefs/rule.always.ask-why-then-ask-can-we-delete.md
       - briefs/rule.always.say-only-what-is-needed.md
       - briefs/rule.always.size-the-read-to-the-cost-of-an-error.md
       - briefs/rule.always.file-an-incident-for-a-defect-you-name-in-yourself.md
