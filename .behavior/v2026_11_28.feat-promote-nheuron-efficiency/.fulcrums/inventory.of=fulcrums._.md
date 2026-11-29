@@ -18,3 +18,4 @@
 | F14 | a shell with no seat and no key is exempt from the `--route` check | clean | best-guessed | 85% |
 | F15 | the bash status line takes the seat from the env it inherits, not the session json | clean | best-guessed, verified live | 75% |
 | F16 | route.drive is exempt from the `--route` check; the stone verbs carry it | clean | best-guessed | 75% |
+| F17 | the split of pr #877: one efficiency pr, one pr per effect | clean | best-guessed | 70% |
