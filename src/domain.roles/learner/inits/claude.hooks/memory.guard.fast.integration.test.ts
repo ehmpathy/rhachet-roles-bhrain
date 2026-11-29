@@ -287,6 +287,19 @@ describe('memory.guard.fast', () => {
           });
         },
       );
+
+      when('[t6] a payload past 8KB that names no memory path', () => {
+        then(
+          'the front delegates before any scan: a scan of it costs the square of its length',
+          () => {
+            const out = run({
+              argv: [alone, '--mode', 'hook'],
+              stdin: asTool('Bash', { command: `echo ${'x'.repeat(160_000)}` }),
+            });
+            expect(out.stdout).toContain('STOCK-CALLED --mode hook');
+          },
+        );
+      });
     },
   );
 

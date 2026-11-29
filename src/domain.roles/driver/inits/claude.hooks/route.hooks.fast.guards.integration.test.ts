@@ -638,6 +638,26 @@ describe('route.mutate.guard.fast', () => {
           });
       },
     );
+
+    when('[t4] a payload past 8KB that names no route marker', () => {
+      then(
+        'the front delegates before any scan: a scan of it costs the square of its length',
+        () => {
+          const out = run({
+            argv: [front, '--mode', 'hook'],
+            dir: genRepo({}),
+            stdin: JSON.stringify({
+              tool_name: 'Write',
+              tool_input: {
+                file_path: '/repo/src/a.ts',
+                content: 'x'.repeat(160_000),
+              },
+            }),
+          });
+          expect(out.stdout).toContain('STOCK-CALLED --mode hook');
+        },
+      );
+    });
   });
 
   given('[case4] the stock skill beside a front is absent', () => {

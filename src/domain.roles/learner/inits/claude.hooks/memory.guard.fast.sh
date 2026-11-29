@@ -55,6 +55,11 @@ delegate() {
   exec bash "$HOOK_STOCK" "${HOOK_ARGS[@]}" <<<"$STDIN_INPUT"
 }
 
+# a payload past 8KB goes to stock before any match: bash's `${var#*pat}` and `*pat*` test each
+# prefix, so a scan costs the square of the length (a 160KB payload took ~11s per call in ci; stock, 0.3s)
+HOOK_MAX_BYTES=8192
+(( ${#STDIN_INPUT} <= HOOK_MAX_BYTES )) || delegate
+
 # the payload must open with `{` (a json object), and carry no real \u escape: an even run (maybe none)
 # of backslashes, then one backslash and u
 UNICODE_RE='(^|[^\\])(\\\\)*\\u'

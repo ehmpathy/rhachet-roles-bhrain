@@ -70,12 +70,16 @@ hook_malfunction() {
 }
 
 ######################################################################
-# .what = reads stdin whole into STDIN_INPUT, with a builtin
+# .what = reads stdin whole into STDIN_INPUT, with a builtin; a payload past 8KB goes to stock at once
+# .why  = bash's `${var#*pat}` and `*pat*` test each prefix, so a scan costs the square of the
+#         length: a 160KB payload took ~11s per call in ci, where stock takes 0.3s
 ######################################################################
+HOOK_MAX_BYTES=8192
 hook_read_stdin() {
   STDIN_INPUT=""
   IFS= read -r -d '' STDIN_INPUT || true
   HOOK_STDIN_READ=1
+  (( ${#STDIN_INPUT} <= HOOK_MAX_BYTES )) || hook_delegate
   return 0
 }
 
