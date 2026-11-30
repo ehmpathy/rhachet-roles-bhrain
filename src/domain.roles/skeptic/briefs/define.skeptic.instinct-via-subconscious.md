@@ -49,7 +49,7 @@ each skepticized claim persists as a record under `.skepticism/` (in the bound r
 ## .its bounds
 
 - **cheap and cached.** its inputs are fed the way `rhx review` feeds a reviewer brain: the role's briefs lead as the shared prefix, cached across turns; the output of the turn trails (`rule.require.name-the-shared-prefix-as-the-cache-anchor`)
-- **off until a repo turns it on.** `rhx instinct.of --role skeptic set --as enabled` adds the one Stop entry; `set --as disabled` keeps it and asks naught; `get` reports each; `--to <slug>` narrows to one. the state is local to the clone (`.meter/instinct.of.json`). turn it on where doubt pays (a vision, a blueprint, an open blocker), off where tests and reviews already catch what a nudge would
+- **off until a repo turns it on, and off again only by the sponsor.** the commands: `howto.toggle-the-instincts`. who may turn it off: `rule.forbid.instinct-off-unless-the-sponsor-asks`
 - **its flag reaches the main brain two ways**, per entry: `soft` lands as a message into its own session (`rhx clone say`), marked 🫧 so the seat never reads it as the human's; `hard` holds the stop until the seat answers. a hard nudge is a block, so it holds only once its replay rate clears 0.9; below that it runs soft, and `get` says why. below the same gate an entry is silent but for its recorded contradictions, a fact no brain judged; its judgments stay in the trail for the replay to read. either fails open: a fault lets the stop pass
 - **one flag per claim, no chain.** a claim flagged once in a session is never flagged again, by any instinct, and a stop held once is never held twice; else one unbacked claim spends turn after turn
 - **every token it spends leaves a trail**: each call writes the log a review run writes, so the review meter reads its spend, graded, never estimated
@@ -59,6 +59,8 @@ each skepticized claim persists as a record under `.skepticism/` (in the bound r
 
 ## .see also
 
+- `howto.toggle-the-instincts` — turn it on, read it, narrow it, see its spend
+- `rule.forbid.instinct-off-unless-the-sponsor-asks` — only the sponsor turns it off
 - `define.skeptic.mechanisms-ruled-out` — the rows it had to answer
 - `rule.always.trust-but-verify` — the kind of read each kind of claim owes
 - `rule.always.send-no-claim-before-its-read` — the act the instinct asks for

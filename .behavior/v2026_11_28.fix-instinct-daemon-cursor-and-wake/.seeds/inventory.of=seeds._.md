@@ -17,3 +17,5 @@
 | S013-each-daemon-serves-its-own-version | one daemon per live version; an upgrade hands a session up; no steal | 1.vision.yield.md |
 | S014-refs-are-the-glob-and-the-cites | an ask loads files in the refs glob AND cited in the seat text | 1.vision.yield.md |
 | S015-cite-claims-so-peers-see-the-basis | a say-level skeptic brief: cite the basis of each claim | skeptic briefs |
+| S016-only-the-sponsor-turns-an-instinct-off | a clone never disables an instinct unless the sponsor asks | skeptic briefs |
+| S017-decouple-define-howto-rule | the define, the howto, and each rule in its own file | skeptic briefs |

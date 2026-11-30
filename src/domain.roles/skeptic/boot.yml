@@ -64,6 +64,9 @@ always:
       - briefs/define.skeptic.mechanisms-ruled-out.md
       # the direction chosen: the subconscious instinct, and the durable record of skepticism
       - briefs/define.skeptic.instinct-via-subconscious.md
+      # how to work the instinct, and who may turn it off; the readme boots the cue for each
+      - briefs/howto.toggle-the-instincts.md
+      - briefs/rule.forbid.instinct-off-unless-the-sponsor-asks.md
     not:
       # the judge briefs and their worked cases are the instinct's prompt, read by `instinct.of`
       # from its entry's globs; a seat that boots them reads a judge's brief as its own

@@ -2067,6 +2067,7 @@ exports[`roleBootClamps given: [case4] the skeptic role boot when: [t3] the real
   "skeptic/briefs/define.skeptic.instinct-via-subconscious.md",
   "skeptic/briefs/define.skeptic.lessons-from-the-greats.md",
   "skeptic/briefs/define.skeptic.mechanisms-ruled-out.md",
+  "skeptic/briefs/howto.toggle-the-instincts.md",
   "skeptic/briefs/rule.always.ask-why-then-ask-can-we-delete.md",
   "skeptic/briefs/rule.always.file-an-incident-for-a-defect-you-name-in-yourself.md",
   "skeptic/briefs/rule.always.predict-before-you-look.md",
@@ -2079,13 +2080,14 @@ exports[`roleBootClamps given: [case4] the skeptic role boot when: [t3] the real
   "skeptic/briefs/rule.always.skepticize-the-layer-of-a-cure.md",
   "skeptic/briefs/rule.always.weigh-each-claim-with-one-burden.md",
   "skeptic/briefs/rule.forbid.i-dont-know-answers.md",
+  "skeptic/briefs/rule.forbid.instinct-off-unless-the-sponsor-asks.md",
 ]
 `;
 
 exports[`roleBootClamps given: [case4] the skeptic role boot when: [t4] it boots in the form a seat boots it then: its seat payload is pinned, so growth is a snapshot diff 1`] = `
 {
   "budget": 5000,
-  "payload": 4873,
+  "payload": 4932,
 }
 `;
 
