@@ -1,11 +1,11 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`runInstinctDaemon given: [case4] a watched session with a due turn and a live clone when: [t0] the daemon runs then: the log lines are snapped, with the stamps and the pid masked 1`] = `
+exports[`runInstinctDaemon given: [case4] a watched session with a due turn and a live clone when: [t0] the daemon runs, quiet for an hour, then the skeptic is switched off then: the log lines are snapped, with the stamps and the pid masked 1`] = `
 "[timestamp] boot started [timestamp] [v0.0.1-test pid <pid>]
 [timestamp] asked sess-run skeptic.question-assumptions 0-284, 18 chars, verdict queued [v0.0.1-test pid <pid>]
 [timestamp] asked sess-run skeptic.question-solutions 0-284, 18 chars, verdict queued [v0.0.1-test pid <pid>]
 [timestamp] say.said sess-run skeptic.question-assumptions.0-284.json soft [v0.0.1-test pid <pid>]
 [timestamp] say.said sess-run skeptic.question-solutions.0-284.json soft [v0.0.1-test pid <pid>]
-[timestamp] exit idle after 201 ticks [v0.0.1-test pid <pid>]
+[timestamp] exit not-owed after 1201 ticks [v0.0.1-test pid <pid>]
 "
 `;

@@ -14,7 +14,6 @@ export const INSTINCT_DAEMON_LIMITS = {
   tickMs: 3_000,
   staleMs: 30_000,
   respawnsPerHour: 5,
-  idleExitMs: 600_000,
   faultsToOpen: 3,
   tickFaultsToExit: 3,
   sayTriesCap: 5,

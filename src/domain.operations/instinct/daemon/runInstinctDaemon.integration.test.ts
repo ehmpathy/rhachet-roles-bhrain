@@ -20,6 +20,9 @@ const ASSETS = path.join(__dirname, '..', '.test', 'assets');
 const VERSION = '0.0.1-test';
 const START = new Date('2026-11-29T12:00:00.000Z');
 
+// a quiet span six times the old ten-minute idle window, which a daemon must now outlive
+const QUIET_SPAN_MS = 3_600_000;
+
 const line = (type: 'user' | 'assistant', text: string, at: string): string =>
   JSON.stringify({
     type,
@@ -33,11 +36,11 @@ const line = (type: 'user' | 'assistant', text: string, at: string): string =>
 const genScene = async (input: {
   isSessionWatched: boolean;
   cloneAddr: string | null;
-}): Promise<{ home: string }> => {
+}): Promise<{ home: string; repoRoot: string | null }> => {
   const home = genTempDir({ slug: 'instinct-daemon-run' });
   const paths = asInstinctDaemonPaths({ home });
   await fs.mkdir(paths.dir, { recursive: true });
-  if (!input.isSessionWatched) return { home };
+  if (!input.isSessionWatched) return { home, repoRoot: null };
 
   const repoRoot = genTempDir({ slug: 'instinct-daemon-run-repo' });
   await fs.mkdir(path.join(repoRoot, ROLE_LINK, 'briefs', 'instincts'), {
@@ -75,7 +78,7 @@ const genScene = async (input: {
     path: paths.sessionOf({ sessionKey: 'sess-run' }),
     record: session,
   });
-  return { home };
+  return { home, repoRoot };
 };
 
 /**
@@ -339,80 +342,100 @@ describe('runInstinctDaemon', () => {
       genScene({ isSessionWatched: true, cloneAddr: '@:clone' }),
     );
 
-    when('[t0] the daemon runs', () => {
-      const run = useBeforeAll(async () => {
-        const said: string[] = [];
-        const say: InstinctDaemonSay = async (input) => {
-          said.push(input.what);
-          return { reached: true };
-        };
-        const result = await runInstinctDaemon(
-          { home: scene.home, version: VERSION, pid: process.pid },
-          { ...genClock(), ask: askVerdict, say },
-        );
-        return { ...result, said };
-      });
+    when(
+      '[t0] the daemon runs, quiet for an hour, then the skeptic is switched off',
+      () => {
+        const run = useBeforeAll(async () => {
+          const said: string[] = [];
+          const say: InstinctDaemonSay = async (input) => {
+            said.push(input.what);
+            return { reached: true };
+          };
 
-      then('it judges the turn and says each verdict into the clone', () => {
-        expect(run.said.length).toBeGreaterThan(0);
-        run.said.forEach((text) => expect(text).toContain('one concern'));
-      });
+          // a clock that, an hour after the start, switches the repo's skeptic off: the one
+          // event that takes the daemon's work away
+          const clock = genClock();
+          const toggleAt = START.getTime() + QUIET_SPAN_MS;
+          const sleep = async (ms: number) => {
+            await clock.sleep(ms);
+            if (clock.now().getTime() < toggleAt) return;
+            await setInstinctOfToggle({
+              repoRoot: scene.repoRoot!,
+              role: 'skeptic',
+              as: 'disabled',
+              to: null,
+            });
+          };
+          const result = await runInstinctDaemon(
+            { home: scene.home, version: VERSION, pid: process.pid },
+            { now: clock.now, sleep, ask: askVerdict, say },
+          );
+          return { ...result, said };
+        });
 
-      then('it exits idle once the idle window passes with no work', () => {
-        expect(run.exit).toEqual('idle');
-        const ticksOfWindow = Math.ceil(
-          INSTINCT_DAEMON_LIMITS.idleExitMs / INSTINCT_DAEMON_LIMITS.tickMs,
-        );
-        expect(run.ticks).toBeGreaterThanOrEqual(ticksOfWindow);
-        expect(run.ticks).toBeLessThanOrEqual(ticksOfWindow + 2);
-      });
+        then('it judges the turn and says each verdict into the clone', () => {
+          expect(run.said.length).toBeGreaterThan(0);
+          run.said.forEach((text) => expect(text).toContain('one concern'));
+        });
 
-      then('the log holds the ask, the say, and the exit', async () => {
-        const log = await fs.readFile(
-          asInstinctDaemonPaths({ home: scene.home }).log,
-          'utf-8',
+        then(
+          'it stays alive through the quiet hour, and exits only once no work is owed',
+          () => {
+            expect(run.exit).toEqual('not-owed');
+            expect(run.ticks).toBeGreaterThanOrEqual(
+              QUIET_SPAN_MS / INSTINCT_DAEMON_LIMITS.tickMs,
+            );
+          },
         );
-        expect(log).toContain('asked sess-run skeptic.');
-        expect(log).toContain('say.said sess-run');
-        expect(log).toContain('exit idle after');
-      });
 
-      then('each log line opens with the injected clock stamp', async () => {
-        const log = await fs.readFile(
-          asInstinctDaemonPaths({ home: scene.home }).log,
-          'utf-8',
-        );
-        const lines = log.split('\n').filter(Boolean);
-        expect(lines.length).toBeGreaterThan(0);
-        lines.forEach((each) =>
-          expect(each).toMatch(/^2026-11-29T12:\d{2}:00\.000Z /),
-        );
-        expect(lines[0]).toContain(
-          `boot started ${START.toJSON()} [v${VERSION}`,
-        );
-        expect(lines[lines.length - 1]).toMatch(
-          /^2026-11-29T12:10:00\.000Z exit idle after /,
-        );
-      });
-
-      then(
-        'the log lines are snapped, with the stamps and the pid masked',
-        async () => {
+        then('the log holds the ask, the say, and the exit', async () => {
           const log = await fs.readFile(
             asInstinctDaemonPaths({ home: scene.home }).log,
             'utf-8',
           );
-          expect(
-            log
-              .replace(
-                /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z/g,
-                '[timestamp]',
-              )
-              .replace(/ pid \d+\]/g, ' pid <pid>]'),
-          ).toMatchSnapshot();
-        },
-      );
-    });
+          expect(log).toContain('asked sess-run skeptic.');
+          expect(log).toContain('say.said sess-run');
+          expect(log).toContain('exit not-owed after');
+          expect(log).not.toContain('exit idle');
+        });
+
+        then('each log line opens with the injected clock stamp', async () => {
+          const log = await fs.readFile(
+            asInstinctDaemonPaths({ home: scene.home }).log,
+            'utf-8',
+          );
+          const lines = log.split('\n').filter(Boolean);
+          expect(lines.length).toBeGreaterThan(0);
+          lines.forEach((each) =>
+            expect(each).toMatch(/^2026-11-29T1[23]:\d{2}:00\.000Z /),
+          );
+          expect(lines[0]).toContain(
+            `boot started ${START.toJSON()} [v${VERSION}`,
+          );
+          expect(lines[lines.length - 1]).toMatch(
+            /^2026-11-29T13:00:00\.000Z exit not-owed after /,
+          );
+        });
+
+        then(
+          'the log lines are snapped, with the stamps and the pid masked',
+          async () => {
+            const log = await fs.readFile(
+              asInstinctDaemonPaths({ home: scene.home }).log,
+              'utf-8',
+            );
+            expect(
+              log
+                .replace(
+                  /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z/g,
+                  '[timestamp]',
+                )
+                .replace(/ pid \d+\]/g, ' pid <pid>]'),
+            ).toMatchSnapshot();
+          },
+        );
+      },
+    );
   });
 
   given('[case5] a session handed up to the next version mid-run', () => {

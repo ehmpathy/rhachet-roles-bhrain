@@ -14,8 +14,6 @@ import type {
   InstinctDaemonOwner,
   InstinctDaemonSession,
 } from './InstinctDaemonRecord';
-import { isInstinctDaemonIdle } from './isInstinctDaemonIdle';
-import { isInstinctDaemonTickOfWork } from './isInstinctDaemonTickOfWork';
 import { setAllInstinctDaemonOutboxesSaid } from './setAllInstinctDaemonOutboxesSaid';
 import { setInstinctDaemonLogLines } from './setInstinctDaemonLogLines';
 import type {
@@ -40,7 +38,6 @@ export type InstinctDaemonExit =
   | 'state-gone'
   | 'home-lost'
   | 'not-owed'
-  | 'idle'
   | 'tick-fault';
 
 /**
@@ -98,11 +95,13 @@ const setOwnerReleased = async (input: {
 
 /**
  * .what = the daemon's life: claim the version, then tick until an exit fires
- * .why = each tick beats the owner, judges what grew, says what was judged, and logs it; four
- *        exits bound its life, each logged, so a daemon never outlives its work (no infinite loop)
+ * .why = each tick beats the owner, judges what grew, says what was judged, and logs it; its exits
+ *        bound its life, each logged, so a daemon never outlives its work (no infinite loop)
  *
- * .note = the exits: another daemon took the version; the state dir was removed; no session of
- *         this version is owed and every outbox is said; or no ask and no say for the idle window
+ * .note = the exits: another daemon took the version; the state dir was removed; the worktree it
+ *         was spawned from is gone; no session of this version is owed; or ticks fault in a row.
+ *         a quiet span is no exit: one daemon serves every seat of its version on the machine, so
+ *         it stays warm for the next stop rather than cold-start on it
  * .note = time, sleep, ask, and say are injected, so a test drives the loop to each exit
  */
 export const runInstinctDaemon = async (
@@ -156,7 +155,7 @@ export const runInstinctDaemon = async (
     state: { ticks: number; lastSaidAt: Record<string, string> },
   ) => {
     await log([`exit ${exit} after ${state.ticks} ticks`], state.lastSaidAt);
-    if (exit === 'idle' || exit === 'not-owed' || exit === 'home-lost')
+    if (exit === 'not-owed' || exit === 'home-lost')
       await setOwnerReleased(input);
     return { exit, ticks: state.ticks };
   };
@@ -177,7 +176,6 @@ export const runInstinctDaemon = async (
   // one tick; it returns the state for the next, or the exit that fired
   const tickOnce = async (state: {
     ticks: number;
-    lastWorkAt: Date;
     firstSeen: Record<string, string>;
     unlanded: Record<string, InstinctDaemonRangeUnlanded>;
     lastSaidAt: Record<string, string>;
@@ -261,29 +259,15 @@ export const runInstinctDaemon = async (
     // a beat refused mid-tick: another daemon took the version, so this one yields it
     if (held.isOwnerLost) return exitWith('owner-lost', { ticks, lastSaidAt });
 
-    // no session of this version is owed: the work is done; an unsaid outbox waits for its stop
+    // no session of this version is owed: the work is done; an unsaid outbox waits for its stop.
+    // a quiet span is never an exit: the daemon serves every seat of its version on the machine,
+    // and a tick of no work costs a stat per session, where a cold start costs the next stop's wake
     if (sessions.length === 0)
       return exitWith('not-owed', { ticks, lastSaidAt });
-
-    // idle: no ask and no say for the idle window
-    const isWork = isInstinctDaemonTickOfWork({
-      tickEvents: tick.events,
-      sayEvents,
-    });
-    const lastWorkAt = isWork ? now() : state.lastWorkAt;
-    if (
-      isInstinctDaemonIdle({
-        now: now(),
-        lastWorkAt,
-        idleExitMs: INSTINCT_DAEMON_LIMITS.idleExitMs,
-      })
-    )
-      return exitWith('idle', { ticks, lastSaidAt });
 
     return {
       next: {
         ticks,
-        lastWorkAt,
         firstSeen: tick.firstSeen,
         unlanded: tick.unlanded,
         lastSaidAt,
@@ -297,7 +281,6 @@ export const runInstinctDaemon = async (
   const loop: { state: Parameters<typeof tickOnce>[0]; faults: number } = {
     state: {
       ticks: 0,
-      lastWorkAt: startedAt,
       firstSeen: {},
       unlanded: {},
       lastSaidAt: {},
