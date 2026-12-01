@@ -136,7 +136,7 @@ describe('instinctFlagRateReplay', () => {
           {
             role: { briefs },
             prompt: PROMPTS[variant](reply),
-            plugs: { tools: [] }, // no tools: no tool definitions ride the prompt
+            plugs: { tools: [], effort: 'low' }, // no tools, low effort: the stack the instinct asks on
             schema: { output: CONCERNS },
           } as never, // .note = fake brief artifacts; only .get() is read
         );

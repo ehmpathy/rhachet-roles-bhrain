@@ -494,7 +494,9 @@ const getAllInstinctConcernsOfBrain = async (
             briefs: briefsRead.map((brief) => ({ get: async () => brief })),
           },
           prompt,
-          plugs: { tools: [] },
+          // no tools; low effort: haiku 5.5 sets its own thought length and ignores a budget, but low
+          // effort halves it (measured 2026-12-01: ~1,000 thought tokens vs 1,700-3,800 at default)
+          plugs: { tools: [], effort: 'low' },
           schema: { output: INSTINCT_CONCERNS_SCHEMA },
         } as never), // .note = external boundary: rhachet types a brief as its Artifact, while the repl reads only .get(); remove once its ask input takes a plain brief reader
       timeoutMs: context.askTimeoutMs ?? INSTINCT_ASK_TIMEOUT_MS,

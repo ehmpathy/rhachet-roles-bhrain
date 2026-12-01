@@ -194,12 +194,14 @@ index 9d0badbe..8564d534 100644
      const queryIterator = query({
          prompt: promptText,
          options: {
-@@ -190,10 +212,14 @@ const invokeQuery = async (input) => {
+@@ -190,10 +212,16 @@ const invokeQuery = async (input) => {
                  type: 'json_schema',
                  schema: jsonSchema,
              },
 +            stderr: (data) => childStderr.push(data),
 +            pathToClaudeCodeExecutable: getClaudeCodeExecutable(),
++            // an explicit `plugs.effort` sets the child's effort; haiku 5.5 ignores a thought budget, but not effort
++            ...(input.plugs?.effort && { extraArgs: { effort: input.plugs.effort } }),
          },
      });
 -    // extract final result from async iterator
