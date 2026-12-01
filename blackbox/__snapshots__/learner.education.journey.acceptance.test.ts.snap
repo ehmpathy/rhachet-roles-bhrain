@@ -333,12 +333,45 @@ exports[`learner education journey, via rhx given: [case2] a repo with the learn
 "
 `;
 
-exports[`learner education journey, via rhx given: [case2] a repo with the learner linked, educated as a mod when: [t2] the mod holds a brief its boot spec never names, as case=8 walks it then: the refusal renders as the snapshot shows 1`] = `
-"✗ brain://repo=ambient/boot.md not written
-   ├─ ✋ ConstraintError: the mod of role=learner is refused: it holds briefs/rule.require.orphan-kernel.md, a path the role does not hold, and no say or ref names it
-   ├─ mod = .agent/repo=.mods/role=learner/
-   ├─ subject = briefs/rule.require.orphan-kernel.md
-   └─ fix = to shadow, move it to the held path; to add, say it in the mod boot.yml (always.briefs.say: [briefs/rule.require.orphan-kernel.md])
+exports[`learner education journey, via rhx given: [case2] a repo with the learner linked, educated as a mod when: [t2] the mod holds a brief its boot spec never names, as case=8 walks it then: the skip renders as the snapshot shows 1`] = `
+"
+🔧 init 1 role(s)...
+
+📚 link role repo=bhrain/role=learner
+   ├─ links
+   │  ├─ ✓ .agent/readme.md (unchanged)
+   │  ├─ ✓ .agent/repo=.this/readme.md (unchanged)
+   │  ├─ ↻ .agent/repo=bhrain/readme.md (updated)
+   │  ├─ ✓ .agent/repo=bhrain/.gitignore (unchanged)
+   │  ├─ ↻ .agent/repo=bhrain/role=learner/readme.md (updated)
+   │  ├─ ↻ .agent/repo=bhrain/role=learner/boot.yml (updated)
+   │  ├─ ↻ .agent/repo=bhrain/role=learner/briefs (updated)
+   │  └─ ↻ .agent/repo=bhrain/role=learner/skills (updated)
+   └─ stats
+      ├─ 65 brief(s)
+      └─ 7 skill(s)
+
+✨ 1 role(s) linked
+✨ 1 role(s) initialized
+
+🧢 .agent/repo=.mods
+   └─ skipped, booted as published until cured
+      └─ role=learner — ✋ ConstraintError: the mod of role=learner is refused: it holds briefs/rule.require.orphan-kernel.md, a path the role does not hold, and no say or ref names it
+         └─ fix = to shadow, move it to the held path; to add, say it in the mod boot.yml (always.briefs.say: [briefs/rule.require.orphan-kernel.md])
+
+🔭 search for linked roles with hooks...
+   ├─ bhrain/learner
+   └─ .this/any
+
+🪝 apply hooks to brains...
+
+✨ hooks
+   └─ no changes needed
+
+💡 tip
+   ├─ declare these roles in .agent/actors.yml, and \`rhx init\` reads them
+   └─ see https://github.com/ehmpathy/rhachet/blob/main/.agent/repo=.this/role=user/briefs/actors/howto.author-actors-yml.md
+
 "
 `;
 

@@ -65,14 +65,22 @@ const runAdmittedSet = async (input: {
       },
     },
   };
-  // the endpoint cache a 404 drops; a 429 never reaches it
-  const sdkOpenRouterEndpoints = { delForModel: async () => undefined };
+  // the endpoint cache a 404 drops, or a prose reply marks; a 429 never reaches it
+  const sdkOpenRouterEndpoints = {
+    delForModel: async () => undefined,
+    setJsonIgnoredTag: async () => undefined,
+  };
   // capture the fault, if any; a served ask yields null
   const error = await getOneAdmittedSetCompletion(
       {
+        model: 'deepseek/deepseek-v4-flash',
         request: { model: 'deepseek/deepseek-v4-flash', messages: [] },
+        expectsJson: false,
+        bound: { minutes: 1 }, // each send races this bound; the fake answers at once
         filters: {
           floor: false,
+          sort: null, // no sort: fallbacks stay off, so the first send stays sticky
+
           speedMinTps: 100,
           region: null,
           precision: null,
