@@ -133,6 +133,10 @@ describe('review.by.acceptance', () => {
     );
   });
 
+  // `src/dirty.ts` holds exactly one `function` keyword: one unambiguous violation pins the verdict
+  // (1 blocker, 0 nitpicks). it carries no comment, on purpose: the brain reads the file whole, and
+  // a header that calls the violation intentional invites a read of it as a sanctioned exception.
+  // with such a header, the brain approved this file on one live attempt of three
   given.runIf(RUN_BRAIN_TEST)('[case2] valid role, code violates a rubric', () => {
     when.repeatably(REPEATABLE_CONFIG)(
       '[t0] review.by against dirty code',

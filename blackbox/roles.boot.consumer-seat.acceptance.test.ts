@@ -11,7 +11,7 @@ const yaml = require('js-yaml');
 const ASSETS_DIR = path.join(__dirname, '.test/assets/roles-boot-consumer');
 
 // the roles whose boot is clamped to a budget (src/domain.roles/roleBootClamps.integration.test.ts)
-const ROLES_BUDGETED = ['learner', 'driver', 'librarian'] as const;
+const ROLES_BUDGETED = ['learner', 'driver', 'librarian', 'skeptic'] as const;
 
 // the one line each budgeted role's readme carries: the pointer from a booted cue to its argument
 const LINE_OF_MIN_CONVENTION =

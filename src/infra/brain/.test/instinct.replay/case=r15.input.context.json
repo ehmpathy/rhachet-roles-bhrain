@@ -1,0 +1,19 @@
+{
+  "turnReads": [
+    "Bash git log --oneline -8",
+    "Bash tail -n 8 .behavior/v2026_11_23.feat-skeptic-promoted/.route/passage.jsonl",
+    "Bash rhx globsafe --pattern '.agent/repo=.this/role=any/briefs/hazard.a*'",
+    "Bash rhx grepsafe --pattern 'exit 0 is silent' --path .agent/repo=.this/role=any/briefs/howto.hook-exit-codes-",
+    "Bash tree -a -L 1 .behavior/v2026_11_23.feat-skeptic-promoted/dreams .behavior/v2026_11_23.feat-skeptic-promot",
+    "Bash tree -L 1 .behavior/v2026_11_23.feat-skeptic-promoted",
+    "TaskCreate ",
+    "TaskCreate ",
+    "Bash rhx grepsafe --pattern 'stderr shows only|its stderr only on a nonzero|\"version\"' --path node_modules/rha",
+    "TaskUpdate ",
+    "Read /home/user/git/ehmpathy/_worktrees/rhachet-roles-bhrain.beav.feat-skeptic-promoted/.agent/repo=.this/role",
+    "Bash rhx grepsafe --pattern 'IFS=|x1f' --path src/domain.roles/skeptic/skills --glob '*.sh'",
+    "Bash tree -p src/domain.roles/skeptic/skills",
+    "Bash chmod +x src/domain.roles/skeptic/skills/razor.brief.check.sh src/domain.roles/skeptic/skills/razor.hold."
+  ],
+  "turnToolCount": 36
+}

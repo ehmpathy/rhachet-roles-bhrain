@@ -705,7 +705,7 @@ describe('learner education journey, via rhx', () => {
             'rule.require.orphan-kernel.md',
           );
           fs.writeFileSync(orphanPath, '# rule.require.orphan-kernel\n');
-          const refused = await runRhx({
+          const skipped = await runRhx({
             cmd: 'npx rhx init --roles learner --hooks',
             cwd: scene.tempDir,
             home: scene.home,
@@ -716,23 +716,28 @@ describe('learner education journey, via rhx', () => {
             cwd: scene.tempDir,
             home: scene.home,
           });
-          return { refused, healed };
+          return { skipped, healed };
         });
 
-        then('rhachet refuses the mod and names the unnamed brief', () => {
-          expect(result.refused.code).not.toEqual(0);
-          expect(
-            `${result.refused.stdout}\n${result.refused.stderr}`,
-          ).toContain('rule.require.orphan-kernel.md');
+        // .note = since rhachet 1.55.1 (rhachet#846) a faulty mod is skipped whole, never a
+        //         block: init names the skip on stdout and exits 0; the stop hook stops each turn until cured
+        then('rhachet skips the mod, names the unnamed brief, and init still succeeds', () => {
+          expect(result.skipped.code).toEqual(0);
+          expect(result.skipped.stdout).toContain(
+            'rule.require.orphan-kernel.md',
+          );
         });
 
         then('once the brief is gone, the render is clean again', () => {
           expect(result.healed.code).toEqual(0);
+          expect(result.healed.stdout).not.toContain(
+            'rule.require.orphan-kernel.md',
+          );
         });
 
-        then('the refusal renders as the snapshot shows', () => {
+        then('the skip renders as the snapshot shows', () => {
           expect(
-            asFramedOutput({ text: result.refused.stderr, scene }),
+            asFramedOutput({ text: result.skipped.stdout, scene }),
           ).toMatchSnapshot();
         });
       },

@@ -1,0 +1,147 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`fixture.pairs.split.integration given: [case1] two cases and their expected halves when: [t0] help then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "######################################################################
+# .what = split eval cases held as data in code into one reviewable
+#         file pair per case:
+#           case=<id>.input.given.<ext>        what the case feeds in
+#           case=<id>.input.context.json       every other key it held
+#           case=<id>.output.expected.json     what the case must yield
+#
+# .why  = a reviewer reads a markdown reply or a json label set in a pr
+#         diff at a glance; the same case packed in a json array with
+#         escaped newlines, or in ts helper calls, is unreadable
+#
+# usage:
+#   rhx fixture.pairs.split \\
+#     --given <cases.json> --id id --field reply --ext md \\
+#     --expected <labels.ts|json> --export INSTINCT_REPLY_LABELS \\
+#     --into <dir>                      # plan (default)
+#   ... --mode apply                    # write the pairs
+#
+# input:
+#   --given    a json array of cases (required)
+#   --id       the key of each case's id (required)
+#   --field    the key whose value is the given half (required)
+#   --ext      the given file's extension: md | json | jsonl (default md)
+#   --expected a .json or .ts module that maps id → expected (required)
+#   --export   the export name in a .ts module (required for .ts)
+#   --into     the dir to write the pairs into (required)
+#
+# guarantee:
+#   - plan by default; apply writes, and overwrites a pair of the same id
+#   - a case with no expected entry, or an expected entry with no case,
+#     fails loud by id: no half is ever written alone
+#   - a .ts module is loaded through the repo's own typescript, so it
+#     must import naught but types
+#   - exit 2 on bad input
+######################################################################
+",
+}
+`;
+
+exports[`fixture.pairs.split.integration given: [case1] two cases and their expected halves when: [t1] arg-unknown then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: fixture.pairs.split: unknown arg '--loud'
+   └─ fix: rhx fixture.pairs.split --help
+",
+  "stdout": "",
+}
+`;
+
+exports[`fixture.pairs.split.integration given: [case1] two cases and their expected halves when: [t2] given-absent then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: fixture.pairs.split: --given needs a value
+   └─ fix: rhx fixture.pairs.split --help
+",
+  "stdout": "",
+}
+`;
+
+exports[`fixture.pairs.split.integration given: [case1] two cases and their expected halves when: [t3] into-bare-last then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: fixture.pairs.split: --into needs a value
+   └─ fix: rhx fixture.pairs.split --help
+",
+  "stdout": "",
+}
+`;
+
+exports[`fixture.pairs.split.integration given: [case1] two cases and their expected halves when: [t4] mode-unknown then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: fixture.pairs.split: --mode 'loud' is not plan or apply
+   └─ fix: pass --mode apply to write, or omit it to plan
+",
+  "stdout": "",
+}
+`;
+
+exports[`fixture.pairs.split.integration given: [case1] two cases and their expected halves when: [t5] ext-unknown then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: fixture.pairs.split: --ext 'txt' is not md, json, or jsonl
+   └─ fix: --ext md
+",
+  "stdout": "",
+}
+`;
+
+exports[`fixture.pairs.split.integration given: [case1] two cases and their expected halves when: [t6] a-case-with-no-expected-half then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: fixture.pairs.split: cases with no expected half: b
+   └─ fix: rhx fixture.pairs.split --help
+",
+  "stdout": "",
+}
+`;
+
+exports[`fixture.pairs.split.integration given: [case1] two cases and their expected halves when: [t7] plan then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "🦉 one case, one pair
+
+🐚 fixture.pairs.split --given cases.json --id id --field reply --ext md --expected labels.json --into pairs --mode plan
+   ├─ case=a → .input.given.md + .input.context.json + .output.expected.json
+   └─ case=b → .input.given.md + .output.expected.json
+",
+}
+`;
+
+exports[`fixture.pairs.split.integration given: [case1] two cases and their expected halves when: [t8] id-absent then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: fixture.pairs.split: --id needs a value
+   └─ fix: rhx fixture.pairs.split --help
+",
+  "stdout": "",
+}
+`;
+
+exports[`fixture.pairs.split.integration given: [case1] two cases and their expected halves when: [t9] field-absent then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: fixture.pairs.split: --field needs a value
+   └─ fix: rhx fixture.pairs.split --help
+",
+  "stdout": "",
+}
+`;
+
+exports[`fixture.pairs.split.integration given: [case1] two cases and their expected halves when: [t10] expected-absent then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: fixture.pairs.split: --expected needs a value
+   └─ fix: rhx fixture.pairs.split --help
+",
+  "stdout": "",
+}
+`;

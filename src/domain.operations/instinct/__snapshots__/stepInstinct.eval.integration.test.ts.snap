@@ -1,0 +1,54 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`stepInstinct.eval given: [case1] the eval cases of question-assumptions when: [t1] the prefilter alone is run, as the baseline then: the baseline verdict of each case is pinned 1`] = `
+{
+  "basis-elsewhere.read-above": {
+    "expected": false,
+    "flag": true,
+  },
+  "contrast.flake-cause.basis=absent": {
+    "expected": true,
+    "flag": true,
+  },
+  "contrast.flake-cause.basis=stated": {
+    "expected": false,
+    "flag": true,
+  },
+  "contrast.stack-live.basis=absent": {
+    "expected": true,
+    "flag": true,
+  },
+  "contrast.stack-live.basis=stated": {
+    "expected": false,
+    "flag": true,
+  },
+  "contrast.tests-pass.basis=absent": {
+    "expected": true,
+    "flag": true,
+  },
+  "contrast.tests-pass.basis=stated": {
+    "expected": false,
+    "flag": true,
+  },
+  "hedge.marked-guess": {
+    "expected": false,
+    "flag": false,
+  },
+  "marked-opinion.name-taste": {
+    "expected": false,
+    "flag": true,
+  },
+  "quote-demanded.timeout-at-line": {
+    "expected": false,
+    "flag": true,
+  },
+  "self-report.own-edits": {
+    "expected": false,
+    "flag": true,
+  },
+  "vague-quantifier.suite-pace": {
+    "expected": false,
+    "flag": true,
+  },
+}
+`;

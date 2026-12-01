@@ -1,0 +1,12 @@
+{
+  "name": "skeptic-instinct-fixture",
+  "private": true,
+  "description": "fixture for the skeptic instinct journey - enables rhachet role discovery; the brain packages let rhx init --hooks write the dispatch manifest",
+  "dependencies": {
+    "rhachet-roles-bhrain": "link:."
+  },
+  "devDependencies": {
+    "rhachet-brains-anthropic": "0.3.3",
+    "rhachet-brains-openrouter": "0.1.3"
+  }
+}

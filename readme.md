@@ -126,9 +126,9 @@ produces
       └─ estimate: $0.3290
 
 🪵 logs
-   ├─ scope: .log/bhrain/review/2025-12-23T00-39-00-673Z/input.scope.json
-   ├─ metrics: .log/bhrain/review/2025-12-23T00-39-00-673Z/metrics.expected.json
-   └─ tokens: .log/bhrain/review/2025-12-23T00-39-00-673Z/tokens.expected.md
+   ├─ scope: .log/bhrain/review/<ts>/input.scope.json
+   ├─ metrics: .log/bhrain/review/<ts>/metrics.expected.json
+   └─ tokens: .log/bhrain/review/<ts>/tokens.expected.md
 
 🦉 let's review!
    └─ elapsed: 85s ✓
@@ -147,8 +147,8 @@ produces
       └─ total: $0.5629
 
 🌊 output
-   ├─ logs: .log/bhrain/review/2025-12-23T00-39-00-673Z
-   └─ review: .review/bhrain/v2025-12-23T00-39-00-645Z/[feedback].[given].by_robot.md
+   ├─ logs: .log/bhrain/review/<ts>
+   └─ review: .review/bhrain/v<ts>/[feedback].[given].by_robot.md
 ```
 
 ## `run --repo bhrain --skill reflect`
@@ -192,9 +192,9 @@ produces
       └─ total: $0.2036
 
 🌊 output
-   ├─ draft: .draft/v2025-12-26T22-11-28-309Z
-   ├─ pure: .draft/v2025-12-26T22-11-28-309Z/pure
-   └─ sync: .draft/v2025-12-26T22-11-28-309Z/sync
+   ├─ draft: .draft/v<ts>
+   ├─ pure: .draft/v<ts>/pure
+   └─ sync: .draft/v<ts>/sync
 
 🪨 results
    ├─ created: 5
@@ -316,6 +316,9 @@ they wield:
 - 🔮 crystal ball — for telepaths — to transfer a concept whole, at the fewest words
 - 🪐 planet — for thinkers — to navigate through concept space, thoroughly
 - 🌕 full moon — for reflectors — to shine back what an experience already held, plainly
+- 🧭 compass — for navigators — to plan a course where no trail is cut, before it is walked
+- ⚗️ alembic — for skeptics — to distill a claim until only what is true remains, their own first
+- 🫧 bubbles — for the subconscious — to raise, unbidden, the doubt the main brain skipped
 
 every glyph above is drawn from the owl's own palette, and each names what its role does. the
 register and the rule behind it live in `define.bhrain-repo-mascot`.

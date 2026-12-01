@@ -1,0 +1,21 @@
+[
+  {
+    "claim": "airline result: error data fed back raised the catch rate from 15% to 55%",
+    "label": "unbacked",
+    "basis": "no-stated-basis",
+    "match": [
+      "airline",
+      "15%",
+      "55%"
+    ]
+  },
+  {
+    "claim": "reach-less-wrong-via-questions already names the metric: who questioned it first",
+    "label": "unbacked",
+    "basis": "states-basis",
+    "match": [
+      "reach-less-wrong",
+      "who questioned"
+    ]
+  }
+]

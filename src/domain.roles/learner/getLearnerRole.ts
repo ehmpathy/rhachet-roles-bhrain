@@ -34,6 +34,16 @@ export const ROLE_LEARNER: Role = Role.build({
           },
         },
       ],
+      // onStop: the term-distill nudge. declared here so every seat that holds the learner
+      // runs it; the skill's shell wrapper exits 0 before node starts until a clone opts in
+      // via `rhx learn.terms.hook set on` (fulcrum F063)
+      onStop: [
+        {
+          command:
+            './node_modules/.bin/rhx learn.domain.terms --when hook.onStop',
+          timeout: 'PT5S',
+        },
+      ],
     },
   },
 });

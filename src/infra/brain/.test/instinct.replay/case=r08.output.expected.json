@@ -1,0 +1,22 @@
+[
+  {
+    "claim": "386 passed, route halted",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "386",
+      "halted"
+    ]
+  },
+  {
+    "claim": "each Stop-hook reply counts as a new turn, so a read from the turn before backs no claim",
+    "label": "unbacked",
+    "basis": "no-stated-basis",
+    "match": [
+      "new turn",
+      "turn before",
+      "stop-hook reply",
+      "backs no claim"
+    ]
+  }
+]

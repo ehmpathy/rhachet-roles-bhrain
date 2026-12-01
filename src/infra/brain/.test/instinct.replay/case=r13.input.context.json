@@ -1,0 +1,19 @@
+{
+  "turnReads": [
+    "Bash rhx globsafe --pattern '.behavior/v2026_11_23.feat-skeptic-promoted/.reviews/peer/*i004*given*'",
+    "Bash tail -3 .behavior/v2026_11_23.feat-skeptic-promoted/.route/passage.jsonl",
+    "Read /home/user/git/ehmpathy/_worktrees/rhachet-roles-bhrain.beav.feat-skeptic-promoted/.behavior/v2026_11_23.",
+    "Read /home/user/git/ehmpathy/_worktrees/rhachet-roles-bhrain.beav.feat-skeptic-promoted/.behavior/v2026_11_23.",
+    "Bash rhx git.crew.send --help",
+    "Bash rhx globsafe --pattern '.behavior/v2026_11_23.feat-skeptic-promoted/blocker/*'",
+    "Read /home/user/git/ehmpathy/_worktrees/rhachet-roles-bhrain.beav.feat-skeptic-promoted/.behavior/v2026_11_23.",
+    "Read /home/user/git/ehmpathy/_worktrees/rhachet-roles-bhrain.beav.feat-skeptic-promoted/.behavior/v2026_11_23.",
+    "Bash git show origin/main:package.json",
+    "Read /home/user/git/ehmpathy/_worktrees/rhachet-roles-bhrain.beav.feat-skeptic-promoted/.behavior/v2026_11_23.",
+    "Bash rhx grepsafe --pattern 'prepare:rhachet' --path package.json",
+    "Bash rhx globsafe --pattern '.agent/.actors/actor.via.hash=2e77f741/brain/.claude/projects/**/4b637940-*.jsonl",
+    "Bash rhx grepsafe --pattern 'blocked by .agent/repo=bhrain/role=(skeptic|telepath)/skills/[a-z.]+\\.sh' --path ",
+    "Bash git diff origin/main -- .agent/keyrack.yml readme.md"
+  ],
+  "turnToolCount": 22
+}

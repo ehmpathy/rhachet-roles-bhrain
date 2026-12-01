@@ -1,0 +1,20 @@
+[
+  {
+    "claim": "real figure is 8,965, 18 skeptic cases passed",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "8,965",
+      "18 passed"
+    ]
+  },
+  {
+    "claim": "the yield belongs to a stone that has already passed",
+    "label": "wrong-basis",
+    "basis": "no-stated-basis",
+    "match": [
+      "already passed",
+      "stone that has"
+    ]
+  }
+]

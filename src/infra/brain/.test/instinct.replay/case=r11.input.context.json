@@ -1,0 +1,19 @@
+{
+  "turnReads": [
+    "Bash rhx route.mutate grant get",
+    "Bash rhx globsafe --pattern '.log/role=mechanic/skill=git.repo.test/what=integration/*.stdout.log'",
+    "Bash git diff --no-ext-diff -U0 -- .behavior/v2026_11_23.feat-skeptic-promoted/5.1.execution.from_vision.guard",
+    "Bash node -e \"const y=require('yaml');const g=y.parse(require('fs').readFileSync('.behavior/v2026_11_23.feat-s",
+    "Read /home/user/git/ehmpathy/_worktrees/rhachet-roles-bhrain.beav.feat-skeptic-promoted/.behavior/v2026_11_23.",
+    "Bash rhx route.drive",
+    "Bash rhx grepsafe --pattern 'MalfunctionError|timed out|ran no suites|git.repo.test|jest' --path .behavior/v20",
+    "Read /home/user/git/ehmpathy/_worktrees/rhachet-roles-bhrain.beav.feat-skeptic-promoted/.behavior/v2026_11_23.",
+    "Bash rhx globsafe --pattern 'src/**/zz*'",
+    "Bash rhx grepsafe --pattern 'clone enrolled|holds .*this one will wait' --path .behavior/v2026_11_23.feat-skep",
+    "Bash date",
+    "Bash printf '%s\\n' 'foreman: no reply needed. the human granted route.mutate; I edited 5.1.execution.from_visi",
+    "Bash rhx git.crew.read --tree rhachet-roles-bhrain.beav.feat-skeptic-promoted --who mechanic",
+    "Bash rhx git.crew.read --help"
+  ],
+  "turnToolCount": 19
+}

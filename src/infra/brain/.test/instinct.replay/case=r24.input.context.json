@@ -1,0 +1,19 @@
+{
+  "turnReads": [
+    "Bash rhx browser.start --help",
+    "Bash rhx browser.start --mode HEADFUL --session skeptic",
+    "Bash rhx grepsafe --pattern 'get_chromium_version_from_playwright|DISPLAY|npx|playwright' --path .agent/repo=b",
+    "Bash ls node_modules/.bin/ | rhx grepsafe --pattern 'playwright' ; echo \"DISPLAY=${DISPLAY:-unset} WAYLAND=${W",
+    "Bash echo \"DISPLAY=${DISPLAY:-unset} WAYLAND=${WAYLAND_DISPLAY:-unset}\"",
+    "Bash rhx globsafe --pattern 'node_modules/.bin/playwright*' --path .",
+    "Bash which xvfb-run Xvfb chromium google-chrome",
+    "Bash rhx globsafe --pattern 'node_modules/.pnpm/playwright*' --path .",
+    "Bash tree -L 1 /home/user/.cache/ms-playwright",
+    "Bash Xvfb :99 -screen 0 1920x1080x24",
+    "Bash rhx globsafe --pattern 'node_modules/.pnpm/<email>/node_modules/playwright/cli.js' --path .",
+    "Bash rhx rmsafe .agent/repo=.this/role=any/skills/browser.headful.sh",
+    "Bash pnpm patch <email> --edit-dir .temp/patch.bhrowser",
+    "Bash pnpm patch <email> --edit-dir .temp/patch.bhrowser"
+  ],
+  "turnToolCount": 45
+}

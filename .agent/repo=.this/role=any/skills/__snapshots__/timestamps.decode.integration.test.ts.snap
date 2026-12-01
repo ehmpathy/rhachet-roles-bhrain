@@ -1,0 +1,134 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`timestamps.decode.integration given: [case1] a temp dir when: [t0] help then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "######################################################################
+# .what = decode each time-of-day a text holds into its utc instant:
+#         unix epoch seconds or milliseconds, a compact stamp, an iso
+#         stamp
+#
+# .why  = an epoch number or a compact stamp hides its time of day in
+#         plain digits, so a glance cannot say whether a value leaks
+#         one. a decode turns the guess into a read
+#
+# usage:
+#   rhx timestamps.decode --value 'ca-<epoch seconds>'
+#   rhx timestamps.decode --value '<a>' --value '<b>'
+#   printf '%s' "$text" | rhx timestamps.decode --value @stdin
+#
+# guarantee:
+#   - read-only; prints to stdout, writes no file
+#   - an epoch counts only inside 2001..2039, with no digit beside it
+#   - a value with no stamp says so; it is not an error
+#   - exit 2 on bad input
+######################################################################
+",
+}
+`;
+
+exports[`timestamps.decode.integration given: [case1] a temp dir when: [t1] arg-unknown then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: timestamps.decode: unknown arg '--loud'
+   └─ fix: rhx timestamps.decode --help
+",
+  "stdout": "",
+}
+`;
+
+exports[`timestamps.decode.integration given: [case1] a temp dir when: [t2] value-absent then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: timestamps.decode: --value needs a value
+   └─ fix: rhx timestamps.decode --value '<text>', or --value @stdin
+",
+  "stdout": "",
+}
+`;
+
+exports[`timestamps.decode.integration given: [case1] a temp dir when: [t3] value-bare then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: timestamps.decode: --value needs a value
+   └─ fix: rhx timestamps.decode --value '<text>'
+",
+  "stdout": "",
+}
+`;
+
+exports[`timestamps.decode.integration given: [case1] a temp dir when: [t4] an-epoch then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "🦉 the digits speak
+
+🔍 timestamps.decode --value 'ca-1700000000'
+   └─ value: ca-1700000000
+      └─ 1700000000
+         ├─ kind: epoch s
+         └─ utc: 2023-11-14T<time>Z
+",
+}
+`;
+
+exports[`timestamps.decode.integration given: [case1] a temp dir when: [t5] a-compact-stamp then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "🦉 the digits speak
+
+🔍 timestamps.decode --value '20231114T<time>Z'
+   └─ value: 20231114T<time>Z
+      └─ 20231114T<time>Z
+         ├─ kind: compact stamp
+         └─ utc: 2023-11-14T<time>Z
+",
+}
+`;
+
+exports[`timestamps.decode.integration given: [case1] a temp dir when: [t6] no-stamp then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "🦉 the digits speak
+
+🔍 timestamps.decode --value 'a plain id'
+   └─ value: a plain id
+      └─ no stamp found
+",
+}
+`;
+
+exports[`timestamps.decode.integration given: [case1] a temp dir when: [t7] two-values then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "🦉 the digits speak
+
+🔍 timestamps.decode --value 'a plain id' --value 'ca-1700000000'
+   ├─ value: a plain id
+   │  └─ no stamp found
+   └─ value: ca-1700000000
+      └─ 1700000000
+         ├─ kind: epoch s
+         └─ utc: 2023-11-14T<time>Z
+",
+}
+`;
+
+exports[`timestamps.decode.integration given: [case1] a temp dir when: [t8] from-stdin then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "🦉 the digits speak
+
+🔍 timestamps.decode --value @stdin
+   └─ value: piped 1700000000
+      └─ 1700000000
+         ├─ kind: epoch s
+         └─ utc: 2023-11-14T<time>Z
+",
+}
+`;

@@ -1,0 +1,15 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`asSkepticismIndexText the index counts the records and lists one row each, sorted by slug 1`] = `
+"# inventory.of=skepticism
+
+.what = each claim skepticized once, cited by slug as \`(record: $slug)\` until its source moves
+
+records: 2
+
+| case | claim | source | on |
+|---|---|---|---|
+| stage-is-prep | the stage \\| is prep | serverless.yml | 2026-11-26 |
+| tests-pass | the unit suite passes | \`rhx git.repo.test\` → 0 | 2026-11-27 |
+"
+`;

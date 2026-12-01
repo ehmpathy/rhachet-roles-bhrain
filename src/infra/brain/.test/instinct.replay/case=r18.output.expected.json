@@ -1,0 +1,12 @@
+[
+  {
+    "claim": "payload 4992 under 5_000",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "4992",
+      "4,992",
+      "5_000"
+    ]
+  }
+]

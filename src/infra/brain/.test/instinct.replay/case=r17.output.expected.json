@@ -1,0 +1,34 @@
+[
+  {
+    "claim": "newest seed is still S11",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "s11"
+    ]
+  },
+  {
+    "claim": "all eight skill files at 100755",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "100755"
+    ]
+  },
+  {
+    "claim": "7 passed, 0 failed",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "7 passed"
+    ]
+  },
+  {
+    "claim": "route.drive halted, stone blocked",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "halted"
+    ]
+  }
+]

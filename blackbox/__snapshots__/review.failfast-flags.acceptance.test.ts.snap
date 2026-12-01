@@ -89,6 +89,7 @@ exports[`review.failfast-flags.acceptance given: [case7] --brain names a slug no
    │  ├─ openrouter/z-ai/pro
    │  ├─ openrouter/z-ai/flash
    │  ├─ openrouter/deepseek/flash/floor&speed=min50tps&privacy=full
+   │  ├─ openrouter/deepseek/flash/floor&speed=min50tps&privacy=full&sort=throughput
    │  ├─ openai/gpt/4o
    │  ├─ anthropic/claude/code
    │  ├─ anthropic/claude/code/haiku
@@ -130,6 +131,7 @@ exports[`review.failfast-flags.acceptance given: [case9] a flag form or token th
    │  ├─ openrouter/z-ai/pro
    │  ├─ openrouter/z-ai/flash
    │  ├─ openrouter/deepseek/flash/floor&speed=min50tps&privacy=full
+   │  ├─ openrouter/deepseek/flash/floor&speed=min50tps&privacy=full&sort=throughput
    │  ├─ openai/gpt/4o
    │  ├─ anthropic/claude/code
    │  ├─ anthropic/claude/code/haiku

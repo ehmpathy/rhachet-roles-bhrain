@@ -1,0 +1,7 @@
+{
+  "turnReads": [
+    "Bash rhx git.repo.test --what integration --scope path://domain.roles/skeptic --mode apply",
+    "Bash tail -40 .log/role=mechanic/skill=git.repo.test/what=integration/2026-11-25.stderr.log"
+  ],
+  "turnToolCount": 2
+}

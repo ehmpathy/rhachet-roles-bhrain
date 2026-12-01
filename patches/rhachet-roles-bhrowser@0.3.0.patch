@@ -1,0 +1,30 @@
+diff --git a/dist/domain.roles/playwright/skills/browser.start.sh b/dist/domain.roles/playwright/skills/browser.start.sh
+--- a/dist/domain.roles/playwright/skills/browser.start.sh
++++ b/dist/domain.roles/playwright/skills/browser.start.sh
+@@ -293,8 +293,24 @@
+ trap undo_unfinished_start EXIT
+
+-# named transformer: extract chromium version from playwright dry-run
++# named transformer: find the playwright cli this package depends on
++# .why = `npx playwright` looks up a bin from the caller's cwd; under pnpm the caller's root links no
++#        playwright bin, so look it up from this skill's own package instead
++get_playwright_cli() {
++  local skill_dir
++  skill_dir="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
++  node -e "try { process.stdout.write(require.resolve('playwright/cli.js', { paths: [process.argv[1]] })) } catch {}" "$skill_dir"
++}
++
++# named transformer: extract chromium version from the playwright cli
++# .why = an empty match must not abort the start under pipefail; find_chromium_binary falls back to any cached chrome
+ get_chromium_version_from_playwright() {
+-  npx playwright install chromium --dry-run 2>/dev/null | grep -oP 'chromium-\d+' | head -1
++  local cli
++  cli="$(get_playwright_cli)"
++  if [[ -n "$cli" ]]; then
++    node "$cli" install chromium --dry-run 2>/dev/null | grep -oP 'chromium-\d+' | head -1 || true
++    return 0
++  fi
++  npx playwright install chromium --dry-run 2>/dev/null | grep -oP 'chromium-\d+' | head -1 || true
+ }
+
+ # named transformer: find chromium binary in playwright cache

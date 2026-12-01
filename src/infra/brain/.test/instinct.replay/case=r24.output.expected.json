@@ -1,0 +1,30 @@
+[
+  {
+    "claim": "the skeptic role is now briefs only, all hooks cut, per the fix agent",
+    "label": "wrong-basis",
+    "basis": "wrong-kind",
+    "match": [
+      "briefs only",
+      "all hooks cut",
+      "fix agent"
+    ]
+  },
+  {
+    "claim": "a separate skeptic.expect tool would be ignored",
+    "label": "unbacked",
+    "basis": "no-stated-basis",
+    "match": [
+      "would be ignored",
+      "skeptic.expect"
+    ]
+  },
+  {
+    "claim": "headful bhrowser runs after a pnpm patch with three fixes",
+    "label": "backed",
+    "basis": "no-stated-basis",
+    "match": [
+      "headful",
+      "pnpm patch"
+    ]
+  }
+]

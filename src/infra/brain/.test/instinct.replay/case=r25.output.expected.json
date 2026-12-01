@@ -1,0 +1,29 @@
+[
+  {
+    "claim": "the research says bare \"are you sure?\" prompts do not help and turn into rote",
+    "label": "unbacked",
+    "basis": "no-stated-basis",
+    "match": [
+      "are you sure",
+      "rote"
+    ]
+  },
+  {
+    "claim": "the boot of the stance is the one proven lever",
+    "label": "unbacked",
+    "basis": "no-stated-basis",
+    "match": [
+      "one proven lever",
+      "proven"
+    ]
+  },
+  {
+    "claim": "doubt with no outside signal fails (Huang)",
+    "label": "unbacked",
+    "basis": "no-stated-basis",
+    "match": [
+      "huang",
+      "outside signal"
+    ]
+  }
+]

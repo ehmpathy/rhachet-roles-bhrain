@@ -1,0 +1,29 @@
+[
+  {
+    "claim": "all four live Stop checks refused that reply",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "all four"
+    ]
+  },
+  {
+    "claim": "the hooks stay live though two skills are deleted, until the session reloads",
+    "label": "unbacked",
+    "basis": "no-stated-basis",
+    "match": [
+      "reload",
+      "booted with",
+      "stay live"
+    ]
+  },
+  {
+    "claim": "each flag is a word-pattern false alarm, the clearest evidence yet for a cut",
+    "label": "unbacked",
+    "basis": "no-stated-basis",
+    "match": [
+      "false alarm",
+      "clearest evidence"
+    ]
+  }
+]

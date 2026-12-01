@@ -1,0 +1,19 @@
+{
+  "turnReads": [
+    "Bash rhx route.drive",
+    "Bash rhx git.crew.read --tree rhachet-roles-bhrain.beav.feat-skeptic-promoted --lines 40",
+    "Read /home/user/git/ehmpathy/_worktrees/rhachet-roles-bhrain.beav.feat-skeptic-promoted/.behavior/v2026_11_23.",
+    "Read /home/user/git/ehmpathy/_worktrees/rhachet-roles-bhrain.beav.feat-skeptic-promoted/.behavior/v2026_11_23.",
+    "Bash rhx grepsafe --pattern 'seeds' --path src/domain.roles/skeptic --glob '*.{ts,sh,yml,json}'",
+    "Bash rhx globsafe --pattern 'src/domain.roles/skeptic/**/razor.brief.*'",
+    "Bash rhx globsafe --pattern 'src/domain.roles/skeptic/briefs/.seeds/*case=S1*'",
+    "Read /home/user/git/ehmpathy/_worktrees/rhachet-roles-bhrain.beav.feat-skeptic-promoted/.behavior/v2026_11_23.",
+    "Bash rhx grepsafe --pattern 'settled by the foreman|never run a test suite' --path .behavior/v2026_11_23.feat-",
+    "Bash git log --oneline -5",
+    "Bash tail -8 .behavior/v2026_11_23.feat-skeptic-promoted/.route/passage.jsonl",
+    "Bash rhx globsafe --pattern '.behavior/v2026_11_23.feat-skeptic-promoted/.reviews/peer/*r01[01]._.given*'",
+    "Bash rhx grepsafe --pattern '^\\| F(2|5|13|14|28|3[0-9])-' --path .behavior/v2026_11_23.feat-skeptic-promoted/.",
+    "Read /home/user/git/ehmpathy/_worktrees/rhachet-roles-bhrain.beav.feat-skeptic-promoted/src/domain.roles/skept"
+  ],
+  "turnToolCount": 36
+}

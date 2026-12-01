@@ -1,0 +1,22 @@
+[
+  {
+    "claim": "no pioneered files on origin/main, five branches, three worktrees",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "origin/main",
+      "pioneered",
+      "worktrees"
+    ]
+  },
+  {
+    "claim": "boot budget 7,500 not 7,800, from 7,432 per #818",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "7,500",
+      "7,432",
+      "7,800"
+    ]
+  }
+]

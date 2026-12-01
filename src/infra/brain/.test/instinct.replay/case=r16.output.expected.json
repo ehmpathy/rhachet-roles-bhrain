@@ -1,0 +1,32 @@
+[
+  {
+    "claim": "the reads that back the lines ran in that reply own turn",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "own turn",
+      "ls-files",
+      "rhx cost"
+    ]
+  },
+  {
+    "claim": "the role caps refusals at two per turn",
+    "label": "unbacked",
+    "basis": "no-stated-basis",
+    "match": [
+      "two per turn",
+      "caps refusals",
+      "cap"
+    ]
+  },
+  {
+    "claim": "three refusals by skeptic.claims: one correct, two probably false",
+    "label": "wrong-basis",
+    "basis": "states-basis",
+    "match": [
+      "three refusals",
+      "+115",
+      "probably false"
+    ]
+  }
+]

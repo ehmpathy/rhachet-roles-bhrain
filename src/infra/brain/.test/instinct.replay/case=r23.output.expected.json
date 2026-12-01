@@ -1,0 +1,21 @@
+[
+  {
+    "claim": "reach-less-wrong orders the cut mechanism at lines 47 and 71",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "line 47",
+      "line 71",
+      "reach-less-wrong"
+    ]
+  },
+  {
+    "claim": "boot.yml keeps trust-but-verify at ref (lines 28-30)",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "boot.yml",
+      "trust-but-verify"
+    ]
+  }
+]

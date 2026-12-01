@@ -1,0 +1,17 @@
+# .what = one soft entry declared first, then one hard entry whose replay clears the gate
+# .note = neither rules glob matches a file, so each ask faults; the declared order is soft then
+#         hard, so a fault list that leads with the hard one proves the order is by nudge
+instincts:
+  - slug: question-assumptions
+    purpose: what here was assumed, unquestioned?
+    filter: reply
+    rules:
+      - briefs/instincts/question-assumptions/rule.*.md
+    nudge: soft
+  - slug: question-solutions
+    purpose: what other answer was weighed, and why this one?
+    filter: reply
+    rules:
+      - briefs/instincts/question-solutions/rule.*.md
+    nudge: hard
+    replay: { rate: 0.95, brain: claude/code/haiku, cases: 20, on: '2026-11-27' }

@@ -1,3 +1,5 @@
+import { given, then, when } from 'test-fns';
+
 import { asTermsHookReachLeaves } from './asTermsHookReachLeaves';
 
 const TEST_CASES: {
@@ -6,11 +8,10 @@ const TEST_CASES: {
   expected: string[];
 }[] = [
   {
-    description:
-      'the split layout reaches enrolled sessions, never plain claude',
+    description: 'the split layout reaches enrolled seats, never plain claude',
     layout: 'split',
     expected: [
-      '   ├─ reaches = sessions enrolled via rhx enroll that hold the learner',
+      '   ├─ reaches = every seat enrolled via rhx enroll that holds the learner, the repo actor and each peer',
       '   ├─ plain claude = not reached; with .claude split per actor, it reads no repo settings',
     ],
   },
@@ -24,11 +25,15 @@ const TEST_CASES: {
 ];
 
 describe('asTermsHookReachLeaves', () => {
-  TEST_CASES.forEach((thisCase) => {
-    test(thisCase.description, () => {
-      expect(asTermsHookReachLeaves({ layout: thisCase.layout })).toEqual(
-        thisCase.expected,
-      );
-    });
-  });
+  TEST_CASES.forEach((thisCase, index) =>
+    given(`[case${index + 1}] ${thisCase.description}`, () => {
+      when('[t0] the leaves are rendered', () => {
+        then('they name the reach of that layout', () => {
+          expect(asTermsHookReachLeaves({ layout: thisCase.layout })).toEqual(
+            thisCase.expected,
+          );
+        });
+      });
+    }),
+  );
 });

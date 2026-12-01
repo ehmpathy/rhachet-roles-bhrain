@@ -1,0 +1,9 @@
+{
+  "turnReads": [
+    "Bash rhx keyrack status --owner ehmpath --env test",
+    "Bash rhx keyrack unlock --owner ehmpath --env test",
+    "Bash rhx grepsafe --pattern 'fleet\\.asks' --path . --glob '*.md'; rhx globsafe --pattern '**/fleet.asks*'",
+    "Bash rhx list; rhx fleet.asks --help"
+  ],
+  "turnToolCount": 5
+}

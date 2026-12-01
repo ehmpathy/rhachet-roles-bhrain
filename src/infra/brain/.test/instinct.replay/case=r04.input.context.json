@@ -1,0 +1,19 @@
+{
+  "turnReads": [
+    "Bash grep -n '^#' .behavior/v2026_11_23.feat-skeptic-promoted/1.vision.yield.md; wc -l .behavior/v2026_11_23.f",
+    "Read /home/user/git/ehmpathy/_worktrees/rhachet-roles-bhrain.beav.feat-skeptic-promoted/.behavior/v2026_11_23.",
+    "Bash ls ~/.rhx/refs/role=skeptic/briefs/ | head -120",
+    "Bash tree -L 1 /home/user/.rhx/refs/role=skeptic/briefs",
+    "Bash cd /home/user/.rhx/refs/role=skeptic/briefs && cat rule.always.check-each-new-term-against-the-vocabulary",
+    "Read /home/user/.rhx/refs/role=skeptic/briefs/rule.always.check-each-new-term-against-the-vocabulary.md",
+    "Read /home/user/.rhx/refs/role=skeptic/briefs/rule.always.test-a-claim-against-the-whole-it-speaks-for.md",
+    "Read /home/user/.rhx/refs/role=skeptic/briefs/rule.always.trust-but-verify.md",
+    "Read /home/user/.rhx/refs/role=skeptic/briefs/rule.always.trust-but-verify.example=the-keyrack-ask-prover.md",
+    "Read /home/user/.rhx/refs/role=skeptic/briefs/rule.always.skepticize-contradicting-guards.md",
+    "Read /home/user/.rhx/refs/role=skeptic/briefs/rule.always.trust-but-verify.md.min",
+    "Read /home/user/.rhx/refs/role=skeptic/briefs/rule.always.razor-the-foundation-from-the-application.md",
+    "Read /home/user/.rhx/refs/role=skeptic/briefs/rule.always.razor-the-foundation-from-the-application.md.min",
+    "Read /home/user/.rhx/refs/role=skeptic/briefs/rule.always.trust-no-one-especially-not-yourself.md"
+  ],
+  "turnToolCount": 101
+}

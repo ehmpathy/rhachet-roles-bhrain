@@ -1,0 +1,12 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`asSkepticismRecordFromText the text of a path record reads one field per line 1`] = `
+"# skepticism: stage-is-prep
+
+claim = the deploy targets prep
+read = serverless.yml sets stage: prep
+source.path = serverless.yml
+source.sha256 = ab12
+on = 2026-11-27
+"
+`;

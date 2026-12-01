@@ -1,0 +1,92 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`doxxers.scan.integration given: [case1] a branch whose one note names a fake person when: [t0] help then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "######################################################################
+# .what = list every identity leak in the text files this branch
+#         changed (committed vs base, staged, unstaged, untracked):
+#         emails, home dirs, session transcript paths, the host username,
+#         and any extra names passed via --also
+#
+# .why  = a tracked file ships to every clone and fork. a home dir or
+#         an email names a person; a transcript path names a session
+#
+# usage:
+#   rhx doxxers.scan                            # scan this branch
+#   rhx doxxers.scan --also 'name1|name2'       # extra names, a regex
+#   rhx doxxers.scan --base origin/main         # the base to diff against
+#
+# guarantee:
+#   - read only; it never writes
+#   - names passed via --also stay out of every file; this skill holds none
+#   - exit 0 when clean, exit 2 when any leak is found or on bad input
+######################################################################
+",
+}
+`;
+
+exports[`doxxers.scan.integration given: [case1] a branch whose one note names a fake person when: [t1] arg-unknown then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: doxxers.scan: unknown arg '--loud'
+   └─ fix: rhx doxxers.scan --help
+",
+  "stdout": "",
+}
+`;
+
+exports[`doxxers.scan.integration given: [case1] a branch whose one note names a fake person when: [t2] also-bare then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: doxxers.scan: --also needs a value
+   └─ fix: rhx doxxers.scan --also 'name1|name2'
+",
+  "stdout": "",
+}
+`;
+
+exports[`doxxers.scan.integration given: [case1] a branch whose one note names a fake person when: [t3] two-leaks then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "",
+  "stdout": "🦉 ears up
+
+🔍 doxxers.scan --base HEAD
+   ├─ files scanned: 1
+   └─ leaks found: 2
+      ├─ leak.md:1: email: <email>
+      └─ leak.md:2: home dir: <home>
+",
+}
+`;
+
+exports[`doxxers.scan.integration given: [case1] a branch whose one note names a fake person when: [t4] a-name-via-also then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "",
+  "stdout": "🦉 ears up
+
+🔍 doxxers.scan --base HEAD --also <names>
+   ├─ files scanned: 1
+   └─ leaks found: 3
+      ├─ leak.md:1: email: <email>
+      ├─ leak.md:2: home dir: <home>
+      └─ leak.md:3: name: Quinn
+",
+}
+`;
+
+exports[`doxxers.scan.integration given: [case2] a branch with naught that names a person when: [t0] clean then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "🦉 so it is, clean
+
+🔍 doxxers.scan --base HEAD
+   ├─ files scanned: 1
+   └─ leaks found: 0
+",
+}
+`;

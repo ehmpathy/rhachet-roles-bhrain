@@ -1,0 +1,19 @@
+{
+  "turnReads": [
+    "Bash rhx git.crew.read --tree rhachet-roles-bhrain.beav.feat-skeptic-promoted --who mechanic 2>&1 | tail -80",
+    "Bash ls .behavior/v2026_11_23.feat-skeptic-promoted/ .behavior/v2026_11_23.feat-skeptic-promoted/.route 2>&1; ",
+    "Bash rhx git.crew.read --tree rhachet-roles-bhrain.beav.feat-skeptic-promoted --who mechanic",
+    "Bash tree -L 1 -a .behavior/v2026_11_23.feat-skeptic-promoted",
+    "Bash tree -a .behavior/v2026_11_23.feat-skeptic-promoted/.fulcrums .behavior/v2026_11_23.feat-skeptic-promoted",
+    "Bash rhx route.drive",
+    "Read /home/user/git/ehmpathy/_worktrees/rhachet-roles-bhrain.beav.feat-skeptic-promoted/.behavior/v2026_11_23.",
+    "Read /home/user/git/ehmpathy/_worktrees/rhachet-roles-bhrain.beav.feat-skeptic-promoted/.behavior/v2026_11_23.",
+    "Bash rhx keyrack status --owner ehmpath",
+    "Bash git diff --stat HEAD",
+    "Bash git diff HEAD -- .agent/.actors/actor.via.repo=ambient/brain/.claude/settings.of.repo.json .agent/.actors",
+    "Bash rhx git.crew.read --tree rhachet-roles-bhrain.beav.feat-skeptic-promoted --who mechanic",
+    "Bash printf '%s\\n' 'foreman here (fresh boot). no reply needed; keep driving. three calls:' '1. blocker/5.1.ex",
+    "Bash rhx git.crew.send --help"
+  ],
+  "turnToolCount": 16
+}

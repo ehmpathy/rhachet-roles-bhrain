@@ -1,0 +1,24 @@
+diff --git a/dist/domain.operations/supply/getAllQualifiedEndpoints.js b/dist/domain.operations/supply/getAllQualifiedEndpoints.js
+--- a/dist/domain.operations/supply/getAllQualifiedEndpoints.js
++++ b/dist/domain.operations/supply/getAllQualifiedEndpoints.js
+@@ -63,4 +63,6 @@
+ const getAllPromiseChecks = (input) => {
+     const { filters } = input;
++    // no host measured yet (a fresh release): no speed promise can be judged
++    const isSpeedUnmeasured = (input.endpoints ?? []).every((e) => e.throughputTps === null);
+     // .note = one check per param, so the step that empties the funnel names the one param no host lists
+     const checks = [
+@@ -91,8 +93,11 @@
+         filters.speedMinTps !== null
+             ? {
+                 promise: `speed>=${filters.speedMinTps}tps`,
+-                keep: (e) => e.throughputTps !== null &&
+-                    e.throughputTps >= (filters.speedMinTps ?? 0),
++                // the promise waives itself while no host is measured; once any host is
++                // measured, an unmeasured host fails it (deepseek-v4.1-flash-1017, 2026-10-17)
++                keep: (e) => isSpeedUnmeasured ||
++                    (e.throughputTps !== null &&
++                        e.throughputTps >= (filters.speedMinTps ?? 0)),
+                 fix: FIX_FILTER,
+             }
+             : null,

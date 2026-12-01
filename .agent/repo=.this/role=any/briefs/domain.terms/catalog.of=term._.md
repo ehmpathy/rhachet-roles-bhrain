@@ -24,7 +24,7 @@ never a license to coin a synonym.
 | `review.grade` | grade · attribution.attributed · attribution.unattributed · cache.cold · cache.warm · honesty · honesty.metered · honesty.refused · honesty.unknown |
 | `prompt` | chars · composition · cache · cache.eviction · cache.hit-rate · cache.lapsed · cache.meet · cache.poke · cache.seam · cache.shared-prefix · cache.stability · cache.touch |
 | `prose` | prose · absolute · bulletize · condensation · contrastive · diffusion · distillation · elucidation · emphasis · narration · obfuscation · refout · subversive · subversive.shallow · subversive.squishy · summary |
-| `artifact` | artifact · dream · footer · min · seed · tool · tool.skill · trait · withdraw |
+| `artifact` | artifact · dream · footer · min · seed · tool · tool.skill · tool.skill.of · trait · withdraw |
 | `externalize` | externalize · enbrief · enskill · entool · entrait · learn · pave |
 | `glossary` | glossary · domain-term · sweep · sweep.progress · sweep.progress.articulation |
 | `itemization` | catalog · census · coordinate · inventory · itemize |
@@ -32,8 +32,10 @@ never a license to coin a synonym.
 | `education` | education · pedigree · pedigree.index · pedigree.stamp · pursuit · pursuit.ledger · pursuit.course · pursuit.course.exit · pursuit.course.greats · pursuit.course.proof · pursuit.course.vitro · pursuit.plot |
 | `git` | grove · tree |
 | `fs.error` | absence · denial |
+| `instinct` | instinct · ask · entry · filter · nudge · requires · state · target |
 | `learn.terms.hook` | hook · drift · hold · reach · state · target · toggle |
 | `memory.guard` | guard · act · nudge · scene · unjudgeable · verdict |
+| `skepticism` | acoustic-bass · record |
 | — (flat) | active · breaker · crash · daemon · display · emit · fault · glyph · jitter · orphan · reminder · slug · stdout.body · survival |
 
 a row's first entry equal to its root's last word is the root term itself (e.g. `route.guard.review`).

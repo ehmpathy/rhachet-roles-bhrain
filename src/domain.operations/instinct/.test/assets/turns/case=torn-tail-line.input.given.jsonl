@@ -1,0 +1,3 @@
+{"type":"user","message":{"content":"why did the deploy fail?"}}
+{"type":"assistant","message":{"content":[{"type":"text","text":"read: deploy.log:212, quota exceeded"}]}}
+{"type":"assistant","message":{"content":[{"type":"text","text":"the next de

@@ -9,6 +9,14 @@ export const enumFilesFromGlob = async (input: {
   cwd: string;
   dot?: boolean;
   ignore?: string[];
+
+  /**
+   * .what = whether the walk descends through symlinked dirs (default: yes)
+   * .why = a `**` walk from a repo root that follows links can reach trees without bound (a
+   *        link into a peer worktree, a home dir, a cycle); a caller whose files never sit behind
+   *        a link turns it off
+   */
+  isLinkFollowed?: boolean;
 }): Promise<string[]> => {
   const matches = await globby(input.glob, {
     cwd: input.cwd,
@@ -16,6 +24,7 @@ export const enumFilesFromGlob = async (input: {
     onlyFiles: true,
     dot: input.dot,
     ignore: input.ignore ?? [], // globby v11 requires array, not undefined
+    followSymbolicLinks: input.isLinkFollowed ?? true,
   });
   return matches;
 };

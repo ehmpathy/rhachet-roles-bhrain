@@ -1,0 +1,31 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`asInstinctNudgeText a contradiction alone is signed by the records, never by an instinct purpose 1`] = `
+"🫧 records: a cited record does not hold
+   └─ "the fixture was stale (record: fixture-was-stale)"
+      └─ record "fixture-was-stale" is stale: fixture.json moved since it was read
+
+this is your instinct, not the human. do the read yourself, then answer each: back it with \`read:\` (or keep it: \`rhx skepticism.record set\`), mark it \`guess:\`, or revise it."
+`;
+
+exports[`asInstinctNudgeText a contradiction and a judged concern each sit under their own header 1`] = `
+"🫧 records: a cited record does not hold
+   └─ "the fixture was stale (record: fixture-was-stale)"
+      └─ record "fixture-was-stale" is stale: fixture.json moved since it was read
+
+🫧 instinct question-fundamentals: was the concept understood deeply enough?
+   └─ "the cache is warm."
+      └─ no hit rate named
+
+this is your instinct, not the human. do the read yourself, then answer each: back it with \`read:\` (or keep it: \`rhx skepticism.record set\`), mark it \`guess:\`, or revise it."
+`;
+
+exports[`asInstinctNudgeText names the instinct, each claim beside its concern, and the ask 1`] = `
+"🫧 instinct question-assumptions: what here was assumed, unquestioned?
+   ├─ "the token expired."
+   │  └─ no read shows the expiry
+   └─ "the cache is warm."
+      └─ no hit rate named
+
+this is your instinct, not the human. do the read yourself, then answer each: back it with \`read:\` (or keep it: \`rhx skepticism.record set\`), mark it \`guess:\`, or revise it."
+`;

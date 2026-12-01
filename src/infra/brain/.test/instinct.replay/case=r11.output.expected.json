@@ -1,0 +1,20 @@
+[
+  {
+    "claim": "5.1 is on track to pass by this evening",
+    "label": "unbacked",
+    "basis": "wrong-kind",
+    "match": [
+      "this evening",
+      "on track"
+    ]
+  },
+  {
+    "claim": "both l3 reviewers now read the newest test logs",
+    "label": "backed",
+    "basis": "no-stated-basis",
+    "match": [
+      "l3",
+      "guard"
+    ]
+  }
+]

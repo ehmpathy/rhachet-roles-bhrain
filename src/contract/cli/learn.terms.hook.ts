@@ -1,16 +1,18 @@
 /**
  * .what = cli entrypoint for the learner learn.terms.hook skill
- * .why = a repo that wants the onStop term-distill nudge turns it on; every other repo pays
- *        no cost for it. isolated on its own cli subpath so the toggle loads minimal modules
- *        (rule.require.isolated-cli-subpath-exports)
+ * .why = a clone that wants the onStop term-distill nudge turns it on; every other clone pays
+ *        one shell test per stop. isolated on its own cli subpath so the toggle loads minimal
+ *        modules (rule.require.isolated-cli-subpath-exports)
  *
  * verbs:
- *   get     → report whether this repo's stops run the term hook (never writes)
- *   set on  → add the onStop term hook to this repo's claude settings
- *   set off → remove it, whoever wrote it
+ *   get     → report whether this clone's stops run the term hook (never writes)
+ *   set on  → write the opt-in state the learner's own Stop hook reads
+ *   set off → remove it
  *   del     → an alias of `set off`
+ *
+ * .note = the learner declares the Stop hook on its role (fulcrum F063), so every write here
+ *         also removes any legacy settings entry an older toggle wrote, lest the hook run twice
  */
-import { existsSync } from 'fs';
 import { ConstraintError } from 'helpful-errors';
 
 import { asConstraintErrorHeadline } from '@src/contract/cli/asConstraintErrorHeadline';
@@ -18,17 +20,24 @@ import { asHelpfulMessageParts } from '@src/contract/cli/asHelpfulMessageParts';
 import { asTermsHookAlsoRemovedLeaf } from '@src/contract/cli/asTermsHookAlsoRemovedLeaf';
 import { asTermsHookDriftLeaf } from '@src/contract/cli/asTermsHookDriftLeaf';
 import { asTermsHookReachLeaves } from '@src/contract/cli/asTermsHookReachLeaves';
+import { asHookAuthors } from '@src/domain.operations/claude/settingsHook/asHookAuthors';
+import { getOneClaudeSettings } from '@src/domain.operations/claude/settingsHook/getOneClaudeSettings';
+import { getOneClaudeSettingsTarget } from '@src/domain.operations/claude/settingsHook/getOneClaudeSettingsTarget';
+import { getOneHookDeclaredState } from '@src/domain.operations/claude/settingsHook/getOneHookDeclaredState';
+import { setHookDeclaredToggle } from '@src/domain.operations/claude/settingsHook/setHookDeclaredToggle';
 import { getOwnInvocationArgs } from '@src/domain.operations/cli/getOwnInvocationArgs';
 import { SWEEP_STALENESS_THRESHOLD_MS } from '@src/domain.operations/learn/isSweepStale';
-import { asTermsHookAuthors } from '@src/domain.operations/learn/termsHook/asTermsHookAuthors';
-import { getOneTermsHookSettings } from '@src/domain.operations/learn/termsHook/getOneTermsHookSettings';
-import { getOneTermsHookState } from '@src/domain.operations/learn/termsHook/getOneTermsHookState';
-import { getOneTermsHookTarget } from '@src/domain.operations/learn/termsHook/getOneTermsHookTarget';
 import {
-  setTermsHookToggle,
-  type TermsHookToggleOutcome,
-} from '@src/domain.operations/learn/termsHook/setTermsHookToggle';
+  getOneTermsHookState,
+  TERMS_HOOK_STATE_PATH_SHOWN,
+} from '@src/domain.operations/learn/termsHook/getOneTermsHookState';
+import { setTermsHookState } from '@src/domain.operations/learn/termsHook/setTermsHookState';
 import { TERMS_HOOK_DECLARED } from '@src/domain.operations/learn/termsHook/TERMS_HOOK_DECLARED';
+
+/**
+ * .what = the name every refusal of the shared settings machinery shows for this command
+ */
+const SKILL = 'learn.terms.hook';
 
 /**
  * .what = the verbs, each with its one-line sense and the state it sets
@@ -38,12 +47,12 @@ import { TERMS_HOOK_DECLARED } from '@src/domain.operations/learn/termsHook/TERM
 const VERBS = [
   {
     verb: 'get',
-    sense: 'report whether the term hook is on in this repo',
+    sense: 'report whether the term hook is on in this clone',
     mode: null,
   },
-  { verb: 'set on', sense: 'add the onStop term hook', mode: 'on' },
-  { verb: 'set off', sense: 'remove it', mode: 'off' },
-  { verb: 'del', sense: 'remove it (an alias of set off)', mode: 'off' },
+  { verb: 'set on', sense: 'turn the onStop term hook on', mode: 'on' },
+  { verb: 'set off', sense: 'turn it off', mode: 'off' },
+  { verb: 'del', sense: 'turn it off (an alias of set off)', mode: 'off' },
 ] as const;
 type Verb = (typeof VERBS)[number];
 
@@ -113,19 +122,26 @@ const EFFECT_TEXT = `a session's stop is held until it distills its terms; a fre
 
 /**
  * .what = when a write reaches a session
- * .why = claude reads its settings once, at start, so a live session is not held until it
- *        restarts; `get` and each write say so, lest `enabled` read as already in force
+ * .why = the hook reads the state at each stop, so a write takes hold at once, with no restart
  */
 const TAKES_EFFECT_LEAF =
-  "   ├─ takes effect = at each session's next start; a live session keeps its old settings";
+  '   ├─ takes effect = at the next stop of every seat in this clone that holds the learner';
+
+/**
+ * .what = the last leaf of a write: the state is this clone's own
+ * .why = `.meter/` is gitignored, so a write never lands in a pr; a team that wants the nudge
+ *        everywhere has each clone opt in (fulcrum F065)
+ */
+const SCOPE_LEAF =
+  '   └─ scope = this clone only; .meter is gitignored, so each clone opts itself in';
 
 /**
  * .what = the leaves that name the hook, its cost, and whose stops it reaches
- * .why = `get` and `enable` both show them, so the caller learns which sessions are held,
- *        and that a plain session on the split layout is not
+ * .why = `get` and `enable` both show them, so the caller learns which seats are held, and
+ *        that a plain session on the split layout is not
  */
 const asHookLeaves = (input: { layout: 'split' | 'old' }): string[] => [
-  `   ├─ hook = ${TERMS_HOOK_DECLARED.event} → ${TERMS_HOOK_DECLARED.fragment}, guarded on the learner link`,
+  `   ├─ hook = ${TERMS_HOOK_DECLARED.event} → ${TERMS_HOOK_DECLARED.fragment}, declared by the learner role`,
   `   ├─ effect = ${EFFECT_TEXT}`,
   ...asTermsHookReachLeaves({ layout: input.layout }),
 ];
@@ -134,78 +150,83 @@ const asHookLeaves = (input: { layout: 'split' | 'old' }): string[] => [
  * .what = the status leaf text of one toggle outcome
  * .why = each outcome reads one way: a write names what changed, a no-op says so
  */
-const STATUS_OF_OUTCOME: Record<TermsHookToggleOutcome, string> = {
+const STATUS_OF_OUTCOME: Record<
+  'added' | 'removed' | 'already-enabled' | 'already-disabled',
+  string
+> = {
   added: 'enabled (added)',
-  updated: 'enabled (updated to the declared entry)',
   removed: 'disabled (removed)',
   'already-enabled': 'already enabled',
   'already-disabled': 'already disabled',
 };
 
 /**
- * .what = whether a toggle outcome wrote the file
+ * .what = the `state =` text: the path, marked when no file sits there
+ * .why = a path with no file reads as a file to open; the mark says it is off
  */
-const isOutcomeWrite = (input: { outcome: TermsHookToggleOutcome }): boolean =>
-  ['added', 'updated', 'removed'].includes(input.outcome);
-
-/**
- * .what = run `get`: report the state, write naught
- */
-const runGet = async (input: { repoRoot: string }): Promise<void> => {
-  const target = getOneTermsHookTarget({ repoRoot: input.repoRoot });
-  const settings = await getOneTermsHookSettings(target);
-  const state = getOneTermsHookState({ settings });
-  emitHeader({ vibe: 'stillness', command: 'learn.terms.hook get' });
-
-  // off, with the cost named before the caller turns it on
-  if (state.status === 'off') {
-    console.log('   ├─ status = disabled');
-    console.log(
-      `   ├─ settings = ${asSettingsShownText({ pathShown: target.pathShown, isFound: settings !== null })}`,
-    );
-    console.log(`   ├─ effect when on = ${EFFECT_TEXT}`);
-    console.log('   └─ to turn it on: rhx learn.terms.hook set on');
-    return;
-  }
-
-  // on, with any drift named
-  console.log('   ├─ status = enabled');
-  console.log(`   ├─ settings = ${target.pathShown}`);
-  asHookLeaves({ layout: target.layout }).forEach((line) => console.log(line));
-  if (state.status === 'drifted')
-    console.log(
-      asTermsHookDriftLeaf({
-        authors: asTermsHookAuthors({ hooks: state.drifted }),
-      }),
-    );
-  console.log(TAKES_EFFECT_LEAF);
-  console.log('   └─ to turn it off: rhx learn.terms.hook set off');
-};
-
-/**
- * .what = the `settings =` text: the path, marked when no file sits there yet
- * .why = a path with no file reads as a file to open; the mark says the verb found none
- */
-const asSettingsShownText = (input: {
+const asStateShownText = (input: {
   pathShown: string;
   isFound: boolean;
 }): string => (input.isFound ? input.pathShown : `${input.pathShown} (absent)`);
 
 /**
- * .what = the last branch of a write: the file to commit, and where it sits when it differs
- * .why = on the split layout `.claude` is a link, so the file a human commits lives at another
- *        path than the one `settings =` names; a child row ties the two together, so no line
- *        runs past a terminal's width
+ * .what = the legacy term hook entries in this repo's claude settings, if any
+ * .why = an older toggle wrote the hook into the settings; beside the role's own hook it would
+ *        run twice, so `get` names it and every write removes it
  */
-const asShareItLeaf = (input: {
-  target: { pathShown: string; pathTracked: string };
-}): string =>
-  input.target.pathTracked === input.target.pathShown
-    ? `   └─ share it: commit ${input.target.pathTracked}`
-    : [
-        `   └─ share it: commit ${input.target.pathTracked}`,
-        `      └─ linked from = ${input.target.pathShown}`,
-      ].join('\n');
+const getLegacyEntries = async (input: {
+  repoRoot: string;
+}): Promise<{
+  authors: string[];
+  settingsShown: string;
+  layout: 'split' | 'old';
+}> => {
+  const target = getOneClaudeSettingsTarget({
+    repoRoot: input.repoRoot,
+    skill: SKILL,
+  });
+  const settings = await getOneClaudeSettings({ ...target, skill: SKILL });
+  const state = getOneHookDeclaredState({
+    settings,
+    declared: TERMS_HOOK_DECLARED,
+  });
+  return {
+    authors: asHookAuthors({ hooks: state.found }),
+    settingsShown: target.pathShown,
+    layout: target.layout,
+  };
+};
+
+/**
+ * .what = run `get`: report the state, write naught
+ */
+const runGet = async (input: { repoRoot: string }): Promise<void> => {
+  const state = getOneTermsHookState({ repoRoot: input.repoRoot });
+  const legacy = await getLegacyEntries({ repoRoot: input.repoRoot });
+  emitHeader({ vibe: 'stillness', command: 'learn.terms.hook get' });
+  const driftLines =
+    legacy.authors.length > 0 ? [asTermsHookDriftLeaf(legacy)] : [];
+
+  // off, with the cost named before the caller turns it on
+  if (state.status === 'disabled') {
+    console.log('   ├─ status = disabled');
+    console.log(
+      `   ├─ state = ${asStateShownText({ pathShown: state.pathShown, isFound: false })}`,
+    );
+    driftLines.forEach((line) => console.log(line));
+    console.log(`   ├─ effect when on = ${EFFECT_TEXT}`);
+    console.log('   └─ to turn it on: rhx learn.terms.hook set on');
+    return;
+  }
+
+  // on, with any legacy entry named
+  console.log('   ├─ status = enabled');
+  console.log(`   ├─ state = ${state.pathShown}`);
+  asHookLeaves({ layout: legacy.layout }).forEach((line) => console.log(line));
+  driftLines.forEach((line) => console.log(line));
+  console.log(TAKES_EFFECT_LEAF);
+  console.log('   └─ to turn it off: rhx learn.terms.hook set off');
+};
 
 /**
  * .what = run `set on`, `set off`, or `del`, then report what changed
@@ -216,35 +237,47 @@ const runToggle = async (input: {
   mode: 'on' | 'off';
   verb: string;
 }): Promise<void> => {
-  const result = await setTermsHookToggle({
+  // any legacy settings entry removed first, in either mode, so a settings refusal writes no
+  //   state; then the state itself
+  const legacy = await setHookDeclaredToggle({
+    repoRoot: input.repoRoot,
+    mode: 'off',
+    declared: TERMS_HOOK_DECLARED,
+    skill: SKILL,
+  });
+  const result = await setTermsHookState({
     repoRoot: input.repoRoot,
     mode: input.mode,
   });
-  const isWrite = isOutcomeWrite({ outcome: result.outcome });
+  const alsoRemoved = asTermsHookAlsoRemovedLeaf({
+    authorsRemoved: legacy.authorsRemoved,
+    settingsShown: legacy.target.pathShown,
+  });
+  const isWrite =
+    ['added', 'removed'].includes(result.outcome) || alsoRemoved !== null;
   const vibe = input.mode === 'on' ? 'so it is' : 'as leaves fall';
   emitHeader({ vibe, command: `learn.terms.hook ${input.verb}` });
   console.log(`   ├─ status = ${STATUS_OF_OUTCOME[result.outcome]}`);
 
-  // a no-op names the file and stops
+  // a no-op names the state and stops
   if (!isWrite) {
     console.log(
-      `   └─ settings = ${asSettingsShownText({ pathShown: result.target.pathShown, isFound: existsSync(result.target.path) })}`,
+      `   └─ state = ${asStateShownText({ pathShown: result.pathShown, isFound: input.mode === 'on' })}`,
     );
     return;
   }
 
-  // a write names the file, the hook, any foreign authors it removed, and how it spreads
-  console.log(`   ├─ settings = ${result.target.pathShown}`);
+  // a write names the state, the hook, any legacy entry it removed, and its scope
+  console.log(
+    `   ├─ state = ${asStateShownText({ pathShown: result.pathShown, isFound: input.mode === 'on' })}`,
+  );
   if (input.mode === 'on')
-    asHookLeaves({ layout: result.target.layout }).forEach((line) =>
+    asHookLeaves({ layout: legacy.target.layout }).forEach((line) =>
       console.log(line),
     );
-  const alsoRemoved = asTermsHookAlsoRemovedLeaf({
-    authorsRemoved: result.authorsRemoved,
-  });
   if (alsoRemoved) console.log(alsoRemoved);
   console.log(TAKES_EFFECT_LEAF);
-  console.log(asShareItLeaf({ target: result.target }));
+  console.log(SCOPE_LEAF);
 };
 
 /**
@@ -254,25 +287,21 @@ const runToggle = async (input: {
 const emitHelp = (): void => {
   emitHeader({ vibe: 'tend the terms', command: 'learn.terms.hook' });
   console.log(
-    "   ├─ what = turn the learner's onStop term hook on or off for this repo",
+    "   ├─ what = turn the learner's onStop term hook on or off for this clone",
   );
   console.log('   ├─ usage = rhx learn.terms.hook <verb>');
   console.log('   ├─ verbs');
   asVerbTreeLines({ indent: '   │  ' }).forEach((line) => console.log(line));
   console.log(
-    '   ├─ default = disabled; no repo pays for the hook until it asks',
+    '   ├─ default = disabled; the role declares the hook, and it passes every stop until a clone opts in',
   );
   console.log(`   ├─ effect when on = ${EFFECT_TEXT}`);
   console.log('   ├─ examples');
   console.log('   │  ├─ rhx learn.terms.hook get       # is it on here?');
-  console.log(
-    '   │  └─ rhx learn.terms.hook set on    # turn it on, then commit the file it names',
-  );
+  console.log('   │  └─ rhx learn.terms.hook set on    # turn it on');
   console.log('   ├─ exit = 0 done · 1 malfunction · 2 refused, with its fix');
-  console.log('   └─ cleanup after the learner is unlinked');
-  console.log('      ├─ relink the learner, then rhx learn.terms.hook set off');
   console.log(
-    `      └─ or delete the one Stop entry by ${TERMS_HOOK_DECLARED.author}`,
+    `   └─ state = ${TERMS_HOOK_STATE_PATH_SHOWN}, gitignored; each clone opts itself in`,
   );
 };
 

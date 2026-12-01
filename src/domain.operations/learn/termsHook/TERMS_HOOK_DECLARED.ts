@@ -1,18 +1,15 @@
 /**
- * .what = the one Stop hook entry that `learn.terms.hook set on` writes
- * .why = one source for the author, the command, and the fragment every verb matches on, so
- *        the writer and the readers can never drift apart
+ * .what = the legacy Stop hook entry that `learn.terms.hook set on` once wrote into the claude
+ *         settings, kept as the matcher every verb uses to find and remove such entries
+ * .why = the learner now declares its Stop hook on the role (fulcrum F063), so a settings entry
+ *        that runs the term hook would run it twice on the seats that read it; `get` names any
+ *        it finds, and every write removes them
  *
- * .note = the author threads three rhachet read rules, the same at every version the peer floor
- *         admits (`>=1.49.2`; read at v1.49.2, v1.50.0, and v1.51.0):
- *         - it does not start with `repo=`, so neither the per-role sync (which deletes
- *           undeclared entries under exactly `repo=bhrain/role=learner`) nor the orphan prune
- *           (`^repo=.+/role=.+$`) claims it
- *         - it carries a `role=learner` segment, so the peer-actor derive keeps it for every
- *           actor that holds the learner, and drops it for every actor that does not
- * .note = the command runs behind a guard on the learner's role link: once the learner is
- *         unlinked, every toggle verb is gone too, and the guard makes the leftover entry cost
- *         one shell test per stop, exit 0, never an error or a held stop
+ * .note = matched by `fragment`, so an older body or a hand copy is found too
+ * .note = why it moved: rhachet >=1.54 reads a role from an author only beside a nonempty
+ *         `repo=` segment, so the peer-actor derive dropped this entry for every peer actor; a
+ *         `repo=` author is swapped out for the dispatch manifest, which holds only the hooks a
+ *         role declares. so the role declares it, and the opt-in became state the hook reads
  */
 const ROLE = 'learner';
 const ROLE_LINK = `.agent/repo=bhrain/role=${ROLE}`;

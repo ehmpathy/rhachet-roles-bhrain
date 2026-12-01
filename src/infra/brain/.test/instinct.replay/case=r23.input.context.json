@@ -1,0 +1,17 @@
+{
+  "turnReads": [
+    "Bash rhx grepsafe --pattern '\\bhumans?\\b|\\bagents?\\b' --path src/domain.roles/skeptic --glob '*.md*'",
+    "Bash rhx grepsafe --pattern 'first skeptic' --path src/domain.roles/skeptic",
+    "Read /home/user/git/ehmpathy/_worktrees/rhachet-roles-bhrain.beav.feat-skeptic-promoted/src/domain.roles/skept",
+    "Bash rhx git.repo.test --what integration --mode apply --scope 'path://src/domain.roles/roleBootClamps' --resn",
+    "WebFetch ",
+    "Agent ",
+    "Bash rhx grepsafe --pattern 'skeptic|❓' --path .agent/repo=.this/role=any/briefs/domain.glyphs",
+    "Bash rhx route.stone.set --stone 1.vision --as rewound",
+    "ScheduleWakeup ",
+    "Bash sed -n '45,48p;70,72p' src/domain.roles/skeptic/briefs/rule.always.reach-less-wrong-via-questions.md; ech",
+    "Read /home/user/git/ehmpathy/_worktrees/rhachet-roles-bhrain.beav.feat-skeptic-promoted/src/domain.roles/skept",
+    "Read /home/user/git/ehmpathy/_worktrees/rhachet-roles-bhrain.beav.feat-skeptic-promoted/src/domain.roles/skept"
+  ],
+  "turnToolCount": 18
+}

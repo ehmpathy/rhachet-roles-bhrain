@@ -1,0 +1,8 @@
+# F009 · the peer lanes are answered for what this route touched; the rest is caught as a dream
+
+- **the fork:** the 5.1 peer lanes read `since-main`, so their 725 targets hold the whole skeptic branch, not only this route's daemon work. a concern on a file this route never touched can be (a) fixed here, or (b) disputed as outside this route, and caught as a dream for the route that owns the file
+- **taken:** (b), for each concern whose every location is a file this route left as committed (`git diff HEAD` shows no change, and the file is not new): the transcript loader, the hook-dispatch test reader, the brain-stack checks, the settings-target picker, the settings reader, the transcript-entry readers, the ask meter, `skepticism.record`, `learn.terms.hook`, the jest global setup, `doxxers.scan`, the consumer-seat budget. a concern that names both a touched and an untouched file is fixed for the touched one here, and the rest rides the dream. the parse refusals of `instinct.of`, `instinct`, and `skepticism.record` are covered at the unit grain (`asInstinctOfCallFromArgv.test.ts`, `asInstinctOptionsFromArgv.test.ts`), with the shared render snapped in `asCliParseRefusal.test.ts` and one refusal per cli snapped through the wire
+- **rework:** clean — each deferred item is a local extract or a jsonl row, owned by one file; none changes a contract
+- **confidence:** 85% — the files were reviewed and passed on the parent route's own lanes; the gap is that each lane here re-read them at a stricter grain
+- **where:** `5.1.execution.from_vision` peer lanes r2, r3, r4, r6, r7, r9; dream `dreams/v2026_11_29.refactor.decode-friction-outside-the-daemon.md`
+- **verdict:** awaited

@@ -42,8 +42,10 @@ const runQualify = (input: {
       precision: null,
       privacy: 'full',
       priceMaxUsdPerMillion: null,
+      sort: null, // no sort: rank by cost, as the slug names none
     },
     paramsRequired: ['response_format', 'structured_outputs'],
+    tokensThoughtBudget: null, // no thought budget: the clamp isolates the speed check
     tagsJsonIgnored: [],
     tokens: { input: 1000 },
   } as unknown as QualifyInput); // .note = a stub of the third-party contract; only the fields the checks read

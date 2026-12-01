@@ -1,0 +1,101 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`inventory.pad.integration given: [case1] an inventory with unpadded ordinals when: [t0] help then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "######################################################################
+# .what = pad the numeric ordinal of each \`case=\` entry of one
+#         inventory dir to a fixed width (default 3), in the entry
+#         names, the summary's table rows, and each entry's H1 line
+#
+# .why  = an unpadded ordinal sorts F10 before F9; a name sort must
+#         hold the sequence (librarian
+#         rule.forbid.itemization-without-coordinates)
+#
+# usage:
+#   rhx inventory.pad --dir .behavior/<route>/.seeds
+#   rhx inventory.pad --dir .behavior/<route>/.seeds --mode apply
+#
+# guarantee:
+#   - plan by default; apply renames and rewrites
+#   - never rewrites an entry body, so a verbatim .said is untouched
+#   - idempotent; exit 2 on bad input
+######################################################################
+",
+}
+`;
+
+exports[`inventory.pad.integration given: [case1] an inventory with unpadded ordinals when: [t1] arg-unknown then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: inventory.pad: unknown arg '--loud'
+   └─ fix: rhx inventory.pad --help
+",
+  "stdout": "",
+}
+`;
+
+exports[`inventory.pad.integration given: [case1] an inventory with unpadded ordinals when: [t2] dir-bare then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: inventory.pad: --dir needs a value
+   └─ fix: rhx inventory.pad --dir <dir>
+",
+  "stdout": "",
+}
+`;
+
+exports[`inventory.pad.integration given: [case1] an inventory with unpadded ordinals when: [t3] dir-absent then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: inventory.pad: --dir needs a value
+   └─ fix: rhx inventory.pad --dir <dir>
+",
+  "stdout": "",
+}
+`;
+
+exports[`inventory.pad.integration given: [case1] an inventory with unpadded ordinals when: [t4] dir-not-a-dir then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: inventory.pad: --dir a-file.md is not a dir
+   └─ fix: name the dir that holds the inventory
+",
+  "stdout": "",
+}
+`;
+
+exports[`inventory.pad.integration given: [case1] an inventory with unpadded ordinals when: [t5] width-not-a-count then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: inventory.pad: --width 0 is not a whole number of 1 or more
+   └─ fix: --width 3
+",
+  "stdout": "",
+}
+`;
+
+exports[`inventory.pad.integration given: [case1] an inventory with unpadded ordinals when: [t6] mode-unknown then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: inventory.pad: --mode 'loud' is not plan or apply
+   └─ fix: pass --mode apply to rename, or omit it to plan
+",
+  "stdout": "",
+}
+`;
+
+exports[`inventory.pad.integration given: [case1] an inventory with unpadded ordinals when: [t7] plan then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "🦉 one ordinal at a time
+
+📚 inventory.pad --dir inv --width 3 --mode plan
+   ├─ inventory.of=fulcrums.case=F1-x.md → inventory.of=fulcrums.case=F001-x.md
+   ├─ inventory.of=fulcrums.case=F10-y.md → inventory.of=fulcrums.case=F010-y.md
+   └─ next: rhx inventory.pad --dir inv --width 3 --mode apply
+",
+}
+`;

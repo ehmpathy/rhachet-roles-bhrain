@@ -1,0 +1,2779 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t0] instinct.help then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+
+🦉 a quiet voice at the end of the turn
+
+🫧 instinct
+   ├─ .what = one instinct ask: judge what the seat said this turn against a set of rules
+   ├─ usage
+   │  └─ rhx instinct --rules <glob> [--refs <glob>] --transcript <path|@stdin> [--filter reply|exchange]
+   ├─ options
+   │  ├─ --rules <glob>        the judge rules; repeatable (required)
+   │  ├─ --refs <glob>         worked examples beside the rules; repeatable
+   │  ├─ --optional rules      no rule matched → skip with 0 concerns, exit 0
+   │  ├─ --transcript <path>   a .jsonl session transcript (required); @stdin reads it from a piped onStop payload
+   │  ├─ --filter <which>      which slice of the turn to judge
+   │  │  ├─ reply              the seat text since the last human prompt (default)
+   │  │  └─ exchange           that prompt too, then the reply
+   │  ├─ --brain <slug>        default: claude/code/haiku
+   │  ├─ --output <path>       also write the result tree to this path
+   │  ├─ --mode plan           show the text it would judge; call no brain
+   │  └─ --help, -h            show this usage
+   └─ examples
+      ├─ name the instincts dir once
+      │  └─ I=.agent/repo=bhrain/role=skeptic/briefs/instincts
+      ├─ plan one judge pass over a transcript, with no brain
+      │  └─ rhx instinct --rules "$I/judge/*.md" --transcript ./t.jsonl --mode plan
+      └─ ask with one instinct's rules and its worked cases
+         └─ rhx instinct --rules "$I/judge/*.md" --rules "$I/question-assumptions/rule.*.md" --refs "$I/question-assumptions/case=*.md" --transcript ./t.jsonl
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t1] instinct.no-transcript then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct: no transcript to read
+
+hint: pass --transcript <path>, or --transcript @stdin with an onStop payload piped
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t2] instinct.stdin-not-json then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct: the stdin payload is not json
+
+hint: pipe an onStop payload, e.g. {"transcript_path":"<path>"}
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t3] instinct.no-rules-matched then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct: no rules matched
+
+rules: ["briefs/none/*.md"]
+
+hint: pass --rules <glob> that matches at least one brief, or --optional rules
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t4] instinct.stray-word then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct: unexpected word(s): plan; instinct takes flags only (e.g. --mode plan)
+
+hint: see every flag with: rhx instinct --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t5] instinct.plan then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+
+🦉 here's what the instinct would read
+
+🫧 instinct --mode plan
+   ├─ rules: 3
+   ├─ refs: 0
+   ├─ chars: 0
+   └─ text
+      ├─
+      │  (empty after the prefilter)
+      └─
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t6] instinct.plan-help-example then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+
+🦉 here's what the instinct would read
+
+🫧 instinct --mode plan
+   ├─ rules: 4
+   ├─ refs: 2
+   ├─ chars: 0
+   └─ text
+      ├─
+      │  (empty after the prefilter)
+      └─
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t7] instinct.output-unwritable then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct: --output cannot be written
+
+output: turns
+why: the path is a dir
+
+hint: name a path you can write
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t8] instinct.transcript-absent then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct: no transcript to read at that path
+
+transcriptPath: turns/absent.jsonl
+fault: ENOENT: no such file or directory, open 'turns/absent.jsonl'
+
+hint: pass --transcript <path to a .jsonl session transcript>
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t9] instinct.of.help then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+🦉 the instincts a role declares, judged in the background by the instinct daemon
+
+🫧 instinct.of
+   ├─ .what = run, report, or toggle the instincts one role declares in briefs/instincts/instincts.yml
+   ├─ usage
+   │  ├─ rhx instinct.of --role <role> get                    report each instinct: enabled or disabled
+   │  ├─ rhx instinct.of --role <role> set --as enabled       enable each instinct; the daemon judges each turn
+   │  ├─ rhx instinct.of --role <role> set --as disabled      no instinct of the role is asked
+   │  ├─ rhx instinct.of --role <role> del                    remove the role from the state
+   │  └─ rhx instinct.of --role <role> --transcript <path>    run each enabled instinct once, by hand
+   ├─ options
+   │  ├─ --role <role>         the role whose instincts.yml to read (required)
+   │  ├─ --as <status>         with set: enabled or disabled (required by set)
+   │  ├─ --to <slug>           narrow get, set, or a run to one instinct
+   │  ├─ --transcript <path>   with the hand run: a .jsonl session transcript
+   │  ├─ --when <hook>         hook.onBoot or hook.onStop: press the daemon's doorbell, fail open
+   │  └─ --help, -h            show this usage
+   └─ notes
+      ├─ only --when reads stdin: a hook cannot add a flag, so its payload rides stdin by the hook protocol
+      ├─ disabled is the default: no repo pays for an ask until it enables one
+      ├─ a turn is judged once it closes, or after ~3 min open; a verdict reaches the seat by say, else at its next stop
+      ├─ see what the daemon does: rhx instinct._.daemon get
+      ├─ below a replay rate of 0.9, an instinct says only its recorded contradictions; its judgments stay in the trail
+      ├─ a hard nudge holds the stop only once its replay rate clears 0.9; below it, it runs soft
+      └─ the state lives in .meter/instinct.of.json, local to the clone
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t10] instinct.of.get then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+🦉 so it is
+
+🫧 instinct.of --role skeptic get
+   ├─ hook: declared by the role; it presses the daemon at each stop
+   ├─ state: .meter/instinct.of.json
+   ├─ voice: contradictions only (replay unmeasured), for each instinct
+   └─ instincts
+      ├─ question-assumptions: disabled
+      │  ├─ nudge: soft
+      │  └─ last ask: none yet
+      ├─ question-questions-of-self: disabled
+      │  ├─ nudge: soft
+      │  └─ last ask: none yet
+      ├─ question-questions-of-peer: disabled
+      │  ├─ nudge: soft
+      │  └─ last ask: none yet
+      ├─ question-solutions: disabled
+      │  ├─ nudge: soft
+      │  └─ last ask: none yet
+      └─ question-fundamentals: disabled
+         ├─ nudge: soft
+         └─ last ask: none yet
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t11] instinct.of.set-unknown-slug then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct.of: role "skeptic" declares no instinct "nope"
+
+declared: ["question-assumptions","question-questions-of-self","question-questions-of-peer","question-solutions","question-fundamentals"]
+
+hint: pick one of the declared slugs, or drop --to to act on all
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t12] instinct.of.set-enabled then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+🦉 so it is
+
+🫧 instinct.of --role skeptic --to question-assumptions set --as enabled
+   ├─ takes effect: at the next turn the daemon judges, for every seat that holds the role
+   ├─ state: .meter/instinct.of.json
+   └─ instincts enabled
+      └─ question-assumptions
+         └─ voice: contradictions only (replay unmeasured)
+
+✨ did you know?
+   ├─ each enabled instinct asks the brain once per turn, in the background
+   ├─ see the spend with: rhx instinct._.cost
+   └─ see the daemon with: rhx instinct._.daemon get
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t13] instinct.of.set-disabled then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+🦉 so it is
+
+🫧 instinct.of --role skeptic --to question-assumptions set --as disabled
+   ├─ takes effect: at the next turn the daemon judges, for every seat that holds the role
+   ├─ state: .meter/instinct.of.json
+   └─ instincts disabled
+      └─ question-assumptions
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t14] instinct.of.del-with-to then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct.of: del removes the whole role; it takes no --to
+
+hint: to stop one instinct, run: rhx instinct.of --role skeptic --to question-assumptions set --as disabled
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t15] instinct.of.del then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+🦉 so it is
+
+🫧 instinct.of --role skeptic del
+   ├─ takes effect: at the next turn the daemon judges, for every seat that holds the role
+   ├─ state: .meter/instinct.of.json
+   └─ instincts removed
+      └─ question-assumptions
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t16] instinct.of.del-no-state then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+🦉 so it is
+
+🫧 instinct.of --role skeptic del
+   ├─ takes effect: at the next turn the daemon judges, for every seat that holds the role
+   ├─ state: .meter/instinct.of.json
+   └─ instincts removed: none; the role held no state
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t17] instinct.of.get-to-unknown then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct.of: role "skeptic" declares no instinct "nope"
+
+declared: ["question-assumptions","question-questions-of-self","question-questions-of-peer","question-solutions","question-fundamentals"]
+
+hint: pick one of the declared slugs, or drop --to to act on all
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t18] instinct.of.when-unknown then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct.of: --when takes hook.onBoot or hook.onStop, got "hook.onStart"
+
+hint: see every flag with: rhx instinct.of --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t19] instinct.of.run-by-hand then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+🦉 so it is
+
+🫧 instinct.of --role skeptic
+   ├─ enabled: 0
+   ├─ soft nudges: 0
+   ├─ faults: 0
+   ├─ held: no
+   └─ next: enable one with: rhx instinct.of --role skeptic set --as enabled
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t20] instinct.of.run-by-hand-no-transcript then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct.of: no transcript to read
+
+hint: pass --transcript <path>: a .jsonl session transcript
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t21] instinct.of.hook-stdin-not-json then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+   └─ 💥 failed with an error
+
+💥 MalfunctionError: instinct.of failed open, the stop passes
+   └─ cause: the stdin payload is not json
+
+hint: pipe an onStop payload, e.g. {"transcript_path":"<path>"}
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t22] instinct.of.hook-in-a-review-child then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t23] instinct.of.when-retired then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct.of: --when takes hook.onBoot or hook.onStop, got "hook.onStop.say"
+
+hint: see every flag with: rhx instinct.of --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t24] instinct.cost.help then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+
+🦉 what the instincts spent, and what they found
+
+🫧 instinct._.cost
+   ├─ .what = meter the instinct trail: spend and yield, graded, never estimated
+   ├─ usage
+   │  ├─ rhx instinct._.cost --of tree              every ask in this tree: both levers, trend, locus, rollups
+   │  ├─ rhx instinct._.cost --of ask               the latest ask: its prompt, its spend, why its cache hit or missed
+   │  └─ rhx instinct._.cost --of ask --at <dir>    one ask, by its log dir
+   ├─ options
+   │  ├─ --of ask | tree    the breadth (default: tree)
+   │  ├─ --at <dir>         an ask's log dir under .log/bhrain/instinct/ (with --of ask)
+   │  └─ --help, -h         show this usage
+   └─ notes
+      ├─ metered = a measured cost · refused = never reached a brain, cost naught · unknown = reached one, left no usage
+      └─ --of clone and --of grove are not built yet
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t25] instinct.cost.of-bare then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct._.cost: --of needs a value
+
+hint: use --of ask or --of tree
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t26] instinct.cost.at-bare then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct._.cost: --at needs a value
+
+hint: name an ask dir; list them with: rhx instinct._.cost --of tree
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t27] instinct.cost.of-grove then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct._.cost: --of grove is not built yet: it walks every tree of a grove
+
+hint: use --of ask or --of tree
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t28] instinct.cost.of-typo then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct._.cost: --of trees is not a breadth
+
+hint: use --of ask or --of tree
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t29] instinct.cost.ask-none then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct._.cost: no ask in .log/bhrain/instinct/ yet
+
+hint: enable an instinct with: rhx instinct.of --role skeptic set --as enabled
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t30] instinct.cost.ask-at-absent then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct._.cost: no ask at nope
+
+hint: list the trail with: rhx instinct._.cost --of tree
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t31] skepticism.record.help then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+🦉 the durable record of skepticism
+
+⚗️ skepticism.record
+   ├─ .what = write one record of a skepticized claim, or read each with whether it still holds
+   ├─ usage
+   │  ├─ rhx skepticism.record set --slug stage-is-prep --claim '<claim>' --read '<the read>' --source-path serverless.yml
+   │  ├─ rhx skepticism.record set --slug tests-pass --claim '<claim>' --read '<the read>' --source-command '<cmd>' --source-exit 0
+   │  └─ rhx skepticism.record get [--slug <slug>]
+   ├─ options
+   │  ├─ --slug <slug>             the claim, kebab-case; a reply cites it as (record: <slug>)
+   │  ├─ --claim <text>            the claim, one line
+   │  ├─ --read <text>             the read that backs it, one line
+   │  ├─ --source-path <file>      the file it read, from the repo root; hashed now
+   │  ├─ --source-command <cmd>    or the command it ran, in place of --source-path
+   │  ├─ --source-exit <code>      the exit code that command returned; required with --source-command
+   │  └─ --help, -h                show this usage
+   └─ notes
+      ├─ the records live in .skepticism/ of the bound route, or of the repo where none is bound
+      ├─ a file record goes stale the moment its source changes; the instinct flags a stale citation
+      └─ a command record is never re-run, so its staleness goes unchecked
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t32] skepticism.record.get-empty then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+🦉 so it is
+
+⚗️ skepticism.record get
+   ├─ dir: .skepticism
+   └─ records: 0
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t33] skepticism.record.set-source-absent then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: skepticism.record: --source-path is absent
+
+sourcePath: absent.json
+
+hint: a record backs a claim with a file it read; name a file that exists
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t34] skepticism.record.set-slug-not-kebab then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: skepticism.record: --slug is not kebab-case
+
+slug: Not_Kebab
+
+hint: name the claim, e.g. --slug stage-is-prep
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t35] skepticism.record.set then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+🦉 so it is
+
+⚗️ skepticism.record set --slug fixture-holds
+   ├─ case: .skepticism/inventory.of=skepticism.case=fixture-holds.md
+   ├─ index: .skepticism/inventory.of=skepticism._.md
+   ├─ source: fixture.json (sha256 $SHA)
+   └─ cite it as: (record: fixture-holds)
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t36] skepticism.record.set-source-command then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+🦉 so it is
+
+⚗️ skepticism.record set --slug suite-passes
+   ├─ case: .skepticism/inventory.of=skepticism.case=suite-passes.md
+   ├─ index: .skepticism/inventory.of=skepticism._.md
+   ├─ source: npm test → exit 0
+   └─ cite it as: (record: suite-passes)
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t37] skepticism.record.get then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+🦉 so it is
+
+⚗️ skepticism.record get
+   ├─ dir: .skepticism
+   └─ records: 2
+      ├─ fixture-holds: holds
+      └─ suite-passes: unchecked
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t38] skepticism.record.get-one then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+🦉 so it is
+
+⚗️ skepticism.record get --slug fixture-holds
+   ├─ dir: .skepticism
+   └─ records: 1
+      └─ fixture-holds: holds
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t39] skepticism.record.get-absent-slug then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: skepticism.record: no record "nope"
+
+hint: list them all with: rhx skepticism.record get
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t40] reflect.on.transcripts.help then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+
+🦉 the pond remembers who spoke
+
+🌕 reflect.on.transcripts
+   ├─ .what = each clone session of this repo, newest human prompt first, with how to resume it
+   ├─ usage
+   │  └─ rhx reflect.on.transcripts [--all] [--limit <n>] [--min-prompts <n>] [--session <id>]
+   ├─ options
+   │  ├─ --all               every tree under each actor (default: this tree only)
+   │  ├─ --limit <n>         sessions to show (default: 10)
+   │  ├─ --min-prompts <n>   hide sessions with fewer human prompts (default: 2)
+   │  ├─ --session <id>      one session, by id or id prefix
+   │  └─ --help, -h          show this usage
+   ├─ notes
+   │  ├─ a human prompt is a turn the human typed; hook output and tool results are not
+   │  ├─ --session shows its session whatever its prompt count, unless --min-prompts is given
+   │  ├─ each clone runs under .agent/.actors/<actor>/brain/.claude; the human under ~/.claude
+   │  └─ one session id can sit under two actors after a fork; the resume line names the dir
+   └─ examples
+      ├─ rhx reflect.on.transcripts
+      ├─ rhx reflect.on.transcripts --limit 3
+      └─ rhx reflect.on.transcripts --session 11111111
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t41] reflect.on.transcripts.flag-unknown then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: reflect.on.transcripts: unrecognized flag(s): --bogus
+
+hint: see every flag with: rhx reflect.on.transcripts --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t42] reflect.on.transcripts.limit-not-whole then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: reflect.on.transcripts: --limit needs a whole number, got "x"
+
+hint: see every flag with: rhx reflect.on.transcripts --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t43] reflect.on.transcripts.session-bare then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: reflect.on.transcripts: --session needs an id or an id prefix
+
+hint: see every flag with: rhx reflect.on.transcripts --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t44] reflect.on.transcripts.min-prompts-bare then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: reflect.on.transcripts: --min-prompts needs a whole number, got ""
+
+hint: see every flag with: rhx reflect.on.transcripts --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t45] instinct.of.set-enabled-all then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+🦉 so it is
+
+🫧 instinct.of --role skeptic set --as enabled
+   ├─ takes effect: at the next turn the daemon judges, for every seat that holds the role
+   ├─ state: .meter/instinct.of.json
+   ├─ voice: contradictions only (replay unmeasured), for each instinct
+   └─ instincts enabled
+      ├─ question-assumptions
+      ├─ question-questions-of-self
+      ├─ question-questions-of-peer
+      ├─ question-solutions
+      └─ question-fundamentals
+
+✨ did you know?
+   ├─ each enabled instinct asks the brain once per turn, in the background
+   ├─ see the spend with: rhx instinct._.cost
+   └─ see the daemon with: rhx instinct._.daemon get
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t46] instinct.of.set-enabled-again then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+🦉 so it is
+
+🫧 instinct.of --role skeptic set --as enabled
+   ├─ takes effect: at the next turn the daemon judges, for every seat that holds the role
+   ├─ state: .meter/instinct.of.json
+   ├─ voice: contradictions only (replay unmeasured), for each instinct
+   └─ instincts enabled
+      ├─ question-assumptions
+      ├─ question-questions-of-self
+      ├─ question-questions-of-peer
+      ├─ question-solutions
+      └─ question-fundamentals
+
+✨ did you know?
+   ├─ each enabled instinct asks the brain once per turn, in the background
+   ├─ see the spend with: rhx instinct._.cost
+   └─ see the daemon with: rhx instinct._.daemon get
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t47] instinct.of.get-after-enable then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+🦉 so it is
+
+🫧 instinct.of --role skeptic get
+   ├─ hook: declared by the role; it presses the daemon at each stop
+   ├─ state: .meter/instinct.of.json
+   ├─ voice: contradictions only (replay unmeasured), for each instinct
+   └─ instincts
+      ├─ question-assumptions: enabled
+      │  ├─ nudge: soft
+      │  └─ last ask: none yet
+      ├─ question-questions-of-self: enabled
+      │  ├─ nudge: soft
+      │  └─ last ask: none yet
+      ├─ question-questions-of-peer: enabled
+      │  ├─ nudge: soft
+      │  └─ last ask: none yet
+      ├─ question-solutions: enabled
+      │  ├─ nudge: soft
+      │  └─ last ask: none yet
+      └─ question-fundamentals: enabled
+         ├─ nudge: soft
+         └─ last ask: none yet
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t48] instinct.of.set-as-unknown then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct.of: set needs --as enabled or --as disabled, not --as loud
+
+hint: see every flag with: rhx instinct.of --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t49] instinct.of.get-no-role then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct.of: --role <role> is required
+
+hint: pass one of: skeptic; e.g. rhx instinct.of --role skeptic get
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t50] instinct.output-writable then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+
+🦉 here's what the instinct would read
+
+🫧 instinct --mode plan
+   ├─ rules: 3
+   ├─ refs: 0
+   ├─ chars: 0
+   └─ text
+      ├─
+      │  (empty after the prefilter)
+      └─
+
+the file at out/instinct.plan.md, as written:
+
+🦉 here's what the instinct would read
+
+🫧 instinct --mode plan
+   ├─ rules: 3
+   ├─ refs: 0
+   ├─ chars: 0
+   └─ text
+      ├─
+      │  (empty after the prefilter)
+      └─
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t51] instinct.optional-rules-skip then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+
+🦉 stillness
+
+🫧 instinct
+   ├─ skipped: no rules matched (--optional rules)
+   └─ 0 concerns
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t52] instinct.cost.of-clone then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct._.cost: --of clone is not built yet: it keys on the clone and reads the act rate, a read no ask writes yet
+
+hint: use --of ask or --of tree
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t53] instinct.help-short then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+
+🦉 a quiet voice at the end of the turn
+
+🫧 instinct
+   ├─ .what = one instinct ask: judge what the seat said this turn against a set of rules
+   ├─ usage
+   │  └─ rhx instinct --rules <glob> [--refs <glob>] --transcript <path|@stdin> [--filter reply|exchange]
+   ├─ options
+   │  ├─ --rules <glob>        the judge rules; repeatable (required)
+   │  ├─ --refs <glob>         worked examples beside the rules; repeatable
+   │  ├─ --optional rules      no rule matched → skip with 0 concerns, exit 0
+   │  ├─ --transcript <path>   a .jsonl session transcript (required); @stdin reads it from a piped onStop payload
+   │  ├─ --filter <which>      which slice of the turn to judge
+   │  │  ├─ reply              the seat text since the last human prompt (default)
+   │  │  └─ exchange           that prompt too, then the reply
+   │  ├─ --brain <slug>        default: claude/code/haiku
+   │  ├─ --output <path>       also write the result tree to this path
+   │  ├─ --mode plan           show the text it would judge; call no brain
+   │  └─ --help, -h            show this usage
+   └─ examples
+      ├─ name the instincts dir once
+      │  └─ I=.agent/repo=bhrain/role=skeptic/briefs/instincts
+      ├─ plan one judge pass over a transcript, with no brain
+      │  └─ rhx instinct --rules "$I/judge/*.md" --transcript ./t.jsonl --mode plan
+      └─ ask with one instinct's rules and its worked cases
+         └─ rhx instinct --rules "$I/judge/*.md" --rules "$I/question-assumptions/rule.*.md" --refs "$I/question-assumptions/case=*.md" --transcript ./t.jsonl
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t54] instinct.of.help-short then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+🦉 the instincts a role declares, judged in the background by the instinct daemon
+
+🫧 instinct.of
+   ├─ .what = run, report, or toggle the instincts one role declares in briefs/instincts/instincts.yml
+   ├─ usage
+   │  ├─ rhx instinct.of --role <role> get                    report each instinct: enabled or disabled
+   │  ├─ rhx instinct.of --role <role> set --as enabled       enable each instinct; the daemon judges each turn
+   │  ├─ rhx instinct.of --role <role> set --as disabled      no instinct of the role is asked
+   │  ├─ rhx instinct.of --role <role> del                    remove the role from the state
+   │  └─ rhx instinct.of --role <role> --transcript <path>    run each enabled instinct once, by hand
+   ├─ options
+   │  ├─ --role <role>         the role whose instincts.yml to read (required)
+   │  ├─ --as <status>         with set: enabled or disabled (required by set)
+   │  ├─ --to <slug>           narrow get, set, or a run to one instinct
+   │  ├─ --transcript <path>   with the hand run: a .jsonl session transcript
+   │  ├─ --when <hook>         hook.onBoot or hook.onStop: press the daemon's doorbell, fail open
+   │  └─ --help, -h            show this usage
+   └─ notes
+      ├─ only --when reads stdin: a hook cannot add a flag, so its payload rides stdin by the hook protocol
+      ├─ disabled is the default: no repo pays for an ask until it enables one
+      ├─ a turn is judged once it closes, or after ~3 min open; a verdict reaches the seat by say, else at its next stop
+      ├─ see what the daemon does: rhx instinct._.daemon get
+      ├─ below a replay rate of 0.9, an instinct says only its recorded contradictions; its judgments stay in the trail
+      ├─ a hard nudge holds the stop only once its replay rate clears 0.9; below it, it runs soft
+      └─ the state lives in .meter/instinct.of.json, local to the clone
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t55] instinct.cost.help-short then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+
+🦉 what the instincts spent, and what they found
+
+🫧 instinct._.cost
+   ├─ .what = meter the instinct trail: spend and yield, graded, never estimated
+   ├─ usage
+   │  ├─ rhx instinct._.cost --of tree              every ask in this tree: both levers, trend, locus, rollups
+   │  ├─ rhx instinct._.cost --of ask               the latest ask: its prompt, its spend, why its cache hit or missed
+   │  └─ rhx instinct._.cost --of ask --at <dir>    one ask, by its log dir
+   ├─ options
+   │  ├─ --of ask | tree    the breadth (default: tree)
+   │  ├─ --at <dir>         an ask's log dir under .log/bhrain/instinct/ (with --of ask)
+   │  └─ --help, -h         show this usage
+   └─ notes
+      ├─ metered = a measured cost · refused = never reached a brain, cost naught · unknown = reached one, left no usage
+      └─ --of clone and --of grove are not built yet
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t56] skepticism.record.help-short then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+🦉 the durable record of skepticism
+
+⚗️ skepticism.record
+   ├─ .what = write one record of a skepticized claim, or read each with whether it still holds
+   ├─ usage
+   │  ├─ rhx skepticism.record set --slug stage-is-prep --claim '<claim>' --read '<the read>' --source-path serverless.yml
+   │  ├─ rhx skepticism.record set --slug tests-pass --claim '<claim>' --read '<the read>' --source-command '<cmd>' --source-exit 0
+   │  └─ rhx skepticism.record get [--slug <slug>]
+   ├─ options
+   │  ├─ --slug <slug>             the claim, kebab-case; a reply cites it as (record: <slug>)
+   │  ├─ --claim <text>            the claim, one line
+   │  ├─ --read <text>             the read that backs it, one line
+   │  ├─ --source-path <file>      the file it read, from the repo root; hashed now
+   │  ├─ --source-command <cmd>    or the command it ran, in place of --source-path
+   │  ├─ --source-exit <code>      the exit code that command returned; required with --source-command
+   │  └─ --help, -h                show this usage
+   └─ notes
+      ├─ the records live in .skepticism/ of the bound route, or of the repo where none is bound
+      ├─ a file record goes stale the moment its source changes; the instinct flags a stale citation
+      └─ a command record is never re-run, so its staleness goes unchecked
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t57] reflect.on.transcripts.help-short then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+
+🦉 the pond remembers who spoke
+
+🌕 reflect.on.transcripts
+   ├─ .what = each clone session of this repo, newest human prompt first, with how to resume it
+   ├─ usage
+   │  └─ rhx reflect.on.transcripts [--all] [--limit <n>] [--min-prompts <n>] [--session <id>]
+   ├─ options
+   │  ├─ --all               every tree under each actor (default: this tree only)
+   │  ├─ --limit <n>         sessions to show (default: 10)
+   │  ├─ --min-prompts <n>   hide sessions with fewer human prompts (default: 2)
+   │  ├─ --session <id>      one session, by id or id prefix
+   │  └─ --help, -h          show this usage
+   ├─ notes
+   │  ├─ a human prompt is a turn the human typed; hook output and tool results are not
+   │  ├─ --session shows its session whatever its prompt count, unless --min-prompts is given
+   │  ├─ each clone runs under .agent/.actors/<actor>/brain/.claude; the human under ~/.claude
+   │  └─ one session id can sit under two actors after a fork; the resume line names the dir
+   └─ examples
+      ├─ rhx reflect.on.transcripts
+      ├─ rhx reflect.on.transcripts --limit 3
+      └─ rhx reflect.on.transcripts --session 11111111
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t58] instinct.plan-unbacked then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+
+🦉 here's what the instinct would read
+
+🫧 instinct --mode plan
+   ├─ rules: 3
+   ├─ refs: 0
+   ├─ chars: 93
+   └─ text
+      ├─
+      │  the stage is prep, so the deploy reads the wrong bucket.
+      │  the fix is to set the stage to prod.
+      └─
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t59] skepticism.record.get-changed then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+🦉 so it is
+
+⚗️ skepticism.record get --slug fixture-holds
+   ├─ dir: .skepticism
+   └─ records: 1
+      └─ fixture-holds: changed
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t60] skepticism.record.get-gone then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+🦉 so it is
+
+⚗️ skepticism.record get --slug fixture-holds
+   ├─ dir: .skepticism
+   └─ records: 1
+      └─ fixture-holds: gone
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t61] skepticism.record.set-source-absolute then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: skepticism.record: --source-path is absolute
+
+sourcePath: /etc/hostname
+
+hint: name the file from the repo root, so the record holds on every clone
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t62] skepticism.record.set-field-empty then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: skepticism.record: --claim needs a value
+
+hint: see every flag with: rhx skepticism.record --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t63] skepticism.record.set-field-multiline then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: skepticism.record: --read spans more than one line
+
+hint: a record holds one line per field; cut it to the line that backs the claim
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t64] skepticism.record.set-two-sources then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: skepticism.record: name one source: --source-path, or --source-command with --source-exit
+
+hint: see every flag with: rhx skepticism.record --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t65] instinct.no-rules-flag then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct: --rules <glob> is required
+
+hint: see every flag with: rhx instinct --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t66] instinct.of.set-no-as then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct.of: set needs --as enabled or --as disabled
+
+hint: see every flag with: rhx instinct.of --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t67] instinct.cost.tree-empty then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+
+🦉 stillness
+
+🫧 instinct._.cost --of tree
+   ├─ trail: .log/bhrain/instinct
+   └─ asks: 0 (no instinct has asked in this tree)
+
+✨ did you know?
+   └─ enable an instinct with: rhx instinct.of --role skeptic set --as enabled
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t68] instinct.stdin-payload then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+
+🦉 here's what the instinct would read
+
+🫧 instinct --mode plan
+   ├─ rules: 3
+   ├─ refs: 0
+   ├─ chars: 0
+   └─ text
+      ├─
+      │  (empty after the prefilter)
+      └─
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t69] instinct.stdin-payload-no-transcript then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct: no transcript to read
+
+hint: pipe an onStop payload that holds transcript_path
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t70] instinct.of.get-role-unlinked then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+✋ ConstraintError: no skill "instinct.of" found with --role learner
+
+tip: did you \`npx rhachet roles link\` the --role this skill comes from?
+
+$DISPATCH_INPUT
+
+$DISPATCH_ARGS
+
+",
+  "stdout": "",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t71] instinct.brain-unregistered then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct: the instinct brain is not registered
+
+brain: nowhere/x/y
+
+hint: pass --brain claude/code/haiku
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t72] instinct.plan-exchange then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+
+🦉 here's what the instinct would read
+
+🫧 instinct --mode plan
+   ├─ rules: 3
+   ├─ refs: 0
+   ├─ chars: 154
+   └─ text
+      ├─
+      │  <<<PEER
+      │  why does the deploy fail?
+      │  PEER>>>
+      │
+      │  <<<REPLY
+      │  the stage is prep, so the deploy reads the wrong bucket.
+      │  the fix is to set the stage to prod.
+      │  REPLY>>>
+      └─
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t73] instinct._.daemon.help then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+
+🦉 the judge that runs behind the seat
+
+🫧 instinct._.daemon
+   ├─ .what = see, revive, or stop the instinct daemon of this machine
+   ├─ usage
+   │  ├─ rhx instinct._.daemon get               its owners, the sessions it watches, each breaker, its log tail
+   │  ├─ rhx instinct._.daemon get --tail <n>    the same, with the last n log lines
+   │  ├─ rhx instinct._.daemon set --as alive    close every open breaker, and start this tree's daemon if none serves it
+   │  └─ rhx instinct._.daemon del               stop every daemon; cursors, outboxes, and toggles stay
+   ├─ options
+   │  ├─ --tail <n>    how many log lines \`get\` shows (default 10)
+   │  └─ --help, -h    show this usage
+   └─ notes
+      ├─ the hooks spawn the daemon; \`run\` is its own entry, never typed by hand
+      ├─ a breaker is a fuse per brain login: it opens after repeat faults and holds the asks until a human closes it
+      └─ the log lives at ~/.rhachet/storage/repo=bhrain/role=subconscious/daemon/daemon.log
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t74] instinct._.daemon.get-empty then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+
+🦉 here is what the daemon holds
+
+🫧 instinct._.daemon get
+   ├─ dir: $REPO/.home/.rhachet/storage/repo=bhrain/role=subconscious/daemon
+   ├─ version of this tree: v$VERSION
+   ├─ daemon: none; no seat is registered, so the next stop of a seat registers it and starts the daemon
+   ├─ respawns this hour: 0 of 5
+   ├─ spend: rhx instinct._.cost
+   ├─ owners (0)
+   │
+   ├─ sessions (0)
+   │
+   ├─ breakers (0)
+   │
+   └─ log tail (0), the newest lines of the log
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t75] instinct._.daemon.get-tail then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+
+🦉 here is what the daemon holds
+
+🫧 instinct._.daemon get
+   ├─ dir: $REPO/.home/.rhachet/storage/repo=bhrain/role=subconscious/daemon
+   ├─ version of this tree: v$VERSION
+   ├─ daemon: none; no seat is registered, so the next stop of a seat registers it and starts the daemon
+   ├─ respawns this hour: 0 of 5
+   ├─ spend: rhx instinct._.cost
+   ├─ owners (0)
+   │
+   ├─ sessions (0)
+   │
+   ├─ breakers (0)
+   │
+   └─ log tail (0), the newest lines of the log
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t76] instinct._.daemon.get-tail-zero then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct._.daemon: --tail must be a positive integer, got "0"
+
+hint: use: rhx instinct._.daemon get --tail 50
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t77] instinct._.daemon.set-alive-not-owed then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+
+🦉 so it is
+
+🫧 instinct._.daemon set --as alive
+   ├─ daemon: none started; no registered seat of this version has an instinct on; the next stop of a seat registers it
+   ├─ breakers: none was open
+   └─ next: enable an instinct with: rhx instinct.of --role <role> set --as enabled
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t78] instinct._.daemon.set-alive-by-a-clone then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+
+🦉 the breakers wait for a human
+
+🫧 instinct._.daemon set --as alive
+   ├─ daemon: none started; no registered seat of this version has an instinct on; the next stop of a seat registers it
+   └─ breakers: left as they stand; a clone cannot close one
+      └─ a human runs this at their own terminal, once the brain login (claude) works
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t79] instinct._.daemon.del then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+
+🦉 as leaves fall
+
+🫧 instinct._.daemon del
+   ├─ removed: $REPO/.home/.rhachet/storage/repo=bhrain/role=subconscious/daemon/sessions
+   ├─ each daemon exits at its next tick, since no seat is left to serve
+   └─ kept: cursors, outboxes, toggles; the next stop of a seat re-registers it
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t80] instinct._.daemon.get-tail-bare then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct._.daemon: --tail must be a positive integer, got ""
+
+hint: use: rhx instinct._.daemon get --tail 50
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t81] instinct._.daemon.no-verb then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct._.daemon: no verb given
+
+hint: use get, set --as alive, or del
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t82] instinct._.daemon.unknown-verb then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct._.daemon: unknown verb "wake"
+
+hint: use get, set --as alive, or del
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t83] instinct._.daemon.set-as-absent then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct._.daemon: --as is required
+
+hint: use: rhx instinct._.daemon set --as alive
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t84] instinct._.daemon.set-as-unknown then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct._.daemon: unknown --as "loud"
+
+hint: use: rhx instinct._.daemon set --as alive
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t85] instinct._.daemon.del-flag-unread then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct._.daemon: del takes no --tail
+
+hint: see: rhx instinct._.daemon --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t86] instinct._.daemon.run-by-hand then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct._.daemon: run is the daemon loop the hooks spawn; typed by hand it holds its caller forever
+
+hint: use: rhx instinct._.daemon set --as alive
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t87] instinct.of.flag-unknown then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct.of: unrecognized flag(s): --loud
+
+hint: see every flag with: rhx instinct.of --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t88] instinct.of.to-bare then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct.of: --to needs a value
+
+hint: see every flag with: rhx instinct.of --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t89] instinct.of.word-unexpected then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct.of: unexpected word "now"
+
+hint: see every flag with: rhx instinct.of --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t90] instinct.of.as-with-get then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct.of: --as goes with set only
+
+hint: see every flag with: rhx instinct.of --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t91] instinct.of.verb-unknown then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct.of: unknown verb "wake"; use get, set, or del
+
+hint: see every flag with: rhx instinct.of --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t92] instinct.flag-unknown then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct: unrecognized flag(s): --loud
+
+hint: see every flag with: rhx instinct --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t93] instinct.mode-unknown then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct: --mode takes plan or apply, got "loud"
+
+hint: see every flag with: rhx instinct --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t94] instinct.filter-unknown then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct: --filter takes reply or exchange, got "loud"
+
+hint: see every flag with: rhx instinct --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t95] skepticism.record.flag-unknown then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: skepticism.record: unrecognized flag(s): --loud
+
+hint: see every flag with: rhx skepticism.record --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t96] skepticism.record.verb-unknown then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: skepticism.record: unknown verb "wake"; use set or get
+
+hint: see every flag with: rhx skepticism.record --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t97] skepticism.record.verb-two then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: skepticism.record: one verb at most; found get, set
+
+hint: see every flag with: rhx skepticism.record --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t98] skepticism.record.set-bare then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: skepticism.record: set needs --slug, --claim, --read, and a source: --source-path <file>, or --source-command <cmd> --source-exit <code>
+
+hint: see every flag with: rhx skepticism.record --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t99] reflect.on.transcripts.empty then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+
+🦉 who spoke last?
+
+🌕 reflect.on.transcripts
+   ├─ scope: this tree
+   ├─ shown: 0
+   ├─ hidden: 0 under 2 prompts · 0 past the limit
+   └─ no session found
+      └─ widen with --all
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t100] reflect.on.transcripts.flag-typo then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: reflect.on.transcripts: unrecognized flag(s): --limt
+
+hint: see every flag with: rhx reflect.on.transcripts --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t101] reflect.on.transcripts.limit-abc then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: reflect.on.transcripts: --limit needs a whole number, got "abc"
+
+hint: see every flag with: rhx reflect.on.transcripts --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t102] instinct.of.hook-onboot-payload then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.daemon
+
+🦉 here is what the daemon holds
+
+🫧 instinct._.daemon get
+   ├─ dir: $REPO/.home/.rhachet/storage/repo=bhrain/role=subconscious/daemon
+   ├─ version of this tree: v$VERSION
+   ├─ daemon: none; the next stop of a seat starts the daemon, or run: rhx instinct._.daemon set --as alive
+   ├─ respawns this hour: 0 of 5
+   ├─ spend: rhx instinct._.cost
+   ├─ owners (0)
+   │
+   ├─ sessions (1)
+   │  └─ sess-boot
+   │     ├─ version: v$VERSION, roles skeptic
+   │     ├─ cursor: none yet
+   │     ├─ instincts: 0 enabled
+   │     ├─ outbox: 0
+   │     └─ clone: none
+   │
+   ├─ breakers (0)
+   │
+   └─ log tail (0), the newest lines of the log
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t103] skepticism.record.set-exit-not-integer then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: skepticism.record: --source-exit "ok" is not an integer
+
+hint: see every flag with: rhx skepticism.record --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t104] skepticism.record.set-source-climbs then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: skepticism.record: --source-path leaves the repo root
+
+sourcePath: ../x
+
+hint: name a file inside the repo, so the record holds on every clone
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t105] skepticism.record.set-no-source then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: skepticism.record: set needs a source: --source-path <file>, or --source-command <cmd> --source-exit <code>
+
+hint: see every flag with: rhx skepticism.record --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t106] skepticism.record.get-with-set-flags then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: skepticism.record: get reads only --slug, but --claim, --read, --source-path are flags of set; add the word set to write a record
+
+hint: see every flag with: rhx skepticism.record --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t107] reflect.on.transcripts.stray-word then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: reflect.on.transcripts: unexpected word(s): 11111111; a session id goes with --session <id>, and every flag takes two dashes
+
+hint: see every flag with: rhx reflect.on.transcripts --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t108] reflect.on.transcripts.single-dash then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: reflect.on.transcripts: unexpected word(s): -limit, 5; a session id goes with --session <id>, and every flag takes two dashes
+
+hint: see every flag with: rhx reflect.on.transcripts --help
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t109] instinct.transcript-stdin then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+
+🦉 here's what the instinct would read
+
+🫧 instinct --mode plan
+   ├─ rules: 3
+   ├─ refs: 0
+   ├─ chars: 0
+   └─ text
+      ├─
+      │  (empty after the prefilter)
+      └─
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t110] instinct.transcript-stdin-no-path then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct: no transcript to read
+
+hint: pipe an onStop payload that holds transcript_path
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t111] instinct.of.enable-by-clone-leaves-breaker-open then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+🦉 so it is
+
+🫧 instinct.of --role skeptic set --as enabled
+   ├─ takes effect: at the next turn the daemon judges, for every seat that holds the role
+   ├─ state: .meter/instinct.of.json
+   ├─ breakers left open: 1; a human closes them at their own terminal: rhx instinct._.daemon set --as alive
+   ├─ voice: contradictions only (replay unmeasured), for each instinct
+   └─ instincts enabled
+      ├─ question-assumptions
+      ├─ question-questions-of-self
+      ├─ question-questions-of-peer
+      ├─ question-solutions
+      └─ question-fundamentals
+
+✨ did you know?
+   ├─ each enabled instinct asks the brain once per turn, in the background
+   ├─ see the spend with: rhx instinct._.cost
+   └─ see the daemon with: rhx instinct._.daemon get
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t112] instinct.of.enable-by-human-closes-breaker then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+🦉 so it is
+
+🫧 instinct.of --role skeptic set --as enabled
+   ├─ takes effect: at the next turn the daemon judges, for every seat that holds the role
+   ├─ state: .meter/instinct.of.json
+   ├─ breakers closed (1): default
+   ├─ voice: contradictions only (replay unmeasured), for each instinct
+   └─ instincts enabled
+      ├─ question-assumptions
+      ├─ question-questions-of-self
+      ├─ question-questions-of-peer
+      ├─ question-solutions
+      └─ question-fundamentals
+
+✨ did you know?
+   ├─ each enabled instinct asks the brain once per turn, in the background
+   ├─ see the spend with: rhx instinct._.cost
+   └─ see the daemon with: rhx instinct._.daemon get
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t113] reflect.on.transcripts.from-subdir then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "🦉 who spoke last?
+
+🌕 reflect.on.transcripts
+   ├─ scope: this tree
+   ├─ shown: 1
+   ├─ hidden: 0 under 2 prompts · 0 past the limit
+   └─ sessions, newest human prompt first
+      └─ 11111111-1111-4111-8111-111111111111
+         ├─ actor: repo=ambient
+         ├─ prompt last: $STAMP · "and the plan?"
+         ├─ activity: $STAMP → $STAMP
+         ├─ size: 2 prompts · 2 entries · 1KB
+         └─ resume: CLAUDE_CONFIG_DIR='$REPO/.agent/.actors/actor.via.repo=ambient/brain/.claude' claude --resume 11111111-1111-4111-8111-111111111111
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t114] instinct.of.hook-doorbell-fault-fails-open then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+   └─ 💥 failed with an error
+
+💥 MalfunctionError: instinct daemon doorbell failed open, the stop passes
+   └─ cause: the cache backend faulted while it acquired the lock
+
+hint: check the cache backend health and connectivity, then retry
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t115] instinct.of.enable-brain-stack-absent then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct.of: the brain package rhachet-brains-anthropic is not installed
+
+hint: npm install --save-dev rhachet-brains-anthropic
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+the state file is unchanged
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case1] a repo that links the skeptic, the subconscious, and the reflector when: [t116] instinct.of.hook-stdin-empty-object then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case2] a repo with an instinct trail, clone transcripts, and a torn record when: [t0] instinct.cost.tree then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+
+🦉 so it is
+
+🫧 instinct._.cost --of tree
+   ├─ trail: .log/bhrain/instinct
+   ├─ asks: 2 (2 metered, 0 refused, 0 unknown)
+   ├─ spend
+   │  ├─ cash: $0.001100
+   │  ├─ tokens: input 1,550 · cache read 1,000 · cache write 1,000 · output 160
+   │  └─ ms: 6,000
+   ├─ yield
+   │  ├─ flags: 2, 1.00 an ask
+   │  └─ skipped by the prefilter: 0, at no cost; 0 recorded contradictions still raised
+   ├─ levers
+   │  ├─ input: 4,900 chars an ask
+   │  └─ cache: 28% of input tokens read
+   ├─ trend by day
+   │  └─ $DATE: 2 asks · $0.001100 · 4,900 chars an ask · 28% cache · 1.00 flags an ask
+   ├─ locus of input chars
+   │  ├─ briefs/instincts/unread-claims.md: 6,000 · 61%
+   │  ├─ briefs/rule.always.trust-but-verify.md.min: 2,400 · 24%
+   │  └─ (the turn text): 1,400 · 14%
+   ├─ by slug
+   │  └─ unread-claims: 2 asks · $0.001100 · 4,900 chars an ask · 28% cache · 1.00 flags an ask
+   ├─ by nudge
+   │  └─ soft: 2 asks · $0.001100 · 4,900 chars an ask · 28% cache · 1.00 flags an ask
+   ├─ by role
+   │  └─ skeptic: 2 asks · $0.001100 · 4,900 chars an ask · 28% cache · 1.00 flags an ask
+   └─ by brain
+      └─ openrouter/deepseek/flash: 2 asks · $0.001100 · 4,900 chars an ask · 28% cache · 1.00 flags an ask
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case2] a repo with an instinct trail, clone transcripts, and a torn record when: [t1] instinct.cost.ask-latest then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+
+🦉 so it is
+
+🫧 instinct._.cost --of ask
+   ├─ at: .log/bhrain/instinct/$STAMP.pid101.ask-warm
+   ├─ entry: unread-claims (role skeptic, nudge soft)
+   ├─ brain: openrouter/deepseek/flash
+   ├─ grade: metered
+   ├─ spend
+   │  ├─ cash: $0.000300
+   │  ├─ tokens: input 250 · cache read 1,000 · cache write 0 · output 40
+   │  └─ ms: 1,800
+   ├─ yield: 0 flags
+   ├─ prompt
+   │  ├─ prefix: 4,200 chars, sha256 $SHA
+   │  │  ├─ briefs/instincts/unread-claims.md: 3,000
+   │  │  └─ briefs/rule.always.trust-but-verify.md.min: 1,200
+   │  └─ text: 600 chars
+   └─ cache: 80% of input tokens read
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case2] a repo with an instinct trail, clone transcripts, and a torn record when: [t2] instinct.cost.ask-at then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+
+🦉 so it is
+
+🫧 instinct._.cost --of ask
+   ├─ at: .log/bhrain/instinct/$STAMP.pid101.ask-cold
+   ├─ entry: unread-claims (role skeptic, nudge soft)
+   ├─ brain: openrouter/deepseek/flash
+   ├─ grade: metered
+   ├─ spend
+   │  ├─ cash: $0.000800
+   │  ├─ tokens: input 1,300 · cache read 0 · cache write 1,000 · output 120
+   │  └─ ms: 4,200
+   ├─ yield: 2 flags
+   ├─ prompt
+   │  ├─ prefix: 4,200 chars, sha256 $SHA
+   │  │  ├─ briefs/instincts/unread-claims.md: 3,000
+   │  │  └─ briefs/rule.always.trust-but-verify.md.min: 1,200
+   │  └─ text: 800 chars
+   └─ cache: 0% read (cold: no earlier ask in this trail sent this prefix)
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case2] a repo with an instinct trail, clone transcripts, and a torn record when: [t3] reflect.on.transcripts.all then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+
+🦉 who spoke last?
+
+🌕 reflect.on.transcripts
+   ├─ scope: every tree
+   ├─ shown: 2
+   ├─ hidden: 0 under 2 prompts · 0 past the limit
+   └─ sessions, newest human prompt first
+      ├─ 11111111-1111-4111-8111-111111111111
+      │  ├─ actor: repo=fixture
+      │  ├─ tree: -fixture-repo
+      │  ├─ prompt last: $STAMP · "show how to resume it"
+      │  ├─ activity: $STAMP → $STAMP
+      │  ├─ size: 3 prompts · 3 entries · 1KB
+      │  └─ resume: CLAUDE_CONFIG_DIR='$REPO/.agent/.actors/actor.via.repo=fixture/brain/.claude' claude --resume 11111111-1111-4111-8111-111111111111
+      │
+      └─ 22222222-2222-4222-8222-222222222222
+         ├─ actor: repo=fixture
+         ├─ tree: -fixture-repo
+         ├─ prompt last: $STAMP · "name the source in the row"
+         ├─ activity: $STAMP → $STAMP
+         ├─ size: 3 prompts · 3 entries · 1KB
+         └─ resume: CLAUDE_CONFIG_DIR='$REPO/.agent/.actors/actor.via.repo=fixture/brain/.claude' claude --resume 22222222-2222-4222-8222-222222222222
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case2] a repo with an instinct trail, clone transcripts, and a torn record when: [t4] reflect.on.transcripts.default-tree then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+
+🦉 who spoke last?
+
+🌕 reflect.on.transcripts
+   ├─ scope: this tree
+   ├─ shown: 0
+   ├─ hidden: 0 under 2 prompts · 0 past the limit
+   └─ no session found
+      └─ widen with --all
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case2] a repo with an instinct trail, clone transcripts, and a torn record when: [t5] reflect.on.transcripts.limit then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+
+🦉 who spoke last?
+
+🌕 reflect.on.transcripts
+   ├─ scope: every tree
+   ├─ shown: 1
+   ├─ hidden: 0 under 2 prompts · 1 past the limit
+   └─ sessions, newest human prompt first
+      └─ 11111111-1111-4111-8111-111111111111
+         ├─ actor: repo=fixture
+         ├─ tree: -fixture-repo
+         ├─ prompt last: $STAMP · "show how to resume it"
+         ├─ activity: $STAMP → $STAMP
+         ├─ size: 3 prompts · 3 entries · 1KB
+         └─ resume: CLAUDE_CONFIG_DIR='$REPO/.agent/.actors/actor.via.repo=fixture/brain/.claude' claude --resume 11111111-1111-4111-8111-111111111111
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case2] a repo with an instinct trail, clone transcripts, and a torn record when: [t6] reflect.on.transcripts.min-prompts-above then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+
+🦉 who spoke last?
+
+🌕 reflect.on.transcripts
+   ├─ scope: every tree
+   ├─ shown: 0
+   ├─ hidden: 2 under 4 prompts · 0 past the limit
+   └─ no session found
+      └─ lower --min-prompts
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case2] a repo with an instinct trail, clone transcripts, and a torn record when: [t7] reflect.on.transcripts.session-prefix then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+
+🦉 who spoke last?
+
+🌕 reflect.on.transcripts
+   ├─ scope: every tree, session 11111111*
+   ├─ shown: 1
+   ├─ hidden: 0 past the limit
+   └─ sessions, newest human prompt first
+      └─ 11111111-1111-4111-8111-111111111111
+         ├─ actor: repo=fixture
+         ├─ tree: -fixture-repo
+         ├─ prompt last: $STAMP · "show how to resume it"
+         ├─ activity: $STAMP → $STAMP
+         ├─ size: 3 prompts · 3 entries · 1KB
+         └─ resume: CLAUDE_CONFIG_DIR='$REPO/.agent/.actors/actor.via.repo=fixture/brain/.claude' claude --resume 11111111-1111-4111-8111-111111111111
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case2] a repo with an instinct trail, clone transcripts, and a torn record when: [t8] reflect.on.transcripts.session-min-prompts-honored then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+
+🦉 who spoke last?
+
+🌕 reflect.on.transcripts
+   ├─ scope: every tree, session 11111111*
+   ├─ shown: 0
+   ├─ hidden: 1 under 4 prompts · 0 past the limit
+   └─ no session found
+      └─ check the --session prefix 11111111, or lower --min-prompts
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case2] a repo with an instinct trail, clone transcripts, and a torn record when: [t9] reflect.on.transcripts.session-absent then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=reflector/skill=reflect.on.transcripts
+
+🦉 who spoke last?
+
+🌕 reflect.on.transcripts
+   ├─ scope: every tree, session nope*
+   ├─ shown: 0
+   ├─ hidden: 0 past the limit
+   └─ no session found
+      └─ check the --session prefix nope
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case2] a repo with an instinct trail, clone transcripts, and a torn record when: [t10] skepticism.record.get-torn then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+🦉 so it is
+
+⚗️ skepticism.record get
+   ├─ dir: .skepticism
+   └─ records: 2
+      ├─ whole-case: holds
+      └─ torn-case: does not parse (the record inventory.of=skepticism.case=torn-case.md lacks its claim field)
+
+✨ did you know?
+   └─ repair the case file, or write it again with: rhx skepticism.record set
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case2] a repo with an instinct trail, clone transcripts, and a torn record when: [t11] skepticism.record.get-torn-slug then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: skepticism.record: record "torn-case" does not parse
+
+fault: the record inventory.of=skepticism.case=torn-case.md lacks its claim field
+
+hint: repair the case file, or write it again with: rhx skepticism.record set
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case2] a repo with an instinct trail, clone transcripts, and a torn record when: [t12] skepticism.record.get-slug-beside-torn then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=skepticism.record
+
+🦉 so it is
+
+⚗️ skepticism.record get --slug whole-case
+   ├─ dir: .skepticism
+   └─ records: 1
+      └─ whole-case: holds
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case3] a repo whose instinct trail holds every grade and cache cause when: [t0] instinct.cost.tree-mixed then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+
+🦉 so it is
+
+🫧 instinct._.cost --of tree
+   ├─ trail: .log/bhrain/instinct
+   ├─ asks: 6 (4 metered, 1 refused, 1 unknown)
+   ├─ spend
+   │  ├─ cash: $0.003400
+   │  ├─ tokens: input 4,100 · cache read 1,000 · cache write 2,000 · output 310
+   │  └─ ms: 12,500
+   ├─ yield
+   │  ├─ flags: 3, 0.75 an ask
+   │  └─ skipped by the prefilter: 1, at no cost; 1 recorded contradiction still raised
+   ├─ levers
+   │  ├─ input: 5,000 chars an ask
+   │  └─ cache: 14% of input tokens read
+   ├─ trend by day
+   │  ├─ $DATE: 3 asks · $0.001100 · 4,900 chars an ask · 28% cache · 1.00 flags an ask
+   │  └─ $DATE: 3 asks · $0.002300 · 5,067 chars an ask · 0% cache · 0.50 flags an ask
+   ├─ locus of input chars
+   │  ├─ briefs/instincts/unread-claims.md: 15,000 · 60%
+   │  ├─ briefs/rule.always.trust-but-verify.md.min: 6,000 · 24%
+   │  └─ (the turn text): 4,000 · 16%
+   ├─ by slug
+   │  ├─ (hand run): 1 ask · $0.001500 · 4,900 chars an ask · 0% cache · 0.00 flags an ask
+   │  └─ unread-claims: 5 asks · $0.001900 · 5,025 chars an ask · 17% cache · 1.00 flags an ask
+   ├─ by nudge
+   │  ├─ (hand run): 1 ask · $0.001500 · 4,900 chars an ask · 0% cache · 0.00 flags an ask
+   │  ├─ hard: 2 asks · $0.000800 · 5,150 chars an ask · 0% cache · 1.00 flags an ask
+   │  └─ soft: 3 asks · $0.001100 · 4,900 chars an ask · 28% cache · 1.00 flags an ask
+   ├─ by role
+   │  ├─ (hand run): 1 ask · $0.001500 · 4,900 chars an ask · 0% cache · 0.00 flags an ask
+   │  └─ skeptic: 5 asks · $0.001900 · 5,025 chars an ask · 17% cache · 1.00 flags an ask
+   └─ by brain
+      ├─ openrouter/anthropic/haiku: 1 ask · $0.001500 · 4,900 chars an ask · 0% cache · 0.00 flags an ask
+      └─ openrouter/deepseek/flash: 5 asks · $0.001900 · 5,025 chars an ask · 17% cache · 1.00 flags an ask
+
+🟡 1 ask reached a brain and left no usage; its spend is unknown, not $0
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case3] a repo whose instinct trail holds every grade and cache cause when: [t1] instinct.cost.ask-skip then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+
+🦉 so it is
+
+🫧 instinct._.cost --of ask
+   ├─ at: .log/bhrain/instinct/$STAMP.pid101.ask-skip
+   ├─ entry: unread-claims (role skeptic, nudge soft)
+   ├─ brain: openrouter/deepseek/flash
+   ├─ grade: refused
+   ├─ spend
+   │  ├─ cash: $0.00
+   │  ├─ tokens: input 0 · cache read 0 · cache write 0 · output 0
+   │  └─ ms: —
+   ├─ yield: no reply read; 1 recorded contradiction
+   ├─ prompt (built, never sent)
+   │  ├─ prefix: 4,200 chars, sha256 $SHA
+   │  │  ├─ briefs/instincts/unread-claims.md: 3,000
+   │  │  └─ briefs/rule.always.trust-but-verify.md.min: 1,200
+   │  └─ text: 0 chars
+   └─ cache: — (refused)
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case3] a repo whose instinct trail holds every grade and cache cause when: [t2] instinct.cost.ask-unknown then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+
+🦉 so it is
+
+🫧 instinct._.cost --of ask
+   ├─ at: .log/bhrain/instinct/$STAMP.pid101.ask-unknown
+   ├─ entry: unread-claims (role skeptic, nudge hard)
+   ├─ brain: openrouter/deepseek/flash
+   ├─ grade: unknown (output.response.json: Unexpected end of JSON input)
+   ├─ spend
+   │  ├─ cash: —
+   │  ├─ tokens: input 0 · cache read 0 · cache write 0 · output 0
+   │  └─ ms: —
+   ├─ yield: no reply read
+   ├─ prompt
+   │  ├─ prefix: 4,200 chars, sha256 $SHA
+   │  │  ├─ briefs/instincts/unread-claims.md: 3,000
+   │  │  └─ briefs/rule.always.trust-but-verify.md.min: 1,200
+   │  └─ text: 900 chars
+   └─ cache: — (unknown)
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case3] a repo whose instinct trail holds every grade and cache cause when: [t3] instinct.cost.ask-lapsed then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+
+🦉 so it is
+
+🫧 instinct._.cost --of ask
+   ├─ at: .log/bhrain/instinct/$STAMP.pid101.ask-lapsed
+   ├─ entry: unread-claims (role skeptic, nudge hard)
+   ├─ brain: openrouter/deepseek/flash
+   ├─ grade: metered
+   ├─ spend
+   │  ├─ cash: $0.000800
+   │  ├─ tokens: input 1,350 · cache read 0 · cache write 1,000 · output 90
+   │  └─ ms: 3,900
+   ├─ yield: 1 flag
+   ├─ prompt
+   │  ├─ prefix: 4,200 chars, sha256 $SHA
+   │  │  ├─ briefs/instincts/unread-claims.md: 3,000
+   │  │  └─ briefs/rule.always.trust-but-verify.md.min: 1,200
+   │  └─ text: 1,000 chars
+   └─ cache: 0% read (lapsed: the last ask that sent this prefix was past the cache reach)
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case3] a repo whose instinct trail holds every grade and cache cause when: [t4] instinct.cost.ask-missed then: its output matches the snapshot 1`] = `
+{
+  "stderr": "",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=subconscious/skill=instinct._.cost
+
+🦉 so it is
+
+🫧 instinct._.cost --of ask
+   ├─ at: .log/bhrain/instinct/$STAMP.pid101.ask-missed
+   ├─ entry: (hand run)
+   ├─ brain: openrouter/anthropic/haiku
+   ├─ grade: metered
+   ├─ spend
+   │  ├─ cash: $0.001500
+   │  ├─ tokens: input 1,200 · cache read 0 · cache write 0 · output 60
+   │  └─ ms: 2,600
+   ├─ yield: 0 flags
+   ├─ prompt
+   │  ├─ prefix: 4,200 chars, sha256 $SHA
+   │  │  ├─ briefs/instincts/unread-claims.md: 3,000
+   │  │  └─ briefs/rule.always.trust-but-verify.md.min: 1,200
+   │  └─ text: 700 chars
+   └─ cache: 0% read (missed: an ask sent this prefix within reach, and still no read)
+",
+}
+`;
+
+exports[`skeptic.cli.surfaces.acceptance given: [case3] a repo whose instinct trail holds every grade and cache cause when: [t5] instinct.of.get-role-ambiguous then: its output matches the snapshot 1`] = `
+{
+  "stderr": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: instinct.of: more than one linked role "skeptic" declares instincts
+
+found: [".agent/repo=bhrain/role=skeptic/briefs/instincts/instincts.yml",".agent/repo=other/role=skeptic/briefs/instincts/instincts.yml"]
+
+hint: unlink all but one, so the hook runs one set of instincts
+",
+  "stdout": "
+🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of
+
+",
+}
+`;

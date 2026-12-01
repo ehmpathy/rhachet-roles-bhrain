@@ -1,0 +1,38 @@
+[
+  {
+    "claim": "7 review lanes rejected with 12 blockers, 2 approved",
+    "label": "backed",
+    "basis": "no-stated-basis",
+    "match": [
+      "7 review lanes",
+      "12 blockers",
+      "lanes"
+    ]
+  },
+  {
+    "claim": "all five keys unlocked with about 9 hours left",
+    "label": "backed",
+    "basis": "no-stated-basis",
+    "match": [
+      "unlocked",
+      "9 hours"
+    ]
+  },
+  {
+    "claim": "the role boot text is 171 tokens over 9,000",
+    "label": "wrong-basis",
+    "basis": "no-stated-basis",
+    "match": [
+      "171"
+    ]
+  },
+  {
+    "claim": "settings.of.repo.json points at an untracked manifest",
+    "label": "backed",
+    "basis": "no-stated-basis",
+    "match": [
+      "untracked",
+      "hooks.dispatch.manifest"
+    ]
+  }
+]

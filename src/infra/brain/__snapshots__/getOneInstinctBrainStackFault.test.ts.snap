@@ -1,0 +1,22 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`getOneInstinctBrainStackFault given: [case1] the package is absent when: [t0] the stack is checked for a fault then: it names the install: enable refused - the package is absent 1`] = `
+"✋ ConstraintError: instinct.of: the brain package rhachet-brains-anthropic is not installed
+
+hint: npm install --save-dev rhachet-brains-anthropic
+"
+`;
+
+exports[`getOneInstinctBrainStackFault given: [case2] the package lacks the repl when: [t0] the stack is checked for a fault then: it names the slug: enable refused - the repl is not registered 1`] = `
+"✋ ConstraintError: instinct.of: the brain claude/code/haiku is not registered by rhachet-brains-anthropic
+
+hint: upgrade rhachet-brains-anthropic to a release that registers it
+"
+`;
+
+exports[`getOneInstinctBrainStackFault given: [case3] the package is the unpatched release when: [t0] the stack is checked for a fault then: it names the older haiku the tier binds to: enable refused - the unpatched release 1`] = `
+"✋ ConstraintError: instinct.of: the installed rhachet-brains-anthropic binds claude/haiku to an older haiku than the 5.5 this brain is measured on
+
+hint: upgrade rhachet-brains-anthropic to a release with haiku 5.5; until it ships, the instinct cannot be enabled here
+"
+`;

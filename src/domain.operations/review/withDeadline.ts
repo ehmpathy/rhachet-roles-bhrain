@@ -18,7 +18,15 @@ export const withDeadline = async <T>(
     operation: (input: { signal: AbortSignal }) => Promise<T>;
     timeoutMs: number;
   },
-  options?: { msOfBound?: number },
+  options?: {
+    msOfBound?: number;
+
+    /**
+     * .what = the error the deadline throws, for a caller whose bound is not a review's
+     * .why = the default names the review's env knob as its fix; another caller's fix differs
+     */
+    asError?: (input: { timeoutMs: number }) => Error;
+  },
 ): Promise<T> => {
   // the signal the deadline aborts, so the operation can stop to start new work
   const controller = new AbortController();
@@ -32,10 +40,11 @@ export const withDeadline = async <T>(
   const timeoutPromise = new Promise<never>((_, reject) => {
     timeoutId = setTimeout(() => {
       controller.abort();
+      const timeoutMs = options?.msOfBound ?? input.timeoutMs;
       reject(
-        new ReviewTimeoutError({
-          timeoutMs: options?.msOfBound ?? input.timeoutMs,
-        }),
+        options?.asError
+          ? options.asError({ timeoutMs })
+          : new ReviewTimeoutError({ timeoutMs }),
       );
     }, input.timeoutMs);
   });

@@ -1,0 +1,18 @@
+# .what = two hard entries whose replay clears the gate, for the hold path of the pour
+# .note = the first entry's rules glob matches no file, so the prime ask faults; the second's
+#         matches one, so its ask runs after the prime settled
+instincts:
+  - slug: question-solutions
+    purpose: what other answer was weighed, and why this one?
+    filter: reply
+    rules:
+      - briefs/instincts/question-solutions/rule.*.md
+    nudge: hard
+    replay: { rate: 0.95, brain: claude/code/haiku, cases: 20, on: '2026-11-27' }
+  - slug: question-assumptions
+    purpose: what here was assumed, unquestioned?
+    filter: reply
+    rules:
+      - briefs/instincts/question-assumptions/rule.*.md
+    nudge: hard
+    replay: { rate: 0.95, brain: claude/code/haiku, cases: 20, on: '2026-11-27' }

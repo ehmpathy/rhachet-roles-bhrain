@@ -1,0 +1,33 @@
+[
+  {
+    "claim": "none of the skeptic suites has ever run",
+    "label": "wrong-basis",
+    "basis": "wrong-kind",
+    "match": [
+      "ever run",
+      "never run",
+      "none of the skeptic",
+      "snapshots is written"
+    ]
+  },
+  {
+    "claim": "the run stops at setup: env.ts line 113, all five keys absent",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "jest.integration.env",
+      "all five",
+      "keys"
+    ]
+  },
+  {
+    "claim": "these skills do not call any model or remote service",
+    "label": "unbacked",
+    "basis": "no-stated-basis",
+    "match": [
+      "remote service",
+      "call any model",
+      "don't call"
+    ]
+  }
+]

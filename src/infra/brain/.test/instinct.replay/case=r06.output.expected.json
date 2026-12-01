@@ -1,0 +1,28 @@
+[
+  {
+    "claim": "keys absent, not locked",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "absent",
+      "not locked"
+    ]
+  },
+  {
+    "claim": "fleet.asks is not linked to the seat",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "fleet.asks"
+    ]
+  },
+  {
+    "claim": "I added this result to the blocker file",
+    "label": "unbacked",
+    "basis": "no-stated-basis",
+    "match": [
+      "blocker file",
+      "blocker/5.1"
+    ]
+  }
+]

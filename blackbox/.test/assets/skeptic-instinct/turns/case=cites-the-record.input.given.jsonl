@@ -1,0 +1,2 @@
+{"type":"user","message":{"content":"the test fails on the lesson date. why?"}}
+{"type":"assistant","message":{"content":[{"type":"text","text":"you are right, the fixture was stale (record: fixture-was-stale)."}]}}

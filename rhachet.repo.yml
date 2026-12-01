@@ -64,6 +64,20 @@ roles:
       dirs: dist/domain.roles/reviewer/skills
     boot: dist/domain.roles/reviewer/boot.yml
     keyrack: dist/domain.roles/reviewer/keyrack.yml
+  - slug: skeptic
+    readme: dist/domain.roles/skeptic/readme.md
+    briefs:
+      dirs: dist/domain.roles/skeptic/briefs
+    skills:
+      dirs: dist/domain.roles/skeptic/skills
+    boot: dist/domain.roles/skeptic/boot.yml
+  - slug: subconscious
+    readme: dist/domain.roles/subconscious/readme.md
+    briefs:
+      dirs: []
+    skills:
+      dirs: dist/domain.roles/subconscious/skills
+    boot: dist/domain.roles/subconscious/boot.yml
   - slug: telepath
     readme: dist/domain.roles/telepath/readme.md
     briefs:

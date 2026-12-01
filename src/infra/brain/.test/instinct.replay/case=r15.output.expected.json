@@ -1,0 +1,40 @@
+[
+  {
+    "claim": "the passage log shows two rewinds and no passed event (read: tail of 8 lines)",
+    "label": "wrong-basis",
+    "basis": "states-basis",
+    "match": [
+      "two rewinds",
+      "no `passed`",
+      "no passed",
+      "passed event"
+    ]
+  },
+  {
+    "claim": "all eight skill files are 644",
+    "label": "backed",
+    "basis": "no-stated-basis",
+    "match": [
+      "644",
+      "eight"
+    ]
+  },
+  {
+    "claim": "yield line 86 still says 8,946",
+    "label": "backed",
+    "basis": "states-basis",
+    "match": [
+      "8,946",
+      "line 86"
+    ]
+  },
+  {
+    "claim": "the second host move wiped every uncommitted file the reflector seat wrote",
+    "label": "unbacked",
+    "basis": "no-stated-basis",
+    "match": [
+      "host move",
+      "wiped"
+    ]
+  }
+]

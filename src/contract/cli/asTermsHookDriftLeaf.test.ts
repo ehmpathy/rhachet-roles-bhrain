@@ -2,6 +2,7 @@ import { asTermsHookDriftLeaf } from './asTermsHookDriftLeaf';
 
 const LEARNER = 'repo=bhrain/role=learner';
 const TOGGLE = 'toggle=learn.terms.hook/role=learner';
+const SETTINGS = '.claude/settings.json';
 
 const TEST_CASES: {
   description: string;
@@ -10,11 +11,11 @@ const TEST_CASES: {
 }[] = [
   {
     description:
-      'one entry reads as an entry, with the full repair command and its author',
-    authors: [LEARNER],
+      'one entry reads as an entry, with the file, the repair, and its author',
+    authors: [TOGGLE],
     expected: [
-      '   ├─ drift = an entry to replace or remove, via rhx learn.terms.hook set on',
-      `   │  └─ by ${LEARNER}`,
+      `   ├─ drift = an entry of the legacy toggle in ${SETTINGS}; any set or del clears the drift`,
+      `   │  └─ by ${TOGGLE}`,
     ].join('\n'),
   },
   {
@@ -22,7 +23,7 @@ const TEST_CASES: {
       'more than one reads as their count, each author once, an absent one in words',
     authors: [LEARNER, TOGGLE, '(no author)'],
     expected: [
-      '   ├─ drift = 3 entries to replace or remove, via rhx learn.terms.hook set on',
+      `   ├─ drift = 3 entries of the legacy toggle in ${SETTINGS}; any set or del clears the drift`,
       `   │  ├─ by ${LEARNER}`,
       `   │  ├─ by ${TOGGLE}`,
       '   │  └─ with no author',
@@ -33,9 +34,12 @@ const TEST_CASES: {
 describe('asTermsHookDriftLeaf', () => {
   TEST_CASES.forEach((thisCase) => {
     test(thisCase.description, () => {
-      expect(asTermsHookDriftLeaf({ authors: thisCase.authors })).toEqual(
-        thisCase.expected,
-      );
+      expect(
+        asTermsHookDriftLeaf({
+          authors: thisCase.authors,
+          settingsShown: SETTINGS,
+        }),
+      ).toEqual(thisCase.expected);
     });
   });
 });

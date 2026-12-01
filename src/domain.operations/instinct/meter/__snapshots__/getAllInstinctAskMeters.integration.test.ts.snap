@@ -1,0 +1,152 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`getAllInstinctAskMeters given: [case1] a trail with a metered, a refused, and an unknown ask when: [t3] the tree breadth is rendered then: it shows both levers, the trend, the locus, and the caveat 1`] = `
+"🦉 so it is
+
+🫧 instinct._.cost --of tree
+   ├─ trail: .log/bhrain/instinct
+   ├─ asks: 6 (4 metered, 1 refused, 1 unknown)
+   ├─ spend
+   │  ├─ cash: $0.003400
+   │  ├─ tokens: input 4,100 · cache read 1,000 · cache write 2,000 · output 310
+   │  └─ ms: 12,500
+   ├─ yield
+   │  ├─ flags: 3, 0.75 an ask
+   │  └─ skipped by the prefilter: 1, at no cost; 1 recorded contradiction still raised
+   ├─ levers
+   │  ├─ input: 5,000 chars an ask
+   │  └─ cache: 14% of input tokens read
+   ├─ trend by day
+   │  ├─ 2026-11-25: 3 asks · $0.001100 · 4,900 chars an ask · 28% cache · 1.00 flags an ask
+   │  └─ 2026-11-26: 3 asks · $0.002300 · 5,067 chars an ask · 0% cache · 0.50 flags an ask
+   ├─ locus of input chars
+   │  ├─ briefs/instincts/unread-claims.md: 15,000 · 60%
+   │  ├─ briefs/rule.always.trust-but-verify.md.min: 6,000 · 24%
+   │  └─ (the turn text): 4,000 · 16%
+   ├─ by slug
+   │  ├─ (hand run): 1 ask · $0.001500 · 4,900 chars an ask · 0% cache · 0.00 flags an ask
+   │  └─ unread-claims: 5 asks · $0.001900 · 5,025 chars an ask · 17% cache · 1.00 flags an ask
+   ├─ by nudge
+   │  ├─ (hand run): 1 ask · $0.001500 · 4,900 chars an ask · 0% cache · 0.00 flags an ask
+   │  ├─ hard: 2 asks · $0.000800 · 5,150 chars an ask · 0% cache · 1.00 flags an ask
+   │  └─ soft: 3 asks · $0.001100 · 4,900 chars an ask · 28% cache · 1.00 flags an ask
+   ├─ by role
+   │  ├─ (hand run): 1 ask · $0.001500 · 4,900 chars an ask · 0% cache · 0.00 flags an ask
+   │  └─ skeptic: 5 asks · $0.001900 · 5,025 chars an ask · 17% cache · 1.00 flags an ask
+   └─ by brain
+      ├─ openrouter/anthropic/haiku: 1 ask · $0.001500 · 4,900 chars an ask · 0% cache · 0.00 flags an ask
+      └─ openrouter/deepseek/flash: 5 asks · $0.001900 · 5,025 chars an ask · 17% cache · 1.00 flags an ask
+
+🟡 1 ask reached a brain and left no usage; its spend is unknown, not $0
+"
+`;
+
+exports[`getAllInstinctAskMeters given: [case1] a trail with a metered, a refused, and an unknown ask when: [t4] the ask breadth is rendered for the missed ask then: it names why the cache read naught 1`] = `
+"🦉 so it is
+
+🫧 instinct._.cost --of ask
+   ├─ at: fixture/ask-missed
+   ├─ entry: (hand run)
+   ├─ brain: openrouter/anthropic/haiku
+   ├─ grade: metered
+   ├─ spend
+   │  ├─ cash: $0.001500
+   │  ├─ tokens: input 1,200 · cache read 0 · cache write 0 · output 60
+   │  └─ ms: 2,600
+   ├─ yield: 0 flags
+   ├─ prompt
+   │  ├─ prefix: 4,200 chars, sha256 aaaaaaaaaaaa
+   │  │  ├─ briefs/instincts/unread-claims.md: 3,000
+   │  │  └─ briefs/rule.always.trust-but-verify.md.min: 1,200
+   │  └─ text: 700 chars
+   └─ cache: 0% read (missed: an ask sent this prefix within reach, and still no read)
+"
+`;
+
+exports[`getAllInstinctAskMeters given: [case1] a trail with a metered, a refused, and an unknown ask when: [t5] the ask breadth is rendered for the refused ask then: its cache reads as refused, and its contradiction is counted 1`] = `
+"🦉 so it is
+
+🫧 instinct._.cost --of ask
+   ├─ at: fixture/ask-skip
+   ├─ entry: unread-claims (role skeptic, nudge soft)
+   ├─ brain: openrouter/deepseek/flash
+   ├─ grade: refused
+   ├─ spend
+   │  ├─ cash: $0.00
+   │  ├─ tokens: input 0 · cache read 0 · cache write 0 · output 0
+   │  └─ ms: —
+   ├─ yield: no reply read; 1 recorded contradiction
+   ├─ prompt (built, never sent)
+   │  ├─ prefix: 4,200 chars, sha256 aaaaaaaaaaaa
+   │  │  ├─ briefs/instincts/unread-claims.md: 3,000
+   │  │  └─ briefs/rule.always.trust-but-verify.md.min: 1,200
+   │  └─ text: 0 chars
+   └─ cache: — (refused)
+"
+`;
+
+exports[`getAllInstinctAskMeters given: [case1] a trail with a metered, a refused, and an unknown ask when: [t6] the ask breadth is rendered for each other cache cause then: the ask past the reach reads as lapsed: ask breadth - lapsed 1`] = `
+"🦉 so it is
+
+🫧 instinct._.cost --of ask
+   ├─ at: fixture/ask-lapsed
+   ├─ entry: unread-claims (role skeptic, nudge hard)
+   ├─ brain: openrouter/deepseek/flash
+   ├─ grade: metered
+   ├─ spend
+   │  ├─ cash: $0.000800
+   │  ├─ tokens: input 1,350 · cache read 0 · cache write 1,000 · output 90
+   │  └─ ms: 3,900
+   ├─ yield: 1 flag
+   ├─ prompt
+   │  ├─ prefix: 4,200 chars, sha256 aaaaaaaaaaaa
+   │  │  ├─ briefs/instincts/unread-claims.md: 3,000
+   │  │  └─ briefs/rule.always.trust-but-verify.md.min: 1,200
+   │  └─ text: 1,000 chars
+   └─ cache: 0% read (lapsed: the last ask that sent this prefix was past the cache reach)
+"
+`;
+
+exports[`getAllInstinctAskMeters given: [case1] a trail with a metered, a refused, and an unknown ask when: [t6] the ask breadth is rendered for each other cache cause then: the first ask reads as cold: ask breadth - cold 1`] = `
+"🦉 so it is
+
+🫧 instinct._.cost --of ask
+   ├─ at: fixture/ask-cold
+   ├─ entry: unread-claims (role skeptic, nudge soft)
+   ├─ brain: openrouter/deepseek/flash
+   ├─ grade: metered
+   ├─ spend
+   │  ├─ cash: $0.000800
+   │  ├─ tokens: input 1,300 · cache read 0 · cache write 1,000 · output 120
+   │  └─ ms: 4,200
+   ├─ yield: 2 flags
+   ├─ prompt
+   │  ├─ prefix: 4,200 chars, sha256 aaaaaaaaaaaa
+   │  │  ├─ briefs/instincts/unread-claims.md: 3,000
+   │  │  └─ briefs/rule.always.trust-but-verify.md.min: 1,200
+   │  └─ text: 800 chars
+   └─ cache: 0% read (cold: no earlier ask in this trail sent this prefix)
+"
+`;
+
+exports[`getAllInstinctAskMeters given: [case1] a trail with a metered, a refused, and an unknown ask when: [t6] the ask breadth is rendered for each other cache cause then: the warm ask names the share of input it read: ask breadth - a cache read 1`] = `
+"🦉 so it is
+
+🫧 instinct._.cost --of ask
+   ├─ at: fixture/ask-warm
+   ├─ entry: unread-claims (role skeptic, nudge soft)
+   ├─ brain: openrouter/deepseek/flash
+   ├─ grade: metered
+   ├─ spend
+   │  ├─ cash: $0.000300
+   │  ├─ tokens: input 250 · cache read 1,000 · cache write 0 · output 40
+   │  └─ ms: 1,800
+   ├─ yield: 0 flags
+   ├─ prompt
+   │  ├─ prefix: 4,200 chars, sha256 aaaaaaaaaaaa
+   │  │  ├─ briefs/instincts/unread-claims.md: 3,000
+   │  │  └─ briefs/rule.always.trust-but-verify.md.min: 1,200
+   │  └─ text: 600 chars
+   └─ cache: 80% of input tokens read
+"
+`;

@@ -1,0 +1,63 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`formatInstinctResultTree given: [case1] a plan when: [t0] it renders then: it matches the snapshot 1`] = `
+"🦉 here's what the instinct would read
+
+🫧 instinct --mode plan
+   ├─ rules: 2
+   ├─ refs: 0
+   ├─ chars: 33
+   └─ text
+      ├─
+      │  the suite passes
+      │  the file is gone
+      └─
+"
+`;
+
+exports[`formatInstinctResultTree given: [case2] a plan whose prefilter kept no line when: [t0] it renders then: it matches the snapshot 1`] = `
+"🦉 here's what the instinct would read
+
+🫧 instinct --mode plan
+   ├─ rules: 1
+   ├─ refs: 0
+   ├─ chars: 0
+   └─ text
+      ├─
+      │  (empty after the prefilter)
+      └─
+"
+`;
+
+exports[`formatInstinctResultTree given: [case3] a skip that still voices a recorded contradiction when: [t0] it renders then: it matches the snapshot 1`] = `
+"🦉 a ripple on the pond
+
+🫧 instinct
+   ├─ skipped: no unbacked line
+   └─ 1 concern, from the record check; no brain was asked
+      └─ "the file is gone"
+         └─ the record "file-gone" is absent
+"
+`;
+
+exports[`formatInstinctResultTree given: [case4] an ask that raised two concerns when: [t0] it renders then: it matches the snapshot 1`] = `
+"🦉 a ripple on the pond
+
+🫧 instinct
+   ├─ log: .log/bhrain/instinct/run=example
+   └─ 2 concerns
+      ├─ "the suite passes"
+      │  └─ no read backs it; the turn ran no test
+      └─ "the file is gone"
+         └─ the record "file-gone" is absent
+"
+`;
+
+exports[`formatInstinctResultTree given: [case5] an ask that raised none when: [t0] it renders then: it matches the snapshot 1`] = `
+"🦉 the pond is still
+
+🫧 instinct
+   ├─ log: .log/bhrain/instinct/x
+   └─ 0 concerns
+"
+`;

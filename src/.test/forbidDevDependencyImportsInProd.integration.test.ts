@@ -20,13 +20,17 @@ const ROOT_OF_REPO = path.join(__dirname, '../..');
 
 /**
  * .what = packages a shipped file may load though no consumer is made to install them
- * .why = each is loaded by a dynamic `import()` whose absent-module fault is caught and read as
- *        an empty answer, so a consumer without it runs on. named here, narrowly, with the file
+ * .why = each is loaded by a guarded `import()` or `require()` whose absent-module fault is
+ *        caught and read as an empty answer, so a consumer without it runs on. named here,
+ *        narrowly, with each file that loads it
  */
-const PACKAGES_OPTIONAL: Record<string, string> = {
-  // getAllTokenRatesByModel: absent → no versioned anthropic stubs; its models render unpriced
-  'rhachet-brains-anthropic':
+const PACKAGES_OPTIONAL: Record<string, string[]> = {
+  'rhachet-brains-anthropic': [
+    // getAllTokenRatesByModel: absent → no versioned anthropic stubs; its models render unpriced
     'src/domain.operations/reflect/tokens/getAllTokenRatesByModel.ts',
+    // getOneBrainsAnthropicModuleOrNull: absent → null; the instinct surface names the fix
+    'src/infra/brain/getOneBrainsAnthropicModuleOrNull.ts',
+  ],
 };
 
 /** .what = dir names never walked: dev-only trees and build output */
@@ -123,7 +127,9 @@ describe('forbidDevDependencyImportsInProd', () => {
               package: name,
               devOnly: name in (manifest.devDependencies ?? {}),
             }))
-            .filter((row) => PACKAGES_OPTIONAL[row.package] !== row.file),
+            .filter(
+              (row) => !(PACKAGES_OPTIONAL[row.package] ?? []).includes(row.file),
+            ),
         );
         return { files, offenders };
       });

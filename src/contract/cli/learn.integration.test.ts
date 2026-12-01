@@ -1,9 +1,11 @@
 import { execSync } from 'child_process';
+import { mkdirSync, writeFileSync } from 'fs';
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import { genTempDir, given, then, useThen, when } from 'test-fns';
 
 import { getDomainTermsPaths } from '@src/domain.operations/learn/getDomainTermsPaths';
+import { TERMS_HOOK_STATE_PATH_SHOWN } from '@src/domain.operations/learn/termsHook/getOneTermsHookState';
 
 /**
  * .what = the repo root, where jest runs; used to locate the real skill wrapper
@@ -16,6 +18,22 @@ const WRAPPER = path.join(
   REPO_ROOT,
   'src/domain.roles/learner/skills/learn.domain.terms.sh',
 );
+
+/**
+ * .what = a temp repo that opted in to the term hook, as `rhx learn.terms.hook set on` leaves it
+ * .why = the wrapper exits 0 on the hook face until the opt-in state exists (fulcrum F063), so a
+ *        scene that drives the staleness check must opt in first, as a real seat does
+ */
+const genTempDirOptedIn = (input: { slug: string }): string => {
+  const tempDir = genTempDir({
+    slug: input.slug,
+    git: true,
+    symlink: [{ at: 'node_modules', to: 'node_modules' }],
+  });
+  mkdirSync(path.join(tempDir, '.meter'), { recursive: true });
+  writeFileSync(path.join(tempDir, TERMS_HOOK_STATE_PATH_SHOWN), '{}\n');
+  return tempDir;
+};
 
 /**
  * .what = the shape execSync throws on a non-zero child exit
@@ -159,10 +177,8 @@ describe('learn.integration', () => {
   });
 
   given('[case2] the onStop hook face — a stale distillation', () => {
-    const tempDir = genTempDir({
+    const tempDir = genTempDirOptedIn({
       slug: 'test-learn-domain-terms-stale',
-      git: true,
-      symlink: [{ at: 'node_modules', to: 'node_modules' }],
     });
 
     when('[t0] the hook runs with no sentinel yet', () => {
@@ -196,10 +212,8 @@ describe('learn.integration', () => {
   });
 
   given('[case3] the onStop hook face — a fresh distillation', () => {
-    const tempDir = genTempDir({
+    const tempDir = genTempDirOptedIn({
       slug: 'test-learn-domain-terms-fresh',
-      git: true,
-      symlink: [{ at: 'node_modules', to: 'node_modules' }],
     });
 
     when('[t0] the sentinel was written moments ago', () => {
@@ -397,10 +411,8 @@ describe('learn.integration', () => {
   });
 
   given('[case8] the combined --when=value form', () => {
-    const tempDir = genTempDir({
+    const tempDir = genTempDirOptedIn({
       slug: 'test-learn-domain-terms-when-combined',
-      git: true,
-      symlink: [{ at: 'node_modules', to: 'node_modules' }],
     });
 
     when('[t0] --when=hook.onStop is passed (equals form)', () => {
@@ -645,10 +657,8 @@ describe('learn.integration', () => {
       // argv with the harness-injected --skill/--role/--repo flags PREPENDED. the earlier
       // cases invoke the wrapper directly (no harness), so they never exercised this shape —
       // the exact blind spot that let a strict-allowlist regression ship. these cases pin it
-      const tempDir = genTempDir({
+      const tempDir = genTempDirOptedIn({
         slug: 'test-learn-domain-terms-injected-hook',
-        git: true,
-        symlink: [{ at: 'node_modules', to: 'node_modules' }],
       });
 
       when('[t0] the hook face runs with the injected flags', () => {
@@ -712,10 +722,8 @@ describe('learn.integration', () => {
       // sentinel) must NOT silence the nudge — the wish's one hard requirement is that
       // the learner articulates what it distilled + why. this pins that a present-but-
       // empty sentinel still holds the stop, so the guarantee is not bypassable
-      const tempDir = genTempDir({
+      const tempDir = genTempDirOptedIn({
         slug: 'test-learn-domain-terms-touch-bypass',
-        git: true,
-        symlink: [{ at: 'node_modules', to: 'node_modules' }],
       });
 
       when(
@@ -753,4 +761,35 @@ describe('learn.integration', () => {
       );
     },
   );
+
+  given('[case18] a repo that never opted in to the term hook', () => {
+    // the role declares the hook, so every seat runs it at each stop (fulcrum F063); with no
+    // opt-in state the wrapper exits 0 before node starts, in both forms the parser accepts.
+    // the equals form must pass too, or a seat that never opted in is held by it
+    const tempDir = genTempDir({
+      slug: 'test-learn-domain-terms-not-opted-in',
+      git: true,
+      symlink: [{ at: 'node_modules', to: 'node_modules' }],
+    });
+
+    when('[t0] the hook face runs, space form', () => {
+      const result = useThen('it runs', () =>
+        runSkill({ cwd: tempDir, args: '--when hook.onStop' }),
+      );
+
+      then('it exits 0, silent: the stop passes', () => {
+        expect(result).toEqual({ exitCode: 0, stdout: '', stderr: '' });
+      });
+    });
+
+    when('[t1] the hook face runs, equals form', () => {
+      const result = useThen('it runs', () =>
+        runSkill({ cwd: tempDir, args: '--when=hook.onStop' }),
+      );
+
+      then('it exits 0, silent: the stop passes', () => {
+        expect(result).toEqual({ exitCode: 0, stdout: '', stderr: '' });
+      });
+    });
+  });
 });

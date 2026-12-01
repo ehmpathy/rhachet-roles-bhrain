@@ -1,0 +1,19 @@
+{
+  "turnReads": [
+    "Bash git ls-files -s src/domain.roles/skeptic/skills",
+    "Bash rhx grepsafe --pattern 't5|100755|mode' --path src/domain.roles/skeptic/getSkepticRole.test.ts",
+    "Bash rhx goal.triage.infer",
+    "Bash rhx grepsafe --pattern 'tokens|budget' --path src/domain.roles/skeptic/boot.yml",
+    "Bash rhx git.repo.test --what unit --scope path://getSkepticRole --mode apply",
+    "Bash rhx grepsafe --pattern '5k|5,000|5_000|budget' --path .behavior/v2026_11_23.feat-skeptic-promoted/blocker",
+    "Bash rhx cost --what src/domain.roles/skeptic/boot.yml",
+    "TaskCreate ",
+    "Bash rhx git.repo.test --what integration --scope path://roleBootClamps --scope 'name://skeptic' --mode apply ",
+    "Bash rhx grepsafe --pattern 'skeptic role boot when: .t4' --path src/domain.roles/__snapshots__/roleBootClamps",
+    "Bash rhx grepsafe --pattern 'skeptic.*(t4|over budget|payload)|✓.*skeptic' --path .log/role=mechanic/skill=git",
+    "Bash rhx grepsafe --pattern 't4' --path .log/role=mechanic/skill=git.repo.test/what=integration/2026-11-26T12-",
+    "TaskUpdate ",
+    "Bash rhx goal.memory.set --slug reflector-seat --why.ask \"you are the reflector of this crew; adopt your brief"
+  ],
+  "turnToolCount": 21
+}

@@ -1,0 +1,107 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`eval.instinct.live.integration given: [case1] a temp dir with a stand-in rhx when: [t0] help then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "######################################################################
+# .what = run one opt-in live instinct eval suite, planned by default: the
+#         suite asks a real brain, so it is gated on
+#         BHRAIN_TEST_LIVE_BRAIN_INSTINCT=1 and skipped in every default run
+#
+# .why  = an env prefix is not paved. eval = one suite, planned first, run
+#         on --mode apply; test = all live suites, or a --scope, applied at
+#         once (rhx test.instinct.live). a hard nudge is earned by a measured rate
+#
+# usage:
+#   rhx eval.instinct.live --suite stepInstinct.eval                 # plan
+#   rhx eval.instinct.live --suite stepInstinct.eval --mode apply    # ask the brain
+#   rhx eval.instinct.live --suite instinctFlagRateReplay --mode apply
+#
+# guarantee:
+#   - plan by default: names the suite and spends naught
+#   - apply runs git.repo.test --what integration on that one suite,
+#     with the log kept, so the figures it prints can be read again
+#   - --suite is a closed set; a typo is refused with the set shown
+#   - exit 0 = passed, exit 1 = malfunction, exit 2 = constraint
+######################################################################
+",
+}
+`;
+
+exports[`eval.instinct.live.integration given: [case1] a temp dir with a stand-in rhx when: [t1] arg-unknown then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: eval.instinct.live: unknown arg '--loud'
+   └─ fix: rhx eval.instinct.live --help
+",
+  "stdout": "",
+}
+`;
+
+exports[`eval.instinct.live.integration given: [case1] a temp dir with a stand-in rhx when: [t2] suite-absent then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: eval.instinct.live: --suite needs a value
+   └─ fix: pass --suite one of: stepInstinct.eval instinctFlagRateReplay stepInstinct anthropicHaikuViaAmbientOauth
+",
+  "stdout": "",
+}
+`;
+
+exports[`eval.instinct.live.integration given: [case1] a temp dir with a stand-in rhx when: [t3] suite-bare-last then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: eval.instinct.live: --suite needs a value
+   └─ fix: pass --suite one of: stepInstinct.eval instinctFlagRateReplay stepInstinct anthropicHaikuViaAmbientOauth
+",
+  "stdout": "",
+}
+`;
+
+exports[`eval.instinct.live.integration given: [case1] a temp dir with a stand-in rhx when: [t4] suite-bogus then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: eval.instinct.live: --suite 'bogus' is not a live instinct suite
+   └─ fix: pass --suite one of: stepInstinct.eval instinctFlagRateReplay stepInstinct anthropicHaikuViaAmbientOauth
+",
+  "stdout": "",
+}
+`;
+
+exports[`eval.instinct.live.integration given: [case1] a temp dir with a stand-in rhx when: [t5] mode-unknown then: its output matches the snapshot 1`] = `
+{
+  "code": 2,
+  "stderr": "✋ ConstraintError: eval.instinct.live: --mode 'loud' is not plan or apply
+   └─ fix: pass --mode apply to ask the brain, or omit it to plan
+",
+  "stdout": "",
+}
+`;
+
+exports[`eval.instinct.live.integration given: [case1] a temp dir with a stand-in rhx when: [t6] plan then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "🦉 patience, the brain is asked
+
+🫧 eval.instinct.live --suite stepInstinct --mode plan
+   ├─ would run: rhx git.repo.test --what integration --scope 'path://stepInstinct' --mode apply --log always
+   └─ spends: a live brain call per case per run; rerun with --mode apply
+",
+}
+`;
+
+exports[`eval.instinct.live.integration given: [case1] a temp dir with a stand-in rhx when: [t7] apply then: its output matches the snapshot 1`] = `
+{
+  "code": 0,
+  "stderr": "",
+  "stdout": "🦉 patience, the brain is asked
+
+🫧 eval.instinct.live --suite stepInstinct --mode apply
+   └─ runs: path://stepInstinct, live
+
+🐚 stand-in rhx git.repo.test --what integration --scope path://stepInstinct --mode apply --log always (gate=1)
+",
+}
+`;
