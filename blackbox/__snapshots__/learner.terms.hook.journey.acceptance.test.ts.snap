@@ -35,8 +35,10 @@ exports[`learner.terms.hook.journey.acceptance given: [case1] a repo that links 
 
 🪝 hook dispatchers set
    └─ anthropic/claude/code
-      ├─ 2 rules → 2 dispatchers, one per event
+      ├─ 2 rules → 4 dispatchers, one per event
+      │  ├─ SessionStart = 0 rules
       │  ├─ PreToolUse = 1 rule
+      │  ├─ UserPromptSubmit = 0 rules
       │  └─ Stop = 1 rule
       └─ manifest = .claude/hooks.dispatch.manifest
 

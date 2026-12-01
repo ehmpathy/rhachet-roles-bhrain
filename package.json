@@ -91,7 +91,7 @@
     "upgrade:rhachet": "rhachet upgrade"
   },
   "peerDependencies": {
-    "rhachet": ">=1.54.1",
+    "rhachet": ">=1.54.8",
     "rhachet-brains-openrouter": ">=0.1.3"
   },
   "dependencies": {
