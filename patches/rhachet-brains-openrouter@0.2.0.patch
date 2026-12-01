@@ -1,17 +1,14 @@
 diff --git a/dist/domain.operations/supply/getAllQualifiedEndpoints.js b/dist/domain.operations/supply/getAllQualifiedEndpoints.js
 --- a/dist/domain.operations/supply/getAllQualifiedEndpoints.js
 +++ b/dist/domain.operations/supply/getAllQualifiedEndpoints.js
-@@ -33,4 +33,6 @@ const asSortableCost = (estUsd) => Number.isFinite(estUsd) ? estUsd : Number.POS
+@@ -63,4 +63,6 @@
  const getAllPromiseChecks = (input) => {
      const { filters } = input;
 +    // no host measured yet (a fresh release): no speed promise can be judged
 +    const isSpeedUnmeasured = (input.endpoints ?? []).every((e) => e.throughputTps === null);
+     // .note = one check per param, so the step that empties the funnel names the one param no host lists
      const checks = [
-         input.paramsRequired.length
-@@ -45,13 +47,16 @@ const getAllPromiseChecks = (input) => {
-                 keep: (e) => !input.tagsJsonIgnored.includes(e.tag),
-             }
-             : null,
+@@ -91,8 +93,11 @@
          filters.speedMinTps !== null
              ? {
                  promise: `speed>=${filters.speedMinTps}tps`,
@@ -22,8 +19,6 @@ diff --git a/dist/domain.operations/supply/getAllQualifiedEndpoints.js b/dist/do
 +                keep: (e) => isSpeedUnmeasured ||
 +                    (e.throughputTps !== null &&
 +                        e.throughputTps >= (filters.speedMinTps ?? 0)),
+                 fix: FIX_FILTER,
              }
              : null,
-         filters.precision !== null
-             ? {
-                 promise: `precision=${filters.precision}`,

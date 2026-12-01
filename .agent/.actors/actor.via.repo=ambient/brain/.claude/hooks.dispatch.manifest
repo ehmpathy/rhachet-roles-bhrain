@@ -63,3 +63,7 @@ UserPromptSubmit*5repo=bhrain/role=achieverrhx-skill.agent/repo=bhrain/role
 Stop*5repo=bhrain/role=learnerrhx-skill.agent/repo=bhrain/role=learner/skills/learn.domain.terms.sh🪨 run solid skill repo=bhrain/role=learner/skill=learn.domain.terms--skilllearn.domain.terms--whenhook.onStop./node_modules/.bin/rhx learn.domain.terms --when hook.onStop
 # Stop · * · 30s · repo=bhrain/role=skeptic · ./node_modules/.bin/rhachet run --repo bhrain --role skeptic --skill instinct.of --when hook.onStop
 Stop*30repo=bhrain/role=skepticrhx-skill.agent/repo=bhrain/role=skeptic/skills/instinct.of.sh🪨 run solid skill repo=bhrain/role=skeptic/skill=instinct.of--repobhrain--roleskeptic--skillinstinct.of--whenhook.onStop./node_modules/.bin/rhachet run --repo bhrain --role skeptic --skill instinct.of --when hook.onStop
+# Stop · * · 30s · repo=bhuild/role=dispatcher · node -e "import('rhachet-roles-bhuild/cli').then(m => m.cli.phoneNotifications())" -- get --when hook.onStop
+Stop*30repo=bhuild/role=dispatcherforeignnode -e "import('rhachet-roles-bhuild/cli').then(m => m.cli.phoneNotifications())" -- get --when hook.onStop
+# Stop · * · 30s · repo=ehmpathy/role=mechanic · bash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/stop.git-package-patch.sh
+Stop*30repo=ehmpathy/role=mechanicshell.agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/stop.git-package-patch.shbash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/stop.git-package-patch.sh
