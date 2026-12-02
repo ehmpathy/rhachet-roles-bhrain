@@ -39,7 +39,9 @@ describe('genTranscriptTurnFold', () => {
 
       then('the notice is not a step: the clone never said it', () => {
         const last = turns.at(-1)!;
-        expect(last.steps).toEqual([{ kind: 'text', text: 'the fix is pushed.' }]);
+        expect(last.steps).toEqual([
+          { kind: 'text', text: 'the fix is pushed.' },
+        ]);
       });
     });
   });

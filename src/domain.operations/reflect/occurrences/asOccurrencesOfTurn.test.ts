@@ -24,11 +24,17 @@ const answered = (id: string, text: string, isError: boolean) => ({
   type: 'user',
   message: {
     content: [
-      { type: 'tool_result', tool_use_id: id, content: text, is_error: isError },
+      {
+        type: 'tool_result',
+        tool_use_id: id,
+        content: text,
+        is_error: isError,
+      },
     ],
   },
 });
-const HOOK_REFUSAL = 'PreToolUse:Bash hook error: ✋ ConstraintError: not paved';
+const HOOK_REFUSAL =
+  'PreToolUse:Bash hook error: ✋ ConstraintError: not paved';
 
 const REFUSAL: OccurrencePattern = {
   label: 'refusal by hook',
@@ -177,14 +183,20 @@ describe('asOccurrencesOfTurn', () => {
       cure: null,
     });
     expect(
-      asLabelsOfLastTurn({ records, patterns: [pattern('any'), pattern('error')] }),
+      asLabelsOfLastTurn({
+        records,
+        patterns: [pattern('any'), pattern('error')],
+      }),
     ).toEqual(['any']);
   });
 
   test('a match head leads into the match, not the passage start', () => {
     const occurrences = asOccurrencesOfTurn({
       turn: asTurns({
-        records: [human('go'), said(`${'filler '.repeat(100)}I can't merge it.`)],
+        records: [
+          human('go'),
+          said(`${'filler '.repeat(100)}I can't merge it.`),
+        ],
         thread: 'main',
       }).at(-1)!,
       patterns: [EXCUSE],

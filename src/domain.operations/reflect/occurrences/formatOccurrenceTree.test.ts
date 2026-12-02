@@ -98,7 +98,11 @@ const REPORT: OccurrenceReport = {
 describe('formatOccurrenceTree', () => {
   given('[case1] a report over two trees, with a refusal and an excuse', () => {
     when('[t0] it is rendered', () => {
-      const output = formatOccurrenceTree({ report: REPORT, home: HOME, names: NAMES });
+      const output = formatOccurrenceTree({
+        report: REPORT,
+        home: HOME,
+        names: NAMES,
+      });
 
       then('each pattern names its share of turns and of turn ends', () => {
         expect(output).toContain('refusal by hook = 1 turns (3%)');
@@ -116,12 +120,15 @@ describe('formatOccurrenceTree', () => {
         );
       });
 
-      then('the reply cross names what each label caught, and lists what none caught', () => {
-        expect(output).toContain('replies = 2 turns a human reply flagged');
-        expect(output).toContain('caught = 1 (50%)');
-        expect(output).toContain('uncaught, the turn ended in words = 1');
-        expect(output).toContain('reply = yes, go do it');
-      });
+      then(
+        'the reply cross names what each label caught, and lists what none caught',
+        () => {
+          expect(output).toContain('replies = 2 turns a human reply flagged');
+          expect(output).toContain('caught = 1 (50%)');
+          expect(output).toContain('uncaught, the turn ended in words = 1');
+          expect(output).toContain('reply = yes, go do it');
+        },
+      );
 
       then('no personal info of the human reaches the output', () => {
         expect(output).not.toMatch(/jamie|rivera|@example\.com|\/home\//i);

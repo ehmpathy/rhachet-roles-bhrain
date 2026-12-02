@@ -31,7 +31,10 @@ export const asTextRedacted = (input: {
   return words.reduce(
     (text, word) =>
       text.replace(
-        new RegExp(`\\b${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi'),
+        new RegExp(
+          `\\b${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`,
+          'gi',
+        ),
         '<name>',
       ),
     input.text

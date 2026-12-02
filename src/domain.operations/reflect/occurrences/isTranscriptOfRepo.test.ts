@@ -27,7 +27,10 @@ const TEST_CASES: {
   },
   {
     description: 'a worktree of the repo → of the repo',
-    given: { cwd: '/home/human/git/acme/_worktrees/garden.direction.rose', tree: null },
+    given: {
+      cwd: '/home/human/git/acme/_worktrees/garden.direction.rose',
+      tree: null,
+    },
     expect: true,
   },
   {
@@ -65,7 +68,8 @@ const TEST_CASES: {
     expect: false,
   },
   {
-    description: 'the clone, with a tree filter → not of the tree (its branch is unknown)',
+    description:
+      'the clone, with a tree filter → not of the tree (its branch is unknown)',
     given: { cwd: '/home/human/git/acme/garden', tree: 'direct*' },
     expect: false,
   },
@@ -90,7 +94,9 @@ describe('asTreeLabelOfProject', () => {
   test('a worktree reads as its repo and branch, home dropped', () => {
     expect(
       asTreeLabelOfProject({
-        projectDir: asProjectDir('/home/human/git/acme/_worktrees/garden.direction.rose'),
+        projectDir: asProjectDir(
+          '/home/human/git/acme/_worktrees/garden.direction.rose',
+        ),
         home: HOME,
       }),
     ).toEqual('garden-direction-rose');

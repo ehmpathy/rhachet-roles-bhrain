@@ -18,7 +18,9 @@ export const asTurnKey = (input: {
   turn: TranscriptTurn;
 }): string => {
   const { steps } = input.turn;
-  const tools = steps.flatMap((step) => (step.kind === 'tool' ? [step.id] : []));
+  const tools = steps.flatMap((step) =>
+    step.kind === 'tool' ? [step.id] : [],
+  );
   const lastText = steps.reduce<string>(
     (last, step) => (step.kind === 'text' ? step.text : last),
     '',

@@ -108,8 +108,18 @@ const asPatternOfEntry = (input: {
       path: input.path,
     }),
     regex: asRegexOfEntry({ source: regex, label, path: input.path }),
-    why: asProseOfEntry({ value: input.entry.why, field: 'why', label, path: input.path }),
-    cure: asProseOfEntry({ value: input.entry.cure, field: 'cure', label, path: input.path }),
+    why: asProseOfEntry({
+      value: input.entry.why,
+      field: 'why',
+      label,
+      path: input.path,
+    }),
+    cure: asProseOfEntry({
+      value: input.entry.cure,
+      field: 'cure',
+      label,
+      path: input.path,
+    }),
   };
 };
 
@@ -150,12 +160,15 @@ const asRegexOfEntry = (input: {
     return new RegExp(input.source, 'i');
   } catch (error) {
     if (!(error instanceof SyntaxError)) throw error;
-    throw new BadRequestError(`template entry "${input.label}" has a bad regex`, {
-      path: input.path,
-      regex: input.source,
-      why: error.message,
-      hint: "single-quote the regex in yaml; a quote inside is doubled ('')",
-    });
+    throw new BadRequestError(
+      `template entry "${input.label}" has a bad regex`,
+      {
+        path: input.path,
+        regex: input.source,
+        why: error.message,
+        hint: "single-quote the regex in yaml; a quote inside is doubled ('')",
+      },
+    );
   }
 };
 

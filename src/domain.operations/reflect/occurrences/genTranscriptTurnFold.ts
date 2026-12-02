@@ -1,8 +1,8 @@
-import { isHumanTurn } from '@src/domain.operations/transcript/isHumanTurn';
 import {
   isTranscriptRecord,
   type TranscriptRecord,
 } from '@src/domain.operations/reflect/tokens/isTranscriptRecord';
+import { isHumanTurn } from '@src/domain.operations/transcript/isHumanTurn';
 
 /**
  * .what = one step of an assistant turn, in the order it happened

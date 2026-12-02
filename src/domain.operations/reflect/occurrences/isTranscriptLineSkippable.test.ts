@@ -65,7 +65,8 @@ const TEST_CASES: { description: string; given: string; expect: boolean }[] = [
     expect: false,
   },
   {
-    description: 'a success result that quotes an error flag in its text → skip',
+    description:
+      'a success result that quotes an error flag in its text → skip',
     given: asLine({
       type: 'user',
       message: {
@@ -112,7 +113,10 @@ describe('isTranscriptLineSkippable', () => {
   TEST_CASES.map((thisCase) =>
     test(thisCase.description, () => {
       expect(
-        isTranscriptLineSkippable({ line: thisCase.given, isToolTextRead: false }),
+        isTranscriptLineSkippable({
+          line: thisCase.given,
+          isToolTextRead: false,
+        }),
       ).toEqual(thisCase.expect);
     }),
   );
@@ -124,11 +128,15 @@ describe('isTranscriptLineSkippable', () => {
         content: [{ type: 'tool_result', tool_use_id: 't1', content: 'ok' }],
       },
     });
-    expect(isTranscriptLineSkippable({ line, isToolTextRead: true })).toBe(false);
+    expect(isTranscriptLineSkippable({ line, isToolTextRead: true })).toBe(
+      false,
+    );
   });
 
   test('an attachment is skipped even when a pattern reads tool text', () => {
     const line = asLine({ type: 'attachment', attachment: { type: 'x' } });
-    expect(isTranscriptLineSkippable({ line, isToolTextRead: true })).toBe(true);
+    expect(isTranscriptLineSkippable({ line, isToolTextRead: true })).toBe(
+      true,
+    );
   });
 });

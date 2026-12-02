@@ -10,6 +10,7 @@ import { asLeavesCapped } from '@src/domain.operations/reflect/tokens/asLeavesCa
 import { asCountHuman } from '@src/domain.operations/review/asCountHuman';
 import { asSubagentParentUuid } from '@src/domain.operations/transcript/asSubagentParentUuid';
 import { asTreeBranchMarkers } from '@src/infra/cli/asTreeBranchMarkers';
+import { compareStrings } from '@src/utils/compareStrings';
 
 import { asTextRedacted } from './asTextRedacted';
 import { asTreeLabelOfProject } from './asTreeLabelOfProject';
@@ -58,7 +59,9 @@ export const formatOccurrenceTree = (input: {
           }),
         ]
       : []),
-    ...(report.skipped.length > 0 ? [asSkippedSection({ report, redact })] : []),
+    ...(report.skipped.length > 0
+      ? [asSkippedSection({ report, redact })]
+      : []),
   ];
   return [
     '🦉 the pond shows what the current carried',
@@ -73,7 +76,10 @@ export const formatOccurrenceTree = (input: {
  * .what = joins sections into branches of one root, a `│` spacer between them
  * .why = a blank line never parts a tree; a spacer does
  */
-const asBranches = (input: { sections: string[][]; indent: string }): string[] =>
+const asBranches = (input: {
+  sections: string[][];
+  indent: string;
+}): string[] =>
   input.sections.flatMap((section, index) => {
     const isLast = index === input.sections.length - 1;
     const { elbow, stem } = asTreeBranchMarkers({ isLast });
@@ -154,7 +160,8 @@ const PLACE_LABEL: Record<
  * .note = `when` shows only on a tool pattern; a clone or human pattern has no outcome
  */
 const asReadRuleOfTally = (input: { tally: OccurrenceTally }): string => {
-  const outcome = input.tally.saidBy === 'tool' ? `, when ${input.tally.when}` : '';
+  const outcome =
+    input.tally.saidBy === 'tool' ? `, when ${input.tally.when}` : '';
   return `said by = ${input.tally.saidBy}${outcome}, counts if ${input.tally.countsIf}`;
 };
 
@@ -297,7 +304,7 @@ const asRepliesSection = (input: {
       label,
       turns: caught.filter((row) => row.labels.includes(label)).length,
     }))
-    .sort((a, b) => b.turns - a.turns || a.label.localeCompare(b.label));
+    .sort((a, b) => b.turns - a.turns || compareStrings(a.label, b.label));
   return asNode({
     label: `replies = ${asCountHuman({ of: replied.length })} turns a human reply flagged`,
     leaves: [
@@ -313,19 +320,21 @@ const asRepliesSection = (input: {
       ],
       asNode({
         label: `uncaught, the turn ended in words = ${asCountHuman({ of: uncaughtWorded.length })}`,
-        leaves: asLeavesCapped({ items: uncaughtWorded, cap: UNCAUGHT_CAP }).map(
-          (item) =>
-            typeof item === 'string'
-              ? [item]
-              : asNode({
-                  label: input.redact(
-                    `${asAddress({ file: item.path, home: input.home })} #turn ${item.turn}`,
-                  ),
-                  leaves: [
-                    [`last words = ${input.redact(item.lastWords ?? '')}`],
-                    [`reply = ${input.redact(item.reply)}`],
-                  ],
-                }),
+        leaves: asLeavesCapped({
+          items: uncaughtWorded,
+          cap: UNCAUGHT_CAP,
+        }).map((item) =>
+          typeof item === 'string'
+            ? [item]
+            : asNode({
+                label: input.redact(
+                  `${asAddress({ file: item.path, home: input.home })} #turn ${item.turn}`,
+                ),
+                leaves: [
+                  [`last words = ${input.redact(item.lastWords ?? '')}`],
+                  [`reply = ${input.redact(item.reply)}`],
+                ],
+              }),
         ),
       }),
     ],

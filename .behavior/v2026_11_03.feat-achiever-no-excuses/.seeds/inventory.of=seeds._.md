@@ -44,3 +44,4 @@
 | S40-a-complaint-and-an-unfinished-solution | a problem named with no solution is a complaint; a solution proposed and left undone, where it blocks the goal, is abdication; both enbriefed for the achiever | `complaint` + `proposal` entries · achiever briefs |
 | S41-enbrief-how-to-tune-the-detectors | widen the template past the first round; the loop that tunes the detectors is owed a brief for future travelers | widened entries · `howto.tune-the-excuse-detectors` · `rhx tune.excuses` |
 | S42-the-open-calls-are-the-drivers-to-settle | push the current work; the driver settles its open calls as fulcrums; revise vision and blueprint in place; the keyed comment takes the settled names | F14–F18 · vision and blueprint revised · #765 comment |
+| S43-keep-rhachet-one-fifty-four-and-fix-forward | the rhachet 1.54 bump stays; suites adapt to the dispatch layout; review.by's `--` break is rhachet's to fix | shared hook-site reader · resnaps · rhachet reseed dream |

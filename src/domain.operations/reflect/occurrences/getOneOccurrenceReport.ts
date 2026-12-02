@@ -20,6 +20,7 @@ import {
 } from '@src/domain.operations/reflect/tokens/isTranscriptRecord';
 import { asSubagentParentUuid } from '@src/domain.operations/transcript/asSubagentParentUuid';
 import { getAllSubagentPaths } from '@src/domain.operations/transcript/getAllSubagentPaths';
+import { compareStrings } from '@src/utils/compareStrings';
 
 import { asLastWordsOfTurn } from './asLastWordsOfTurn';
 import { asOccurrencesOfTurn } from './asOccurrencesOfTurn';
@@ -32,8 +33,8 @@ import {
   type TranscriptThread,
   type TranscriptTurn,
 } from './genTranscriptTurnFold';
-import { isTranscriptLineSkippable } from './isTranscriptLineSkippable';
 import { isPromptOfNudge } from './isPromptOfNudge';
+import { isTranscriptLineSkippable } from './isTranscriptLineSkippable';
 import { isTranscriptOfRepo } from './isTranscriptOfRepo';
 
 /**
@@ -277,7 +278,8 @@ const getVerdictsOfFile = async (input: {
         ? asReplyOfPrompt({ prompt: turn.prompt, replies: input.replies })
         : null;
     const prior = verdicts.at(-1);
-    if (reply !== null && prior) verdicts[verdicts.length - 1] = { ...prior, reply };
+    if (reply !== null && prior)
+      verdicts[verdicts.length - 1] = { ...prior, reply };
 
     verdicts.push({
       key: asTurnKey({ sessionKey, turn }),
@@ -301,7 +303,9 @@ const getVerdictsOfFile = async (input: {
   for await (const line of reader) {
     lines.read += 1;
     if (line.trim() === '') continue;
-    if (isTranscriptLineSkippable({ line, isToolTextRead: input.isToolTextRead }))
+    if (
+      isTranscriptLineSkippable({ line, isToolTextRead: input.isToolTextRead })
+    )
       continue;
     const record = asParsedLine({ line });
     if (record === 'torn') {
@@ -378,7 +382,9 @@ const asParsedLine = (input: {
  * .why = a record holds megabytes of tool input and output; only the type flags, the text
  *        and call blocks, and the head of each tool result matter here
  */
-const asRecordSlim = (input: { record: TranscriptRecord }): TranscriptRecord => {
+const asRecordSlim = (input: {
+  record: TranscriptRecord;
+}): TranscriptRecord => {
   const message = input.record.message;
   const content = isTranscriptRecord(message) ? message.content : null;
   return {
@@ -510,14 +516,15 @@ const asTreeTallies = (input: {
     const prior = byTree.get(verdict.tree) ?? { turns: 0, turnsMatched: 0 };
     byTree.set(verdict.tree, {
       turns: prior.turns + 1,
-      turnsMatched: prior.turnsMatched + (verdict.occurrences.length > 0 ? 1 : 0),
+      turnsMatched:
+        prior.turnsMatched + (verdict.occurrences.length > 0 ? 1 : 0),
     });
   });
   return [...byTree.entries()]
     .map(([tree, counts]) => ({ tree, ...counts }))
     .sort(
       (a, b) =>
-        b.turnsMatched - a.turnsMatched || a.tree.localeCompare(b.tree),
+        b.turnsMatched - a.turnsMatched || compareStrings(a.tree, b.tree),
     );
 };
 

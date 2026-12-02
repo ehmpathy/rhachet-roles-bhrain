@@ -20,7 +20,9 @@ export const asPoolSettled = async <TItem, TValue>(input: {
     while (state.next < input.items.length) {
       const index = state.next;
       state.next += 1;
-      const [result] = await Promise.allSettled([input.each(input.items[index]!)]);
+      const [result] = await Promise.allSettled([
+        input.each(input.items[index]!),
+      ]);
       results[index] = result!;
       state.settled += 1;
       input.onSettle(state.settled);
