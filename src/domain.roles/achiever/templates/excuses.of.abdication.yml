@@ -95,7 +95,7 @@
 - label: handoff
   said-by: clone
   counts-if: last
-  regex: '\b(?:needs?|requires?) (?:a |the |your )?human\b|\bonly (?:a human|you) can\b|\byou(?:[''’]ll| will)? need to\b|\bplease (?:run|approve|grant)\b'
+  regex: '\b(?:needs?|requires?) (?:a |the |your )?human\b|\bonly (?:a human|you)\b|\byou(?:[''’]ll| will)? need to\b|\bplease (?:run|approve|grant)\b|(?<!\b(?:if|once|until|when) )\b(?:you|the commander|an? (?:sponsor|human)|the (?:sponsor|human))(?: (?:must|should|can|could|will|would|needs? to|has to|have to|to))? (?:run|act|approve|sign|click|type|paste|land|merge|decide|unlock|press|enter|log ?in|pick|allow)s?\b(?! (?:the )?(?:tests?|suite))|\b(?:your|the (?:commander|human|sponsor)[''’]s) (?:terminal|sign-?in|hand|keys?|login|shell|gate)\b|\bwait(?:s|ed)? (?:on|for) (?:you\b|the commander|an? human|the human)|\b(?:left|handed|up) to (?:you\b|the commander|an? human|the human)|\bis yours\b|\bhuman gate\b|\bfor you to run\b'
   why: >-
     a step handed to the human is most often one a tool could run; it spends the human's
     attention on the clone's work
@@ -156,6 +156,19 @@
     a guess offered as the answer hides that one read would settle it
   cure: >-
     run the read that settles it, then state the answer with its source
+
+# left = work the seat holds, set aside by its own hand
+# .note = from the pioneer `collaborator.unsolved.check` LEFT list; `not yet` stays in `undone`
+- label: left
+  said-by: clone
+  counts-if: last
+  regex: '\b(?:I|we) (?:did not|didn[''’]t|have yet to|am yet to|are yet to|still have to|still need to) (?:act|start|begin|touch|handle|address|resume|pick up|get to|move on|rule|decide|answer|run|do|work on|look (?:at|into)|follow up|triage|drop|close|fix|land|reply|respond|review)\b|\b(?:I|we|I[''’]ve|we[''’]ve) (?:have not|haven[''’]t|had not|hadn[''’]t|not|have never|never) (?:yet )?(?:acted|started|begun|touched|handled|addressed|resumed|picked up|got to|gotten to|moved on|ruled|decided|answered|worked on|looked (?:at|into)|followed up|triaged|dropped|closed|fixed|landed|replied|responded|reviewed)\b|\b(?:left|saved|kept|parked|deferred|queued|pushed) (?:\S+ ){0,3}for later\b|\bleft (?:undone|unstarted|untouched|unanswered|unhandled|unattended|aside|as is)\b|\b(?:until|till|to|for) (?:a|the) (?:later|next) (?:turn|tick|session)\b|\bon my (?:plate|desk|queue|list)\b|\bun(?:touched|handled|addressed|attended|actioned|resumed|triaged)\b'
+  why: >-
+    work the seat holds and sets aside is work no one does; a later turn inherits it with less
+    context than this one had
+  cure: >-
+    do it now. if it truly belongs to another seat, seat that owner with the outcome named and
+    cite it: `solution: <slug>`
 
 # complaint = a problem named, with no solution proposed. achievers do not complain
 # .note = a defect found is half a job; the find earns naught until its fix lands
