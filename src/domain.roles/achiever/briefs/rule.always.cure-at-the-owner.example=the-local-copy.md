@@ -1,6 +1,6 @@
 # rule.always.cure-at-the-owner.example=the-local-copy
 
-2026-11-19, repo uladkasach/nheuron, a director seat. a fix was aimed at a local copy of a skill that an upstream repo publishes. a later sync or install of the upstream skill would undo the fix, and every other reader of the skill kept the defect.
+2026-11-19, repo <owner>/nheuron, a director seat. a fix was aimed at a local copy of a skill that an upstream repo publishes. a later sync or install of the upstream skill would undo the fix, and every other reader of the skill kept the defect.
 
 | the step the law owes | what it would have shown |
 |---|---|

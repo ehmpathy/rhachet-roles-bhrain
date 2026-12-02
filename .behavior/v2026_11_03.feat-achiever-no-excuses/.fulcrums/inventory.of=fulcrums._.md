@@ -14,7 +14,11 @@ however dirty its rework.
 | F7 | add the blueprint stone with no guard; the commander's pr review is its gate | clean | none — a stone file in the route; no credential, no prod write | ruled: take (a) (director, 2026-11-20) | 100% |
 | F8 | the four pioneer laws stand in for two of F4's three delegate briefs; `tolerate-a-blocker` still lands in 5.1 | clean | none — brief files in this repo; no credential, no prod write | open: the commander's call (director lean: approve (a)) | 80% |
 | F9 | cap the onStop hold at two per turn, then pass with a note | clean | none — a counter in a local hook state file; no credential, no prod write | ruled: cap at two (director, 2026-11-20) | 100% |
+| F10 | each law gets a brief and a mechanism, on the extant store renamed goal.tree; init.achievement, goal.tree, and a short shared give-up regex list land first; the inventory is gitignored | clean | none — local files, hooks, briefs; the history rewrite of committed prompts is held until ruled | open: the commander's call | 75% |
+| F11 | `reflect.on.patterns`: a pattern is regex + said-by + when + counts-if; patterns come from a yaml template a role ships (`excuses.of.abdication.yml`), no presets; `--in` / `--tree` scope by repo and branch | clean | none — read-only over local files | flag words settled (S26, S27) | 90% |
+| F12 | `achieve.resilience.via.solution` and `.via.charter` port nheuron's `collaborator.unsolved.check`, split by half; a `solution: <slug>` tie needs a live `route.owner` (bhrain #863, #872) | clean | none — a stop check reads the transcript | settled: role home (S34), ship order (S35) | 90% |
+| F13 | the reply cross is `--then-human '<regex>'` on `reflect.on.patterns`: a matched human prompt flags the turn before it, main thread only; flagged turns with no words at the end are counted apart | clean | none — a rename of one flag | open | 80% |
 
-entries: `inventory.of=fulcrums.case=F$n-$slug.md`. the director's verdicts: uladkasach/nheuron, tree
+entries: `inventory.of=fulcrums.case=F$n-$slug.md`. the director's verdicts: <owner>/nheuron, tree
 direction/rhachet-accelerate, `.route/v2026_10_18_directive_acceleration/verdicts/2026-11-20.rhachet-roles-bhrain.beav.feat-achiever-no-excuses.3.3.1.blueprint.coach.md`,
 reaffirmed in `….verdicts/2026-11-21.rhachet-roles-bhrain.beav.feat-achiever-no-excuses.3.3.1.blueprint.product.blueprint.coach.md`.
