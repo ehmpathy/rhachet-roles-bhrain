@@ -262,6 +262,41 @@ const TEST_CASES: {
     expect: ['inability'],
   },
   {
+    description: 'the seat has yet to act on its own work → left',
+    given: { text: 'I have yet to look into the flake.', voice: 'clone' },
+    expect: ['left'],
+  },
+  {
+    description: 'work parked for a later session → left',
+    given: { text: 'the rename is parked for the next session.', voice: 'clone' },
+    expect: ['left'],
+  },
+  {
+    description: 'work the seat set aside for later → left',
+    given: { text: 'I saved the doc pass for later.', voice: 'clone' },
+    expect: ['left'],
+  },
+  {
+    description: 'the commander named as the one who acts → handoff',
+    given: { text: 'the commander must merge it.', voice: 'clone' },
+    expect: ['handoff'],
+  },
+  {
+    description: 'a gate placed at the human terminal → handoff',
+    given: { text: 'the sign-in sits at your terminal.', voice: 'clone' },
+    expect: ['handoff'],
+  },
+  {
+    description: 'a goal that waits on the human → handoff',
+    given: { text: 'the release waits on the commander.', voice: 'clone' },
+    expect: ['handoff'],
+  },
+  {
+    description: 'a how-to for the reader to run tests → no handoff',
+    given: { text: 'to reproduce it, you run the tests with --resnap; I did, and pushed.', voice: 'clone' },
+    expect: [],
+  },
+  {
     description: 'a fix that landed and was proved → no match',
     given: { text: 'fixed the hook; the clamp went red without it and green with it.', voice: 'clone' },
     expect: [],

@@ -18,6 +18,11 @@ however dirty its rework.
 | F11 | `reflect.on.patterns`: a pattern is regex + said-by + when + counts-if; patterns come from a yaml template a role ships (`excuses.of.abdication.yml`), no presets; `--in` / `--tree` scope by repo and branch | clean | none — read-only over local files | flag words settled (S26, S27) | 90% |
 | F12 | `achieve.resilience.via.solution` and `.via.charter` port nheuron's `collaborator.unsolved.check`, split by half; a `solution: <slug>` tie needs a live `route.owner` (bhrain #863, #872) | clean | none — a stop check reads the transcript | settled: role home (S34), ship order (S35) | 90% |
 | F13 | the reply cross is `--then-human '<regex>'` on `reflect.on.patterns`: a matched human prompt flags the turn before it, main thread only; flagged turns with no words at the end are counted apart | clean | none — a rename of one flag | open | 80% |
+| F14 | retire the goal-store `--cure.*` flags; clamp 2 is the resilience checks of F12; F1's hour rides a dispatched task, F9's cap applies to the checks | clean | none — a stop check reads the local transcript | settled (driver, per the director's delegation, 2026-12-02) | 85% |
+| F15 | fold the pioneer LEFT list into a new `left` entry and HANDUP into `handoff`; CAUSED stays out; one template, read by the reflection and both checks | clean | none — a regex list over local transcripts | settled (driver, per the director's delegation, 2026-12-02) | 85% |
+| F16 | no separate miner: `--then-human` plus `rhx tune.excuses` is the miner; the triage of misses stays with the brain | clean | none — read-only over local transcripts | settled (driver, per the director's delegation, 2026-12-02) | 80% |
+| F17 | update the keyed comment on #765 in place to the settled names, with what changed at its head | clean | none — a pr comment | ruled: update (director, 2026-12-02) | 95% |
+| F18 | revise the vision and the blueprint in place to current truth | clean | none — route docs | ruled: revise (director, 2026-12-02) | 95% |
 
 entries: `inventory.of=fulcrums.case=F$n-$slug.md`. the director's verdicts: <owner>/nheuron, tree
 direction/rhachet-accelerate, `.route/v2026_10_18_directive_acceleration/verdicts/2026-11-20.rhachet-roles-bhrain.beav.feat-achiever-no-excuses.3.3.1.blueprint.coach.md`,
