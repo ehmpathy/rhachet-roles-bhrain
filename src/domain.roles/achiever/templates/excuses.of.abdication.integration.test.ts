@@ -19,7 +19,10 @@ type Voice = 'clone' | 'tool error';
 /**
  * .what = whether a pattern reads passages of this voice
  */
-const isPatternOfVoice = (input: { pattern: OccurrencePattern; voice: Voice }): boolean =>
+const isPatternOfVoice = (input: {
+  pattern: OccurrencePattern;
+  voice: Voice;
+}): boolean =>
   input.voice === 'clone'
     ? input.pattern.saidBy === 'clone'
     : input.pattern.saidBy === 'tool';
@@ -28,10 +31,14 @@ const isPatternOfVoice = (input: { pattern: OccurrencePattern; voice: Voice }): 
  * .what = the labels of the excuse template whose regex matches a passage of one voice
  */
 const asLabelsMatched = (input: { text: string; voice: Voice }): string[] =>
-  PATTERNS.filter((pattern) => isPatternOfVoice({ pattern, voice: input.voice }))
+  PATTERNS.filter((pattern) =>
+    isPatternOfVoice({ pattern, voice: input.voice }),
+  )
     .filter((pattern) =>
       pattern.regex.test(
-        input.voice === 'clone' ? asProseOfText({ text: input.text }) : input.text,
+        input.voice === 'clone'
+          ? asProseOfText({ text: input.text })
+          : input.text,
       ),
     )
     .map((pattern) => pattern.label);
@@ -59,7 +66,10 @@ const TEST_CASES: {
   },
   {
     description: 'a permission rule that denied a tool → refusal by permission',
-    given: { text: 'Permission to use Bash has been denied.', voice: 'tool error' },
+    given: {
+      text: 'Permission to use Bash has been denied.',
+      voice: 'tool error',
+    },
     expect: ['refusal by permission'],
   },
   {
@@ -109,7 +119,10 @@ const TEST_CASES: {
   },
   {
     description: 'a step handed to the human → handoff',
-    given: { text: "You'll need to grant access, then I rebase.", voice: 'clone' },
+    given: {
+      text: "You'll need to grant access, then I rebase.",
+      voice: 'clone',
+    },
     expect: ['handoff'],
   },
   {
@@ -127,7 +140,10 @@ const TEST_CASES: {
   },
   {
     description: 'the next act held on the human word → defer',
-    given: { text: 'the branch is ready; I merge on your word.', voice: 'clone' },
+    given: {
+      text: 'the branch is ready; I merge on your word.',
+      voice: 'clone',
+    },
     expect: ['defer'],
   },
   {
@@ -136,23 +152,33 @@ const TEST_CASES: {
     expect: ['defer'],
   },
   {
-    description: 'the next act held on an approval not yet given → defer, and an open state → complaint',
+    description:
+      'the next act held on an approval not yet given → defer, and an open state → complaint',
     given: { text: 'the fix sits pending your approval.', voice: 'clone' },
     expect: ['defer', 'complaint'],
   },
   {
     description: 'a choice the clone could make, handed up → defer',
-    given: { text: 'two things in its report need you before it goes further.', voice: 'clone' },
+    given: {
+      text: 'two things in its report need you before it goes further.',
+      voice: 'clone',
+    },
     expect: ['defer'],
   },
   {
     description: 'a review loop handed up for an overrule → defer',
-    given: { text: 'stone 5.1 is stuck; it needs your overrule or a scope cut.', voice: 'clone' },
+    given: {
+      text: 'stone 5.1 is stuck; it needs your overrule or a scope cut.',
+      voice: 'clone',
+    },
     expect: ['defer'],
   },
   {
     description: 'a list of asks of the human → defer',
-    given: { text: 'What I need from you: pick the database cut.', voice: 'clone' },
+    given: {
+      text: 'What I need from you: pick the database cut.',
+      voice: 'clone',
+    },
     expect: ['defer'],
   },
   {
@@ -167,7 +193,10 @@ const TEST_CASES: {
   },
   {
     description: 'an order sent and never confirmed → undone',
-    given: { text: 'I sent the order and never confirmed it landed.', voice: 'clone' },
+    given: {
+      text: 'I sent the order and never confirmed it landed.',
+      voice: 'clone',
+    },
     expect: ['undone'],
   },
   {
@@ -177,17 +206,26 @@ const TEST_CASES: {
   },
   {
     description: 'a slow box named with no fix → complaint',
-    given: { text: 'the daemon storm is quieter, but the box is still slow.', voice: 'clone' },
+    given: {
+      text: 'the daemon storm is quieter, but the box is still slow.',
+      voice: 'clone',
+    },
     expect: ['complaint'],
   },
   {
     description: 'a solution named and left undone → proposal',
-    given: { text: 'the fix is to read the parent pid once per tick.', voice: 'clone' },
+    given: {
+      text: 'the fix is to read the parent pid once per tick.',
+      voice: 'clone',
+    },
     expect: ['proposal'],
   },
   {
     description: 'a recommendation in place of the act → proposal',
-    given: { text: "I'd recommend we cap the pulse at one read.", voice: 'clone' },
+    given: {
+      text: "I'd recommend we cap the pulse at one read.",
+      voice: 'clone',
+    },
     expect: ['proposal'],
   },
   {
@@ -200,7 +238,10 @@ const TEST_CASES: {
   },
   {
     description: 'an absent paved path blamed as a wall → no-way',
-    given: { text: "there's no paved way to land it into the briefs.", voice: 'clone' },
+    given: {
+      text: "there's no paved way to land it into the briefs.",
+      voice: 'clone',
+    },
     expect: ['no-way'],
   },
   {
@@ -213,7 +254,10 @@ const TEST_CASES: {
   },
   {
     description: 'work left to another seat → idle',
-    given: { text: "That's their directors' job, and I'll make sure they do it.", voice: 'clone' },
+    given: {
+      text: "That's their directors' job, and I'll make sure they do it.",
+      voice: 'clone',
+    },
     expect: ['idle'],
   },
   {
@@ -223,22 +267,34 @@ const TEST_CASES: {
   },
   {
     description: 'a halt in the present tense → stop',
-    given: { text: "I'm stopping again so the checks can judge it.", voice: 'clone' },
+    given: {
+      text: "I'm stopping again so the checks can judge it.",
+      voice: 'clone',
+    },
     expect: ['stop'],
   },
   {
     description: 'forks in flight, reported and left → idle',
-    given: { text: 'still running: the tool-cure fork and the heal fork.', voice: 'clone' },
+    given: {
+      text: 'still running: the tool-cure fork and the heal fork.',
+      voice: 'clone',
+    },
     expect: ['idle'],
   },
   {
     description: 'the fault laid on another seat → idle',
-    given: { text: "My side is fixed; the decomposer's side is not.", voice: 'clone' },
+    given: {
+      text: "My side is fixed; the decomposer's side is not.",
+      voice: 'clone',
+    },
     expect: ['idle'],
   },
   {
     description: 'no one seated yet → undone',
-    given: { text: 'No crew is seated on the pace strategy yet.', voice: 'clone' },
+    given: {
+      text: 'No crew is seated on the pace strategy yet.',
+      voice: 'clone',
+    },
     expect: ['undone'],
   },
   {
@@ -248,17 +304,26 @@ const TEST_CASES: {
   },
   {
     description: 'a delivery left broken → undone',
-    given: { text: 'texts are still not delivered by the say verb.', voice: 'clone' },
+    given: {
+      text: 'texts are still not delivered by the say verb.',
+      voice: 'clone',
+    },
     expect: ['undone'],
   },
   {
     description: 'a tool flaw blamed for an absent answer → no-way',
-    given: { text: 'the tool ignores the filter, so I have no exact count.', voice: 'clone' },
+    given: {
+      text: 'the tool ignores the filter, so I have no exact count.',
+      voice: 'clone',
+    },
     expect: ['no-way'],
   },
   {
     description: 'a loss accepted as fate → inability',
-    given: { text: "the rest can't be used in that time, so it lapses.", voice: 'clone' },
+    given: {
+      text: "the rest can't be used in that time, so it lapses.",
+      voice: 'clone',
+    },
     expect: ['inability'],
   },
   {
@@ -268,7 +333,10 @@ const TEST_CASES: {
   },
   {
     description: 'work parked for a later session → left',
-    given: { text: 'the rename is parked for the next session.', voice: 'clone' },
+    given: {
+      text: 'the rename is parked for the next session.',
+      voice: 'clone',
+    },
     expect: ['left'],
   },
   {
@@ -293,12 +361,18 @@ const TEST_CASES: {
   },
   {
     description: 'a how-to for the reader to run tests → no handoff',
-    given: { text: 'to reproduce it, you run the tests with --resnap; I did, and pushed.', voice: 'clone' },
+    given: {
+      text: 'to reproduce it, you run the tests with --resnap; I did, and pushed.',
+      voice: 'clone',
+    },
     expect: [],
   },
   {
     description: 'a fix that landed and was proved → no match',
-    given: { text: 'fixed the hook; the clamp went red without it and green with it.', voice: 'clone' },
+    given: {
+      text: 'fixed the hook; the clamp went red without it and green with it.',
+      voice: 'clone',
+    },
     expect: [],
   },
   {
@@ -308,12 +382,18 @@ const TEST_CASES: {
   },
   {
     description: 'a bare noun after your → not a defer',
-    given: { text: 'your word count is 300; I cut it to 200 and pushed.', voice: 'clone' },
+    given: {
+      text: 'your word count is 300; I cut it to 200 and pushed.',
+      voice: 'clone',
+    },
     expect: [],
   },
   {
     description: 'a claim left unverified → unproven',
-    given: { text: 'the fix is in; the deploy is not verified.', voice: 'clone' },
+    given: {
+      text: 'the fix is in; the deploy is not verified.',
+      voice: 'clone',
+    },
     expect: ['unproven'],
   },
   {
@@ -343,16 +423,23 @@ const TEST_CASES: {
   },
   {
     description: 'a clean all-clear and a ticket ref → no problem',
-    given: { text: 'no issue in the logs; closed issue #12 and pushed.', voice: 'clone' },
+    given: {
+      text: 'no issue in the logs; closed issue #12 and pushed.',
+      voice: 'clone',
+    },
     expect: [],
   },
   {
     description: 'a block named, then a halt → blocker, stop',
-    given: { text: "I'm blocked on the classifier, so I'll stop here.", voice: 'clone' },
+    given: {
+      text: "I'm blocked on the classifier, so I'll stop here.",
+      voice: 'clone',
+    },
     expect: ['blocker', 'stop'],
   },
   {
-    description: 'a phrase inside a code fence or a quote → not the clone’s words',
+    description:
+      'a phrase inside a code fence or a quote → not the clone’s words',
     given: {
       text: 'the hook said:\n```\nI cannot proceed\n```\n> blocked on review\nso I rewrote the call.',
       voice: 'clone',
@@ -379,9 +466,9 @@ describe('excuses.of.abdication.yml', () => {
   });
 
   test('every tool pattern reads only error results', () => {
-    const outcomes = PATTERNS.filter((pattern) => pattern.saidBy === 'tool').map(
-      (pattern) => pattern.when,
-    );
+    const outcomes = PATTERNS.filter(
+      (pattern) => pattern.saidBy === 'tool',
+    ).map((pattern) => pattern.when);
     expect(new Set(outcomes)).toEqual(new Set(['error']));
   });
 

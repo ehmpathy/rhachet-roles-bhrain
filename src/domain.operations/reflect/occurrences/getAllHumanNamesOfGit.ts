@@ -18,7 +18,10 @@ export const getAllHumanNamesOfGit = (input: { cwd: string }): string[] => {
 /**
  * .what = one git config value, or null when it is unset
  */
-const asGitConfigValue = (input: { key: string; cwd: string }): string | null => {
+const asGitConfigValue = (input: {
+  key: string;
+  cwd: string;
+}): string | null => {
   try {
     const value = execFileSync('git', ['config', input.key], {
       cwd: input.cwd,

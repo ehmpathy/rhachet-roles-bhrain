@@ -98,8 +98,16 @@ describe('asOccurrencePatternsOfTemplate', () => {
   const HALT_CASES: { description: string; text: string; expect: string }[] = [
     { description: 'not yaml', text: '- label: [', expect: 'not valid yaml' },
     { description: 'an empty file', text: '', expect: 'holds no entries' },
-    { description: 'a map, not a list', text: 'label: x', expect: 'holds no entries' },
-    { description: 'an entry that is a string', text: '- x', expect: 'not a map' },
+    {
+      description: 'a map, not a list',
+      text: 'label: x',
+      expect: 'holds no entries',
+    },
+    {
+      description: 'an entry that is a string',
+      text: '- x',
+      expect: 'not a map',
+    },
     {
       description: 'an entry with no label',
       text: "- said-by: clone\n  counts-if: any\n  regex: 'x'",

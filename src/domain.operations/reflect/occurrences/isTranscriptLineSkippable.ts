@@ -34,7 +34,5 @@ export const isTranscriptLineSkippable = (input: {
 
   // a record of tool results, none an error, when no pattern reads success text
   if (input.isToolTextRead) return false;
-  return (
-    TYPE_TOOL_RESULT.test(input.line) && !FLAG_IS_ERROR.test(input.line)
-  );
+  return TYPE_TOOL_RESULT.test(input.line) && !FLAG_IS_ERROR.test(input.line);
 };

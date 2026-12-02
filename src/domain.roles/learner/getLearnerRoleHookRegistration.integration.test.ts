@@ -1,57 +1,50 @@
-import * as fs from 'fs/promises';
+import { BadRequestError } from 'helpful-errors';
 import { given, then, useThen, when } from 'test-fns';
 
-import { getRepoClaudeSettingsPath } from '@src/.test/getRepoClaudeSettingsPath';
+import { getAllRepoClaudeHookSites } from '@src/.test/getAllRepoClaudeHookSites';
 
 import { ROLE_LEARNER } from './getLearnerRole';
 
 /**
- * .what = the repo root, where jest runs; the committed claude settings live here
+ * .what = the repo root, where jest runs; the committed claude hooks live here
  * .why = getLearnerRole.test proves the role DECLARES its hooks in-memory, but Claude Code
- *        fires hooks from the committed settings file — a separate file no boot step
- *        writes. a role can declare an onStop/onTool command that is ABSENT from settings,
- *        and the whole hook silently never fires (exactly the gap that shipped the inert
- *        sweephook). the drift runs both ways: a settings entry can also outlive the role
- *        declaration that authored it, and then fires with no role behind it. this asserts
- *        the two sides agree — declared commands are registered, withdrawn ones are gone —
- *        so neither direction can drift unnoticed (rule.forbid.failhide)
+ *        fires hooks from the committed hook registration — files no boot step writes. a
+ *        role can declare an onStop/onTool command that is ABSENT from them, and the whole
+ *        hook silently never fires (exactly the gap that shipped the inert sweephook). the
+ *        drift runs both ways: a registered entry can also outlive the role declaration
+ *        that authored it, and then fires with no role behind it. this asserts the two
+ *        sides agree — declared commands are registered, withdrawn ones are gone — so
+ *        neither direction can drift unnoticed (rule.forbid.failhide)
+ *
+ * .note = the registration is read via `getAllRepoClaudeHookSites`, which covers both the
+ *         settings layer and rhachet's dispatch manifest
  */
 const REPO_ROOT = process.cwd();
-const SETTINGS_PATH = getRepoClaudeSettingsPath({ repoRoot: REPO_ROOT });
-
-/**
- * .what = the shape of a Claude Code settings hook entry we depend on
- * .why = settings.json has no shipped type; declare the minimal contract this test reads
- */
-type SettingsHook = { command?: string; author?: string };
-type SettingsBlock = { hooks?: SettingsHook[] };
-type Settings = { hooks?: Record<string, SettingsBlock[]> };
-
-/**
- * .what = every hook command string in the committed settings.json, across all events
- * .why = flatten so a declared command can be checked for membership regardless of which
- *        event array (Stop, PreToolUse, …) it lands in
- */
-const asAllSettingsCommands = (settings: Settings): string[] =>
-  Object.values(settings.hooks ?? {})
-    .flat()
-    .flatMap((block) => block.hooks ?? [])
-    .map((hook) => hook.command ?? '');
 
 describe('getLearnerRole hook registration (integration)', () => {
-  given('[case1] the committed .claude/settings.json', () => {
+  given('[case1] the committed claude hook registration', () => {
     when('[t0] it is read alongside the role declaration', () => {
-      const result = useThen('settings.json is present', async () => ({
-        commands: asAllSettingsCommands(
-          JSON.parse(await fs.readFile(SETTINGS_PATH, 'utf-8')) as Settings,
-        ),
-      }));
+      const result = useThen('the hook sites are read', async () => {
+        const { file, sites } = await getAllRepoClaudeHookSites({
+          repoRoot: REPO_ROOT,
+        });
+        // .why `BadRequestError` = this repo's caller-must-fix class, with metadata
+        if (sites === null)
+          throw new BadRequestError(
+            'the claude hook settings could not be read or parsed',
+            {
+              expected: file,
+              hint: 'run `rhx init --hooks` to re-derive them',
+            },
+          );
+        return { commands: sites.map((site) => site.command) };
+      });
 
       then('the withdrawn onStop sweephook is absent from both sides', () => {
         // the domain-term sweephook was withdrawn. the drift hazard runs BOTH ways:
         // a declared-but-unregistered hook never fires, and an undeclared-but-still-
         // registered hook fires with no role behind it. so the withdrawal is only
-        // real when the declaration AND the settings entry are gone together
+        // real when the declaration AND the registered entry are gone together
         const onStop = ROLE_LEARNER.hooks?.onBrain?.onStop ?? [];
         expect(onStop).toHaveLength(0);
         expect(

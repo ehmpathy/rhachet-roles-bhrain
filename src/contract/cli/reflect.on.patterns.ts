@@ -113,7 +113,10 @@ const asValuesOfFlag = (input: { argv: string[]; flag: string }): string[] =>
 /**
  * .what = the one value of a single-use flag, or null when absent
  */
-const asValueOfFlag = (input: { argv: string[]; flag: string }): string | null => {
+const asValueOfFlag = (input: {
+  argv: string[];
+  flag: string;
+}): string | null => {
   const values = asValuesOfFlag(input);
   if (values.length > 1)
     throw new BadRequestError(`--${input.flag} may be passed once`, {
@@ -163,7 +166,8 @@ const asPatternsFromArgv = (input: { argv: string[] }): OccurrencePattern[] => {
     throw new BadRequestError('--when error needs --said-by tool', {
       saidBy,
       hint: 'only a tool result has an outcome; drop --when, or pass --said-by tool',
-      hintRun: "rhx reflect.on.patterns --pattern 'hook error' --said-by tool --when error",
+      hintRun:
+        "rhx reflect.on.patterns --pattern 'hook error' --said-by tool --when error",
     });
   const countsIf = asOneOf({
     flag: 'counts-if',
@@ -240,7 +244,8 @@ const asRepoFromArgv = (input: {
   if (!org || !name || rest.length > 0)
     throw new BadRequestError('--in takes <org>/<repo>', {
       value,
-      hintRun: "rhx reflect.on.patterns --pattern 'blocked on' --in <org>/<repo>",
+      hintRun:
+        "rhx reflect.on.patterns --pattern 'blocked on' --in <org>/<repo>",
     });
   return { org, name };
 };

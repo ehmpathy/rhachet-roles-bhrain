@@ -1,6 +1,7 @@
 import { MalfunctionError } from 'helpful-errors';
 import { genTempDir, given, then, useBeforeAll, when } from 'test-fns';
 
+import { getAllRepoClaudeHookSites } from '@src/.test/getAllRepoClaudeHookSites';
 import { getDomainTermsPaths } from '@src/domain.operations/learn/getDomainTermsPaths';
 import { TERMS_HOOK_DECLARED } from '@src/domain.operations/learn/termsHook/TERMS_HOOK_DECLARED';
 
@@ -954,6 +955,9 @@ describe('learn.terms.hook.integration', () => {
               file: 'settings.of.repo.json',
             }),
             get: runToggle({ scene, args: ['get'] }),
+            // the role hooks the sync owns, in whichever layer rhachet writes them
+            sites: (await getAllRepoClaudeHookSites({ repoRoot: scene.repo }))
+              .sites,
           };
         });
 
@@ -973,9 +977,11 @@ describe('learn.terms.hook.integration', () => {
         );
 
         then('the driver hooks the sync owns are still present', () => {
-          const authors = (out.after.hooks?.Stop ?? [])
-            .flatMap((block) => block.hooks)
-            .map((hook) => hook.author);
+          // .note = rhachet 1.54+ moves role hooks into the dispatch manifest; the shared
+          //         reader covers both layers, so the clamp holds under either
+          const authors = (out.sites ?? [])
+            .filter((site) => site.event === 'Stop')
+            .map((site) => site.author);
           expect(authors.includes('repo=bhrain/role=driver')).toEqual(true);
         });
 

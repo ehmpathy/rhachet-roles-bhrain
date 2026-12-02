@@ -6,7 +6,10 @@ import type {
 import { asLastWordsOfTurn } from './asLastWordsOfTurn';
 import { asProseOfText } from './asProseOfText';
 import { asTextHead } from './asTextHead';
-import type { TranscriptTurn, TranscriptTurnStep } from './genTranscriptTurnFold';
+import type {
+  TranscriptTurn,
+  TranscriptTurnStep,
+} from './genTranscriptTurnFold';
 
 /**
  * .what = one passage a pattern can read, and where it sits in the turn

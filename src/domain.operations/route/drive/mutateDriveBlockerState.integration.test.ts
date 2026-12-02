@@ -3,7 +3,7 @@ import { BadRequestError } from 'helpful-errors';
 import * as path from 'path';
 import { genTempDir, given, then, useBeforeAll, useThen, when } from 'test-fns';
 
-import { getRepoClaudeSettingsPath } from '@src/.test/getRepoClaudeSettingsPath';
+import { getAllRepoClaudeHookSites } from '@src/.test/getAllRepoClaudeHookSites';
 
 import { WHOAMI_TIMEOUT_MS } from '../brain/getCloneAddress';
 import { getRepoRootWithFallback } from '../guard/getRepoRootWithFallback';
@@ -288,35 +288,23 @@ describe('mutateDriveBlockerState.integration', () => {
         () => {
           const budget = useBeforeAll(async () => {
             const repoRoot = await getRepoRootWithFallback({ from: __dirname });
-            const file = getRepoClaudeSettingsPath({ repoRoot });
             // .why guarded, verdict deferred = an absent or malformed settings file is a
             //    drift this case catches; a raw throw in `useBeforeAll` would kill the case
             //    before the row that names the repair (`rule.require.failloud`)
-            const settings = await fs
-              .readFile(file, 'utf-8')
-              .then(
-                (source) =>
-                  JSON.parse(source) as {
-                    hooks: Record<
-                      string,
-                      { hooks: { command: string; timeout?: number }[] }[]
-                    >;
-                  },
-              )
-              .catch(() => null);
-            const timeouts = Object.values(settings?.hooks ?? {})
-              .flat()
-              .flatMap((matcher) => matcher.hooks)
+            const { file, sites } = await getAllRepoClaudeHookSites({
+              repoRoot,
+            });
+            const timeouts = (sites ?? [])
               .filter((site) => site.command.includes('route.drive'))
               .map((site) => site.timeout);
-            return { file, settings, timeouts };
+            return { file, sites, timeouts };
           });
 
           then('the settings declare at least one such site', () => {
             // `Math.min()` over an empty set is `Infinity`, which would pass every row below
             // .why `BadRequestError` = this repo's `helpful-errors` exports no
             //      `ConstraintError`; this is its caller-must-fix peer, with metadata
-            if (budget.settings === null)
+            if (budget.sites === null)
               throw new BadRequestError(
                 'the claude hook settings could not be read or parsed',
                 {

@@ -3,7 +3,9 @@ import { isPromptOfNudge } from './isPromptOfNudge';
 const TEST_CASES = [
   {
     description: 'a goal store nudge opens with a role glyph',
-    given: { prompt: '🦉 goal.tree: 10 open goal(s) with no progress for over 3h' },
+    given: {
+      prompt: '🦉 goal.tree: 10 open goal(s) with no progress for over 3h',
+    },
     expect: { output: true },
   },
   {
