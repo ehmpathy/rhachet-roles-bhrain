@@ -10,16 +10,19 @@ each `X.md.min` here condenses the `X.md` beside it. read the `.md` for the argu
 - persist goals to `.goals/` for visibility and audit
 - track coverage so every ask is tied to a goal
 - ensure goals survive context compression
-- act on sight, build never relay, cure at the owner, keep the top goals in view
+- act on sight, build never relay, carry a problem to its solution, cure at the owner, keep the top goals in view
 
-### the four laws
+### the five laws
 
 | law | brief |
 |---|---|
 | act on sight | `rule.always.act-on-sight` |
 | build, never relay | `rule.always.build-never-relay` |
+| carry a problem to its solution | `rule.always.carry-a-problem-to-its-solution` |
 | cure at the owner | `rule.always.cure-at-the-owner` |
 | keep the top goals in view | `rule.always.keep-the-top-goals-in-view` |
+
+excuse detectors: `templates/excuses.of.abdication.yml` · to tune them: `howto.tune-the-excuse-detectors` (ref), run via `rhx tune.excuses` in this repo
 
 persona: `im_an.achiever` · cited canon: `define.achiever.lessons-from-the-greats` (ref) · one dated case beside each law (`.example=`, ref)
 

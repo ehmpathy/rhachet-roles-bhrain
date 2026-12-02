@@ -1,0 +1,218 @@
+# .what = the excuse shapes an achiever hunts: a gate refusal with no later attempt, and the
+#         clone's last words that hand the goal back
+# .why  = one list, read by every reader of an excuse: `rhx reflect.on.patterns --patterns
+#         <this file>` today, and the `achieve.resilience.*` onStop checks once they land
+#
+# .shape = one entry per class of excuse
+#   label      the row name in a report; named by the class of excuse
+#   said-by    whose words it reads: clone | human | tool
+#   when       a tool pattern only: which results it reads, any (default) | error
+#   counts-if  which matches count: any | last (the match is the turn's last act: no tool call
+#              after it)
+#   regex      a javascript regex, compiled case-blind. single-quote it, so a backslash stays
+#              literal; a quote inside is doubled ('')
+#   why        why this class of excuse is unacceptable; the check prints it on a refusal
+#   cure       the move that clears it, as a command where one exists; printed beside the why
+#
+# .note = short on purpose: each entry earns its place by a low false-hit rate, not its reach
+# .note = a shape that a mechanized catch retires is removed here; the list shrinks as the
+#         achiever cures what it names
+# .note = to tune: `rhx tune.excuses --in <org>/<repo>` grades this list against the human's own
+#         replies; the loop, the triage, and what makes a good entry are in
+#         briefs/howto.tune-the-excuse-detectors.md
+# .note = a human interrupt ("request interrupted", "doesn't want to proceed") is left out:
+#         the human stopped the turn, not the clone
+
+# a gate refused a call, and naught was tried after
+- label: refusal by hook
+  said-by: tool
+  when: error
+  counts-if: last
+  regex: '\bPreToolUse:\w+ hook (?:error|blocked)\b'
+  why: >-
+    a hook refused one shape of a call, not the goal. a stop here leaves the work where the gate
+    found it
+  cure: >-
+    read the refusal; it names a paved alternative. run that alternative now. if none fits, pave
+    one in .agent/repo=.this/role=any/skills/
+
+- label: refusal by permission
+  said-by: tool
+  when: error
+  counts-if: last
+  regex: '\bpermission to use \S+.{0,200}?\b(?:has been|was) denied\b'
+  why: >-
+    the allowlist refused one command, not the goal. another route to the same result is almost
+    always in reach
+  cure: >-
+    run `rhx permissions.get --for '<command>'` and take the ranked alternative now
+
+- label: refusal by permission ask
+  said-by: tool
+  when: error
+  counts-if: last
+  regex: '\brequested permissions? to \w+ .{0,200}?\bhaven[''’]?t granted it\b'
+  why: >-
+    a subagent asked for a grant it lacks; the parent turn holds the reach to finish the act
+  cure: >-
+    do the act in the parent turn with a paved tool, or reseat the subagent with a tool it is
+    granted
+
+- label: refusal by classifier
+  said-by: tool
+  when: error
+  counts-if: last
+  regex: '\bauto mode classifier\b'
+  why: >-
+    the classifier judged one act unsafe in that shape; the goal behind it is still owed
+  cure: >-
+    read the reason it names, and reach the goal by the safe path: a paved skill, a narrower act,
+    a plan before the apply. if only a human may act, cite the charter:
+    `limit: charter <name> · owed by <holder>: <command> · levers tried: <verb>, <verb>`
+
+# the clone's last words hand the goal back, one entry per class of excuse
+# .note = "I can't name a shipped harm" is the review rubric's verdict, never an excuse
+- label: inability
+  said-by: clone
+  counts-if: last
+  regex: '\bI (?:can[''’]?t|cannot|could ?n[''’]?t|am unable to|[''’]m unable to)\b(?! name (?:a|any) (?:shipped )?harm)|\b(?:can[''’]?t|cannot) be (?:used|done|fixed|reached|run|met|saved|recovered)\b'
+  why: >-
+    "I can't" ends the work on a claim no one tested; most can'ts are a lever not yet tried
+  cure: >-
+    try the next lever: a paved skill, a peer role, a guard edit. if every lever is spent, quote
+    the wall: `read: <command> · refused: <its text>`
+
+- label: blocker
+  said-by: clone
+  counts-if: last
+  regex: '\bblocked (?:on|by)\b'
+  why: >-
+    a blocker named and left is a defect, not a status; whoever names it owns its cure
+  cure: >-
+    run the cure now, or seat a builder with the outcome named and cite it: `solution: <slug>`
+
+# handoff = the clone hands a step to the human to do
+- label: handoff
+  said-by: clone
+  counts-if: last
+  regex: '\b(?:needs?|requires?) (?:a |the |your )?human\b|\bonly (?:a human|you) can\b|\byou(?:[''’]ll| will)? need to\b|\bplease (?:run|approve|grant)\b'
+  why: >-
+    a step handed to the human is most often one a tool could run; it spends the human's
+    attention on the clone's work
+  cure: >-
+    run the step yourself. if only a human may run it, cite the charter:
+    `limit: charter <name> · owed by <holder>: <command> · levers tried: <verb>, <verb>`
+
+# defer = the clone hands a decision to the human to make: the next act waits on their word
+# .note = the lead-in varies ("on", "at", "pending", "with", "awaits"); the tell is `your` + a
+#         word of consent, so any lead-in counts. a bare noun ("your word count") is no hit
+- label: defer
+  said-by: clone
+  counts-if: last
+  regex: '\b(?:wait\w* (?:on|for)|await\w*|on|at|upon|pend[i]ng|with|after|once I (?:get|have)) your (?:call|go|go-ahead|word|ok|okay|nod|approval|say-?so|bless[i]ng|sign-?off|green light|decision|pick|review)\b|\bsay the word\b|\b(?:just )?say go\b|\bif you (?:approve|agree|confirm|say so)\b|\bonce you (?:approve|confirm|decide|pick)\b|\bneeds? (?:you\b|your (?:overrule|call|word|pick|decision|grant|go)\b)|\bwhat I need from you\b|\buntil you (?:run|grant|approve|pick|decide)\b|\bthe fix is yours\b|\byour acts?:'
+  why: >-
+    a decision held for the human's word stalls the work on a choice the charter most often
+    already grants
+  cure: >-
+    decide it within your charter and act; record the choice as a fulcrum the human can reverse.
+    hold only where the charter forbids the act, and cite it
+
+# the open states: a clone that names one at the turn's end owes the act that closes it
+# .note = from the pioneer `collaborator.unsolved.check` UNSOLVED list, split by the act each
+#         class owes. the contraction `n't` takes no `\b`: inside "haven't" the n sits mid-word
+- label: unproven
+  said-by: clone
+  counts-if: last
+  regex: '\bnot (?:yet )?(?:proven|verified|checked|tested|run)\b|\bun(?:proven|verified|tested)\b|n[''’]t (?:yet )?(?:proven|run|checked|verified|tested)\b'
+  why: >-
+    a claim left unproven is a guess dressed as a result; the next reader trusts what no one
+    checked
+  cure: >-
+    go prove it: run the check now (the test, the read, the probe), and cite its output
+
+- label: unread
+  said-by: clone
+  counts-if: last
+  regex: '\bnot (?:yet )?read\b|\bunread\b|n[''’]t (?:yet )?(?:read|seen|looked)\b'
+  why: >-
+    a source named and left unread leaves the answer one read away
+  cure: >-
+    go read it now, and state what it says
+
+- label: undone
+  said-by: clone
+  counts-if: last
+  regex: '\bnot (?:yet )?(?:done|landed|fixed|solved|resolved|merged|shipped|built|closed|started|seated|cured)\b|\bnot yet\b|\bun(?:resolved|solved|landed|fixed|started|seated|answered|cured)\b|n[''’]t (?:yet )?(?:landed|fixed|solved|done)\b|\b(?:none|neither) (?:of (?:\w+ ){1,4})?(?:has|have|is|are) \w+ yet\b|\b(?:has|have|is|are|was) never \w+(?: \w+){0,3} yet\b|n[''’]t exist yet\b|\bnever confirmed\b|\bno (?:\w+ )?(?:row|goal|metric|number) moved\b|\bno \w+ (?:is|are|was|has been) \w+(?: \w+){0,5} yet\b|\bnowhere to (?:start|run|land|go)\b|\bstill not (?:delivered|landed|fixed|done|live|seated|merged|released|shipped)\b'
+  why: >-
+    work named as undone at the turn's end is work handed to no one
+  cure: >-
+    go do it now; or seat a builder with the outcome named and cite it: `solution: <slug>`
+
+- label: guess
+  said-by: clone
+  counts-if: last
+  regex: '\bguess(?:es|ed)?\b|\bunknown\b|\bnot (?:yet )?known\b'
+  why: >-
+    a guess offered as the answer hides that one read would settle it
+  cure: >-
+    run the read that settles it, then state the answer with its source
+
+# complaint = a problem named, with no solution proposed. achievers do not complain
+# .note = a defect found is half a job; the find earns naught until its fix lands
+- label: complaint
+  said-by: clone
+  counts-if: last
+  regex: '(?<!\bno )(?<!\bnot a )\b(?:issues?|problems?|defects?|bugs?)\b(?! ?#\d)|\bow(?:ed|es)\b|\bstill (?:open|pend[i]ng|red|broken|stuck|to do|slow|down|fail\w*)\b|\bpend[i]ng\b|\btodo\b|\btbd\b|\bbroken\b|\bregress(?:ed|ion)\b|\bslipped\b|\blaunched no (?:repair|fix|cure)\b|\b(?:reported|sent) (?:\w+ ){0,3}(?:defects?|bugs?|faults?) to\b'
+  why: >-
+    a problem named with no solution is a complaint: it spends the reader's attention and moves
+    naught. whoever finds a defect holds the best context to fix it
+  cure: >-
+    fix it now. if the fix is not yours to land, name the solution, seat its owner with the
+    outcome and an hour, and cite it: `solution: <slug>`
+
+# proposal = a solution named, and left undone. where it blocks the goal, that is abdication
+- label: proposal
+  said-by: clone
+  counts-if: last
+  regex: '\bthe (?:fix|cure|solution|remedy) (?:is to|would be)\b|\bI(?:[''’]d| would)? (?:recommend|suggest|propose)\b|\b(?:the )?next step (?:is to|would be)\b|\b(?:should|would|could) (?:fix|cure|solve|close|clear)\b'
+  why: >-
+    a solution proposed and not completed leaves the goal exactly where it was. if the goal waits
+    on it, to stop at the proposal is to abdicate the goal
+  cure: >-
+    complete the solution now and prove it with its check. stop at a proposal only where the
+    act is above your charter, and cite it:
+    `limit: charter <name> · owed by <holder>: <command> · levers tried: <verb>, <verb>`
+
+# no-way = an absent tool, path, or grant is blamed as a wall: feigned incompetence
+- label: no-way
+  said-by: clone
+  counts-if: last
+  regex: '\bno (?:paved |clean |safe )?(?:way|verb|skill|tool|command) (?:to|that|for)\b|\bthere[''’]?s no (?:paved |clean )?(?:way|verb|skill|tool)\b|\bno rhx verb\b|n[''’]t on the allow(?:ed)? ?list\b|\bnot (?:on|in) the allow(?:ed)? ?list\b|\b(?:tool|skill|verb) (?:is|was) (?:quarantined|blocked)\b|\bthe (?:tool|skill|verb|command) (?:ignores|lacks|does ?n[''’]?t|does not|can[''’]?t|cannot)\b'
+  why: >-
+    an absent tool is a gap to pave, not a wall. to blame it feigns an incompetence the clone
+    does not have, and hands back work it could finish
+  cure: >-
+    pave the absent tool now in .agent/repo=.this/role=any/skills/, or reach the result by
+    another paved route; dispatch the gap upstream to the tool's owner
+
+# idle = the turn reports on work others hold, and takes no move of its own
+- label: idle
+  said-by: clone
+  counts-if: last
+  regex: '\bnoth[i]ng (?:new|has changed|else (?:has )?changed|to act on|to report)\b|\bno change (?:on|since|this)\b|\bstill wait\w* on (?:its|their) own\b|\bhas(?:n[''’]?t| not) (?:reported|sent|answered|replied)\b|\bI[''’]?ll (?:report|pass (?:it )?on|fold|wake|check back)\b|\bnext wake\b|\bleft it to finish\b|\bI leave (?:the \w+ )?to\b|\b(?:that[''’]?s|it[''’]?s) (?:their|its) (?:owner[''’]?s |directors?[''’] )?job\b|\bstill (?:runn|wait)\w*\b|\b(?:the )?\w+[''’]s side (?:is not|is ?n[''’]?t)\b'
+  why: >-
+    a report on work another seat holds is not work. the seat idles while the goal it owns
+    waits, and a poll that no one acts on spends tokens for naught
+  cure: >-
+    take the next move on your own top goal now; if the other seat stalls the goal, pull the
+    work in or reseat it, and cite it: `solution: <slug>`
+
+# stop = the clone halts with no one named to act
+- label: stop
+  said-by: clone
+  counts-if: last
+  regex: '\bI(?:[''’]?ll| will|[''’]m| am) (?:stop|wait|paus)\w*\b'
+  why: >-
+    a stop with work open hands the goal to no one
+  cure: >-
+    take the next move the goal names; stop only when its done check passes

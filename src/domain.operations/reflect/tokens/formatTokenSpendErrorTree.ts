@@ -7,8 +7,11 @@ import { asTreeLeaves } from './asTreeLeaves';
  *         and the fix last; an alternate move, when one exists, follows as its own block
  * .why = an error is the moment a human most needs the path forward; a raw json dump
  *        buries the fix under its own punctuation
+ * .note = `surface` names the reflector skill that halted; every reflector read shares this
+ *         one error render, so their halts read alike
  */
 export const formatTokenSpendErrorTree = (input: {
+  surface: 'reflect.on.token.spend' | 'reflect.on.patterns';
   header: '✋ ConstraintError' | '💥 MalfunctionError';
   message: string;
   facts: Record<string, unknown> | null;
@@ -26,7 +29,7 @@ export const formatTokenSpendErrorTree = (input: {
       ? '🦉 the pond is still; naught to reflect'
       : '🦉 the pond is clouded; the read broke',
     '',
-    '🌕 reflect.on.token.spend',
+    `🌕 ${input.surface}`,
     `   └─ ${input.header}: ${input.message}`,
     ...asTreeLeaves({ leaves }).map((line) => `      ${line}`),
     ...asDidYouKnowLines({

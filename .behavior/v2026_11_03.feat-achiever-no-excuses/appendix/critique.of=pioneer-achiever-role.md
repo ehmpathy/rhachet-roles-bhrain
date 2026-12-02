@@ -1,6 +1,6 @@
 # critique.of=pioneer-achiever-role
 
-the absorption of the pioneer achiever role (uladkasach/nheuron, tree `vlad/feat-2026-11-01`,
+the absorption of the pioneer achiever role (<owner>/nheuron, tree `<name>/feat-2026-11-01`,
 `.agent/repo=.this/role=achiever/`, 16 files, read 2026-11-19) into `src/domain.roles/achiever/`.
 
 ## .what landed
@@ -54,7 +54,7 @@ the absorption of the pioneer achiever role (uladkasach/nheuron, tree `vlad/feat
 | 4 | the boot hook of the seat above prints goals, "until a hook lands this rule is the trigger" | `rule.require.timeless-lessons` (no "until") · `rule.always.cure-at-the-owner` (the hook's owner is this repo) | 🟡 the temporal clause, and a hook named in another repo | the achiever's own onBoot (`goal.triage.next --when hook.onBoot`) named as the mechanism; record order, never rank. a probable defect in it is caught: `dreams/v2026_11_19.fix.achiever-onboot-goals-may-never-reach-the-brain.md` |
 | 5 | `.md` at say booted as `.md.min`, argument in the `.md` | `rule.prefer.rules-that-refout` (librarian) · the bhrain role readme min convention | ✅ the repo's own form | kept; the readme now carries the min-convention line |
 | 6 | one `.example=$slug` per rule, out of the boot | `rule.require.rules-are-clusters` · `rule.forbid.itemization-without-coordinates` (librarian) | ✅ one occurrence per file, named by coordinate | kept; moved from `not` to `ref`, as the driver refs its cases, so each stays addressable from its rule at one path line each |
-| 7 | the dated demos name a seat and a day, no repo | `rule.require.timeless-lessons` — a demo owes date, repo, path | 🟡 no repo | `repo uladkasach/nheuron` added; "film" → "a read of the transcript" (no bhrain term for it); each demo points up to its rule |
+| 7 | the dated demos name a seat and a day, no repo | `rule.require.timeless-lessons` — a demo owes date, repo, path | 🟡 no repo | `repo <owner>/nheuron` added; "film" → "a read of the transcript" (no bhrain term for it); each demo points up to its rule |
 | 8 | `rule.always.$verb-phrase` for all four laws | `on.rules/rules101.structure` — the topic's grammar picks the directive | ✅ all four are verb phrases, so `always` | kept |
 | 9 | `- … = **blocker**` / `= **nitpick**` enforcement lines | `contract.reviewer-output` — two kinds only, no third bucket · `rule.forbid.overzealous-blockers` — a blocker names a harm | ✅ two kinds; each blocker names a shipped miss (an unrecorded defect, an unbuilt order, a stale copy, a goal lost at a compaction) | kept |
 | 10 | `.what` / `.why` / `.the table` / `.the test` / `.enforcement` / `.sources` | `on.rules/rules101.content` declares a `# tldr` / `# deets` shape with a `## severity:` header | 🟡 the pioneer does not follow rules101.content; neither do the driver, learner, or librarian rules here | kept in the shape the peer roles use; the gap is rules101.content's, repo-wide, and not this change's to settle |

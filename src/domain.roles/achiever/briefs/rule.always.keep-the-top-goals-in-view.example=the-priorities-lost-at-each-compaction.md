@@ -1,6 +1,6 @@
 # rule.always.keep-the-top-goals-in-view.example=the-priorities-lost-at-each-compaction
 
-2026-11-19, repo uladkasach/nheuron, a director seat. after each context compaction the strategic priorities were absent from the seat's view, and it acted on the nearest task.
+2026-11-19, repo <owner>/nheuron, a director seat. after each context compaction the strategic priorities were absent from the seat's view, and it acted on the nearest task.
 
 | the step | what the read shows |
 |---|---|

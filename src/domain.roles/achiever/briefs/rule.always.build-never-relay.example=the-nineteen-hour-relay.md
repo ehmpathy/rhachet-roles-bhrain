@@ -1,6 +1,6 @@
 # rule.always.build-never-relay.example=the-nineteen-hour-relay
 
-2026-11-19, repo uladkasach/nheuron, a director seat. for 19 hours the seat relayed word between seats and moved the hour of goals, and built naught. the human named the pattern.
+2026-11-19, repo <owner>/nheuron, a director seat. for 19 hours the seat relayed word between seats and moved the hour of goals, and built naught. the human named the pattern.
 
 | the tell | what a read of the transcript shows | the law's cure |
 |---|---|---|
