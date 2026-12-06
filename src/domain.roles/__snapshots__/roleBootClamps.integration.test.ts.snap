@@ -1847,8 +1847,8 @@ exports[`roleBootClamps given: [case8] the navigator role boot when: [t1] it boo
 
 exports[`roleBootClamps given: [case9] the researcher role boot when: [t1] it boots in the form a seat boots it then: its seat payload is pinned, so growth is a snapshot diff 1`] = `
 {
-  "budget": 4500,
-  "payload": 4452,
+  "budget": 8750,
+  "payload": 8570,
 }
 `;
 

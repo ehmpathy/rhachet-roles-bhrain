@@ -84,13 +84,18 @@ describe('computeFooterOutput', () => {
             wishPathRel: '.research/v2026_02_10.test/0.wish.md',
           });
 
-          // pin the whole shape: the wish block as it always read, a blank, then the guidance
-          // block and its fourteen leaves
-          const lines = result.split('\n');
+          // pin the whole shape: the wish closes its tree, the --open move rides its own
+          // did-you-know block, a blank, then the guidance block and its fourteen leaves
+          const lines = result.split('\n').slice(2);
+          const head = result.split('\n').slice(0, 2);
+          expect(head[0]).toEqual('🔭 reach for the stars,');
+          expect(head[1]).toMatch(/^ {3}└─ /);
+          expect(lines.slice(0, 3)).toEqual([
+            '',
+            '✨ did you know?',
+            '   └─ add --open <editor> to open the wish automatically',
+          ]);
           expect(lines).toHaveLength(19);
-          expect(lines[0]).toEqual('🔭 reach for the stars,');
-          expect(lines[1]).toMatch(/^ {3}├─ /);
-          expect(lines[2]).toMatch(/^ {3}└─ .*tip: add --open <editor>/);
           expect(lines[3]).toEqual('');
           expect(lines[4]).toEqual(
             '🔭 the probes read the web through bhrowser, headfull as a ghost',

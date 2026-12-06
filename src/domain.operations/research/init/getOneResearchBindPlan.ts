@@ -3,8 +3,8 @@ import { existsSync, realpathSync } from 'fs';
 import { BadRequestError } from 'helpful-errors';
 import * as path from 'path';
 
-import { sanitizeBranchName } from '@src/utils/git/sanitizeBranchName';
 import { enumFilesFromGlob } from '@src/utils/enumFilesFromGlob';
+import { sanitizeBranchName } from '@src/utils/git/sanitizeBranchName';
 
 /**
  * .what = resolves a path through every symlink in it, even where its tail does not exist yet

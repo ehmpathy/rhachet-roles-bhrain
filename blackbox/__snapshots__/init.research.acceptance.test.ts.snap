@@ -18,12 +18,808 @@ exports[`init.research given: [case1] empty directory when: [t0] init.research -
    └─ .research/v<DATE>.consensus-algorithms/0.wish.md
 
 ✨ did you know?
-   └─ add --open <opener> to open the wish automatically
+   └─ add --open <editor> to open the wish automatically
+
+🔭 the probes read the web through bhrowser, headfull as a ghost
+   ├─ linux only: a ghost renders on xvfb; absent, sudo apt-get install xvfb xauth
+   ├─ not installed? install the package
+   │  ├─ on npm: npm install --save-dev rhachet-roles-bhrowser@0.3
+   │  └─ on pnpm: pnpm add -D rhachet-roles-bhrowser@0.3 playwright
+   ├─ not linked? link the playwright role
+   │  └─ npx rhachet roles link --repo bhrowser --role playwright
+   ├─ no chromium? install the binary
+   │  └─ npx playwright install chromium
+   ├─ allow these in the clone's settings (permissions.allow), or each probe stalls on a prompt
+   │  ├─ Edit(.play/temporary/**)
+   │  ├─ Bash(rhx browser*)
+   │  └─ Bash(rhx rmsafe*)
+   │     └─ rmsafe ships with the ehmpathy mechanic role
+   └─ gitignore its scratch: .play/temporary/ and .cache/browser.*/
 
 ✨ we'll lay the stage,
    ├─ branch <BRANCH> <-> research v<DATE>.consensus-algorithms
    └─ branch bound to research, to boot via hooks
 "
+`;
+
+exports[`init.research given: [case1] empty directory when: [t0] init.research --name consensus-algorithms then: every other laid stone is snapped, as a clone reads it 1`] = `
+{
+  "stone": "1.1.probes.aim.internal.stone",
+  "text": "read the wish in .research/v<DATE>.consensus-algorithms/0.wish.md
+
+imagine probe questions to research the topics that would enable fulfillment of that wish
+
+gather from internalized knowledge — formulate questions from what you already know:
+- atleast 21 questions we should ask
+- divergent thought domains to explore (parallel fields, analogies, metaphors)
+- inversions to consider (what if the opposite were true? what would fail?)
+
+---
+
+emit to .research/v<DATE>.consensus-algorithms/1.1.probes.aim.internal.yield.md
+",
+}
+`;
+
+exports[`init.research given: [case1] empty directory when: [t0] init.research --name consensus-algorithms then: every other laid stone is snapped, as a clone reads it 2`] = `
+{
+  "stone": "1.3.probes.aim.blend.stone",
+  "text": "read the internal probes in .research/v<DATE>.consensus-algorithms/1.1.probes.aim.internal.yield.md
+read the external probes in .research/v<DATE>.consensus-algorithms/1.2.probes.aim.external.yield.md
+
+blend the probes into one unified set:
+- dedupe overlaps
+- group by theme
+- order by priority (most critical gaps first)
+
+---
+
+emit to .research/v<DATE>.consensus-algorithms/1.3.probes.aim.blend.yield.md
+",
+}
+`;
+
+exports[`init.research given: [case1] empty directory when: [t0] init.research --name consensus-algorithms then: every other laid stone is snapped, as a clone reads it 3`] = `
+{
+  "stone": "3.1.probes.absorb.kernels.stone",
+  "text": "read the probe results in .research/v<DATE>.consensus-algorithms/probe.v1/
+
+for each probe result file, launch a parallel subagent to kernelize:
+- one subagent per probe file
+- recommended brain: sonnet or higher
+
+---
+
+## subagent instructions
+
+extract atomic knowledge units from the probe result, with labels:
+- [FACT] = grounded, provable, empirically or logically verifiable knowledge
+- [SUMP] = assumptions; not explicitly proven or provable
+- [KHUE] = questions; defined and available to be explored
+- [HYPO] = hypothesis; provable claims proposed but not yet tested
+- [OPIN] = subjective declaration to consider
+
+each kernel should:
+- be atomic (one idea per kernel)
+- cite the source by its anchor from the probe's \`.citations.md\` zoom — \`[anchor]\`, with the
+  words the kernel needs, which must sit inside that entry's full quote (see
+  rule.require.cite-by-anchor)
+- cluster by domain within the probe
+
+only a source row with status \`read\` — quotes copied off the page — may yield a [FACT]. a row
+marked \`could not find\`, \`unverifiable from public pages\`, or \`unreachable, wall = <kind>\` yields
+a [KHUE] at most, never a fact and never an absence (see
+rule.always.enumerate-before-an-absence-claim)
+
+each subagent emits to: .research/v<DATE>.consensus-algorithms/kernel/q<N>.absorb.kernels.yield.md
+- where <N> is the question number of the source probe
+
+---
+
+## orchestration
+
+emit an inventory of dispatched kernelizers into:
+.research/v<DATE>.consensus-algorithms/3.1.absorb.kernels.v1.i1.inventory.md
+
+as each subagent completes, update its progress & stats in the inventory file
+",
+}
+`;
+
+exports[`init.research given: [case1] empty directory when: [t0] init.research --name consensus-algorithms then: every other laid stone is snapped, as a clone reads it 4`] = `
+{
+  "stone": "3.2.probes.absorb.clusters.stone",
+  "text": "read all kernel files in .research/v<DATE>.consensus-algorithms/kernel/
+
+---
+
+## instructions
+
+catalogize the kernels:
+- cluster by domain
+- relate kernels to each other (dependencies, contradictions, reinforcements)
+- blend converged kernels into representative kernels that point to each citation
+
+index based on treestruct hierarchy for lookup:
+- most abstract concepts at root
+- progressively concrete toward leaves
+- cross-references via [$ref(kernel-NNN)] for related kernels
+
+note: this may be a massive inventory of knowledge kernels; do this process incrementally and evolve the treestruct if needed; every single kernel must be accounted for
+
+note: a kernel that states a headline — a ratio, a multiple, a "cheaper", a "faster" — is settled
+before it is blended: both sides on one denominator, no kernel here that disconfirms it, no hedge
+you could settle instead, and a falsification check if it is over 10x. one that fails is marked
+unsettled, never blended into a representative headline. a caveat beneath it is not a remedy (see
+rule.always.settle-or-drop-the-headline)
+
+note: do not pigeonhole kernels into extant clusters if they fundamentally signal a new cluster; these are valuable signals that inform us of gaps in our exploration, via symmetry or inherent questions
+
+---
+
+## output
+
+emit to .research/v<DATE>.consensus-algorithms/3.2.absorb.clusters.yield.md
+",
+}
+`;
+
+exports[`init.research given: [case1] empty directory when: [t0] init.research --name consensus-algorithms then: every other laid stone is snapped, as a clone reads it 5`] = `
+{
+  "stone": "3.3.probes.absorb.gaps.stone",
+  "text": "read:
+- .research/v<DATE>.consensus-algorithms/probe.v1/*.probe.research.response.yield.md
+- .research/v<DATE>.consensus-algorithms/kernel/*.absorb.kernels.yield.md
+- .research/v<DATE>.consensus-algorithms/3.2.absorb.clusters.yield.md
+
+---
+
+## instructions
+
+surface knowledge gaps across the research:
+- explicit omissions (questions asked but not answered)
+- implicit omissions (questions that should have been asked)
+- symmetric omissions (patterns from parallel domains not yet explored)
+- contradictions (kernels in conflict with each other)
+- sparse clusters (domains with few kernels relative to others)
+- unread sources — every probe row marked \`could not find\`, \`unverifiable from public pages\`, or
+  \`unreachable, wall = <kind>\`. each is a gap, listed with its url and wall kind, so
+  4.probes.remit can retry it
+
+---
+
+## then classify — one document kind per brief the research implies
+
+for each brief this research will yield, ask: what is the reader about to DO?
+
+| document kind | the reader is about to |
+|---|---|
+| \`whento\` | judge fit — under which conditions does this apply? |
+| \`howto\` | act — what should I do, and how? (includes selection) |
+| \`howdoes\` | reason — how does the machine actually work? |
+| \`hazard\` | recognize — what trap will bite me, and what is its fingerprint? |
+| \`rule\` | obey — what is enforceable, and at what severity? |
+
+🟡 classify HERE, not after the drafts are written. a document kind picked at authorship
+classifies what you wrote; one picked now reveals what you did NOT research. (the document kind is
+the reader's; a probe row's \`wall = <kind>\` names a wall, and 5.1's \`kind=article\` an archetype.)
+
+- a \`howto\` for a mechanism → the \`howdoes\` is owed too, and it is often the more valuable
+- a document kind with no brief planned for it → that is a GAP. add a probe for it, above
+- a document kind you need that does not exist yet → name the prefix; the set is open
+
+see rule.require.classify-the-yields-document-kind._.md
+
+---
+
+## output
+
+emit to .research/v<DATE>.consensus-algorithms/3.3.absorb.gaps.yield.md
+",
+}
+`;
+
+exports[`init.research given: [case1] empty directory when: [t0] init.research --name consensus-algorithms then: every other laid stone is snapped, as a clone reads it 6`] = `
+{
+  "stone": "4.probes.remit.stone",
+  "text": "read the gaps identified in .research/v<DATE>.consensus-algorithms/3.3.absorb.gaps.yield.md
+
+---
+
+## instructions
+
+formulate supplemental probes to fill the gaps:
+- one probe per gap
+- dispatch parallel subagents to investigate (same pattern as 2.probes.emit)
+- at most 30 gaps per batch, and at most 5 windows open at once — a window held at a wall counts
+  until the human clears it. past 30 gaps, batch as 2.probes.emit does, with the v2 names
+- each reads the web through \`bhrowser\`, headfull as a ghost, in the session init stamped for this round —
+  \`<PREFIX>-v2-q<N>\` — so a v1 window still held at a wall never blocks it, and no two
+  probes share a port (see rule.always.reach-for-bhrowser)
+- before it quotes a page, a probe compares the host of the url its playbook returned to the
+  target's, a leading \`www.\` aside, as 2.probes.emit does: a redirect within the host is read, a
+  consent, sign-in, or captcha page is a wall, and any other host is a \`shared port\`
+- a write to \`.play/temporary/\`, a browser skill call, or the teardown's \`rmsafe\` that waits on a
+  permission prompt is a setup gap: name the allowances owed, \`Edit(.play/temporary/**)\`,
+  \`Bash(rhx browser*)\`, and \`Bash(rhx rmsafe*)\`
+- a failed \`browser.start\` halts with bhrowser's error and its fix, as 2.probes.emit does — never a
+  fallback, never headless
+- a pdf, a download, or an empty body is no read: the row is \`unreachable, wall = pdf\`, never a
+  quote and never an absence. a \`wall = pdf\` row from 3.3 stays a gap; a retry cannot read it
+- an unreachable source from 3.3 is retried headfull as a ghost; a wall waits up to 60 seconds,
+  then is shown to the human and goes back to ghost on their go, as in 2.probes.emit (see
+  rule.always.escalate-bot-walls-headful-then-human)
+- a re-dispatched probe resumes its open window: skip \`browser.start\`, run \`browser.describe\`,
+  and never \`--refresh\` it
+- a wall that still stands after the human's go is no second ask: the row is
+  \`unreachable, wall = <kind>\`, with its url
+- a wall ask lists each held session with its url and its wall kind, so the human can tell the
+  windows apart
+- each names the tool and mode per source — \`bhrowser (headfull, ghost)\` — and
+  gives each source row one status: \`read\`, \`could not find\`, \`unverifiable from public pages\`, or
+  \`unreachable, wall = <kind>\`. only a \`read\` row may later yield a fact
+- once its read settles, a probe stops its session and deletes its playbooks and its profile:
+  \`rhx browser.stop --session <PREFIX>-v2-q<N>\`, then
+  \`rhx rmsafe '.play/temporary/<PREFIX>-v2-q<N>.*'\` and
+  \`rhx rmsafe --path '.cache/browser.<PREFIX>-v2-q<N>' --recursive\`
+- before it returns a wall report, a probe writes its yield so far, every row with its status, so
+  a re-dispatch adds only what is new
+- each subagent emits to .research/v<DATE>.consensus-algorithms/probe.v2/q<N>.probe.research.response.yield.md, and its
+  citations — one \`### anchor\` entry per quote, the claims citing \`[anchor]\` — to
+  .research/v<DATE>.consensus-algorithms/probe.v2/q<N>.probe.research.response.yield.citations.md (see
+  rule.require.cite-by-anchor)
+
+in a driven route (\`rhx route.drive\`), each halt is
+\`rhx route.stone.set --stone 4.probes.remit --as blocked\` — the wall ask, with the sessions and
+the windows, or a browser that is not set up, with the error and the fix.
+
+a halt takes two steps. write the ask into
+\`.research/v<DATE>.consensus-algorithms/blocker/4.probes.remit.md\`
+then run the command. its first call is a challenge that asks for that file; run it once more to
+record the halt. on the human's go, continue the stone: the next \`--as\` you set, \`--as passed\`
+when the remit is done, lifts the halt.
+
+---
+
+## output
+
+emit inventory to .research/v<DATE>.consensus-algorithms/4.remit.v1.i1.inventory.md
+
+record each wall report there — session, url, wall kind, stall point — and mark that window held
+until its read settles. the inventory, never your context, holds the held windows: a long wait
+can outlast your context.
+
+---
+
+## iteration
+
+a further iteration first stops every \`<PREFIX>-v2-q<N>\` session still open, then reuses
+the names.
+
+repeat until:
+- gaps are sufficiently addressed
+- returns diminish on supplemental probes
+",
+}
+`;
+
+exports[`init.research given: [case1] empty directory when: [t0] init.research --name consensus-algorithms then: every other laid stone is snapped, as a clone reads it 7`] = `
+{
+  "stone": "5.1.briefs.curate.blueprint.stone",
+  "text": "read:
+- .research/v<DATE>.consensus-algorithms/0.wish.md
+- .research/v<DATE>.consensus-algorithms/3.2.absorb.clusters.yield.md
+- .research/v<DATE>.consensus-algorithms/3.3.absorb.gaps.yield.md
+- .research/v<DATE>.consensus-algorithms/kernel/*.absorb.kernels.yield.md
+
+---
+
+## instructions
+
+propose a blueprint for the knowledge course breakdown:
+
+1. identify domains and subdomains from the cluster organization
+   - each domain gets a code (e.g., \`cons\` for consensus, \`ddd\` for domain-driven-design)
+   - subdomains become the hierarchical path within the domain
+
+2. plan the tier structure for each domain:
+   - {code}101 = fundamentals catalog (overview of the domain)
+   - {code}201 = intermediate articles (specific concepts)
+   - {code}301 = advanced articles (complex topics, edge cases)
+   - {code}401 = meta/synthesis (comparisons, frameworks, decision guides)
+   - {code}501 = expert/research (frontier edge, open problems, novel contributions)
+
+3. map kernels to briefs:
+   - which kernels belong in which brief?
+   - what dependencies exist between briefs? (prereqs)
+
+4. carry each brief's reader kind from 3.3:
+   - every planned brief names the kind 3.3 classified for it — \`whento\` · \`howto\` · \`howdoes\` ·
+     \`hazard\` · \`rule\` — what the reader is about to DO
+   - a brief with no kind from 3.3 was never classified; classify it now, and ask what gap that hides
+   - see rule.require.classify-the-yields-document-kind._.md
+
+5. use brief name pattern:
+   - \`{code}XXX.{subtopic}._.kind={doctype}.{variant}.md\`
+   - \`kind={doctype}\` is the document's archetype (\`article\` · \`catalog\` · \`demo\` · \`lesson\`), a
+     coordinate — never a bracket, which a glob reads as a character set
+
+---
+
+## output
+
+emit a full treestruct of filediffs for the proposed brief structure:
+
+.research/v<DATE>.consensus-algorithms/5.1.briefs.curate.blueprint.yield.md
+
+example format:
+\`\`\`
+output.briefs/
+├── physics.mechanics/                                            # domain dir (preview)
+│   ├── mech101.fundamentals._.kind=catalog.md
+│   ├── mech111.newtons-laws._.kind=catalog.md
+│   ├── mech121.energy._.kind=catalog.md
+│   ├── mech131.momentum._.kind=catalog.md
+│   ├── mech141.waves._.kind=catalog.md                          # waves is part of mechanics
+│   ├── ...                                                      # many more 1xx courses
+│   ├── mech201.rotational._.kind=catalog.md
+│   ├── mech251.oscillations.kind=article.md
+│   ├── ...                                                      # many more 2xx courses
+│   ├── mech301.lagrangian._.kind=catalog.md
+│   ├── mech351.hamiltonian.kind=article.md
+│   ├── ...                                                      # many more 3xx courses
+│   ├── mech401.classical-vs-quantum._.kind=article.frame.limits.md
+│   └── mech501.chaos-theory.kind=article.md
+│
+├── physics.electromagnetism/                                     # domain dir (expanded)
+│   ├── em101.fundamentals._.kind=catalog.md
+│   ├── em101.fundamentals.1.charge.kind=article.md
+│   ├── em101.fundamentals.2.fields.kind=article.md
+│   ├── em101.fundamentals.3.force.kind=article.md
+│   ├── ...
+│   ├── em111.coulombs-law._.kind=catalog.md
+│   ├── em111.coulombs-law.1.point-charges.kind=article.md
+│   ├── em111.coulombs-law.2.superposition.kind=article.md
+│   ├── em111.coulombs-law.2.superposition.kind=demo.two-charges.md
+│   ├── ...
+│   ├── em121.electric-fields._.kind=catalog.md
+│   ├── em121.electric-fields.1.field-lines.kind=article.md
+│   ├── em121.electric-fields.1.field-lines.kind=lesson.phet-sim.md
+│   ├── em121.electric-fields.2.flux.kind=article.md
+│   ├── em121.electric-fields.2.flux.kind=demo.gaussian-surface.md
+│   ├── ...
+│   ├── em131.resistors._.kind=catalog.md
+│   ├── em131.resistors.1.ohms-law.kind=article.md
+│   ├── em131.resistors.2.materials.kind=article.md
+│   ├── em131.resistors.2.materials.kind=demo.diy-resistor.md
+│   ├── ...
+│   ├── em141.capacitors._.kind=catalog.md
+│   ├── em141.capacitors.1.parallel-plates.kind=article.md
+│   ├── em141.capacitors.1.parallel-plates.kind=demo.diy-capacitor.md
+│   ├── em141.capacitors.2.dielectrics.kind=article.md
+│   ├── ...
+│   ├── em151.inductors._.kind=catalog.md
+│   ├── em151.inductors.1.coils.kind=article.md
+│   ├── em151.inductors.1.coils.kind=demo.diy-inductor.md
+│   ├── em151.inductors.2.magnetic-energy.kind=article.md
+│   ├── ...
+│   ├── em161.generators._.kind=catalog.md
+│   ├── em161.generators.1.batteries.kind=article.md
+│   ├── em161.generators.1.batteries.kind=demo.lemon-battery.md
+│   ├── em161.generators.2.dynamos.kind=article.md
+│   ├── em161.generators.2.dynamos.kind=demo.diy-hand-crank.md
+│   ├── em161.generators.3.solar-cells.kind=article.md
+│   ├── em161.generators.3.solar-cells.kind=demo.measure-solar-iv.md
+│   ├── em161.generators.4.thermocouples.kind=article.md
+│   ├── ...
+│   ├── em201.maxwells-equations._.kind=catalog.md
+│   ├── em201.maxwells-equations.1.gauss-law.kind=article.md
+│   ├── em201.maxwells-equations.1.gauss-law.kind=lesson.spherical-symmetry.md
+│   ├── em201.maxwells-equations.2.faraday-law.kind=article.md
+│   ├── em201.maxwells-equations.2.faraday-law.kind=demo.induced-emf.md
+│   ├── em201.maxwells-equations.3.ampere-law.kind=article.md
+│   ├── ...
+│   ├── em251.electromagnetic-waves.kind=article.md
+│   ├── ...
+│   ├── em301.radiation._.kind=catalog.md
+│   ├── em301.radiation.1.dipole.kind=article.md
+│   ├── em301.radiation.1.dipole.kind=demo.hertzian-dipole.md
+│   ├── em301.radiation.2.antenna.kind=article.md
+│   ├── em301.radiation.2.antenna.kind=lesson.nec-software.md
+│   ├── ...
+│   ├── em351.waveguides.kind=article.md
+│   ├── em351.waveguides.kind=lesson.rectangular-mode-calc.md
+│   ├── ...
+│   ├── em401.unification._.kind=article.frame.historical.md
+│   ├── ...
+│   └── em501.quantum-electrodynamics.kind=article.md
+│
+├── physics.optics/                                               # domain dir (preview)
+│   ├── opt101.fundamentals._.kind=catalog.md
+│   ├── opt111.reflection._.kind=catalog.md
+│   ├── opt121.refraction._.kind=catalog.md
+│   ├── ...                                                      # many more 1xx courses
+│   ├── opt201.wave-optics._.kind=catalog.md
+│   ├── opt251.fiber-optics.kind=article.md
+│   ├── ...                                                      # many more 2xx courses
+│   ├── opt301.lasers._.kind=catalog.md
+│   ├── opt351.holography.kind=article.md
+│   ├── ...                                                      # many more 3xx courses
+│   ├── opt401.geometric-vs-wave._.kind=article.frame.when-to-use.md
+│   └── opt501.quantum-optics.kind=article.md
+│
+└── physics.thermodynamics/                                       # domain dir (preview)
+    ├── thermo101.fundamentals._.kind=catalog.md
+    ├── thermo111.laws._.kind=catalog.md
+    ├── thermo121.entropy._.kind=catalog.md
+    ├── thermo131.phase-change._.kind=catalog.md                 # boil, melt, etc.
+    ├── ...                                                      # many more 1xx courses
+    ├── thermo201.cycles._.kind=catalog.md
+    ├── thermo251.phase-transitions.kind=article.md
+    ├── ...                                                      # many more 2xx courses
+    ├── thermo301.statistical-mechanics._.kind=catalog.md
+    ├── thermo351.non-equilibrium.kind=article.md
+    ├── ...                                                      # many more 3xx courses
+    ├── thermo401.macro-vs-micro._.kind=article.frame.bridges.md
+    └── thermo501.black-hole-thermodynamics.kind=article.md
+\`\`\`
+
+note:
+- \`_\` = category overview that summarizes children with that prefix
+- subtopics without \`_\` = standalone documents (most briefs)
+- numbers: 101, 110, 121, 201, 251, 301, 351, 401, 501, etc.
+
+include:
+- full list of proposed briefs with their kernel assignments and their reader kind from 3.3, e.g.
+  \`em111.coulombs-law.2.superposition.kind=demo.two-charges.md\` · reader kind = \`howto\`
+- dependency/prereq relationships between briefs
+- rationale for domain/subdomain breakdown
+
+---
+
+## appendix: brief name pattern
+
+briefs follow a course-code pattern inspired by university course catalogs:
+
+\`\`\`
+{code}XXX.{subtopic}._.kind={doctype}.{variant}.md
+\`\`\`
+
+| component | description | examples |
+|-----------|-------------|----------|
+| \`{code}\` | topic-specific prefix (like college course codes) | \`kno\`, \`cons\`, \`scm\`, \`ddd\` |
+| \`XXX\` | tier within topic | \`101\`=fundamentals, \`201\`=intermediate, \`301\`=advanced, \`401\`=meta, \`501\`=expert |
+| \`{subtopic}\` | hierarchical path within tier | \`paxos\`, \`raft\`, \`comparison\` |
+| \`_\` | category overview marker | \`cons101.fundamentals._.kind=catalog.md\` |
+| \`kind={doctype}\` | the document's archetype, as a coordinate | \`kind=article\`, \`kind=catalog\`, \`kind=demo\`, \`kind=lesson\` |
+| \`{variant}\` | optional frame/perspective | \`frame.practical_tradeoffs\`, \`persp.garden\` |
+
+### tiers
+
+| tier | purpose | example |
+|------|---------|---------|
+| \`1xx\` | fundamentals | \`em101.fundamentals._.kind=catalog.md\`, \`em111.coulombs-law.1.point-charges.kind=article.md\` |
+| \`2xx\` | intermediate | \`em201.maxwells-equations.1.gauss-law.kind=article.md\`, \`em251.electromagnetic-waves.kind=article.md\` |
+| \`3xx\` | advanced | \`em301.radiation.1.dipole.kind=article.md\`, \`em351.waveguides.kind=article.md\` |
+| \`4xx\` | meta/synthesis | \`em401.unification._.kind=article.frame.historical.md\` |
+| \`5xx\` | expert/research | \`em501.quantum-electrodynamics.kind=article.md\` |
+
+### doctypes
+
+| doctype | purpose |
+|---------|---------|
+| \`kind=article\` | deep-dive on a single concept |
+| \`kind=catalog\` | index/overview of related concepts |
+| \`kind=demo\` | worked example or demonstration |
+| \`kind=lesson\` | how-to or tutorial |
+
+### examples
+
+| file | explains |
+|------|----------|
+| \`em101.fundamentals._.kind=catalog.md\` | overview catalog of fundamentals children |
+| \`em101.fundamentals.1.charge.kind=article.md\` | subdocument under fundamentals |
+| \`em111.coulombs-law.2.superposition.kind=article.md\` | another 1xx topic with subtopic index |
+| \`em111.coulombs-law.2.superposition.kind=demo.two-charges.md\` | worked example for superposition |
+| \`em121.electric-fields.1.field-lines.kind=lesson.phet-sim.md\` | how-to with phet simulator tool |
+| \`em131.capacitance.1.parallel-plates.kind=demo.diy-capacitor.md\` | build your own capacitor at home |
+| \`em251.electromagnetic-waves.kind=article.md\` | standalone intermediate article (no \`_\`) |
+| \`em301.radiation._.kind=catalog.md\` | advanced overview of radiation children |
+| \`em301.radiation.2.antenna.kind=lesson.nec-software.md\` | how-to with nec antenna software |
+| \`em401.unification._.kind=article.frame.historical.md\` | meta synthesis with historical frame |
+| \`em501.quantum-electrodynamics.kind=article.md\` | research frontier topic |
+",
+}
+`;
+
+exports[`init.research given: [case1] empty directory when: [t0] init.research --name consensus-algorithms then: every other laid stone is snapped, as a clone reads it 8`] = `
+{
+  "stone": "5.2.briefs.curate.execute.stone",
+  "text": "read:
+- .research/v<DATE>.consensus-algorithms/5.1.briefs.curate.blueprint.yield.md
+- .research/v<DATE>.consensus-algorithms/kernel/*.absorb.kernels.yield.md
+- .research/v<DATE>.consensus-algorithms/probe.v1/*.probe.research.response.yield.md
+- .research/v<DATE>.consensus-algorithms/probe.v2/*.probe.research.response.yield.md (if present)
+
+---
+
+## instructions
+
+execute the blueprint and produce the knowledge collection:
+
+for each brief in the blueprint:
+1. gather the assigned kernels
+2. trace kernels back to probe sources for citations
+3. compose the brief content per the format below
+4. write to the specified path under output.briefs/
+
+---
+
+## brief format
+
+each brief should:
+- match the established brief patterns in librarian/briefs/, save the filename: mark its
+  archetype \`kind=article\`, as the blueprint names it, never a bracketed \`[article]\` — many
+  librarian briefs still carry the brackets
+- ship a headline — a ratio, a multiple, a "cheaper", a "faster" — only once it is settled: one
+  denominator, no disconfirm in the kernels, no hedge you could settle. else drop it; a caveat
+  beneath it is not a remedy (see rule.always.settle-or-drop-the-headline)
+- include citations from probe findings (with exact quotes where applicable) — cite only source
+  rows with status \`read\`. a \`could not find\`, \`unverifiable from public pages\`, or \`unreachable\`
+  row is a gap the brief names, never a citation
+- be self-contained and reusable
+- declare prerequisites if the brief depends on grasp of other briefs
+
+structure:
+\`\`\`markdown
+# {title}
+
+## .what
+[brief summary of what this brief covers]
+
+## .why
+[why this knowledge matters, when you would use it]
+
+## content
+[main content organized by subtopic]
+
+## citations
+[numbered list of sources with exact quotes]
+
+## see also
+[links to related briefs, prereqs]
+\`\`\`
+
+---
+
+## output
+
+emit to .research/v<DATE>.consensus-algorithms/output.briefs/{domain}/
+
+create all directories as needed.
+
+emit a completion inventory to:
+.research/v<DATE>.consensus-algorithms/5.2.briefs.curate.execute.v1.i1.inventory.md
+",
+}
+`;
+
+exports[`init.research given: [case1] empty directory when: [t0] init.research --name consensus-algorithms then: the laid web stones teach the bhrowser path, as a clone reads them 1`] = `
+{
+  "stone": "1.2.probes.aim.external.stone",
+  "text": "read the wish in .research/v<DATE>.consensus-algorithms/0.wish.md
+read the internal probes in .research/v<DATE>.consensus-algorithms/1.1.probes.aim.internal.yield.md
+
+search the web through \`bhrowser\`, headfull as a ghost, to discover what additional questions to ask based on
+external sources:
+- what do experts in this domain ask?
+- what are the known unknowns?
+- what controversies or debates exist?
+- what questions did the internal probes miss?
+
+the search runs in the browser, on a real results page (see rule.always.reach-for-bhrowser):
+
+\`\`\`sh
+rhx browser.start --mode headfull --as ghost --session <PREFIX>-aim
+rhx browser.describe --session <PREFIX>-aim
+rhx browser.action --session <PREFIX>-aim --play .play/temporary/<PREFIX>-aim.search.play.ts
+rhx browser.snapshot --session <PREFIX>-aim --focused
+\`\`\`
+
+init stamped the session name so it holds its own browser port; use it exactly. the playbook
+exports \`action\`, imports no package, and returns the url it landed on. compare its host to the
+target's, a leading \`www.\` aside: a trailing slash, a locale query, or a new path is a redirect,
+so read on. on another host, a consent, sign-in, or captcha page is a wall; any other page means a
+browser outside this route shares the port: do not read it, do not stop it.
+
+how to drive the browser is bhrowser's own role to teach; this stone adds only what research
+needs on top.
+
+if \`rhx browser.start\` fails, halt: quote bhrowser's error, which names its fix
+(rule.always.reach-for-bhrowser) — never fall back to search, never degrade to headless. in a
+driven route (\`rhx route.drive\`), the halt is
+\`rhx route.stone.set --stone 1.2.probes.aim.external --as blocked\`, with the error and the fix as
+the ask. a playbook write to \`.play/temporary/\`, a browser skill call, or the teardown's \`rmsafe\`
+that waits on a permission prompt is the same gap: name the allowances owed,
+\`Edit(.play/temporary/**)\`, \`Bash(rhx browser*)\`, and \`Bash(rhx rmsafe*)\`.
+
+a captcha or block is a wall, not an empty field (see rule.always.escalate-bot-walls-headful-then-human).
+wait up to 60 seconds first, a snapshot every ~10 — many walls clear on their own. if it holds,
+leave the window open, show it to the human —
+\`rhx browser.display set --session <PREFIX>-aim --as shown\` — and ask them to clear it;
+the ask names the session, its url, and the wall kind. in a driven route the ask is
+\`rhx route.stone.set --stone 1.2.probes.aim.external --as blocked\`. once they have, send it back
+off screen with \`--as ghost\`, skip
+\`browser.start\` — the session is still open, and *"browser already active"* means just that —
+and resume with \`browser.describe\`. never \`--refresh\` it; that would close the cleared window.
+a wall that still stands after the human's go is no second ask: record the lead
+\`unreachable, wall = <kind>\`, and move on.
+
+a halt takes two steps. write the ask — the error and the fix, or the session and the window —
+into
+\`.research/v<DATE>.consensus-algorithms/blocker/1.2.probes.aim.external.md\`
+then run the \`--as blocked\` command. its first call is a challenge that asks for that file; run it
+once more to record the halt. on the human's go, continue the stone: the next \`--as\` you set,
+\`--as passed\` when the search is done, lifts the halt.
+
+when the search is done, and no wall holds the session open, stop the browser, then delete the
+playbooks and the session's profile — it holds the cookies of every site the session saw:
+
+\`\`\`sh
+rhx browser.stop --session <PREFIX>-aim
+rhx rmsafe '.play/temporary/<PREFIX>-aim.*'
+rhx rmsafe --path '.cache/browser.<PREFIX>-aim' --recursive
+\`\`\`
+
+---
+
+emit to .research/v<DATE>.consensus-algorithms/1.2.probes.aim.external.yield.md
+- name the tool and mode per lead, e.g. \`bhrowser (headfull, ghost)\`
+",
+}
+`;
+
+exports[`init.research given: [case1] empty directory when: [t0] init.research --name consensus-algorithms then: the laid web stones teach the bhrowser path, as a clone reads them 2`] = `
+{
+  "stone": "2.probes.emit.stone",
+  "text": "read the probe questions collected in .research/v<DATE>.consensus-algorithms/1.3.probes.aim.blend.yield.md
+
+for each question, launch a parallel subagent to investigate:
+- one probe subagent per one question
+- recommended brain: sonnet or higher
+- at most 30 questions per batch — the session names hold distinct ports up to q30. past 30, run
+  a second batch once the first settles: stop every \`<PREFIX>-v1-q<N>\` session still open,
+  then give question 30+K the session \`<PREFIX>-v1-q<K>\`. in the instructions below, a
+  second-batch probe puts K in its session name and playbook names, and 30+K in its yield path
+- at most 5 windows open at once: each probe opens a headfull window, off screen as a ghost, and a
+  probe held at a wall keeps its window open. a held window counts toward the 5 until the human
+  clears it. dispatch the rest as windows close
+
+---
+
+## subagent instructions
+
+each rule this stone cites is a researcher brief, for depth. the line that cites it carries the
+move itself, so a probe that never booted the briefs still acts on each one.
+
+each probe subagent must do a thorough investigation:
+- read the web through \`bhrowser\`, headfull as a ghost, in the session named for this question:
+  \`<PREFIX>-v1-q<N>\`. init stamped the prefix so that every name this route may open holds
+  its own browser port — use the name exactly, never one of your own. the search runs in the
+  browser too. websearch/webfetch are never the reach, not even for a lead (see
+  rule.always.reach-for-bhrowser, rule.forbid.websearch-and-webfetch)
+
+  \`\`\`sh
+  rhx browser.start --mode headfull --as ghost --session <PREFIX>-v1-q<N>
+  rhx browser.describe --session <PREFIX>-v1-q<N>
+  rhx browser.action --session <PREFIX>-v1-q<N> --play .play/temporary/<PREFIX>-v1-q<N>.search.play.ts
+  rhx browser.snapshot --session <PREFIX>-v1-q<N> --focused
+  \`\`\`
+
+- how to drive the browser is bhrowser's own role to teach. the playbook lives under
+  \`.play/temporary/\` named for the session, and returns the url it landed on beside what it read
+- before you quote a page, compare the host of the url the playbook returned to the target's, a
+  leading \`www.\` aside. a trailing slash, a locale query, or a new path is a redirect: read on. on
+  another host, a consent, sign-in, or captcha page is a wall; any other page means a browser
+  outside this route shares the port: do not read it, do not stop it (a stop would close theirs),
+  and report it as unreachable, wall = \`shared port\`
+- if \`rhx browser.start\` fails, halt and report that the browser is not set up, with bhrowser's
+  error verbatim — it names its fix. never fall back to search, never degrade to headless
+  (see rule.require.headful-browser-for-web-search)
+- each read writes a playbook and runs a browser skill, and the teardown runs \`rmsafe\`. if any
+  waits on a permission prompt, that is a setup gap too: report it, and name the allowances owed —
+  \`Edit(.play/temporary/**)\`, \`Bash(rhx browser*)\`, and \`Bash(rhx rmsafe*)\`
+- snapshot each page before you assume what is on it
+- before any claim that a page or a site lacks something, open every expander and read the
+  authoritative enumeration — sitemap, api index, manifest (see
+  rule.always.enumerate-before-an-absence-claim). an expand that returns a \`url\` apart from its
+  \`urlExpandFrom\` clicked into another page: do not quote that text
+- a pdf, a download, or a page whose body holds no text is no read: chromium shows a pdf in its
+  viewer, so the body text comes back empty, and a headless \`goto\` to one can throw. never quote
+  it, and never infer an absence from it: record the row \`unreachable, wall = pdf\`, with its url
+- before you cite a value off a page, check it is not a template default, an unrendered cell, or
+  a promotional sample (see rule.forbid.render-artifacts-as-facts)
+- on a captcha or block: wait up to 60 seconds, a snapshot every ~10 — many walls clear on their
+  own. if the wall outlasts the wait, leave the session open, write your yield so far — every row with its status — to your yield path, and
+  return a wall report — session, url, wall kind, stall point — to the clone. a re-dispatch then
+  adds only what is new. never write an absence or a cite from a walled source (see
+  rule.always.escalate-bot-walls-headful-then-human)
+- name the tool and mode used, per source — \`bhrowser (headfull, ghost)\` — so a reader can grade
+  the depth
+- find atleast 11 relevant sources per question
+- for each source, do a deep dive:
+  - full summary of the source
+  - **many** direct quotes, copied off the page (not just one or two)
+  - conclusion with takeaway relationship to the wish
+- distinguish facts from opinions
+- note gaps and uncertainties
+- give each source row one status — \`read\` (quotes copied off the page), \`could not find\` (with
+  the tool and paths tried), \`unverifiable from public pages\` (the figure exists, but no public
+  page shows it), or \`unreachable, wall = <kind>\` — so later stones never mistake a gap for a fact
+- when done, unless a wall holds the session open, stop the browser, then delete your playbooks
+  and the session's profile — it holds the cookies of every site the session saw:
+
+  \`\`\`sh
+  rhx browser.stop --session <PREFIX>-v1-q<N>
+  rhx rmsafe '.play/temporary/<PREFIX>-v1-q<N>.*'
+  rhx rmsafe --path '.cache/browser.<PREFIX>-v1-q<N>' --recursive
+  \`\`\`
+- if you are a re-dispatch — a stall point or a wall report in hand — the human may have cleared
+  a wall in that window, so keep it: skip \`browser.start\` and run \`browser.describe\` first. if the
+  session is still open, drive it as it stands. if \`browser.start\` ever says
+  *"browser already active"* for your own session, that is this same case — proceed with
+  \`browser.describe\`, and never \`--refresh\`, which would close the window the human just cleared.
+  start fresh only when describe finds no session. pick up at the stall point, and add no source
+  row the yield already holds
+- a wall that still stands after the human's go — in the kept window, or in a fresh one — is no
+  second ask: record that source \`unreachable, wall = <kind>\`, with its url, and move on
+
+this is not a shallow citation list — each probe must thoroughly investigate each citation.
+
+each subagent emits to: .research/v<DATE>.consensus-algorithms/probe.v1/q<N>.probe.research.response.yield.md
+- where <N> is the question number assigned to that probe
+- each claim cites its source inline as \`[anchor]\`; the full entry — grade, url with a text
+  fragment, location, capture, and the whole quote, verbatim — goes to the zoom beside it,
+  .research/v<DATE>.consensus-algorithms/probe.v1/q<N>.probe.research.response.yield.citations.md (see
+  rule.require.cite-by-anchor, rule.require.cite-only-what-the-capture-shows)
+
+---
+
+## orchestration
+
+emit an inventory of the dispatched probes into:
+.research/v<DATE>.consensus-algorithms/2.probe.emit.v1.i1.inventory.md
+
+as each subagent completes, update its progress & stats in the inventory file
+
+record each wall report there too — session, url, wall kind, stall point — and mark that window
+held until its read settles. the inventory, never your context, holds the held windows: a long
+wait can outlast your context.
+
+when the first probe reports that the browser is not set up, stop the dispatch: every other probe
+would hit the same gap. tell the human once, with the fix, and resume after it lands. if this
+route is driven (\`rhx route.drive\`), that is a halt: \`rhx route.stone.set --stone 2.probes.emit
+--as blocked\`, with the error and the fix as the ask.
+
+when probes return wall reports, show each held window to the human —
+\`rhx browser.display set --session <PREFIX>-v1-q<N> --as shown\`, one call per session — then ask once, every
+open session listed with its url and its wall kind, so the human can tell the windows apart. if a
+show fails, quote its error and fix in the ask. ask when the dispatch settles, or sooner, when all 5 windows are held at walls and
+naught else can run. so one ask names at most 5 windows. if this route is driven, the ask is a
+halt: \`rhx route.stone.set --stone 2.probes.emit --as blocked\`, with the sessions and the windows
+as the ask. a stop hook or a reminder would otherwise push you past it. if the route is not
+driven, end your turn on the ask. naught times out. on their go, send each window back off screen —
+\`rhx browser.display set --session <PREFIX>-v1-q<N> --as ghost\` — and continue each walled probe: re-dispatch
+it with its wall report, and it resumes in the same window. once each walled read
+settles — cleared or declined — the session is stopped, and the rest of the dispatch continues.
+
+either halt takes two steps. write the ask into
+\`.research/v<DATE>.consensus-algorithms/blocker/2.probes.emit.md\`
+then run the \`--as blocked\` command. its first call is a challenge that asks for that file; run it
+once more to record the halt. on the human's go, continue the stone: the next \`--as\` you set,
+\`--as passed\` when the dispatch is done, lifts the halt.
+",
+}
 `;
 
 exports[`init.research given: [case2] research already bound when: [t0] init.research with same name (idempotent) then: returns successfully without error 1`] = `
@@ -33,7 +829,973 @@ exports[`init.research given: [case2] research already bound when: [t0] init.res
    └─ .research/v<DATE>.consensus-algorithms/0.wish.md
 
 ✨ did you know?
-   └─ add --open <opener> to open the wish automatically
+   └─ add --open <editor> to open the wish automatically
+
+🔭 the probes read the web through bhrowser, headfull as a ghost
+   ├─ linux only: a ghost renders on xvfb; absent, sudo apt-get install xvfb xauth
+   ├─ not installed? install the package
+   │  ├─ on npm: npm install --save-dev rhachet-roles-bhrowser@0.3
+   │  └─ on pnpm: pnpm add -D rhachet-roles-bhrowser@0.3 playwright
+   ├─ not linked? link the playwright role
+   │  └─ npx rhachet roles link --repo bhrowser --role playwright
+   ├─ no chromium? install the binary
+   │  └─ npx playwright install chromium
+   ├─ allow these in the clone's settings (permissions.allow), or each probe stalls on a prompt
+   │  ├─ Edit(.play/temporary/**)
+   │  ├─ Bash(rhx browser*)
+   │  └─ Bash(rhx rmsafe*)
+   │     └─ rmsafe ships with the ehmpathy mechanic role
+   └─ gitignore its scratch: .play/temporary/ and .cache/browser.*/
+
+✨ we'll lay the stage,
+   ├─ branch <BRANCH> <-> research v<DATE>.consensus-algorithms
+   └─ branch bound to research, to boot via hooks
+"
+`;
+
+exports[`init.research given: [case3] absent required args when: [t0] init.research without --name then: returns error 1`] = `
+"✋ ConstraintError: --name is required
+
+fix: name the research topic, for example:
+  rhx init.research --name consensus-algorithms
+"
+`;
+
+exports[`init.research given: [case3] absent required args when: [t1] init.research --name Bad_Name then: refuses as a constraint that names a valid example 1`] = `
+"✋ ConstraintError: research name must be lowercase alphanumeric with hyphens only
+
+fix: name the research in lowercase, with hyphens, for example:
+  rhx init.research --name consensus-algorithms
+"
+`;
+
+exports[`init.research given: [case3] absent required args when: [t2] init.research --name consensus-algorithms --open, with no editor then: refuses and names the fix, with a full command 1`] = `
+"✋ ConstraintError: --open requires an editor name
+
+fix: name the editor to open the wish with, for example:
+  rhx init.research --name consensus-algorithms --open code
+"
+`;
+
+exports[`init.research given: [case3] absent required args when: [t3] init.research --name --open code, the name value absent then: refuses, and lays no route named after the next flag 1`] = `
+"✋ ConstraintError: --name is required
+
+fix: name the research topic, for example:
+  rhx init.research --name consensus-algorithms
+"
+`;
+
+exports[`init.research given: [case3] absent required args when: [t4] init.research --name consensus-algorithms --dir, the dir value absent then: refuses and names the fix, never falls back to the cwd 1`] = `
+"✋ ConstraintError: --dir requires a directory
+
+fix: name the directory to lay the research in, for example:
+  rhx init.research --name consensus-algorithms --dir ./sub
+"
+`;
+
+exports[`init.research given: [case4] help flag when: [t0] init.research --help then: shows usage information 1`] = `
+"usage: rhx init.research --name <name> [--dir <directory>] [--open <editor>]
+
+options:
+  --name <name>     research topic slug (required)
+  --dir <directory> target directory (default: cwd)
+  --open <editor>   open wish file in specified editor after init
+
+prerequisite:
+  the probes read the web through bhrowser, headfull as a ghost (rhachet-roles-bhrowser@0.3, linux only).
+  init prints the setup steps: install, link, chromium, and the allowances a clone needs.
+
+examples:
+  rhx init.research --name consensus-algorithms
+  rhx init.research --name ddd-patterns --dir /path/to/project
+  rhx init.research --name supply-chain --open cursor
+"
+`;
+
+exports[`init.research given: [case5] a clone enrolled as researcher, with no research route when: [t0] the researcher role boots then: the bhrowser path and the browser-read rules are booted 1`] = `
+"<stats>
+quant
+  ├── files = 17
+  │   ├── briefs = 15
+  │   │   ├── say = 11
+  │   │   └── ref = 4
+  │   └── skills = 1
+  │       ├── say = 1
+  │       └── ref = 0
+  ├── tokens = 8,570 (full emitted payload, o200k_base)
+  └── budget = 8,570 / 8,750 tokens (98% used)
+</stats>
+
+<readme path=".agent/repo=bhrain/role=researcher/readme.md">
+## 🔭 researcher
+
+- **scale**: a question the repo cannot answer from what it holds
+- **focus**: probe, absorb, remit — until the gaps close
+- **maximizes**: coverage of the unknown, at the fewest probes
+
+used to discover what is **not yet held**, so the librarian has knowledge to curate.
+
+### the seam with the librarian
+
+📚 and 🔭 are two faces of one knowledge practice, split on one question:
+
+| role | operates on | the question |
+|---|---|---|
+| 📚 librarian | what the repo already holds | *"where does this belong, and how is it found?"* |
+| 🔭 researcher | what the repo does not yet hold | *"what do we not know, and how do we find out?"* |
+
+⇒ the handoff is the route's last phase — \`briefs.curate\` — where discovered knowledge becomes a
+brief and the librarian's rules take over.
+
+### the route — only when asked
+
+most questions need no route: read the web through the browser and answer. \`init.research\` lays a
+thought route with five phases, and it is heavy — run it only when a human asks for it
+(\`rule.forbid.unasked-research-routes\`).
+
+| phase | what happens |
+|---|---|
+| 1. \`probes.aim\` | formulate the questions — internal recall, then external search (in the browser), then blended |
+| 2. \`probes.emit\` | dispatch parallel subagents, one per probe |
+| 3. \`probes.absorb\` | synthesize the yields into kernels, then clusters, then **gaps** |
+| 4. \`probes.remit\` | one supplemental probe per gap; iterate until returns diminish |
+| 5. \`briefs.curate\` | externalize what was found into briefs — the librarian's handoff |
+
+🟡 **phase 3's gap list is what earns the role.** a search that returns answers is a search; a
+search that returns **what it still cannot answer** is research. the first pass never closes every
+gap, so a researcher who stops there reports coverage it does not have.
+
+### the web, through a real browser
+
+every web read goes through \`bhrowser\` — the \`playwright\` role of \`rhachet-roles-bhrowser\`, an
+optional peer — headfull, as a ghost, by default. the booted rules fire at the moments of a read, with or without
+a route:
+
+| the moment | the rule |
+|---|---|
+| a tool is reached for | \`rule.always.reach-for-bhrowser\` · \`rule.forbid.websearch-and-webfetch\` |
+| the browser starts | \`rule.require.headful-browser-for-web-search\` |
+| a captcha or block appears | \`rule.always.escalate-bot-walls-headful-then-human\` |
+| *"X is not there"* is about to be written | \`rule.always.enumerate-before-an-absence-claim\` |
+| a value is about to be cited off a page | \`rule.forbid.render-artifacts-as-facts\` |
+| a citation is about to be written | \`rule.require.cite-only-what-the-capture-shows\` · \`rule.require.cite-by-anchor\` |
+| a ratio or *"Nx cheaper"* is about to be written | \`rule.always.settle-or-drop-the-headline\` |
+| \`init.research\` is reached for | \`rule.forbid.unasked-research-routes\` |
+
+how to drive the browser is bhrowser's own role to teach. the setup — install, link, chromium, and
+the three allowances — lives in \`rule.always.reach-for-bhrowser\`, booted with the role. a probe's teardown runs \`rhx rmsafe\`, a
+skill of the ehmpathy \`mechanic\` role, so a researcher clone needs that role linked beside
+\`playwright\`, or the cookie-bearing profile stays on disk.
+
+### skills
+
+| skill | purpose |
+|---|---|
+| \`init.research\` | lay a \`.research/\` route with the five phases above — only when a human asks |
+
+\`\`\`sh
+npx rhachet run --repo bhrain --role researcher --skill init.research --name consensus-algorithms
+\`\`\`
+
+</readme>
+
+<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.always.enumerate-before-an-absence-claim.md.min">
+# rule.always.enumerate-before-an-absence-claim
+
+> **you are about to write *"X is not there"* — not on the page, not in the docs, not public →
+> open every expander and read the authoritative enumeration first. otherwise write *"i could not
+> find X"*, and say what you tried.**
+
+| you did | it proves |
+|---|---|
+| guessed a url → 404 | that **path** is wrong |
+| searched → no hit | that **query** missed |
+| read \`/llms.txt\`, a nav, a toc → no mention | that **index** omits it |
+| read the page with expanders shut → no mention | the **visible** text omits it |
+| opened every expander → no mention | the **page** omits it |
+| read the **authoritative enumeration** → no entry | it is **absent** |
+
+the authoritative enumeration lists everything: \`sitemap.xml\` · an api reference index · a package
+manifest · an openapi spec · a repo tree.
+
+expand before you read — \`.play/temporary/<session>.expand-all-then-read.play.ts\`. the page is
+typed inline and no \`document\` is touched, so the playbook needs no package and no dom lib:
+
+\`\`\`ts
+type PageExpandable = {
+  goto: (url: string) => Promise<unknown>;
+  waitForLoadState: (state: 'load') => Promise<void>;
+  locator: (selector: string) => {
+    count: () => Promise<number>;
+    nth: (index: number) => { click: (options: { timeout: number }) => Promise<void> };
+  };
+  url: () => string;
+  innerText: (selector: string) => Promise<string>;
+};
+export const action = async (input: { page: PageExpandable }) => {
+  const target = 'https://support.google.com/google-ads/answer/2375433';
+  await input.page.goto(target);
+  await input.page.waitForLoadState('load');
+  const getShut = () => // a link is no fold: its click would leave the page
+    input.page.locator(
+      'details:not([open]) > summary:visible, [aria-expanded="false"]:not(a[href]):visible',
+    );
+  const urlExpandFrom = input.page.url(); // a click that navigates anyway shows as a new url
+  // re-query per click: a locator is lazy, an opened fold leaves, a nested one joins
+  const openFrom = async (skipped: number, clicks: number): Promise<void> => {
+    if (clicks >= 200 || (await getShut().count()) <= skipped) return;
+    const opened = await getShut() // a covered fold fails in 2s, stepped past; \`shut\` counts it
+      .nth(skipped)
+      .click({ timeout: 2000 })
+      .then(() => true, () => false);
+    return openFrom(opened ? skipped : skipped + 1, clicks + 1);
+  };
+  await openFrom(0, 0);
+  const shut = await getShut().count(); // above zero: partial, licenses no absence
+  const text = await input.page.innerText('body'); // text first; the url vouches for it
+  return { target, urlExpandFrom, url: input.page.url(), shut, text };
+};
+\`\`\`
+
+\`url\` other than \`urlExpandFrom\` → a click navigated, and \`text\` is another page's: do not quote
+it. narrow \`getShut\` past that toggle and run again.
+
+\`shut\` above zero → an overlay covers a fold: dismiss it and run again, or write *"i could not find
+X"*. a site whose folds carry neither \`<details>\` nor \`aria-expanded\` needs its fold class added.
+a nav menu or language picker also carries \`aria-expanded\`: scope to \`main [aria-expanded="false"]\`.
+an accordion that shuts one fold as it opens the next: click and read each fold in turn.
+
+measured 2026-10-06, a google ads help page: the shut read held no mention of prepaid cards; the
+expanded read held the answer.
+
+| when… | then… |
+|---|---|
+| 🔴 you would write *"the page does not mention X"* | open every expander, re-read |
+| 🔴 you would write *"X is not public"* | read the enumeration first |
+| no enumeration exists | *"i could not find X"*, with the tool and paths tried |
+| the enumeration, read in full, has no entry | absence **licensed** — cite it, its size, the date |
+
+blocker: an absence claim from an unexpanded read · from a 404, a search miss, or a partial index
+alone.
+nitpick: *"could not find"* with no tool or paths named.
+
+</brief.say>
+
+<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.always.escalate-bot-walls-headful-then-human.md.min">
+# rule.always.escalate-bot-walls-headful-then-human
+
+> **a page answers with a captcha, *"blocked"*, *"Just a moment..."*, or a \`/sorry\` url → escalate:
+> wait, then show it to the human, and only then unreachable. never an absence. never a fabricated
+> cite.**
+
+| rung | the move |
+|---|---|
+| 1. wait | many walls clear on their own. wait up to 60 seconds, \`rhx browser.snapshot --focused\` every ~10; read on the moment it clears |
+| 2. the human | the wall outlasts the wait. leave the window open; the clone shows it — \`rhx browser.display set --session <name> --as shown\` — and the human clears it |
+| 3. unreachable | \`--as shown\` fails, or no human answers. record **unreachable, wall = \`<kind>\`**, a gap |
+
+every rung assumes a headfull start: a headless session restarts first —
+\`rhx browser.start --mode headfull --as ghost --session <name> --refresh\`.
+
+## 🔴 .a probe subagent cannot reach the human
+
+at rung 2 the probe does **not** stop its browser. it returns a **wall report** to the clone:
+session (still open) · url · wall kind · stall point. the clone shows each held window (\`--as
+shown\`), then asks the human **once**, every session listed with its url and wall kind — when the
+dispatch settles, or sooner once all 5 windows are held (a held window counts toward the cap). a
+show that fails is quoted in the ask, its fix named. 🔴 in a driven route the ask is a halt —
+\`rhx route.stone.set --stone <stone> --as blocked\` — since a stop hook and a reminder would push
+the clone past a mere end of turn; with no route, it ends its turn on the ask. the halt takes two
+steps: write the ask into \`$route/blocker/<stone>.md\`, then run the command — its first call is a
+challenge for that file, and the second records the halt. on go, the next \`--as\` lifts it.
+
+on go, the clone sends each window back — \`rhx browser.display set --session <name> --as ghost\` —
+and re-dispatches each probe with its report. a display switch never restarts chromium, so the
+cleared page survives: 🔴 the probe skips \`browser.start\` and runs \`browser.describe\`. *"browser
+already active"* on your own session means proceed — never \`--refresh\` (it kills the cleared
+window), never *"not set up"*. its profile is deleted at teardown, so no clear carries to another
+probe. 🔴 a wall that still stands after the go is no second ask: unreachable, wall = \`<kind>\`, with
+its url. cleared or declined, the owner probe then runs \`rhx browser.stop --session <name>\`; a later
+round names its sessions afresh (\`…-v2-qN\`), so a held window never blocks it.
+
+the detection tiers are the browser's own: \`stealth/ref.antibot-escalation\` (foreign —
+\`rhachet-roles-bhrowser\`, role \`playwright\`).
+
+| when… | then… |
+|---|---|
+| the snapshot shows a captcha, block, interstitial | name it a wall. it is not content |
+| a wall appears | wait up to 60 seconds, a snapshot every ~10 |
+| you are a probe, the wall outlasts the wait | session open, wall report back. do not stop the browser |
+| you are the clone, wall reports arrive | \`--as shown\` per session, then one ask to the human, at most 5 |
+| the human says go | \`--as ghost\` per session, then re-dispatch |
+| you resume after the human's go | skip \`browser.start\`; describe the session as it stands |
+| *"browser already active"* on your own session | the window is open. proceed, never \`--refresh\` |
+| the human is away | the ask stands. naught times out, naught is guessed |
+| the wall still stands after the human's go | no second ask. unreachable, wall = \`<kind>\` |
+| you would write an absence or a cite from a walled source | 🔴 stop. a wall yields neither |
+
+blocker: an absence claim from a walled page · a cite of a source never read past its wall · a wall
+shown or marked unreachable before the 60-second wait · a wall marked unreachable while the human
+could still be shown it · in a driven route, a wall ask that is not a \`--as blocked\` halt · a resumed
+probe that refreshed or abandoned its own live session.
+nitpick: a walled session stopped before the report · one ask per wall rather than per dispatch.
+
+</brief.say>
+
+<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.always.reach-for-bhrowser.md.min">
+# rule.always.reach-for-bhrowser
+
+> **every web read goes through \`bhrowser\` — a real browser, headfull as a ghost. the search, the
+> page, the quote. \`websearch\` and \`webfetch\` are never the reach — and the yield names the tool
+> and mode it used, per source.**
+
+holds with or without a research route. a one-off question reaches the web the same way.
+
+\`\`\`sh
+rhx browser.start --mode headfull --as ghost --session <name>
+\`\`\`
+
+headfull presents a human's fingerprint, so most walls never fire. ghost renders off every screen,
+with no display needed; \`browser.display set --as shown\` puts it before the human when a wall needs
+them. **how to drive it is bhrowser's to teach** — \`rhachet-roles-bhrowser\`, role \`playwright\`.
+
+🔴 **the guard against a shared browser is the name.** the debug port is a hash of repo and name, so
+two names that hash alike share one browser, silently (bhrowser#21). in a route, use the names init
+stamped; with no route, \`<topic>-v<yyyy_mm_dd>-q<N>\`. before you quote, check the page landed on the
+host you sent it to (\`www.\` aside) — another host is a wall or not yours. at most 5 windows open at
+once, a window held at a wall included. when the probe settles: \`rhx browser.stop --session <name>\`,
+then \`rhx rmsafe --path '.cache/browser.<name>' --recursive\` — the profile holds cookies.
+
+🔴 **absent or broken → halt with the fix, never a fallback.** the peer is optional:
+
+\`\`\`sh
+npm install --save-dev rhachet-roles-bhrowser@0.3          # pnpm: pnpm add -D rhachet-roles-bhrowser@0.3 playwright
+npx rhachet roles link --repo bhrowser --role playwright
+npx playwright install chromium
+\`\`\`
+
+any other start failure arrives as bhrowser's own error, with its fix — quote it and halt.
+the allowances a clone needs: \`Edit(.play/temporary/**)\`, \`Bash(rhx browser*)\`, \`Bash(rhx rmsafe*)\`.
+
+| when… | then… |
+|---|---|
+| you are about to look anything up on the web | 🔴 \`rhx browser.start --mode headfull --as ghost\`. the search runs in the browser too |
+| you dispatch a probe subagent | the session init stamped for its question, never a name of its own |
+| a page loads | \`rhx browser.snapshot --focused\` before you assume |
+| the page has expanders, tabs, *"show more"* | open them first (\`rule.always.enumerate-before-an-absence-claim\`) |
+| a captcha, *"blocked"*, or an interstitial appears | \`rule.always.escalate-bot-walls-headful-then-human\` |
+| a value reads blank, \`$\`, or the same on every page | \`rule.forbid.render-artifacts-as-facts\` |
+| the target is a pdf or a download, or the body text comes back empty | no read: never quote it, never an absence. the row is \`unreachable, wall = pdf\` |
+| you cite what you read | \`rule.require.cite-only-what-the-capture-shows\` |
+| you write a yield | tool **and mode** per source — \`bhrowser (headfull, ghost)\` |
+| \`rhx browser.start\` fails | halt; quote the error and its fix. never fall back |
+
+blocker: a web read through \`websearch\`/\`webfetch\`, any purpose · a headless search · a yield with no
+tool and mode per source · a broken browser answered with a fallback · a page quoted from a host it was
+not sent to · a bare, shared, or self-chosen session name where init stamped one.
+
+</brief.say>
+
+<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.always.settle-or-drop-the-headline.md.min">
+# rule.always.settle-or-drop-the-headline
+
+> **you are about to write a headline — a ratio, a multiple, a *"cheaper"*, a *"faster"* → settle
+> it, or drop it. a caveat beneath it is not a remedy.**
+
+| check | the question | if it fails |
+|---|---|---|
+| **units** | both sides on the same denominator, at our own volume? | publish neither as a ratio |
+| **disconfirm** | does a datum in my own notes weaken this? | 🔴 the claim does not ship |
+| **hedge** | could I settle this, rather than flag it? | settle it, or it gets no headline |
+| **magnitude** | ratio over 10x? what would make it false — checked? | check it before it ships |
+
+🔴 a flag beside a number you could have settled is **worse** than the bare number: it buys trust
+for the whole artifact and spends it on a claim you knew was soft.
+
+| when… | then… |
+|---|---|
+| 🔴 you would write *"X is Nx cheaper / faster"* | run all four checks |
+| you write a caveat beneath a headline | 🔴 the caveat is the tell. settle or drop |
+| plan price vs metered rate | one denominator at our volume, or neither |
+
+blocker: a headline shipped over a disconfirm in your own notes · a ratio across unmatched units ·
+a hedged headline you could have settled.
+nitpick: a ratio over 10x with no falsification check.
+
+</brief.say>
+
+<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.forbid.render-artifacts-as-facts.md.min">
+# rule.forbid.render-artifacts-as-facts
+
+> **you are about to cite a value off a page — a price, a quota, a metric, a capability → check
+> that the page rendered a fact, not an artifact of how it renders.**
+
+| the artifact | what you see | what it is |
+|---|---|---|
+| a **template** value | the same figure beside unrelated subjects | a component default |
+| a **not-rendered** value | a bare \`$\`, an empty cell, a \`—\` | your read ran before the value arrived |
+| a **promotional** sample | one code form, one plan, one latency | what the vendor wants you to adopt |
+
+not-rendered → climb: wait for the element (never \`networkidle\` alone) → raw html
+(\`rhx browser.snapshot html --focused\`) → the request (\`rhx browser.snapshot network --focused\`) →
+a static surface that republishes it → **"unverifiable from public pages"**. that last rung is a
+finding; an invented number is not.
+
+| when… | then… |
+|---|---|
+| 🔴 you would cite a price, quota, or metric off a page | is the same string beside unrelated subjects? |
+| a value reads \`$\`, blank, \`—\` | not rendered. climb; never write it absent |
+| you would generalize from a landing page | read the api reference |
+
+blocker: a figure the page repeats beside unrelated subjects · an empty value written as absent or
+filled with a guess · a contract claim from a promotional page alone.
+
+</brief.say>
+
+<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.forbid.unasked-research-routes.md.min">
+# rule.forbid.unasked-research-routes
+
+> **you are about to run \`init.research\` → stop, unless a human asked for a research route.**
+> most questions want an answer, not a route. read the web through the browser and answer.
+
+the route is five guarded phases — right for a wide question a human wants mapped, far too heavy for
+a question with a findable answer. the read rules bind either way; the route adds only ceremony.
+
+| when… | then… |
+|---|---|
+| a human asks a question | answer it through the browser (\`rule.always.reach-for-bhrowser\`). no route |
+| the question is wide and a route would help | say so, and offer it. do not lay it |
+| a human says *"research"*, *"a research route"*, or \`init.research\` | lay the route |
+
+blocker: \`init.research\` run with no human ask for a route.
+
+</brief.say>
+
+<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.forbid.websearch-and-webfetch.md.min">
+# rule.forbid.websearch-and-webfetch
+
+> **\`websearch\` and \`webfetch\` do not return a source. they return a MODEL'S SUMMARY of a source —
+> and they return it in the shape a source would take. so neither is used, for any read.**
+
+| the use | verdict |
+|---|---|
+| find a url, a name, a lead | 🔴 **forbidden** — search in \`bhrowser\` |
+| confirm a term exists | 🔴 **forbidden** — search in \`bhrowser\` |
+| quote it, cite it, or draw a conclusion from it | 🔴 **forbidden** |
+| assert what a source says, or what **no** source says, on their output | 🔴 **forbidden** |
+
+## 🔴 .the pointer is not a safe use either
+
+- the leads are already filtered by a ranker you cannot inspect — the wrong three sources yield a
+  flawless report about the wrong three sources
+- \`bhrowser\` searches too, on a real results page, so no lead needs a search api
+- a side lane allowed *"when the browser is unavailable"* is reached for whenever it is inconvenient
+
+⇒ \`bhrowser\` does not resolve → **the browser is not set up**. halt with the setup fix; never
+search around it.
+
+## .why — a paraphrase in a quote's clothes
+
+| tool | hands back | drops, silently |
+|---|---|---|
+| \`websearch\` | the index's snippet, cut for your query | each passage outside the window |
+| \`webfetch\` | a model's answer to your prompt | details it judged irrelevant — and **adds** what it inferred |
+
+⇒ a summary that omits and one that invents look identical to a faithful read. and a citation is
+inherited without a re-check — **one defect per future reader, forever**.
+
+**measured, 2026-08-30, this repo:** one human paraphrase in a blockquote dropped the word \`mixed\`
+and spread to four briefs. these tools manufacture that artifact on every call.
+
+| when… | then… |
+|---|---|
+| you reach for \`websearch\` for a lead, a url, a name | 🔴 \`rhx browser.start --mode headfull --as ghost\`, and search there |
+| you reach for \`webfetch\` on a known url | 🔴 open it in the browser and snapshot it |
+| a summary answers your exact question, tidily | 🔴 the tidiness is the summarizer's tell |
+| you write *"per \`<source>\`, X"* or a blockquote | the words must come off the page, read in the browser |
+
+> **test: "did I read the page, or an account of the page?"** an account → open the page.
+
+blocker: a \`websearch\`/\`webfetch\` call for any read — lead, existence, evidence · a quote or
+\`"per <source>"\` built on their output · an unset browser answered with a search fallback.
+
+</brief.say>
+
+<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.require.cite-by-anchor.md.min">
+# rule.require.cite-by-anchor
+
+> **you are about to write a claim that rests on a source → cite it inline as \`[anchor]\`, and put
+> the full entry — url, location, capture, and the whole quote — in a \`.citations.md\` zoom beside
+> the doc.**
+
+\`\`\`
+$doc.md              # the claims — *"…the words the sentence needs…"* [wp-cite-short]
+$doc.citations.md    # one \`### anchor\` entry per quote
+\`\`\`
+
+\`\`\`md
+### wp-cite-short
+
+- grade: ✅ quote
+- source: Wikipedia:Citing sources
+- url: https://en.wikipedia.org/wiki/Wikipedia:Citing_sources#:~:text=A%20short%20citation%20is,details%20of%20the%20source.
+- at: § short and full citations
+- captured: 2026-12-06, bhrowser (headfull, ghost), session \`citations-v<DATE>-q1\`
+
+> A short citation is an inline citation that identifies the place in a source where specific information can be found, but without giving full details of the source.
+\`\`\`
+
+the anchor is lowercase with hyphens, so it doubles as the heading link (\`#wp-cite-short\`). the url
+carries a \`#:~:text=start,end\` fragment that deep-links the quote. the shape is the one the major
+styles share — a short marker at the claim, a full entry elsewhere, one name per source, the quote
+and its location on the entry — with their typography dropped.
+
+| when… | then… |
+|---|---|
+| a sentence rests on a source | \`[anchor]\` at the end of the claim |
+| it quotes the source | the words it needs, *in italics and quotes*, then \`[anchor]\` |
+| one source backs two claims with two passages | two anchors, one per quote |
+| you write the entry | the whole quote, verbatim, and a text-fragment url |
+| a recheck no longer finds the quote | mark the entry \`deviated\`; never edit the quote |
+
+blocker: a claim on a source with no \`[anchor]\` · an anchor with no entry in the zoom · an inline
+fragment absent from its entry's full quote.
+
+</brief.say>
+
+<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.require.cite-only-what-the-capture-shows.md.min">
+# rule.require.cite-only-what-the-capture-shows
+
+> **you are about to cite a source → cite only what the browser captured, and grade the citation by
+> what it holds: ✅ a verbatim quote, or ☑️ metadata only.**
+
+| grade | holds | may carry |
+|---|---|---|
+| ✅ quote | the words, from the publisher's own page as captured | the quote, and the fields the page showed |
+| ☑️ metadata | title, author, date, doi, venue — no body text | those fields. never a quote |
+
+| when… | then… |
+|---|---|
+| you write a citation field the capture did not show | 🔴 stop. leave it blank — a field from memory is a fabricated cite |
+| the source is paywalled | ☑️ the origin by title; ✅ the words from an open source that agrees, its own row |
+| you cleared a wall and landed on a publisher page | it is metadata until the page holds the words |
+| you cite a quote | name the url the browser landed on and the session that read it |
+| a hook blocks a quote | retry it verbatim. never reword it |
+| the source is a draft | cite it as a draft |
+
+blocker: a citation field absent from the capture · a quote on a ☑️ citation · a quote reworded to
+pass a hook.
+
+</brief.say>
+
+<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.require.classify-the-yields-document-kind._.md.min">
+# rule.require.classify-the-yields-document-kind
+
+> **pick the yield's document kind while the research is still open — never after the draft is
+> written.**
+
+five kinds, and the question each answers:
+
+| prefix | the question it answers | the reader is about to… |
+|---|---|---|
+| \`whento\` | under which conditions does this apply? | **judge fit** |
+| \`howto\` | what should I do, and how? — includes **selection** | **act** |
+| \`howdoes\` | how does the machine actually work? | **reason** |
+| \`hazard\` | what trap will bite me, and what is its fingerprint? | **recognize** a failure they are inside |
+| \`rule\` | what is enforceable here, and at what severity? | **obey** |
+
+## .why the choice belongs to the RESEARCH, not the draft
+
+**a kind picked at authorship classifies what you wrote. a kind picked mid-research reveals what you
+did not.**
+
+⇒ measured in \`…example=howdoes-gap.md\`: six briefs whose most valuable member was written last,
+with the least evidence, because the kind it belonged to surfaced only after the probes had closed.
+
+## 🔴 .the \`howto\` / \`howdoes\` split is the decisive one
+
+- **howto** = *what should I do* → the reader is about to **act**
+- **howdoes** = *how does it work* → the reader is about to **reason**
+
+a howto says *"reach for X"*. only a howdoes says **why X works and what it does NOT do.**
+
+⇒ **a repo with howtos and no howdoes teaches people to follow steps they cannot reason about.**
+outside the decision tree they have no ground, and no tree enumerates every case.
+
+## 🟡 .\`hazard\` vs \`rule\` — each can wear the other's prefix
+
+| kind | carries | the tell it is mis-prefixed |
+|---|---|---|
+| **rule** | a severity, and an enforceable claim | a \`hazard\` whose real content is *"do not do X"* is a **rule** in the wrong coat |
+| **hazard** | a **diagnostic fingerprint** — how to recognize a failure you are already inside | a \`rule\` with **no severity** is a **hazard** in the wrong coat |
+
+⇒ the discriminator is **tense**. a rule fires *before*; a hazard is read *after*, by someone who
+already has the symptom and needs to name it.
+
+| when… | then… |
+|---|---|
+| you finish \`3.3.probes.absorb.gaps\` | 🔴 classify **there**, one kind per planned brief — the last moment a missed kind is still cheap |
+| you plan a \`howto\` for a mechanism the reader must reason about | 🔴 the \`howdoes\` is owed too, and it is probably the more valuable |
+| you write an **anti-pattern table** inside a howto | those rows do hazard work with no hazard structure. split them out |
+| a doc's real content is *"do not do X"* | that is a \`rule\`. give it a severity |
+| a doc names a failure with no severity and no fix-forward | that is a \`hazard\`. give it a fingerprint |
+| you reach for a kind that **does not exist in the repo yet** | 🔴 the strongest signal — you found a gap the set does not cover. name the prefix |
+| you classify **after** the draft is finished | you classified the writeup, not the research. the gap it would have surfaced is already lost |
+
+## .the test — forced articulation, at the gap list
+
+> **"what is the reader about to DO — judge fit, act, reason, recognize, or obey?"**
+
+one answer → that is the kind · **two** → it is two briefs; split it · **an answer with no brief
+planned for it** → that is the gap. **probe for it while the research is still open**
+
+## .why this is TAUGHT, not guarded
+
+a guard fires **at yield time**, after the probes closed. it can catch an unclassified brief and it
+can never catch the **missed** one — which is the whole value. so it is taught at
+\`3.3.probes.absorb.gaps\`, where the gap list forms.
+
+## 🟡 .the set is open
+
+\`define\` and \`ref\` are live prefixes elsewhere in this org and are not among the five. *"the kind I
+need is absent"* is a **legitimate discovery** — name the prefix, say what question it answers, add
+it here.
+
+blocker: a research yield with no kind chosen · a kind chosen after the draft was finished · a
+\`howto\` for a mechanism with no \`howdoes\` planned and no reason it is not owed · a \`hazard\` whose
+content is *"do not do X"*, or a \`rule\` with no severity · a brief that answers **two** of the five.
+nitpick: an anti-pattern table inside a \`howto\`.
+not a violation: a new prefix proposed, with the question it answers stated.
+
+</brief.say>
+
+<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.require.headful-browser-for-web-search.md.min">
+# rule.require.headful-browser-for-web-search
+
+> **you are about to run a search, or read a source site → start the browser headfull, as a ghost.**
+
+\`\`\`sh
+rhx browser.start --mode headfull --as ghost --session v<DATE>.sqs-retry-v1-q3
+\`\`\`
+
+a headless chrome carries a bot fingerprint. search engines and source sites answer it with a
+captcha, a stub, or an empty result list. ⇒ **zero hits from a headless search measure the bot
+filter, not the field.** a ghost is headfull on a virtual screen of its own: a human's fingerprint,
+no display needed, no window in the way.
+
+| when… | then… |
+|---|---|
+| you are about to search, on any engine | 🔴 \`--mode headfull --as ghost\` |
+| you are about to read docs, a forum, a vendor page, a help center | \`--mode headfull --as ghost\` |
+| a search returns zero hits | \`rhx browser.snapshot --focused\` first — a captcha is a wall, not an empty field |
+| a session was started headless | \`rhx browser.start --mode headfull --as ghost --session <name> --refresh\` |
+| the headfull start fails | halt, quote bhrowser's error and its fix. never degrade to headless |
+
+blocker: a search or source read run headless · an empty result taken as evidence with no snapshot ·
+a failed headfull start answered with a headless one.
+
+</brief.say>
+
+<briefs.ref base=".agent/repo=bhrain/role=researcher/briefs/">
+rule.forbid.render-artifacts-as-facts.example=vendor-price-compare.md
+rule.require.cite-by-anchor.example=how-the-greats-cite.citations.md
+rule.require.cite-by-anchor.example=how-the-greats-cite.md
+rule.require.classify-the-yields-document-kind.example=howdoes-gap.md
+</briefs.ref>
+
+<skill.say path=".agent/repo=bhrain/role=researcher/skills/init.research.sh">
+#!/usr/bin/env bash
+######################################################################
+# .what = shell entrypoint for init.research skill
+#
+# .why = enables direct invocation from CLI, CI/CD, git hooks
+#        via location-independent package import
+#
+# usage:
+#   ./init.research.sh --name "consensus-algorithms"
+#   ./init.research.sh --name "ddd-patterns" --dir "/path/to/project"
+#   ./init.research.sh --name "supply-chain" --open cursor
+#
+# options:
+#   --name   research topic slug (required)
+#   --dir    target directory (default: cwd)
+#   --open   open wish file in specified editor after init
+######################################################################
+
+# [implementation hidden - use skill to execute]
+</skill.say>
+
+<stats>
+quant
+  ├── files = 17
+  │   ├── briefs = 15
+  │   │   ├── say = 11
+  │   │   └── ref = 4
+  │   └── skills = 1
+  │       ├── say = 1
+  │       └── ref = 0
+  ├── tokens = 8,570 (full emitted payload, o200k_base)
+  └── budget = 8,570 / 8,750 tokens (98% used)
+</stats>
+
+"
+`;
+
+exports[`init.research given: [case6] a repo on a protected branch when: [t0] init.research --name consensus-algorithms on main then: refuses as a constraint that names the fix, with no stack 1`] = `
+"✋ ConstraintError: cannot bind research on protected branch
+
+fix: checkout a branch of its own first:
+  git checkout -b research/consensus-algorithms
+"
+`;
+
+exports[`init.research given: [case7] a target dir apart from the cwd when: [t0] init.research --name consensus-algorithms --dir sub then: the wish path it prints resolves from the cwd 1`] = `
+"🦉 hooda thunk?
+   ├─ + 0.wish.md
+   ├─ + 1.1.probes.aim.internal.stone
+   ├─ + 1.2.probes.aim.external.stone
+   ├─ + 1.3.probes.aim.blend.stone
+   ├─ + 2.probes.emit.stone
+   ├─ + 3.1.probes.absorb.kernels.stone
+   ├─ + 3.2.probes.absorb.clusters.stone
+   ├─ + 3.3.probes.absorb.gaps.stone
+   ├─ + 4.probes.remit.stone
+   ├─ + 5.1.briefs.curate.blueprint.stone
+   └─ + 5.2.briefs.curate.execute.stone
+
+🔭 reach for the stars,
+   └─ sub/.research/v<DATE>.consensus-algorithms/0.wish.md
+
+✨ did you know?
+   └─ add --open <editor> to open the wish automatically
+
+🔭 the probes read the web through bhrowser, headfull as a ghost
+   ├─ linux only: a ghost renders on xvfb; absent, sudo apt-get install xvfb xauth
+   ├─ not installed? install the package
+   │  ├─ on npm: npm install --save-dev rhachet-roles-bhrowser@0.3
+   │  └─ on pnpm: pnpm add -D rhachet-roles-bhrowser@0.3 playwright
+   ├─ not linked? link the playwright role
+   │  └─ npx rhachet roles link --repo bhrowser --role playwright
+   ├─ no chromium? install the binary
+   │  └─ npx playwright install chromium
+   ├─ allow these in the clone's settings (permissions.allow), or each probe stalls on a prompt
+   │  ├─ Edit(.play/temporary/**)
+   │  ├─ Bash(rhx browser*)
+   │  └─ Bash(rhx rmsafe*)
+   │     └─ rmsafe ships with the ehmpathy mechanic role
+   └─ gitignore its scratch: .play/temporary/ and .cache/browser.*/
+
+✨ we'll lay the stage,
+   ├─ branch <BRANCH> <-> research v<DATE>.consensus-algorithms
+   └─ branch bound to research, to boot via hooks
+"
+`;
+
+exports[`init.research given: [case7] a target dir apart from the cwd when: [t1] --dir sub, after a research was bound at the repo root then: the prior bind is still seen, so the branch refuses a second research 1`] = `
+"✋ ConstraintError: this branch is already bound to .research/v<DATE>.first-topic
+
+fix: one research per branch. checkout a branch of its own, or unbind the prior one:
+  git checkout -b research/second-topic
+  rhx rmsafe '.research/v<DATE>.first-topic/.bind/test.init-research.first-topic.flag'
+"
+`;
+
+exports[`init.research given: [case7] a target dir apart from the cwd when: [t3] --dir names a dir that does not exist then: refuses, names the fix, and prints no stack 1`] = `
+"✋ ConstraintError: the target dir does not exist
+
+fix: create the dir first, or name a dir that exists:
+  mkdir -p 'absent'
+"
+`;
+
+exports[`init.research given: [case8] a branch already bound to another research when: [t0] init.research --name second-topic after --name first-topic then: refuses, names both ways out, and leaves no stray dir 1`] = `
+"✋ ConstraintError: this branch is already bound to .research/v<DATE>.first-topic
+
+fix: one research per branch. checkout a branch of its own, or unbind the prior one:
+  git checkout -b research/second-topic
+  rhx rmsafe '.research/v<DATE>.first-topic/.bind/test.init-research.first-topic.flag'
+"
+`;
+
+exports[`init.research given: [case9] a dir outside any git repo when: [t0] init.research --name consensus-algorithms --dir sub, git stops above sub then: refuses, names the fix, and leaves no stray dir 1`] = `
+"✋ ConstraintError: research binds to a branch, and this dir is not a git repo
+
+fix: run it inside a git repo, on a branch of its own, for example:
+  git init
+  git checkout -b research/consensus-algorithms
+"
+`;
+
+exports[`init.research given: [case9] a dir outside any git repo when: [t1] a repo with no commits yet then: binds to the unborn branch, with no stack 1`] = `
+"🦉 hooda thunk?
+   ├─ + 0.wish.md
+   ├─ + 1.1.probes.aim.internal.stone
+   ├─ + 1.2.probes.aim.external.stone
+   ├─ + 1.3.probes.aim.blend.stone
+   ├─ + 2.probes.emit.stone
+   ├─ + 3.1.probes.absorb.kernels.stone
+   ├─ + 3.2.probes.absorb.clusters.stone
+   ├─ + 3.3.probes.absorb.gaps.stone
+   ├─ + 4.probes.remit.stone
+   ├─ + 5.1.briefs.curate.blueprint.stone
+   └─ + 5.2.briefs.curate.execute.stone
+
+🔭 reach for the stars,
+   └─ fresh/.research/v<DATE>.consensus-algorithms/0.wish.md
+
+✨ did you know?
+   └─ add --open <editor> to open the wish automatically
+
+🔭 the probes read the web through bhrowser, headfull as a ghost
+   ├─ linux only: a ghost renders on xvfb; absent, sudo apt-get install xvfb xauth
+   ├─ not installed? install the package
+   │  ├─ on npm: npm install --save-dev rhachet-roles-bhrowser@0.3
+   │  └─ on pnpm: pnpm add -D rhachet-roles-bhrowser@0.3 playwright
+   ├─ not linked? link the playwright role
+   │  └─ npx rhachet roles link --repo bhrowser --role playwright
+   ├─ no chromium? install the binary
+   │  └─ npx playwright install chromium
+   ├─ allow these in the clone's settings (permissions.allow), or each probe stalls on a prompt
+   │  ├─ Edit(.play/temporary/**)
+   │  ├─ Bash(rhx browser*)
+   │  └─ Bash(rhx rmsafe*)
+   │     └─ rmsafe ships with the ehmpathy mechanic role
+   └─ gitignore its scratch: .play/temporary/ and .cache/browser.*/
+
+✨ we'll lay the stage,
+   ├─ branch <BRANCH> <-> research v<DATE>.consensus-algorithms
+   └─ branch bound to research, to boot via hooks
+"
+`;
+
+exports[`init.research given: [case9] a dir outside any git repo when: [t2] a repo whose HEAD is detached then: refuses, names the fix, and leaves no stray dir 1`] = `
+"✋ ConstraintError: research binds to a branch, and HEAD is detached
+
+fix: checkout a branch of its own first:
+  git checkout -b research/consensus-algorithms
+"
+`;
+
+exports[`init.research given: [case10] --open with an editor when: [t0] the editor opens the wish then: init succeeds and names the editor it used 1`] = `
+"🦉 hooda thunk?
+   ├─ + 0.wish.md
+   ├─ + 1.1.probes.aim.internal.stone
+   ├─ + 1.2.probes.aim.external.stone
+   ├─ + 1.3.probes.aim.blend.stone
+   ├─ + 2.probes.emit.stone
+   ├─ + 3.1.probes.absorb.kernels.stone
+   ├─ + 3.2.probes.absorb.clusters.stone
+   ├─ + 3.3.probes.absorb.gaps.stone
+   ├─ + 4.probes.remit.stone
+   ├─ + 5.1.briefs.curate.blueprint.stone
+   └─ + 5.2.briefs.curate.execute.stone
+
+🔭 reach for the stars,
+   ├─ .research/v<DATE>.consensus-algorithms/0.wish.md
+   └─ opened in fake-editor
+
+🔭 the probes read the web through bhrowser, headfull as a ghost
+   ├─ linux only: a ghost renders on xvfb; absent, sudo apt-get install xvfb xauth
+   ├─ not installed? install the package
+   │  ├─ on npm: npm install --save-dev rhachet-roles-bhrowser@0.3
+   │  └─ on pnpm: pnpm add -D rhachet-roles-bhrowser@0.3 playwright
+   ├─ not linked? link the playwright role
+   │  └─ npx rhachet roles link --repo bhrowser --role playwright
+   ├─ no chromium? install the binary
+   │  └─ npx playwright install chromium
+   ├─ allow these in the clone's settings (permissions.allow), or each probe stalls on a prompt
+   │  ├─ Edit(.play/temporary/**)
+   │  ├─ Bash(rhx browser*)
+   │  └─ Bash(rhx rmsafe*)
+   │     └─ rmsafe ships with the ehmpathy mechanic role
+   └─ gitignore its scratch: .play/temporary/ and .cache/browser.*/
+
+✨ we'll lay the stage,
+   ├─ branch <BRANCH> <-> research v<DATE>.consensus-algorithms
+   └─ branch bound to research, to boot via hooks
+"
+`;
+
+exports[`init.research given: [case10] --open with an editor when: [t1] the editor fails to open the wish then: init still succeeds, and a warn names the fix 1`] = `
+"🟡 could not open the wish in broken-editor
+   ├─ wish: .research/v<DATE>.consensus-algorithms/0.wish.md
+   └─ fix: open it by hand, or check that \`broken-editor\` is installed and opens a file
+"
+`;
+
+exports[`init.research given: [case10] --open with an editor when: [t1] the editor fails to open the wish then: init still succeeds, and a warn names the fix 2`] = `
+"🦉 hooda thunk?
+   ├─ + 0.wish.md
+   ├─ + 1.1.probes.aim.internal.stone
+   ├─ + 1.2.probes.aim.external.stone
+   ├─ + 1.3.probes.aim.blend.stone
+   ├─ + 2.probes.emit.stone
+   ├─ + 3.1.probes.absorb.kernels.stone
+   ├─ + 3.2.probes.absorb.clusters.stone
+   ├─ + 3.3.probes.absorb.gaps.stone
+   ├─ + 4.probes.remit.stone
+   ├─ + 5.1.briefs.curate.blueprint.stone
+   └─ + 5.2.briefs.curate.execute.stone
+
+🔭 reach for the stars,
+   ├─ .research/v<DATE>.consensus-algorithms/0.wish.md
+   └─ could not open in broken-editor; open it by hand
+
+🔭 the probes read the web through bhrowser, headfull as a ghost
+   ├─ linux only: a ghost renders on xvfb; absent, sudo apt-get install xvfb xauth
+   ├─ not installed? install the package
+   │  ├─ on npm: npm install --save-dev rhachet-roles-bhrowser@0.3
+   │  └─ on pnpm: pnpm add -D rhachet-roles-bhrowser@0.3 playwright
+   ├─ not linked? link the playwright role
+   │  └─ npx rhachet roles link --repo bhrowser --role playwright
+   ├─ no chromium? install the binary
+   │  └─ npx playwright install chromium
+   ├─ allow these in the clone's settings (permissions.allow), or each probe stalls on a prompt
+   │  ├─ Edit(.play/temporary/**)
+   │  ├─ Bash(rhx browser*)
+   │  └─ Bash(rhx rmsafe*)
+   │     └─ rmsafe ships with the ehmpathy mechanic role
+   └─ gitignore its scratch: .play/temporary/ and .cache/browser.*/
+
+✨ we'll lay the stage,
+   ├─ branch <BRANCH> <-> research v<DATE>.consensus-algorithms
+   └─ branch bound to research, to boot via hooks
+"
+`;
+
+exports[`init.research given: [case10] --open with an editor when: [t2] the editor is not installed then: init still succeeds, and the warn and footer name the fix 1`] = `
+"🦉 hooda thunk?
+   ├─ + 0.wish.md
+   ├─ + 1.1.probes.aim.internal.stone
+   ├─ + 1.2.probes.aim.external.stone
+   ├─ + 1.3.probes.aim.blend.stone
+   ├─ + 2.probes.emit.stone
+   ├─ + 3.1.probes.absorb.kernels.stone
+   ├─ + 3.2.probes.absorb.clusters.stone
+   ├─ + 3.3.probes.absorb.gaps.stone
+   ├─ + 4.probes.remit.stone
+   ├─ + 5.1.briefs.curate.blueprint.stone
+   └─ + 5.2.briefs.curate.execute.stone
+
+🔭 reach for the stars,
+   ├─ .research/v<DATE>.consensus-algorithms/0.wish.md
+   └─ could not open in not-an-editor-anywhere; open it by hand
+
+🔭 the probes read the web through bhrowser, headfull as a ghost
+   ├─ linux only: a ghost renders on xvfb; absent, sudo apt-get install xvfb xauth
+   ├─ not installed? install the package
+   │  ├─ on npm: npm install --save-dev rhachet-roles-bhrowser@0.3
+   │  └─ on pnpm: pnpm add -D rhachet-roles-bhrowser@0.3 playwright
+   ├─ not linked? link the playwright role
+   │  └─ npx rhachet roles link --repo bhrowser --role playwright
+   ├─ no chromium? install the binary
+   │  └─ npx playwright install chromium
+   ├─ allow these in the clone's settings (permissions.allow), or each probe stalls on a prompt
+   │  ├─ Edit(.play/temporary/**)
+   │  ├─ Bash(rhx browser*)
+   │  └─ Bash(rhx rmsafe*)
+   │     └─ rmsafe ships with the ehmpathy mechanic role
+   └─ gitignore its scratch: .play/temporary/ and .cache/browser.*/
 
 ✨ we'll lay the stage,
    ├─ branch <BRANCH> <-> research v<DATE>.consensus-algorithms
