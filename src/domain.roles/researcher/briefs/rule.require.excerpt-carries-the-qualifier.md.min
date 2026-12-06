@@ -1,0 +1,20 @@
+# rule.require.excerpt-carries-the-qualifier
+
+> **you are about to let a quote back a claim → read the whole source around it, and carry every
+> bound the source put on it.** a verbatim, well-sourced quote that drops its author's "but" passes
+> every provenance check and still misreports the source.
+
+| when… | then… |
+|---|---|
+| a quote is about to back a claim | read the whole post, section, or opinion — never the matched span alone |
+| you quote one source twice | read the lines between the two excerpts |
+| you state what a source **holds** or **concludes** | search the capture for its reservations: `we do not decide` · `not at issue` · `need not reach` · `out of scope` · `limitations` |
+| a captured fragment does not parse on its own | re-pull the full paragraph. a duty, never a verdict — true quotes trip it too |
+| the excerpt removes a caution, limit, or exception | 🔴 audit it first; that direction costs the reader their guard |
+
+🔴 a snippet cannot show what a source declined to say: seven write-ups of one ruling converged on its
+reach and all missed the footnote — *"the 2012 Order is not at issue"* — that inverted it.
+
+blocker: an excerpt that drops a qualifier or reservation the source attached · a claim about what a
+source holds without a read of its full text · two quotes from one source, gap unread · a fragment
+that does not parse alone, shipped without a re-pull.

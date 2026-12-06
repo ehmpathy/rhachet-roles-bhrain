@@ -160,11 +160,113 @@ describe('setResearchBind', () => {
           expect(error).toBeInstanceOf(Error);
           expect(error.message).toContain('already bound to');
           expect(error.message).toContain('research-a');
-          expect(error.message).toContain('research.bind --del');
+
+          // the refusal names a way out that exists: a branch of its own, or the flag to remove
+          expect(error.message).toContain(
+            'git checkout -b research/research-b',
+          );
+          expect(error.message).toContain(
+            'vlad.test-research-conflict.research-a.flag',
+          );
+          expect(error.message).not.toContain('research.bind --del');
         } finally {
           process.chdir(originalCwd);
         }
       });
+    });
+  });
+
+  given('[case5] the same topic, inited again on a later day', () => {
+    let tempDir: string;
+    const researchDirEarlier = 'v2026_02_09.topic';
+    const researchDirLater = 'v2026_02_10.topic';
+
+    beforeEach(async () => {
+      // the dir name carries its date, so a later day lays a second dir for one topic
+      tempDir = genTempDir({
+        slug: 'test-research-bind-set-laterday',
+        git: true,
+      });
+      await fs.mkdir(path.join(tempDir, '.research', researchDirEarlier), {
+        recursive: true,
+      });
+      await fs.mkdir(path.join(tempDir, '.research', researchDirLater), {
+        recursive: true,
+      });
+      execSync('git checkout -b vlad/test-research-laterday', { cwd: tempDir });
+    });
+
+    when('[t0] the earlier dir is bound, then the later dir', () => {
+      then(
+        'refuses, names the bound dir, and the checkout pastes as is',
+        async () => {
+          const originalCwd = process.cwd();
+          process.chdir(tempDir);
+          try {
+            await setResearchBind({
+              researchDir: path.join('.research', researchDirEarlier),
+            });
+            const error = await getError(
+              setResearchBind({
+                researchDir: path.join('.research', researchDirLater),
+              }),
+            );
+            expect(error.message).toContain(
+              `already bound to ${path.join('.research', researchDirEarlier)}`,
+            );
+            expect(error.message).toContain('git checkout -b research/topic');
+            expect(error.message).not.toContain('<name>');
+          } finally {
+            process.chdir(originalCwd);
+          }
+        },
+      );
+    });
+  });
+
+  given('[case6] one research, bound from a second branch', () => {
+    let tempDir: string;
+    const researchDirName = 'v2026_02_09.shared-topic';
+
+    beforeEach(async () => {
+      tempDir = genTempDir({
+        slug: 'test-research-bind-set-twobranch',
+        git: true,
+      });
+      await fs.mkdir(path.join(tempDir, '.research', researchDirName), {
+        recursive: true,
+      });
+      execSync('git checkout -b vlad/branch-first', { cwd: tempDir });
+    });
+
+    when('[t0] bound on the first branch, then on the second', () => {
+      then(
+        'each branch holds a flag of its own, and neither refuses',
+        async () => {
+          const originalCwd = process.cwd();
+          process.chdir(tempDir);
+          try {
+            const researchDir = path.join('.research', researchDirName);
+            const resultFirst = await setResearchBind({ researchDir });
+            execSync('git checkout -b vlad/branch-second', { cwd: tempDir });
+            const resultSecond = await setResearchBind({ researchDir });
+
+            // a flag is keyed by its branch, so the second bind lays its own
+            expect(resultSecond.flagPath).not.toEqual(resultFirst.flagPath);
+            expect(resultFirst.flagPath).toContain('vlad.branch-first.');
+            expect(resultSecond.flagPath).toContain('vlad.branch-second.');
+            const flags = await fs.readdir(
+              path.join(tempDir, '.research', researchDirName, '.bind'),
+            );
+            expect(flags.sort()).toEqual([
+              'vlad.branch-first.shared-topic.flag',
+              'vlad.branch-second.shared-topic.flag',
+            ]);
+          } finally {
+            process.chdir(originalCwd);
+          }
+        },
+      );
     });
   });
 });

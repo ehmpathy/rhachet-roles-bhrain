@@ -1,12 +1,68 @@
 read the wish in $RESEARCH_DIR_REL/0.wish.md
 read the internal probes in $RESEARCH_DIR_REL/1.1.probes.aim.internal.yield.md
 
-websearch to discover what additional questions to ask based on external sources:
+search the web through `bhrowser`, headfull as a ghost, to discover what additional questions to ask based on
+external sources:
 - what do experts in this domain ask?
 - what are the known unknowns?
 - what controversies or debates exist?
 - what questions did the internal probes miss?
 
+the search runs in the browser, on a real results page (see rule.always.reach-for-bhrowser):
+
+```sh
+rhx browser.start --mode headfull --as ghost --session $SESSION_PREFIX-aim
+rhx browser.describe --session $SESSION_PREFIX-aim
+rhx browser.action --session $SESSION_PREFIX-aim --play .play/temporary/$SESSION_PREFIX-aim.search.play.ts
+rhx browser.snapshot --session $SESSION_PREFIX-aim --focused
+```
+
+init stamped the session name so it holds its own browser port; use it exactly. the playbook
+exports `action`, imports no package, and returns the url it landed on. compare its host to the
+target's, a leading `www.` aside: a trailing slash, a locale query, or a new path is a redirect,
+so read on. on another host, a consent, sign-in, or captcha page is a wall; any other page means a
+browser outside this route shares the port: do not read it, do not stop it.
+
+how to drive the browser is bhrowser's own role to teach; this stone adds only what research
+needs on top.
+
+if `rhx browser.start` fails, halt: quote bhrowser's error, which names its fix
+(rule.always.reach-for-bhrowser) — never fall back to search, never degrade to headless. in a
+driven route (`rhx route.drive`), the halt is
+`rhx route.stone.set --stone 1.2.probes.aim.external --as blocked`, with the error and the fix as
+the ask. a playbook write to `.play/temporary/`, a browser skill call, or the teardown's `rmsafe`
+that waits on a permission prompt is the same gap: name the allowances owed,
+`Edit(.play/temporary/**)`, `Bash(rhx browser*)`, and `Bash(rhx rmsafe*)`.
+
+a captcha or block is a wall, not an empty field (see rule.always.escalate-bot-walls-headful-then-human).
+wait up to 60 seconds first, a snapshot every ~10 — many walls clear on their own. if it holds,
+leave the window open, show it to the human —
+`rhx browser.display set --session $SESSION_PREFIX-aim --as shown` — and ask them to clear it;
+the ask names the session, its url, and the wall kind. in a driven route the ask is
+`rhx route.stone.set --stone 1.2.probes.aim.external --as blocked`. once they have, send it back
+off screen with `--as ghost`, skip
+`browser.start` — the session is still open, and *"browser already active"* means just that —
+and resume with `browser.describe`. never `--refresh` it; that would close the cleared window.
+a wall that still stands after the human's go is no second ask: record the lead
+`unreachable, wall = <kind>`, and move on.
+
+a halt takes two steps. write the ask — the error and the fix, or the session and the window —
+into
+`$RESEARCH_DIR_REL/blocker/1.2.probes.aim.external.md`
+then run the `--as blocked` command. its first call is a challenge that asks for that file; run it
+once more to record the halt. on the human's go, continue the stone: the next `--as` you set,
+`--as passed` when the search is done, lifts the halt.
+
+when the search is done, and no wall holds the session open, stop the browser, then delete the
+playbooks and the session's profile — it holds the cookies of every site the session saw:
+
+```sh
+rhx browser.stop --session $SESSION_PREFIX-aim
+rhx rmsafe '.play/temporary/$SESSION_PREFIX-aim.*'
+rhx rmsafe --path '.cache/browser.$SESSION_PREFIX-aim' --recursive
+```
+
 ---
 
 emit to $RESEARCH_DIR_REL/1.2.probes.aim.external.yield.md
+- name the tool and mode per lead, e.g. `bhrowser (headfull, ghost)`

@@ -21,8 +21,15 @@ for each brief in the blueprint:
 ## brief format
 
 each brief should:
-- match the established brief patterns in librarian/briefs/
-- include citations from probe findings (with exact quotes where applicable)
+- match the established brief patterns in librarian/briefs/, save the filename: mark its
+  archetype `kind=article`, as the blueprint names it, never a bracketed `[article]` — many
+  librarian briefs still carry the brackets
+- ship a headline — a ratio, a multiple, a "cheaper", a "faster" — only once it is settled: one
+  denominator, no disconfirm in the kernels, no hedge you could settle. else drop it; a caveat
+  beneath it is not a remedy (see rule.always.settle-or-drop-the-headline)
+- include citations from probe findings (with exact quotes where applicable) — cite only source
+  rows with status `read`. a `could not find`, `unverifiable from public pages`, or `unreachable`
+  row is a gap the brief names, never a citation
 - be self-contained and reusable
 - declare prerequisites if the brief depends on grasp of other briefs
 

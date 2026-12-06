@@ -1,0 +1,38 @@
+# rule.require.cite-by-anchor
+
+> **you are about to write a claim that rests on a source → cite it inline as `[anchor]`, and put
+> the full entry — url, location, capture, and the whole quote — in a `.citations.md` zoom beside
+> the doc.**
+
+```
+$doc.md              # the claims — *"…the words the sentence needs…"* [wp-cite-short]
+$doc.citations.md    # one `### anchor` entry per quote
+```
+
+```md
+### wp-cite-short
+
+- grade: ✅ quote
+- source: Wikipedia:Citing sources
+- url: https://en.wikipedia.org/wiki/Wikipedia:Citing_sources#:~:text=A%20short%20citation%20is,details%20of%20the%20source.
+- at: § short and full citations
+- captured: 2026-12-06, bhrowser (headfull, ghost), session `citations-v2026_12_06-q1`
+
+> A short citation is an inline citation that identifies the place in a source where specific information can be found, but without giving full details of the source.
+```
+
+the anchor is lowercase with hyphens, so it doubles as the heading link (`#wp-cite-short`). the url
+carries a `#:~:text=start,end` fragment that deep-links the quote. the shape is the one the major
+styles share — a short marker at the claim, a full entry elsewhere, one name per source, the quote
+and its location on the entry — with their typography dropped.
+
+| when… | then… |
+|---|---|
+| a sentence rests on a source | `[anchor]` at the end of the claim |
+| it quotes the source | the words it needs, *in italics and quotes*, then `[anchor]` |
+| one source backs two claims with two passages | two anchors, one per quote |
+| you write the entry | the whole quote, verbatim, and a text-fragment url |
+| a recheck no longer finds the quote | mark the entry `deviated`; never edit the quote |
+
+blocker: a claim on a source with no `[anchor]` · an anchor with no entry in the zoom · an inline
+fragment absent from its entry's full quote.

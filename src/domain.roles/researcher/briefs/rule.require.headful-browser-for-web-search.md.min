@@ -1,0 +1,23 @@
+# rule.require.headful-browser-for-web-search
+
+> **you are about to run a search, or read a source site → start the browser headfull, as a ghost.**
+
+```sh
+rhx browser.start --mode headfull --as ghost --session v2026_10_12.sqs-retry-v1-q3
+```
+
+a headless chrome carries a bot fingerprint. search engines and source sites answer it with a
+captcha, a stub, or an empty result list. ⇒ **zero hits from a headless search measure the bot
+filter, not the field.** a ghost is headfull on a virtual screen of its own: a human's fingerprint,
+no display needed, no window in the way.
+
+| when… | then… |
+|---|---|
+| you are about to search, on any engine | 🔴 `--mode headfull --as ghost` |
+| you are about to read docs, a forum, a vendor page, a help center | `--mode headfull --as ghost` |
+| a search returns zero hits | `rhx browser.snapshot --focused` first — a captcha is a wall, not an empty field |
+| a session was started headless | `rhx browser.start --mode headfull --as ghost --session <name> --refresh` |
+| the headfull start fails | halt, quote bhrowser's error and its fix. never degrade to headless |
+
+blocker: a search or source read run headless · an empty result taken as evidence with no snapshot ·
+a failed headfull start answered with a headless one.

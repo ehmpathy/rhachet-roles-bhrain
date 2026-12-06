@@ -1,0 +1,21 @@
+{
+  "key": "8826917d57661bdc",
+  "kind": "create",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "rhachet-roles-bhrowser"
+  },
+  "exid": null,
+  "title": "fix(playwright): browser.start must refuse a port another browser already holds",
+  "description": "# 🌙 dream: `browser.start` must refuse a port another browser already holds\n\nkind: reseed · owner: ehmpathy/rhachet-roles-bhrowser (role=playwright) · caught 2026-10-12\n\n## .the cue that fired\n\nan l3 peer review of the bhrain route `v2026_10_07.feat-researcher-via-bhrowser` read the\nbhrowser 0.1.0 source behind the researcher's briefs. the researcher runs one headful session per\nprobe, in parallel. two session names can hash to one debug port, and when they do the second\nprobe reads the first probe's page with no error.\n\n## .the gap, precisely\n\n- `browser.lib.sh:197-201` derives the CDP port from the session name:\n  `9222 + (16#${md5(session)[0:4]} % 778)`. so two names can share a port. within one dispatch\n  the chance is about 6% at 10 sessions, and about 22% at 20\n- `browser.start.sh:72-106` checks only **its own** state file\n  (`.cache/browser.$session/ws-endpoint`). a second session that hashes onto a live port finds no\n  state file. it launches a chromium that cannot bind the port, then reads the **first**\n  browser's `webSocketDebuggerUrl` off that port (`:237-253`). it writes that endpoint as its own\n  and prints success\n- `--refresh` (`:158-173`) runs `fuser -k` on the port, so it can kill a neighbor's browser\n- the `.cache/` dir is per cwd, but the port is per host. so two worktrees that run the same\n  session name collide every time\n\n## .the shape of the fix\n\nin `browser.start.sh`, before launch: if `is_browser_alive_on_port \"$CDP_PORT\"` and this session\nhas no state file, the port belongs to someone else. then either:\n\n- probe the next free port in the range, and record the port it chose in the state file (prefer\n  this, since every reader already resolves the endpoint from the state file), or\n- fail loud: `✋ ConstraintError: port $CDP_PORT is held by another browser`, with a hint to pick\n  another session name\n\nthen add a test that starts two sessions whose names hash to one port, and asserts that they get\ndistinct endpoints. also add a test that `--refresh` never kills a port its own state file did not\nname.\n\n## .why it is not done in this round\n\nnot clean: the defect is in bhrowser's skill, not in bhrain. the bhrain researcher works around it\nat rung 1. its briefs now name sessions `<route>-v<round>-q<N>` and run `browser.describe` right\nafter start, so a collided session shows a page the probe never opened. a fix at the source would\nremove the need for that check.",
+  "status": null,
+  "via": "gh.issues",
+  "auth": "as-human",
+  "idem": null,
+  "heldAt": "2026-10-12T<hh:mm:ss>Z",
+  "heldSeq": 3,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "settledAt": "2026-10-12T<hh:mm:ss>Z",
+  "deliveredExid": "21"
+}

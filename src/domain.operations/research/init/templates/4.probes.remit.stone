@@ -7,7 +7,53 @@ read the gaps identified in $RESEARCH_DIR_REL/3.3.absorb.gaps.yield.md
 formulate supplemental probes to fill the gaps:
 - one probe per gap
 - dispatch parallel subagents to investigate (same pattern as 2.probes.emit)
-- each subagent emits to $RESEARCH_DIR_REL/probe.v2/q$N.probe.research.response.yield.md
+- at most 30 gaps per batch, and at most 5 windows open at once — a window held at a wall counts
+  until the human clears it. past 30 gaps, batch as 2.probes.emit does, with the v2 names
+- each reads the web through `bhrowser`, headfull as a ghost, in the session init stamped for this round —
+  `$SESSION_PREFIX-v2-q<N>` — so a v1 window still held at a wall never blocks it, and no two
+  probes share a port (see rule.always.reach-for-bhrowser)
+- before it quotes a page, a probe compares the host of the url its playbook returned to the
+  target's, a leading `www.` aside, as 2.probes.emit does: a redirect within the host is read, a
+  consent, sign-in, or captcha page is a wall, and any other host is a `shared port`
+- a write to `.play/temporary/`, a browser skill call, or the teardown's `rmsafe` that waits on a
+  permission prompt is a setup gap: name the allowances owed, `Edit(.play/temporary/**)`,
+  `Bash(rhx browser*)`, and `Bash(rhx rmsafe*)`
+- a failed `browser.start` halts with bhrowser's error and its fix, as 2.probes.emit does — never a
+  fallback, never headless
+- a pdf, a download, or an empty body is no read: the row is `unreachable, wall = pdf`, never a
+  quote and never an absence. a `wall = pdf` row from 3.3 stays a gap; a retry cannot read it
+- an unreachable source from 3.3 is retried headfull as a ghost; a wall waits up to 60 seconds,
+  then is shown to the human and goes back to ghost on their go, as in 2.probes.emit (see
+  rule.always.escalate-bot-walls-headful-then-human)
+- a re-dispatched probe resumes its open window: skip `browser.start`, run `browser.describe`,
+  and never `--refresh` it
+- a wall that still stands after the human's go is no second ask: the row is
+  `unreachable, wall = <kind>`, with its url
+- a wall ask lists each held session with its url and its wall kind, so the human can tell the
+  windows apart
+- each names the tool and mode per source — `bhrowser (headfull, ghost)` — and
+  gives each source row one status: `read`, `could not find`, `unverifiable from public pages`, or
+  `unreachable, wall = <kind>`. only a `read` row may later yield a fact
+- once its read settles, a probe stops its session and deletes its playbooks and its profile:
+  `rhx browser.stop --session $SESSION_PREFIX-v2-q<N>`, then
+  `rhx rmsafe '.play/temporary/$SESSION_PREFIX-v2-q<N>.*'` and
+  `rhx rmsafe --path '.cache/browser.$SESSION_PREFIX-v2-q<N>' --recursive`
+- before it returns a wall report, a probe writes its yield so far, every row with its status, so
+  a re-dispatch adds only what is new
+- each subagent emits to $RESEARCH_DIR_REL/probe.v2/q<N>.probe.research.response.yield.md, and its
+  citations — one `### anchor` entry per quote, the claims citing `[anchor]` — to
+  $RESEARCH_DIR_REL/probe.v2/q<N>.probe.research.response.yield.citations.md (see
+  rule.require.cite-by-anchor)
+
+in a driven route (`rhx route.drive`), each halt is
+`rhx route.stone.set --stone 4.probes.remit --as blocked` — the wall ask, with the sessions and
+the windows, or a browser that is not set up, with the error and the fix.
+
+a halt takes two steps. write the ask into
+`$RESEARCH_DIR_REL/blocker/4.probes.remit.md`
+then run the command. its first call is a challenge that asks for that file; run it once more to
+record the halt. on the human's go, continue the stone: the next `--as` you set, `--as passed`
+when the remit is done, lifts the halt.
 
 ---
 
@@ -15,9 +61,16 @@ formulate supplemental probes to fill the gaps:
 
 emit inventory to $RESEARCH_DIR_REL/4.remit.v1.i1.inventory.md
 
+record each wall report there — session, url, wall kind, stall point — and mark that window held
+until its read settles. the inventory, never your context, holds the held windows: a long wait
+can outlast your context.
+
 ---
 
 ## iteration
+
+a further iteration first stops every `$SESSION_PREFIX-v2-q<N>` session still open, then reuses
+the names.
 
 repeat until:
 - gaps are sufficiently addressed

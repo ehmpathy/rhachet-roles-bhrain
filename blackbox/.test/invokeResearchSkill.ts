@@ -12,6 +12,7 @@ const execAsync = promisify(exec);
 export const invokeResearchSkill = async (input: {
   cwd: string;
   args: string;
+  env?: Record<string, string>;
 }): Promise<{
   stdout: string;
   stderr: string;
@@ -24,7 +25,7 @@ export const invokeResearchSkill = async (input: {
   try {
     const result = await execAsync(cmd, {
       cwd: input.cwd,
-      env: { ...process.env },
+      env: { ...process.env, ...input.env },
     });
     return {
       stdout: result.stdout,

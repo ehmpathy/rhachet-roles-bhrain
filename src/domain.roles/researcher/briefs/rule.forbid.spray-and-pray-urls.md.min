@@ -1,0 +1,15 @@
+# rule.forbid.spray-and-pray-urls
+
+> **you are about to open a url → only one a page you read, the site's index, a search result, or the
+> human handed you. never a plausible slug, a pattern from another site, or variants to see which
+> lands.**
+
+🔴 a burst of 404s reads as a scanner, and the browser drives the human's session — their account
+wears it (Delaware eCorp: *"Use of automated tools in any form may result in the suspension of your
+access"*).
+
+discover, then filter: `robots.txt` → `/sitemap.xml` (one level of index) · the nav of the page you
+landed on · filter that set by path intent. both empty → record it; never guess.
+
+blocker: a request to a path no page, index, search result, or human supplied · a second variant after
+a guessed 404. nitpick: index or nav alone, when both were reachable.

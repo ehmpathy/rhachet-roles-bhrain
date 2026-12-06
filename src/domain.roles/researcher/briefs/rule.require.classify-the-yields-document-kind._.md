@@ -10,7 +10,7 @@ the prefix is what tells a future reader what they hold. five kinds, and the que
 | prefix | the question it answers | the reader is about to… |
 |---|---|---|
 | `whento` | under which conditions does this apply? | **judge fit** |
-| `howto` | what should I do, and how? — includes SELECTION | **act** |
+| `howto` | what should I do, and how? — includes **selection** | **act** |
 | `howdoes` | how does the machine actually work? | **reason** |
 | `hazard` | what trap will bite me, and what is its fingerprint? | **recognize** a failure they are inside |
 | `rule` | what is enforceable here, and at what severity? | **obey** |

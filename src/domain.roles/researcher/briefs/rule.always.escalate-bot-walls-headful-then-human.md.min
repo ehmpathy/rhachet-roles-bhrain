@@ -1,0 +1,19 @@
+# rule.always.escalate-bot-walls-headful-then-human
+
+> **a captcha, *"blocked"*, *"Just a moment..."*, or `/sorry` → wait, then the human, then unreachable.
+> never an absence, never a cite.**
+
+1. **wait** up to 60 seconds, `rhx browser.snapshot --focused` every ~10
+2. **the human** — a probe keeps the window open and reports session · url · wall kind; the clone runs
+   `rhx browser.display set --session <name> --as shown` per window and asks **once**, all listed
+3. **unreachable, wall = `<kind>`** — `--as shown` fails (quote the error and the fix) or no one answers
+
+| when… | then… |
+|---|---|
+| a route drives you | the ask is a halt: `$route/blocker/<stone>.md`, then `--as blocked` twice |
+| the human says go | `--as ghost` per window; re-dispatch each probe |
+| you resume | skip `browser.start`; *"browser already active"* = proceed, never `--refresh` |
+| the wall stands after the go | no second ask; unreachable |
+
+blocker: an absence or cite from a walled page · unreachable before the wait, or while a human could
+be shown it · a route ask that is not a halt · a resumed probe that refreshed.

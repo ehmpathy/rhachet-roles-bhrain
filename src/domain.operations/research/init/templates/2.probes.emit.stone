@@ -3,28 +3,101 @@ read the probe questions collected in $RESEARCH_DIR_REL/1.3.probes.aim.blend.yie
 for each question, launch a parallel subagent to investigate:
 - one probe subagent per one question
 - recommended brain: sonnet or higher
+- at most 30 questions per batch — the session names hold distinct ports up to q30. past 30, run
+  a second batch once the first settles: stop every `$SESSION_PREFIX-v1-q<N>` session still open,
+  then give question 30+K the session `$SESSION_PREFIX-v1-q<K>`. in the instructions below, a
+  second-batch probe puts K in its session name and playbook names, and 30+K in its yield path
+- at most 5 windows open at once: each probe opens a headfull window, off screen as a ghost, and a
+  probe held at a wall keeps its window open. a held window counts toward the 5 until the human
+  clears it. dispatch the rest as windows close
 
 ---
 
 ## subagent instructions
 
+each rule this stone cites is a researcher brief, for depth. the line that cites it carries the
+move itself, so a probe that never booted the briefs still acts on each one.
+
 each probe subagent must do a thorough investigation:
-- reach for `bhrowser` by default. websearch/webfetch are SAMPLES, not surveys — a search
-  returns the top slice of an index, a fetch returns the pre-render, and what they miss is
-  invisible in the yield (see rule.always.reach-for-bhrowser)
-- name the tool used, per source, so a reader can grade the depth
+- read the web through `bhrowser`, headfull as a ghost, in the session named for this question:
+  `$SESSION_PREFIX-v1-q<N>`. init stamped the prefix so that every name this route may open holds
+  its own browser port — use the name exactly, never one of your own. the search runs in the
+  browser too. websearch/webfetch are never the reach, not even for a lead (see
+  rule.always.reach-for-bhrowser, rule.forbid.websearch-and-webfetch)
+
+  ```sh
+  rhx browser.start --mode headfull --as ghost --session $SESSION_PREFIX-v1-q<N>
+  rhx browser.describe --session $SESSION_PREFIX-v1-q<N>
+  rhx browser.action --session $SESSION_PREFIX-v1-q<N> --play .play/temporary/$SESSION_PREFIX-v1-q<N>.search.play.ts
+  rhx browser.snapshot --session $SESSION_PREFIX-v1-q<N> --focused
+  ```
+
+- how to drive the browser is bhrowser's own role to teach. the playbook lives under
+  `.play/temporary/` named for the session, and returns the url it landed on beside what it read
+- before you quote a page, compare the host of the url the playbook returned to the target's, a
+  leading `www.` aside. a trailing slash, a locale query, or a new path is a redirect: read on. on
+  another host, a consent, sign-in, or captcha page is a wall; any other page means a browser
+  outside this route shares the port: do not read it, do not stop it (a stop would close theirs),
+  and report it as unreachable, wall = `shared port`
+- if `rhx browser.start` fails, halt and report that the browser is not set up, with bhrowser's
+  error verbatim — it names its fix. never fall back to search, never degrade to headless
+  (see rule.require.headful-browser-for-web-search)
+- each read writes a playbook and runs a browser skill, and the teardown runs `rmsafe`. if any
+  waits on a permission prompt, that is a setup gap too: report it, and name the allowances owed —
+  `Edit(.play/temporary/**)`, `Bash(rhx browser*)`, and `Bash(rhx rmsafe*)`
+- snapshot each page before you assume what is on it
+- before any claim that a page or a site lacks something, open every expander and read the
+  authoritative enumeration — sitemap, api index, manifest (see
+  rule.always.enumerate-before-an-absence-claim). an expand that returns a `url` apart from its
+  `urlExpandFrom` clicked into another page: do not quote that text
+- a pdf, a download, or a page whose body holds no text is no read: chromium shows a pdf in its
+  viewer, so the body text comes back empty, and a headless `goto` to one can throw. never quote
+  it, and never infer an absence from it: record the row `unreachable, wall = pdf`, with its url
+- before you cite a value off a page, check it is not a template default, an unrendered cell, or
+  a promotional sample (see rule.forbid.render-artifacts-as-facts)
+- on a captcha or block: wait up to 60 seconds, a snapshot every ~10 — many walls clear on their
+  own. if the wall outlasts the wait, leave the session open, write your yield so far — every row with its status — to your yield path, and
+  return a wall report — session, url, wall kind, stall point — to the clone. a re-dispatch then
+  adds only what is new. never write an absence or a cite from a walled source (see
+  rule.always.escalate-bot-walls-headful-then-human)
+- name the tool and mode used, per source — `bhrowser (headfull, ghost)` — so a reader can grade
+  the depth
 - find atleast 11 relevant sources per question
 - for each source, do a deep dive:
   - full summary of the source
-  - MANY direct quotes (not just one or two)
+  - **many** direct quotes, copied off the page (not just one or two)
   - conclusion with takeaway relationship to the wish
 - distinguish facts from opinions
 - note gaps and uncertainties
+- give each source row one status — `read` (quotes copied off the page), `could not find` (with
+  the tool and paths tried), `unverifiable from public pages` (the figure exists, but no public
+  page shows it), or `unreachable, wall = <kind>` — so later stones never mistake a gap for a fact
+- when done, unless a wall holds the session open, stop the browser, then delete your playbooks
+  and the session's profile — it holds the cookies of every site the session saw:
+
+  ```sh
+  rhx browser.stop --session $SESSION_PREFIX-v1-q<N>
+  rhx rmsafe '.play/temporary/$SESSION_PREFIX-v1-q<N>.*'
+  rhx rmsafe --path '.cache/browser.$SESSION_PREFIX-v1-q<N>' --recursive
+  ```
+- if you are a re-dispatch — a stall point or a wall report in hand — the human may have cleared
+  a wall in that window, so keep it: skip `browser.start` and run `browser.describe` first. if the
+  session is still open, drive it as it stands. if `browser.start` ever says
+  *"browser already active"* for your own session, that is this same case — proceed with
+  `browser.describe`, and never `--refresh`, which would close the window the human just cleared.
+  start fresh only when describe finds no session. pick up at the stall point, and add no source
+  row the yield already holds
+- a wall that still stands after the human's go — in the kept window, or in a fresh one — is no
+  second ask: record that source `unreachable, wall = <kind>`, with its url, and move on
 
 this is not a shallow citation list — each probe must thoroughly investigate each citation.
 
-each subagent emits to: $RESEARCH_DIR_REL/probe.v1/q$N.probe.research.response.yield.md
-- where $N is the question number assigned to that probe
+each subagent emits to: $RESEARCH_DIR_REL/probe.v1/q<N>.probe.research.response.yield.md
+- where <N> is the question number assigned to that probe
+- each claim cites its source inline as `[anchor]`; the full entry — grade, url with a text
+  fragment, location, capture, and the whole quote, verbatim — goes to the zoom beside it,
+  $RESEARCH_DIR_REL/probe.v1/q<N>.probe.research.response.yield.citations.md (see
+  rule.require.cite-by-anchor, rule.require.cite-only-what-the-capture-shows)
 
 ---
 
@@ -34,3 +107,30 @@ emit an inventory of the dispatched probes into:
 $RESEARCH_DIR_REL/2.probe.emit.v1.i1.inventory.md
 
 as each subagent completes, update its progress & stats in the inventory file
+
+record each wall report there too — session, url, wall kind, stall point — and mark that window
+held until its read settles. the inventory, never your context, holds the held windows: a long
+wait can outlast your context.
+
+when the first probe reports that the browser is not set up, stop the dispatch: every other probe
+would hit the same gap. tell the human once, with the fix, and resume after it lands. if this
+route is driven (`rhx route.drive`), that is a halt: `rhx route.stone.set --stone 2.probes.emit
+--as blocked`, with the error and the fix as the ask.
+
+when probes return wall reports, show each held window to the human —
+`rhx browser.display set --session $SESSION_PREFIX-v1-q<N> --as shown`, one call per session — then ask once, every
+open session listed with its url and its wall kind, so the human can tell the windows apart. if a
+show fails, quote its error and fix in the ask. ask when the dispatch settles, or sooner, when all 5 windows are held at walls and
+naught else can run. so one ask names at most 5 windows. if this route is driven, the ask is a
+halt: `rhx route.stone.set --stone 2.probes.emit --as blocked`, with the sessions and the windows
+as the ask. a stop hook or a reminder would otherwise push you past it. if the route is not
+driven, end your turn on the ask. naught times out. on their go, send each window back off screen —
+`rhx browser.display set --session $SESSION_PREFIX-v1-q<N> --as ghost` — and continue each walled probe: re-dispatch
+it with its wall report, and it resumes in the same window. once each walled read
+settles — cleared or declined — the session is stopped, and the rest of the dispatch continues.
+
+either halt takes two steps. write the ask into
+`$RESEARCH_DIR_REL/blocker/2.probes.emit.md`
+then run the `--as blocked` command. its first call is a challenge that asks for that file; run it
+once more to record the halt. on the human's go, continue the stone: the next `--as` you set,
+`--as passed` when the dispatch is done, lifts the halt.

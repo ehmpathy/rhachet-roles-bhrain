@@ -13,6 +13,9 @@ surface knowledge gaps across the research:
 - symmetric omissions (patterns from parallel domains not yet explored)
 - contradictions (kernels in conflict with each other)
 - sparse clusters (domains with few kernels relative to others)
+- unread sources — every probe row marked `could not find`, `unverifiable from public pages`, or
+  `unreachable, wall = <kind>`. each is a gap, listed with its url and wall kind, so
+  4.probes.remit can retry it
 
 ---
 
@@ -20,7 +23,7 @@ surface knowledge gaps across the research:
 
 for each brief this research will yield, ask: what is the reader about to DO?
 
-| kind | the reader is about to |
+| document kind | the reader is about to |
 |---|---|
 | `whento` | judge fit — under which conditions does this apply? |
 | `howto` | act — what should I do, and how? (includes selection) |
@@ -28,12 +31,13 @@ for each brief this research will yield, ask: what is the reader about to DO?
 | `hazard` | recognize — what trap will bite me, and what is its fingerprint? |
 | `rule` | obey — what is enforceable, and at what severity? |
 
-🟡 classify HERE, not after the drafts are written. a kind picked at authorship classifies what
-you wrote; a kind picked now reveals what you did NOT research.
+🟡 classify HERE, not after the drafts are written. a document kind picked at authorship
+classifies what you wrote; one picked now reveals what you did NOT research. (the document kind is
+the reader's; a probe row's `wall = <kind>` names a wall, and 5.1's `kind=article` an archetype.)
 
 - a `howto` for a mechanism → the `howdoes` is owed too, and it is often the more valuable
-- a kind with no brief planned for it → that is a GAP. add a probe for it, above
-- a kind you need that does not exist yet → name the prefix; the set is open
+- a document kind with no brief planned for it → that is a GAP. add a probe for it, above
+- a document kind you need that does not exist yet → name the prefix; the set is open
 
 see rule.require.classify-the-yields-document-kind._.md
 

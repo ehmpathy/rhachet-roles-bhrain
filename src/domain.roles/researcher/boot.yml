@@ -1,29 +1,54 @@
 budget:
   # a cap, not a target: the least multiple of 250 strictly above what the role costs as a seat
   # boots it. the clamp is roleBootClamps.integration.test.ts. never cut a cue to fit
-  tokens: 4_500
+  tokens: 5_000
 always:
   briefs:
     say:
-      # all three fire INSIDE the route, at a specific moment, and the repair after
-      # the fact is not an edit — so each must be in context before that moment
-      # passes. depth · fidelity · shape
-      #
-      # depth: fires at 2.probes.emit, when a tool is reached for. a probe already run
-      # on search cannot be re-graded later; only re-run
+      # every forbid and always rule fires at a named moment of a web read, and the repair after the fact
+      # is not an edit. so each is in context before that moment passes
+      # depth: fires when a tool is reached for. names the headfull browser (a ghost), the start line, the setup
       - briefs/rule.always.reach-for-bhrowser.md
-      # fidelity: the negative peer of the depth rule, and a DIFFERENT failure — search
-      # returns a summary in a source's shape, so a citation built on it is a paraphrase
-      # that reads as a quote. say-level because it fires at the moment a line is cited,
-      # and a citation is unfalsifiable once its provenance is gone
+      # fidelity: fires when websearch or webfetch is reached for. a summary in a source's shape cites as a quote
       - briefs/rule.forbid.websearch-and-webfetch.md
-      # shape: fires at 3.3.probes.absorb.gaps, while the gap list forms. a kind picked
-      # after the draft classifies the writeup — the gap it would have surfaced is gone
-      - briefs/rule.require.classify-the-yields-document-kind._.md
-    # the ejected occurrence behind the classify rule's claim. ref because a demo is
-    # read once, to check the claim — never on every boot
-    ref:
-      - briefs/rule.require.classify-the-yields-document-kind.example=howdoes-gap.md
+      # mode: fires when the browser starts. a headless read takes a bot filter for an empty field
+      - briefs/rule.forbid.headless-web-reads.md
+      # walls: fires when a captcha or block appears. surrender writes an absence or a fabricated cite
+      - briefs/rule.always.escalate-bot-walls-headful-then-human.md
+      # absence: fires when "X is not there" is about to be written. an unexpanded page is a lower bound, never a census
+      - briefs/rule.always.enumerate-before-an-absence-claim.md
+      # urls: fires when a url is about to be opened. a guessed path that misses reads as a scanner
+      - briefs/rule.forbid.spray-and-pray-urls.md
+      # values: fires when a figure is about to be cited off a page. a template default or unrendered cell reads as a fact
+      - briefs/rule.forbid.render-artifacts-as-facts.md
+      # headline: fires when a ratio or "Nx cheaper" is about to be written. a caveat beneath does not rescue it
+      - briefs/rule.always.settle-or-drop-the-headline.md
+      # citation: fires when a cite is about to be written. a field filled from memory reads as a fetched one
+      - briefs/rule.forbid.citation-fields-from-memory.md
+      # anchor: fires when a claim is about to be written. it marks its source as an anchor
+      - briefs/rule.forbid.unanchored-claims.md
+      # excerpt: fires when a quote is trimmed. the qualifier travels with it
+      - briefs/rule.forbid.excerpts-that-drop-the-sources-bounds.md
+      # kind: fires when a claim is matched to a source. a source kind carries only some claims
+      - briefs/rule.forbid.claims-a-source-kind-cannot-carry.md
+      # rank: fires when an order or adjacency is about to be asserted. cite the adjacency, not the item
+      - briefs/rule.forbid.unsourced-ranks.md
+      # rivals: fires when a rival explanation is about to be dropped. it stays until a source eliminates it
+      - briefs/rule.forbid.rivals-dropped-without-an-eliminator.md
+      # weight: fires when init.research is reached for. a question wants an answer, not a five-phase route
+      - briefs/rule.forbid.unasked-research-routes.md
+      # shape: fires at 3.3.probes.absorb.gaps, while the gap list forms. a kind picked after the draft classifies the writeup
+      - briefs/rule.forbid.yield-kind-picked-after-the-draft.md
+      # tactics: the index of optional moves. read an entry when its cue matches
+      - briefs/catalog.of=research-tactic._.md
+    not:
+      # read on demand, by name, never path-listed on boot. each forbid twin closes on its
+      # `⇒ rule.require.*` argument; each example is named by its rule; each tactic path is
+      # computable from the catalog index. 🟡 `not` outranks say, so no glob may match a say entry
+      - briefs/rule.require.*
+      - briefs/*.example=*
+      - briefs/catalog.of=research-tactic.tactic=*
   skills:
-    say:
+    # init.research runs only when a human asks (rule.forbid.unasked-research-routes)
+    ref:
       - skills/init.research.sh

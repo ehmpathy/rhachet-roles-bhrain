@@ -1,0 +1,12 @@
+# rule.forbid.unasked-research-routes
+
+> **you are about to run `init.research` → stop, unless a human asked for a research route.**
+> most questions want an answer, not a route. read the web through the browser and answer.
+
+| when… | then… |
+|---|---|
+| a human asks a question | answer it through the browser (`rule.always.reach-for-bhrowser`). no route |
+| the question is wide and a route would help | say so, and offer it. do not lay it |
+| a human says *"research"*, *"a research route"*, or `init.research` | lay the route |
+
+blocker: `init.research` run with no human ask for a route.

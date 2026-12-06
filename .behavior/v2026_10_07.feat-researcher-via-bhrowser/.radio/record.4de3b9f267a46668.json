@@ -1,0 +1,21 @@
+{
+  "key": "4de3b9f267a46668",
+  "kind": "create",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "rhachet-roles-bhrowser"
+  },
+  "exid": null,
+  "title": "feat(browser.start): findsert a live session via --idem findsert",
+  "description": "# 🌙 dream: `browser.start` should findsert a live session, not refuse it\n\nkind: reseed · owner: ehmpathy/rhachet-roles-bhrowser (role=playwright) · caught 2026-10-12\n\n## .the cue that fired\n\n5.1 peer review of route `v2026_10_07.feat-researcher-via-bhrowser` (bhrain), round 5. a probe\nthat resumes after a human cleared its captcha must not call `browser.start`: on a live session it\nexits 2 with *\"browser already active\"*, and its own hint says `--refresh`, which kills the window\nthe human just cleared. the researcher briefs now carry three paragraphs to route around a\ncreate-only start.\n\n## .the gap, precisely\n\n- `browser.start.sh:91-102` (0.1.0): a live session plus no `--refresh` → exit 2,\n  *\"browser already active\"*\n- the only other path is `--refresh`, which kills by port and relaunches\n- so a caller who wants \"make sure this session is up\" has to describe first and branch on it\n\n## .the shape of the fix\n\n`rhx browser.start --mode HEADFUL --session <name> --idem findsert`:\n\n- the session is live and answers on its port → exit 0, print its endpoint, touch naught\n- the session is absent → start it, as today\n- the mode differs from the live one → exit 2, and name `--refresh` as the explicit way to switch\n\nthen the researcher's resume path collapses to one line, and the bhrain briefs drop the\n*\"already active means proceed\"* workaround.\n\n## .why it is not done in this round\n\nnot clean: the fix is in bhrowser's skill, not in bhrain. the bhrain briefs teach the workaround\nand clamp the error string so a reword upstream turns the suite red.",
+  "status": null,
+  "via": "gh.issues",
+  "auth": "as-human",
+  "idem": null,
+  "heldAt": "2026-10-12T<hh:mm:ss>Z",
+  "heldSeq": 5,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "settledAt": "2026-10-12T<hh:mm:ss>Z",
+  "deliveredExid": "24"
+}

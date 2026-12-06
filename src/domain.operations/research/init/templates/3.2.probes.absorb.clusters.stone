@@ -16,6 +16,12 @@ index based on treestruct hierarchy for lookup:
 
 note: this may be a massive inventory of knowledge kernels; do this process incrementally and evolve the treestruct if needed; every single kernel must be accounted for
 
+note: a kernel that states a headline — a ratio, a multiple, a "cheaper", a "faster" — is settled
+before it is blended: both sides on one denominator, no kernel here that disconfirms it, no hedge
+you could settle instead, and a falsification check if it is over 10x. one that fails is marked
+unsettled, never blended into a representative headline. a caveat beneath it is not a remedy (see
+rule.always.settle-or-drop-the-headline)
+
 note: do not pigeonhole kernels into extant clusters if they fundamentally signal a new cluster; these are valuable signals that inform us of gaps in our exploration, via symmetry or inherent questions
 
 ---

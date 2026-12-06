@@ -1,0 +1,29 @@
+# rule.require.source-kind-can-carry-the-claim
+
+> **you are about to write a claim, or its absence → ask whether the KIND of source you read can
+> carry it.** a source can fail to hold an answer by construction, and that reads exactly like the
+> answer being absent, or settled. the repair is "read elsewhere", never "read more".
+
+| the claim | can carry it | cannot |
+|---|---|---|
+| a rate, count, frequency | a reference source with a denominator · the primary study | a consumer page — it gives adjectives |
+| what a ruling, spec, paper, or terms page holds | the document, read whole | N converging write-ups of it |
+| what a policy or license covers | the operative document | a certificate, badge, or listing |
+| a product's accuracy, speed, price | an independent measurement | the vendor's own figure |
+| how a thing presents in real lives | a forum and its replies | 🔴 any rate. a crowd is a signal to verify |
+
+measured: MSD's professional edition of one topic gave 8 cited quantities; its consumer edition gave
+none, and read as complete. seven write-ups of one ruling converged, and all missed the footnote that
+inverted it.
+
+**sources converge only by independent origin**: one url cited seven times is one · a snippet or empty
+capture is none · two editions of one publisher are one · fifteen threads in one community are one.
+
+🔴 **at least 7 distinct sources per yield, by default**, counted after that dedupe. go below only
+with a reason stated beside the count — the field holds fewer, one fact with one authoritative home,
+or walls held the rest as listed gaps. *"the first three converged"* is not a reason.
+
+blocker: an absent quantity concluded from a kind that cannot publish one · a holding drawn from
+secondaries alone · a scope drawn from a proof of existence · an adjective promoted to a number · a
+rate without its denominator, or rates of different denominators compared · a crowd cited as fact ·
+converge claimed across sources of one origin · fewer than 7 distinct sources with no stated reason · a count padded with repeats, snippets, or twin editions. nitpick: a vendor figure not named as the vendor's.
