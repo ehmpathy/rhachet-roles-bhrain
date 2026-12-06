@@ -354,27 +354,27 @@ describe('bhrowserSurface', () => {
       );
 
       then(
-        'the booted .min of each read rule carries its playbook, not only the full brief',
+        'the booted .min of each read rule names its playbook and the full brief that carries it',
         () => {
           const dirBriefs = path.join(
             DIR_REPO,
             'src/domain.roles/researcher/briefs',
           );
-          const blocksPerMin = [
-            ['rule.always.enumerate-before-an-absence-claim.md.min', 'getShut'],
-          ].map(([name, marker]) => ({
+          const minsOfPlaybook = [
+            'rule.always.enumerate-before-an-absence-claim.md.min',
+          ].map((name) => ({
             name,
-            found: getAllTsBlocks({ file: path.join(dirBriefs, name!) }).some(
-              (block) => block.includes(marker!),
-            ),
+            found: fs
+              .readFileSync(path.join(dirBriefs, name), 'utf-8')
+              .includes('expand-all-then-read.play.ts'),
           }));
-          expect(blocksPerMin.filter(({ found }) => !found)).toEqual([]);
+          expect(minsOfPlaybook.filter(({ found }) => !found)).toEqual([]);
         },
       );
 
       then('the clamp found playbooks to check', () => {
         const count = files.flatMap((file) => getAllTsBlocks({ file })).length;
-        expect(count).toBeGreaterThan(1);
+        expect(count).toBeGreaterThan(0);
       });
 
       then(
@@ -463,7 +463,6 @@ describe('bhrowserSurface', () => {
     const dirBriefs = path.join(DIR_REPO, 'src/domain.roles/researcher/briefs');
     const actions = [
       'rule.always.enumerate-before-an-absence-claim.md',
-      'rule.always.enumerate-before-an-absence-claim.md.min',
     ].flatMap((name) =>
       getAllTsBlocks({ file: path.join(dirBriefs, name) }).map((block) => ({
         name,
@@ -475,7 +474,6 @@ describe('bhrowserSurface', () => {
       then('each teaches one expand playbook', () => {
         expect(actions.map(({ name }) => name)).toEqual([
           'rule.always.enumerate-before-an-absence-claim.md',
-          'rule.always.enumerate-before-an-absence-claim.md.min',
         ]);
       });
     });

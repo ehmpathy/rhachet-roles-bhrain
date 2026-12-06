@@ -14,21 +14,36 @@ const yaml = require('js-yaml');
 const getOneBootDeclared = async (): Promise<{
   say: string[];
   ref: string[];
+  not: string[];
 }> => {
   const content = await fs.readFile(path.join(__dirname, 'boot.yml'), 'utf-8');
   // the shape is this repo's own boot.yml contract; a malformed file fails on access, loud
-  const parsed: { always: { briefs: { say?: string[]; ref?: string[] } } } =
-    yaml.load(content);
+  const parsed: {
+    always: { briefs: { say?: string[]; ref?: string[]; not?: string[] } };
+  } = yaml.load(content);
   return {
     say: parsed.always.briefs.say ?? [],
     ref: parsed.always.briefs.ref ?? [],
+    not: parsed.always.briefs.not ?? [],
   };
 };
+
+/**
+ * .what = whether a brief path matches a boot.yml `not` glob
+ * .why = a `not` brief is declared, read on demand by name; `*` spans one path segment
+ */
+const isMatchedByNotGlob = (input: { brief: string; glob: string }): boolean =>
+  new RegExp(
+    `^${input.glob
+      .split('*')
+      .map((part) => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&'))
+      .join('[^/]*')}$`,
+  ).test(input.brief);
 
 const RULES_OF_A_BROWSER_READ = [
   'briefs/rule.always.reach-for-bhrowser.md',
   'briefs/rule.forbid.websearch-and-webfetch.md',
-  'briefs/rule.require.headful-browser-for-web-search.md',
+  'briefs/rule.forbid.headless-web-reads.md',
   'briefs/rule.always.escalate-bot-walls-headful-then-human.md',
   'briefs/rule.always.enumerate-before-an-absence-claim.md',
   'briefs/rule.forbid.render-artifacts-as-facts.md',
@@ -39,14 +54,37 @@ describe('getResearcherRole', () => {
   given('[case1] boot.yml completeness', () => {
     when('[t0] briefs directory is enumerated', () => {
       then(
-        'every brief in briefs/ is declared in boot.yml as say or ref',
+        'every brief in briefs/ is declared in boot.yml as say, ref, or not',
         async () => {
           const briefFiles = (await fs.readdir(path.join(__dirname, 'briefs')))
             .filter((f) => f.endsWith('.md'))
             .map((f) => `briefs/${f}`);
           const declared = await getOneBootDeclared();
-          for (const brief of briefFiles)
-            expect([...declared.say, ...declared.ref]).toContain(brief);
+          const briefsUndeclared = briefFiles.filter(
+            (brief) =>
+              ![...declared.say, ...declared.ref].includes(brief) &&
+              !declared.not.some((glob) => isMatchedByNotGlob({ brief, glob })),
+          );
+          expect(briefsUndeclared).toEqual([]);
+        },
+      );
+      then(
+        'every `not` glob matches a brief, and none matches a say entry',
+        async () => {
+          const briefFiles = (await fs.readdir(path.join(__dirname, 'briefs')))
+            .filter((f) => f.endsWith('.md'))
+            .map((f) => `briefs/${f}`);
+          const declared = await getOneBootDeclared();
+          for (const glob of declared.not) {
+            expect(
+              briefFiles.some((brief) => isMatchedByNotGlob({ brief, glob })),
+            ).toBe(true);
+            expect(
+              declared.say.filter((brief) =>
+                isMatchedByNotGlob({ brief, glob }),
+              ),
+            ).toEqual([]);
+          }
         },
       );
     });
@@ -63,13 +101,19 @@ describe('getResearcherRole', () => {
     });
 
     when('[t2] each say brief is inspected', () => {
-      then('each ships a .min beside it', async () => {
-        const declared = await getOneBootDeclared();
-        for (const brief of declared.say)
-          await expect(
-            fs.access(path.join(__dirname, `${brief}.min`)),
-          ).resolves.toBeUndefined();
-      });
+      then(
+        'each ships a .min beside it, unless it is a short twin or the catalog index',
+        async () => {
+          const declared = await getOneBootDeclared();
+          const isShortForm = (brief: string) =>
+            brief.startsWith('briefs/rule.forbid.') ||
+            brief.startsWith('briefs/catalog.of=');
+          for (const brief of declared.say.filter((b) => !isShortForm(b)))
+            await expect(
+              fs.access(path.join(__dirname, `${brief}.min`)),
+            ).resolves.toBeUndefined();
+        },
+      );
     });
   });
 
@@ -112,6 +156,16 @@ describe('getResearcherRole', () => {
 
       when('[t2] the booted forbid brief is read, in full and in .min', () => {
         then('the pointer use of websearch is forbidden too', async () => {
+          const full = await fs.readFile(
+            path.join(
+              __dirname,
+              'briefs/rule.forbid.websearch-and-webfetch.md',
+            ),
+            'utf-8',
+          );
+          expect(full).toMatch(
+            /find a url, a name, a lead \| 🔴 \*\*forbidden\*\*/,
+          );
           for (const variant of ['', '.min']) {
             const text = await fs.readFile(
               path.join(
@@ -119,9 +173,6 @@ describe('getResearcherRole', () => {
                 `briefs/rule.forbid.websearch-and-webfetch.md${variant}`,
               ),
               'utf-8',
-            );
-            expect(text).toMatch(
-              /find a url, a name, a lead \| 🔴 \*\*forbidden\*\*/,
             );
             expect(text).not.toContain('tolerated');
           }

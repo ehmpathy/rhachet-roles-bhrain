@@ -1,57 +1,19 @@
 # rule.always.escalate-bot-walls-headful-then-human
 
-> **a page answers with a captcha, *"blocked"*, *"Just a moment..."*, or a `/sorry` url → escalate:
-> wait, then show it to the human, and only then unreachable. never an absence. never a fabricated
-> cite.**
+> **a captcha, *"blocked"*, *"Just a moment..."*, or `/sorry` → wait, then the human, then unreachable.
+> never an absence, never a cite.**
 
-| rung | the move |
-|---|---|
-| 1. wait | many walls clear on their own. wait up to 60 seconds, `rhx browser.snapshot --focused` every ~10; read on the moment it clears |
-| 2. the human | the wall outlasts the wait. leave the window open; the clone shows it — `rhx browser.display set --session <name> --as shown` — and the human clears it |
-| 3. unreachable | `--as shown` fails, or no human answers. record **unreachable, wall = `<kind>`**, a gap |
-
-every rung assumes a headfull start: a headless session restarts first —
-`rhx browser.start --mode headfull --as ghost --session <name> --refresh`.
-
-## 🔴 .a probe subagent cannot reach the human
-
-at rung 2 the probe does **not** stop its browser. it returns a **wall report** to the clone:
-session (still open) · url · wall kind · stall point. the clone shows each held window (`--as
-shown`), then asks the human **once**, every session listed with its url and wall kind — when the
-dispatch settles, or sooner once all 5 windows are held (a held window counts toward the cap). a
-show that fails is quoted in the ask, its fix named. 🔴 in a driven route the ask is a halt —
-`rhx route.stone.set --stone <stone> --as blocked` — since a stop hook and a reminder would push
-the clone past a mere end of turn; with no route, it ends its turn on the ask. the halt takes two
-steps: write the ask into `$route/blocker/<stone>.md`, then run the command — its first call is a
-challenge for that file, and the second records the halt. on go, the next `--as` lifts it.
-
-on go, the clone sends each window back — `rhx browser.display set --session <name> --as ghost` —
-and re-dispatches each probe with its report. a display switch never restarts chromium, so the
-cleared page survives: 🔴 the probe skips `browser.start` and runs `browser.describe`. *"browser
-already active"* on your own session means proceed — never `--refresh` (it kills the cleared
-window), never *"not set up"*. its profile is deleted at teardown, so no clear carries to another
-probe. 🔴 a wall that still stands after the go is no second ask: unreachable, wall = `<kind>`, with
-its url. cleared or declined, the owner probe then runs `rhx browser.stop --session <name>`; a later
-round names its sessions afresh (`…-v2-qN`), so a held window never blocks it.
-
-the detection tiers are the browser's own: `stealth/ref.antibot-escalation` (foreign —
-`rhachet-roles-bhrowser`, role `playwright`).
+1. **wait** up to 60 seconds, `rhx browser.snapshot --focused` every ~10
+2. **the human** — a probe keeps the window open and reports session · url · wall kind; the clone runs
+   `rhx browser.display set --session <name> --as shown` per window and asks **once**, all listed
+3. **unreachable, wall = `<kind>`** — `--as shown` fails (quote the error and the fix) or no one answers
 
 | when… | then… |
 |---|---|
-| the snapshot shows a captcha, block, interstitial | name it a wall. it is not content |
-| a wall appears | wait up to 60 seconds, a snapshot every ~10 |
-| you are a probe, the wall outlasts the wait | session open, wall report back. do not stop the browser |
-| you are the clone, wall reports arrive | `--as shown` per session, then one ask to the human, at most 5 |
-| the human says go | `--as ghost` per session, then re-dispatch |
-| you resume after the human's go | skip `browser.start`; describe the session as it stands |
-| *"browser already active"* on your own session | the window is open. proceed, never `--refresh` |
-| the human is away | the ask stands. naught times out, naught is guessed |
-| the wall still stands after the human's go | no second ask. unreachable, wall = `<kind>` |
-| you would write an absence or a cite from a walled source | 🔴 stop. a wall yields neither |
+| a route drives you | the ask is a halt: `$route/blocker/<stone>.md`, then `--as blocked` twice |
+| the human says go | `--as ghost` per window; re-dispatch each probe |
+| you resume | skip `browser.start`; *"browser already active"* = proceed, never `--refresh` |
+| the wall stands after the go | no second ask; unreachable |
 
-blocker: an absence claim from a walled page · a cite of a source never read past its wall · a wall
-shown or marked unreachable before the 60-second wait · a wall marked unreachable while the human
-could still be shown it · in a driven route, a wall ask that is not a `--as blocked` halt · a resumed
-probe that refreshed or abandoned its own live session.
-nitpick: a walled session stopped before the report · one ask per wall rather than per dispatch.
+blocker: an absence or cite from a walled page · unreachable before the wait, or while a human could
+be shown it · a route ask that is not a halt · a resumed probe that refreshed.

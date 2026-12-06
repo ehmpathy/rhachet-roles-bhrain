@@ -27,10 +27,17 @@ the wisher's verbatim words that changed this route's work. one entry per uttera
 | `S15-many-walls-clear-within-a-minute` | settlement | the first rung of the wall ladder is a wait of up to sixty seconds |
 | `S16-init-research-only-when-asked` | correction | `init.research` runs only when a human asks for a route |
 | `S17-cite-by-anchor-into-a-citations-zoom` | contract | cite inline by `[anchor]`; the full bibliography is a `.citations.md` zoom, in the greats' slimmed form |
+| `S18-never-guess-a-url` | correction | url discovery is the researcher's conduct; every url opened is harvested from a page, never guessed |
+| `S19-survey-sibling-repos-for-research-lessons` | settlement | research lessons proven in domain repos are adopted into the generic researcher |
+| `S20-at-least-seven-sources-by-default` | contract | a yield rests on at least 7 distinct sources by default; fewer needs a stated reason |
+| `S21-enbrief-optional-tactics-in-a-catalog` | correction | situational generic lessons are enbriefed as tactics in a catalog, index at say, entries at ref |
+| `S22-a-forbid-twin-for-every-require` | contract | each require rule has a forbid twin at boot; the require keeps the argument at ref |
+| `S23-boot-the-researcher-under-5k` | contract | the researcher boots at or under 5,000 tokens via catalogs and short forms |
+| `S24-reinforce-converge-contrast` | settlement | sources are weighed as converge or contrast, never agree, support, or refute |
 
 ## .counts
 
-- 17 entries · 5 contracts · 7 settlements · 5 corrections · 0 coinages
+- 24 entries · 8 contracts · 9 settlements · 7 corrections · 0 coinages
 
 ## .gaps
 

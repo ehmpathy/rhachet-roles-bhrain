@@ -1,0 +1,22 @@
+# rule.require.cite-the-adjacency-not-the-item
+
+> **you are about to rank options, number a priority list, or write a superlative → for each pair,
+> cite why A precedes B. if you cannot, A and B share a tier.**
+
+a source per item is not a source for the order. a rank reads as layout, so it survives audits that
+catch a bad percentage — yet the reader works it top-down, and an order over `n` items asserts
+`n(n-1)/2` judgments.
+
+| what ranks A above B? | verdict |
+|---|---|
+| a cited gate, uniqueness, mechanism, measurement, or clock | ✅ keep |
+| *"it felt more important"* · the order you typed them in | 🔴 same tier |
+| a claim elsewhere in the yield contradicts it | 🔴🔴 blocker |
+
+| when… | then… |
+|---|---|
+| you write *"best"*, *"likeliest"*, *"most"*, *"top"* | name the comparison class and the source that ranks it |
+| an order is challenged | declare tiers in words, with a membership test. never re-sort rows others cite by number |
+
+blocker: an adjacency no source supports · an order the yield itself contradicts · a superlative over
+an empty or unstated comparison class · a repair by renumber. nitpick: a tier with no membership test.

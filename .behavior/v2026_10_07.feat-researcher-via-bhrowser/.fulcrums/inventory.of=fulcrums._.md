@@ -28,4 +28,7 @@ calls best-guessed mid-drive, for the council at the end.
 | `F22-the-bhuild-role-bump-rides-along` | `rhachet-roles-bhuild` 0.21.37 → 0.23.1 stays in this tree rather than a change of its own | clean | moot — the rebase onto main took main's 0.24.0 | 85% |
 | `F23-a-failed-open-is-reported-on-each-stream` | a failed `--open` warns on stderr and marks the wish leaf on stdout, so each stream reads alone | clean | open | 75% |
 | `F24-probe-yields-keep-their-names-beside-a-citations-zoom` | probe yields keep their stone-given names; the `.citations.md` zoom suffixes them rather than a `._.md` rename | clean | open | 80% |
-| `F25-the-researcher-boot-budget-rises-to-carry-its-cues` | the researcher boot budget rises 4,500 → 8,750 to carry its ten new cues at say, rather than ref them | clean | open | 70% |
+| `F25-the-researcher-boot-budget-rises-to-carry-its-cues` | the researcher boot holds 5,000 (payload 4,995): cues at say; requires, examples, tactics read by name via `not` | clean | open | 80% |
+| `F26-require-rules-ref-out-behind-forbid-twins` | forbid twins at say, require rules at ref | clean | open | 80% |
+| `F27-eleven-lessons-merged-into-three-rules` | ~12 survey lessons merge into three require rules plus hold-rivals | clean | open | 75% |
+| `F28-rhight-mhedic-lessons-adopted-as-generic` | generic lessons adopted; publishability, redaction, fullsun, disclaimers, peer-gate, patent left domain-only | clean | open | 85% |

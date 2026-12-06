@@ -1,46 +1,13 @@
 # rule.forbid.websearch-and-webfetch
 
-> **`websearch` and `webfetch` do not return a source. they return a MODEL'S SUMMARY of a source —
-> and they return it in the shape a source would take. so neither is used, for any read.**
+> **`websearch` and `webfetch` return a model's summary of a source, in a source's shape. never use
+> either — not for a lead, not for a url, not for a quote.** search in the browser instead.
 
-| the use | verdict |
-|---|---|
-| find a url, a name, a lead | 🔴 **forbidden** — search in `bhrowser` |
-| confirm a term exists | 🔴 **forbidden** — search in `bhrowser` |
-| quote it, cite it, or draw a conclusion from it | 🔴 **forbidden** |
-| assert what a source says, or what **no** source says, on their output | 🔴 **forbidden** |
+a summary that omits and one that invents look identical to a faithful read, and the tidy answer to
+your exact question is the summarizer's tell. measured 2026-08-30: one paraphrase in a blockquote
+dropped the word `mixed` and spread to four briefs.
 
-## 🔴 .the pointer is not a safe use either
+> **test: did I read the page, or an account of the page?** an account → open the page.
 
-- the leads are already filtered by a ranker you cannot inspect — the wrong three sources yield a
-  flawless report about the wrong three sources
-- `bhrowser` searches too, on a real results page, so no lead needs a search api
-- a side lane allowed *"when the browser is unavailable"* is reached for whenever it is inconvenient
-
-⇒ `bhrowser` does not resolve → **the browser is not set up**. halt with the setup fix; never
-search around it.
-
-## .why — a paraphrase in a quote's clothes
-
-| tool | hands back | drops, silently |
-|---|---|---|
-| `websearch` | the index's snippet, cut for your query | each passage outside the window |
-| `webfetch` | a model's answer to your prompt | details it judged irrelevant — and **adds** what it inferred |
-
-⇒ a summary that omits and one that invents look identical to a faithful read. and a citation is
-inherited without a re-check — **one defect per future reader, forever**.
-
-**measured, 2026-08-30, this repo:** one human paraphrase in a blockquote dropped the word `mixed`
-and spread to four briefs. these tools manufacture that artifact on every call.
-
-| when… | then… |
-|---|---|
-| you reach for `websearch` for a lead, a url, a name | 🔴 `rhx browser.start --mode headfull --as ghost`, and search there |
-| you reach for `webfetch` on a known url | 🔴 open it in the browser and snapshot it |
-| a summary answers your exact question, tidily | 🔴 the tidiness is the summarizer's tell |
-| you write *"per `<source>`, X"* or a blockquote | the words must come off the page, read in the browser |
-
-> **test: "did I read the page, or an account of the page?"** an account → open the page.
-
-blocker: a `websearch`/`webfetch` call for any read — lead, existence, evidence · a quote or
-`"per <source>"` built on their output · an unset browser answered with a search fallback.
+blocker: any `websearch`/`webfetch` call for a read · a quote or *"per `<source>`"* built on their
+output · a browser that will not resolve answered with a search fallback — halt with the setup.

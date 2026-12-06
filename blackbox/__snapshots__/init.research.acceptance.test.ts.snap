@@ -915,15 +915,15 @@ examples:
 exports[`init.research given: [case5] a clone enrolled as researcher, with no research route when: [t0] the researcher role boots then: the bhrowser path and the browser-read rules are booted 1`] = `
 "<stats>
 quant
-  ├── files = 17
-  │   ├── briefs = 15
-  │   │   ├── say = 11
-  │   │   └── ref = 4
+  ├── files = 46
+  │   ├── briefs = 44
+  │   │   ├── say = 17
+  │   │   └── ref = 27
   │   └── skills = 1
-  │       ├── say = 1
-  │       └── ref = 0
-  ├── tokens = 8,570 (full emitted payload, o200k_base)
-  └── budget = 8,570 / 8,750 tokens (98% used)
+  │       ├── say = 0
+  │       └── ref = 1
+  ├── tokens = 7,462 (full emitted payload, o200k_base)
+  └── budget = 7,462 / 7,500 tokens (99% used)
 </stats>
 
 <readme path=".agent/repo=bhrain/role=researcher/readme.md">
@@ -974,13 +974,19 @@ a route:
 | the moment | the rule |
 |---|---|
 | a tool is reached for | \`rule.always.reach-for-bhrowser\` · \`rule.forbid.websearch-and-webfetch\` |
-| the browser starts | \`rule.require.headful-browser-for-web-search\` |
+| the browser starts | \`rule.forbid.headless-web-reads\` |
 | a captcha or block appears | \`rule.always.escalate-bot-walls-headful-then-human\` |
 | *"X is not there"* is about to be written | \`rule.always.enumerate-before-an-absence-claim\` |
+| a url is about to be opened | \`rule.forbid.spray-and-pray-urls\` |
 | a value is about to be cited off a page | \`rule.forbid.render-artifacts-as-facts\` |
-| a citation is about to be written | \`rule.require.cite-only-what-the-capture-shows\` · \`rule.require.cite-by-anchor\` |
+| a citation is about to be written | \`rule.forbid.citation-fields-from-memory\` · \`rule.forbid.unanchored-claims\` |
+| a quote is trimmed, or a claim is matched to a source | \`rule.forbid.excerpts-that-drop-the-sources-bounds\` · \`rule.forbid.claims-a-source-kind-cannot-carry\` |
+| an order or a rival explanation is about to be asserted or dropped | \`rule.forbid.unsourced-ranks\` · \`rule.forbid.rivals-dropped-without-an-eliminator\` |
+| the gap list forms | \`rule.forbid.yield-kind-picked-after-the-draft\` |
 | a ratio or *"Nx cheaper"* is about to be written | \`rule.always.settle-or-drop-the-headline\` |
 | \`init.research\` is reached for | \`rule.forbid.unasked-research-routes\` |
+
+each forbid is the twin of a \`rule.require.*\` that holds its argument at \`ref\`; read the require when the twin fires and the why is needed. optional moves — \`catalog.of=research-tactic._\` (index at boot, entries at \`ref\`) — are read when an index cue matches.
 
 how to drive the browser is bhrowser's own role to teach. the setup — install, link, chromium, and
 the three allowances — lives in \`rule.always.reach-for-bhrowser\`, booted with the role. a probe's teardown runs \`rhx rmsafe\`, a
@@ -999,84 +1005,50 @@ npx rhachet run --repo bhrain --role researcher --skill init.research --name con
 
 </readme>
 
+<brief.say path=".agent/repo=bhrain/role=researcher/briefs/catalog.of=research-tactic._.md">
+# catalog.of=research-tactic
+
+optional moves. the rules fire on every read; a tactic fires only when the work has its shape. scan
+the index, open the entry whose cue matches, skip the rest. entries: \`catalog.of=research-tactic.tactic=<slug>.md\`.
+
+| tactic | reach for it when… |
+|---|---|
+| \`write-the-yield-as-you-go\` | the research will outlive this turn |
+| \`accrue-reusable-facts\` | facts found here will serve the next question; or the domain is closed |
+| \`climb-facts-to-lines-to-todos\` | the yield must end in must-dos and must-nots |
+| \`sweep-for-what-sources-grant\` | sources impose terms — a law, contract, spec, policy |
+| \`keep-a-source-ledger\` | the same publishers recur across questions |
+| \`cache-the-source-as-read\` | a human will act on a quote from a page that may change |
+| \`matrix-a-claim-across-its-set\` | the answer differs by state, version, vendor, or region |
+| \`test-the-conclusion-blind\` | a conclusion will drive an act, or one explanation won early |
+| \`census-against-a-complete-frame\` | the question says *all*, *every*, or *the full list* |
+| \`fuse-social-and-formal-streams\` | the question is causal and the literature is thin |
+| \`verify-on-the-authoritative-record\` | the yield says an entity is licensed, approved, insured, current |
+| \`probe-a-perishable-fact\` | a price, stock, wait, hours, or *"latest"* is about to be stated |
+| \`phrase-the-gaps-and-silences\` | the reader may read silence as safety |
+| \`label-likelihood-as-buckets\` | rivals need a rank and no source gives a rate |
+| \`trace-the-causal-chain\` | *"why did this happen?"* with several plausible levers |
+
+</brief.say>
+
 <brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.always.enumerate-before-an-absence-claim.md.min">
 # rule.always.enumerate-before-an-absence-claim
 
-> **you are about to write *"X is not there"* — not on the page, not in the docs, not public →
-> open every expander and read the authoritative enumeration first. otherwise write *"i could not
-> find X"*, and say what you tried.**
+> **you are about to write *"X is not there"* → open every expander and read the authoritative
+> enumeration first. else write *"i could not find X"*, with what you tried.**
 
-| you did | it proves |
+| you did | it proves only |
 |---|---|
-| guessed a url → 404 | that **path** is wrong |
-| searched → no hit | that **query** missed |
-| read \`/llms.txt\`, a nav, a toc → no mention | that **index** omits it |
-| read the page with expanders shut → no mention | the **visible** text omits it |
-| opened every expander → no mention | the **page** omits it |
-| read the **authoritative enumeration** → no entry | it is **absent** |
+| a url 404'd · a search missed · a nav or \`/llms.txt\` omits it | that **path**, **query**, or **index** missed |
+| read the page with folds shut | the **visible** text omits it |
+| opened every fold | the **page** omits it |
+| read \`sitemap.xml\`, an api index, a manifest, a spec, a repo tree — no entry | it is **absent** — cite it, its size, the date |
 
-the authoritative enumeration lists everything: \`sitemap.xml\` · an api reference index · a package
-manifest · an openapi spec · a repo tree.
+expand before you read: the playbook \`.play/temporary/<session>.expand-all-then-read.play.ts\`, in the
+\`.md\` beside this. a nonzero \`shut\` count, or a url that moved mid-expand, licenses no absence.
+measured 2026-10-06: a help page's shut read omitted the answer its expanded read held.
 
-expand before you read — \`.play/temporary/<session>.expand-all-then-read.play.ts\`. the page is
-typed inline and no \`document\` is touched, so the playbook needs no package and no dom lib:
-
-\`\`\`ts
-type PageExpandable = {
-  goto: (url: string) => Promise<unknown>;
-  waitForLoadState: (state: 'load') => Promise<void>;
-  locator: (selector: string) => {
-    count: () => Promise<number>;
-    nth: (index: number) => { click: (options: { timeout: number }) => Promise<void> };
-  };
-  url: () => string;
-  innerText: (selector: string) => Promise<string>;
-};
-export const action = async (input: { page: PageExpandable }) => {
-  const target = 'https://support.google.com/google-ads/answer/2375433';
-  await input.page.goto(target);
-  await input.page.waitForLoadState('load');
-  const getShut = () => // a link is no fold: its click would leave the page
-    input.page.locator(
-      'details:not([open]) > summary:visible, [aria-expanded="false"]:not(a[href]):visible',
-    );
-  const urlExpandFrom = input.page.url(); // a click that navigates anyway shows as a new url
-  // re-query per click: a locator is lazy, an opened fold leaves, a nested one joins
-  const openFrom = async (skipped: number, clicks: number): Promise<void> => {
-    if (clicks >= 200 || (await getShut().count()) <= skipped) return;
-    const opened = await getShut() // a covered fold fails in 2s, stepped past; \`shut\` counts it
-      .nth(skipped)
-      .click({ timeout: 2000 })
-      .then(() => true, () => false);
-    return openFrom(opened ? skipped : skipped + 1, clicks + 1);
-  };
-  await openFrom(0, 0);
-  const shut = await getShut().count(); // above zero: partial, licenses no absence
-  const text = await input.page.innerText('body'); // text first; the url vouches for it
-  return { target, urlExpandFrom, url: input.page.url(), shut, text };
-};
-\`\`\`
-
-\`url\` other than \`urlExpandFrom\` → a click navigated, and \`text\` is another page's: do not quote
-it. narrow \`getShut\` past that toggle and run again.
-
-\`shut\` above zero → an overlay covers a fold: dismiss it and run again, or write *"i could not find
-X"*. a site whose folds carry neither \`<details>\` nor \`aria-expanded\` needs its fold class added.
-a nav menu or language picker also carries \`aria-expanded\`: scope to \`main [aria-expanded="false"]\`.
-an accordion that shuts one fold as it opens the next: click and read each fold in turn.
-
-measured 2026-10-06, a google ads help page: the shut read held no mention of prepaid cards; the
-expanded read held the answer.
-
-| when… | then… |
-|---|---|
-| 🔴 you would write *"the page does not mention X"* | open every expander, re-read |
-| 🔴 you would write *"X is not public"* | read the enumeration first |
-| no enumeration exists | *"i could not find X"*, with the tool and paths tried |
-| the enumeration, read in full, has no entry | absence **licensed** — cite it, its size, the date |
-
-blocker: an absence claim from an unexpanded read · from a 404, a search miss, or a partial index
-alone.
+blocker: an absence from an unexpanded read, a 404, a search miss, or a partial index.
 nitpick: *"could not find"* with no tool or paths named.
 
 </brief.say>
@@ -1084,89 +1056,54 @@ nitpick: *"could not find"* with no tool or paths named.
 <brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.always.escalate-bot-walls-headful-then-human.md.min">
 # rule.always.escalate-bot-walls-headful-then-human
 
-> **a page answers with a captcha, *"blocked"*, *"Just a moment..."*, or a \`/sorry\` url → escalate:
-> wait, then show it to the human, and only then unreachable. never an absence. never a fabricated
-> cite.**
+> **a captcha, *"blocked"*, *"Just a moment..."*, or a \`/sorry\` url → wait, then show the human, and
+> only then unreachable. never an absence, never a cite.**
 
 | rung | the move |
 |---|---|
-| 1. wait | many walls clear on their own. wait up to 60 seconds, \`rhx browser.snapshot --focused\` every ~10; read on the moment it clears |
-| 2. the human | the wall outlasts the wait. leave the window open; the clone shows it — \`rhx browser.display set --session <name> --as shown\` — and the human clears it |
-| 3. unreachable | \`--as shown\` fails, or no human answers. record **unreachable, wall = \`<kind>\`**, a gap |
-
-every rung assumes a headfull start: a headless session restarts first —
-\`rhx browser.start --mode headfull --as ghost --session <name> --refresh\`.
-
-## 🔴 .a probe subagent cannot reach the human
-
-at rung 2 the probe does **not** stop its browser. it returns a **wall report** to the clone:
-session (still open) · url · wall kind · stall point. the clone shows each held window (\`--as
-shown\`), then asks the human **once**, every session listed with its url and wall kind — when the
-dispatch settles, or sooner once all 5 windows are held (a held window counts toward the cap). a
-show that fails is quoted in the ask, its fix named. 🔴 in a driven route the ask is a halt —
-\`rhx route.stone.set --stone <stone> --as blocked\` — since a stop hook and a reminder would push
-the clone past a mere end of turn; with no route, it ends its turn on the ask. the halt takes two
-steps: write the ask into \`$route/blocker/<stone>.md\`, then run the command — its first call is a
-challenge for that file, and the second records the halt. on go, the next \`--as\` lifts it.
-
-on go, the clone sends each window back — \`rhx browser.display set --session <name> --as ghost\` —
-and re-dispatches each probe with its report. a display switch never restarts chromium, so the
-cleared page survives: 🔴 the probe skips \`browser.start\` and runs \`browser.describe\`. *"browser
-already active"* on your own session means proceed — never \`--refresh\` (it kills the cleared
-window), never *"not set up"*. its profile is deleted at teardown, so no clear carries to another
-probe. 🔴 a wall that still stands after the go is no second ask: unreachable, wall = \`<kind>\`, with
-its url. cleared or declined, the owner probe then runs \`rhx browser.stop --session <name>\`; a later
-round names its sessions afresh (\`…-v2-qN\`), so a held window never blocks it.
-
-the detection tiers are the browser's own: \`stealth/ref.antibot-escalation\` (foreign —
-\`rhachet-roles-bhrowser\`, role \`playwright\`).
+| 1. wait | up to 60 seconds, \`rhx browser.snapshot --focused\` every ~10; read on the moment it clears |
+| 2. the human | a probe leaves the window open and returns a wall report (session · url · wall kind · stall point). the clone runs \`rhx browser.display set --session <name> --as shown\` per session, then asks the human **once**, every window listed — at dispatch end, or when all 5 are held |
+| 3. unreachable | \`--as shown\` fails (quote the error and the fix), or no human answers → **unreachable, wall = \`<kind>\`**, a gap |
 
 | when… | then… |
 |---|---|
-| the snapshot shows a captcha, block, interstitial | name it a wall. it is not content |
-| a wall appears | wait up to 60 seconds, a snapshot every ~10 |
-| you are a probe, the wall outlasts the wait | session open, wall report back. do not stop the browser |
-| you are the clone, wall reports arrive | \`--as shown\` per session, then one ask to the human, at most 5 |
-| the human says go | \`--as ghost\` per session, then re-dispatch |
-| you resume after the human's go | skip \`browser.start\`; describe the session as it stands |
-| *"browser already active"* on your own session | the window is open. proceed, never \`--refresh\` |
-| the human is away | the ask stands. naught times out, naught is guessed |
-| the wall still stands after the human's go | no second ask. unreachable, wall = \`<kind>\` |
-| you would write an absence or a cite from a walled source | 🔴 stop. a wall yields neither |
+| the session was headless | restart \`--mode headfull --as ghost --refresh\` first |
+| you drive a route and must ask | halt: write \`$route/blocker/<stone>.md\`, run \`--as blocked\` twice (the first is a challenge) |
+| the human says go | \`--as ghost\` per session, re-dispatch each probe with its report |
+| you are the resumed probe | skip \`browser.start\`; \`browser.describe\`. *"browser already active"* on your own session = proceed, never \`--refresh\` |
+| the wall stands after the go | no second ask. unreachable, with its url |
+| cleared or declined | the owner probe runs \`rhx browser.stop --session <name>\` |
 
-blocker: an absence claim from a walled page · a cite of a source never read past its wall · a wall
-shown or marked unreachable before the 60-second wait · a wall marked unreachable while the human
-could still be shown it · in a driven route, a wall ask that is not a \`--as blocked\` halt · a resumed
-probe that refreshed or abandoned its own live session.
-nitpick: a walled session stopped before the report · one ask per wall rather than per dispatch.
+blocker: an absence or a cite from a walled page · shown or unreachable before the 60-second wait ·
+unreachable while a human could still be shown it · a route ask that is not a \`--as blocked\` halt · a
+resumed probe that refreshed its own live session.
+
+⇒ the full ladder, the wall report, and the halt: the \`.md\` beside this.
 
 </brief.say>
 
 <brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.always.reach-for-bhrowser.md.min">
 # rule.always.reach-for-bhrowser
 
-> **every web read goes through \`bhrowser\` — a real browser, headfull as a ghost. the search, the
-> page, the quote. \`websearch\` and \`webfetch\` are never the reach — and the yield names the tool
-> and mode it used, per source.**
-
-holds with or without a research route. a one-off question reaches the web the same way.
+> **every web read — search, page, quote — goes through \`bhrowser\`, headfull as a ghost, route or
+> no route. the yield names tool and mode per source: \`bhrowser (headfull, ghost)\`.**
 
 \`\`\`sh
 rhx browser.start --mode headfull --as ghost --session <name>
 \`\`\`
 
-headfull presents a human's fingerprint, so most walls never fire. ghost renders off every screen,
-with no display needed; \`browser.display set --as shown\` puts it before the human when a wall needs
-them. **how to drive it is bhrowser's to teach** — \`rhachet-roles-bhrowser\`, role \`playwright\`.
+how to drive it is bhrowser's to teach (\`rhachet-roles-bhrowser\`, role \`playwright\`).
 
-🔴 **the guard against a shared browser is the name.** the debug port is a hash of repo and name, so
-two names that hash alike share one browser, silently (bhrowser#21). in a route, use the names init
-stamped; with no route, \`<topic>-v<yyyy_mm_dd>-q<N>\`. before you quote, check the page landed on the
-host you sent it to (\`www.\` aside) — another host is a wall or not yours. at most 5 windows open at
-once, a window held at a wall included. when the probe settles: \`rhx browser.stop --session <name>\`,
-then \`rhx rmsafe --path '.cache/browser.<name>' --recursive\` — the profile holds cookies.
+| when… | then… |
+|---|---|
+| you name a session | the name init stamped; else \`<topic>-v<yyyy_mm_dd>-q<N>\`. never \`default\`, never \`--session\` omitted — the port hashes the name, and a shared one is every caller's tab |
+| a page loads | \`rhx browser.snapshot --focused\`; check it landed on the host you sent it to |
+| a pdf, a download, or an empty body | no read — \`unreachable, wall = pdf\`; never quote, never absent |
+| more than 5 windows would be open | wait; a window held at a wall counts |
+| the probe settles | \`rhx browser.stop --session <name>\`, then \`rhx rmsafe --path '.cache/browser.<name>' --recursive\` |
+| \`rhx browser.start\` fails | halt; quote the error and its fix. never a fallback |
 
-🔴 **absent or broken → halt with the fix, never a fallback.** the peer is optional:
+absent peer → halt with the setup:
 
 \`\`\`sh
 npm install --save-dev rhachet-roles-bhrowser@0.3          # pnpm: pnpm add -D rhachet-roles-bhrowser@0.3 playwright
@@ -1174,25 +1111,11 @@ npx rhachet roles link --repo bhrowser --role playwright
 npx playwright install chromium
 \`\`\`
 
-any other start failure arrives as bhrowser's own error, with its fix — quote it and halt.
-the allowances a clone needs: \`Edit(.play/temporary/**)\`, \`Bash(rhx browser*)\`, \`Bash(rhx rmsafe*)\`.
+allowances: \`Edit(.play/temporary/**)\`, \`Bash(rhx browser*)\`, \`Bash(rhx rmsafe*)\`.
 
-| when… | then… |
-|---|---|
-| you are about to look anything up on the web | 🔴 \`rhx browser.start --mode headfull --as ghost\`. the search runs in the browser too |
-| you dispatch a probe subagent | the session init stamped for its question, never a name of its own |
-| a page loads | \`rhx browser.snapshot --focused\` before you assume |
-| the page has expanders, tabs, *"show more"* | open them first (\`rule.always.enumerate-before-an-absence-claim\`) |
-| a captcha, *"blocked"*, or an interstitial appears | \`rule.always.escalate-bot-walls-headful-then-human\` |
-| a value reads blank, \`$\`, or the same on every page | \`rule.forbid.render-artifacts-as-facts\` |
-| the target is a pdf or a download, or the body text comes back empty | no read: never quote it, never an absence. the row is \`unreachable, wall = pdf\` |
-| you cite what you read | \`rule.require.cite-only-what-the-capture-shows\` |
-| you write a yield | tool **and mode** per source — \`bhrowser (headfull, ghost)\` |
-| \`rhx browser.start\` fails | halt; quote the error and its fix. never fall back |
-
-blocker: a web read through \`websearch\`/\`webfetch\`, any purpose · a headless search · a yield with no
-tool and mode per source · a broken browser answered with a fallback · a page quoted from a host it was
-not sent to · a bare, shared, or self-chosen session name where init stamped one.
+blocker: a read via \`websearch\`/\`webfetch\` · a headless search · no tool and mode per source · a
+fallback on a broken browser · a quote from a host it was not sent to · a self-chosen name where init
+stamped one · a read on \`default\` or with no \`--session\`.
 
 </brief.say>
 
@@ -1224,6 +1147,91 @@ nitpick: a ratio over 10x with no falsification check.
 
 </brief.say>
 
+<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.forbid.citation-fields-from-memory.md">
+# rule.forbid.citation-fields-from-memory
+
+> **you are about to fill a citation field → never write one the browser capture did not show.** a
+> field from memory — an author, a date, a title, a page — is a fabricated cite, however likely.
+
+| forbidden | instead |
+|---|---|
+| a field the capture did not show | leave it blank |
+| a quote on a source you hold as metadata only (☑️) | cite the metadata; take the words from an open source that converges, its own row |
+| a paywalled origin quoted as if read | ☑️ by title; ✅ the words from the open source |
+| a quote reworded to pass a hook | retry it verbatim |
+| a draft cited as final | cite it as a draft |
+
+blocker: each row above.
+
+⇒ the two grades and when each holds: \`rule.require.cite-only-what-the-capture-shows\`.
+
+</brief.say>
+
+<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.forbid.claims-a-source-kind-cannot-carry.md">
+# rule.forbid.claims-a-source-kind-cannot-carry
+
+> **you are about to write a claim, or its absence → never draw it from a kind of source that cannot
+> hold it.** that failure reads exactly like the answer being absent, or settled. read elsewhere,
+> not more.
+
+| forbidden | instead |
+|---|---|
+| *"no rate is published"* from a consumer page | a reference source with a denominator, or the primary study |
+| what a ruling, spec, paper, or terms page holds, from write-ups of it | the document, read whole |
+| what a policy or license covers, from a certificate, badge, or listing | the operative document |
+| a vendor's accuracy, speed, or price as fact | an independent measurement, or name it the vendor's |
+| a forum cited as fact, or for a rate | a signal to verify; read the replies |
+| *"rare"* turned into a number; a rate without its denominator; rates of unlike denominators compared | carry the adjective as an adjective; keep each denominator |
+| *"sources converge"* across one origin | dedupe by url, then origin — one publisher's twin editions are one |
+| a yield on fewer than **7** distinct sources, no reason stated | read more, or state beside the count why the field holds fewer |
+| a count padded with repeats, snippets, or empty captures | count what survives the dedupe |
+
+blocker: each row above, except a vendor figure not named as the vendor's (nitpick).
+
+⇒ the kinds table, the measured cases, and the valid reasons to go below seven:
+\`rule.require.source-kind-can-carry-the-claim\`.
+
+</brief.say>
+
+<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.forbid.excerpts-that-drop-the-sources-bounds.md">
+# rule.forbid.excerpts-that-drop-the-sources-bounds
+
+> **you are about to let a quote back a claim → never take the span alone.** a verbatim, well-sourced
+> quote that drops its author's "but" passes every provenance check and still misreports the source.
+
+| forbidden | instead |
+|---|---|
+| a quote taken from the matched span alone | read the whole post, section, or opinion |
+| two quotes from one source, the gap between unread | read the lines between them |
+| a claim about what a source holds, from a snippet | search the capture for \`we do not decide\` · \`not at issue\` · \`need not reach\` · \`out of scope\` · \`limitations\` |
+| a fragment that does not parse alone, shipped as is | re-pull the paragraph — a duty, never a verdict |
+| an excerpt that strips a caution, limit, or exception | 🔴 carry the bound with the quote; audit these first |
+
+blocker: each row above.
+
+⇒ the tells and the measured cases: \`rule.require.excerpt-carries-the-qualifier\`.
+
+</brief.say>
+
+<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.forbid.headless-web-reads.md">
+# rule.forbid.headless-web-reads
+
+> **you are about to search, or read a source site → never headless.** a headless browser carries a
+> bot fingerprint; engines answer it with a captcha, a stub, or zero hits, and the yield cannot tell.
+> start \`--mode headfull --as ghost\`.
+
+| forbidden | instead |
+|---|---|
+| a search or a source read on a headless session | \`rhx browser.start --mode headfull --as ghost --session <name>\` |
+| zero hits taken as evidence with no snapshot | \`rhx browser.snapshot --focused\` — a captcha is a wall, not an empty field |
+| a failed headfull start answered with a headless one | halt; quote bhrowser's error and its fix |
+
+blocker: each row above.
+
+⇒ why, and the ghost: \`rule.require.headful-browser-for-web-search\`.
+
+</brief.say>
+
 <brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.forbid.render-artifacts-as-facts.md.min">
 # rule.forbid.render-artifacts-as-facts
 
@@ -1252,6 +1260,69 @@ filled with a guess · a contract claim from a promotional page alone.
 
 </brief.say>
 
+<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.forbid.rivals-dropped-without-an-eliminator.md">
+# rule.forbid.rivals-dropped-without-an-eliminator
+
+> **you are about to conclude → never drop a rival explanation by its odds, by an absence of evidence,
+> or by the leader's strength.** only a source or test that separates it out eliminates it. sort every
+> source per rival as **converge** (its own path to the claim) or **contrast** (a different view the
+> claim must answer).
+
+| forbidden | instead |
+|---|---|
+| a rival dropped with no named eliminator | keep it live, ranked, with the test that would clear it |
+| an advice catastrophic under a live rival | veto it until the rival is eliminated — probability ranks, severity vetoes |
+| converge counted across one origin | one origin converges once |
+| a contrast left unanswered | narrow the claim, bound it, or rebut the source, in its row |
+| *agree* / *support* / *refute* of a source | \`converge\` / \`contrast\` |
+
+blocker: each row above, except the last (nitpick).
+
+⇒ the rows, the cues, and the envelope: \`rule.require.hold-rivals-until-eliminated\`.
+
+</brief.say>
+
+<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.forbid.spray-and-pray-urls.md.min">
+# rule.forbid.spray-and-pray-urls
+
+> **you are about to open a url → only one a page you read, the site's index, a search result, or the
+> human handed you. never a plausible slug, a pattern from another site, or variants to see which
+> lands.**
+
+🔴 a missed guess is a crawler's signature: a human requests almost no dead paths, and a burst of 404s
+reads as a scanner. the browser drives the human's session, so the human's account wears it —
+Delaware's eCorp terms: *"Use of automated tools in any form may result in the suspension of your
+access"*.
+
+discover, then filter: \`robots.txt\` → \`/sitemap.xml\` (one level of index) · the nav of the page you
+landed on · filter that set by path intent. both empty → record it; never guess.
+
+blocker: a request to a path no page, index, search result, or human supplied · a second variant after
+a guessed 404. nitpick: index or nav alone, when both were reachable.
+
+</brief.say>
+
+<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.forbid.unanchored-claims.md">
+# rule.forbid.unanchored-claims
+
+> **you are about to write a sentence that rests on a source → never leave it bare, never paste the
+> url or the whole quote into it.** the claim carries \`[anchor]\`; the url, location, capture, and full
+> quote live in the \`.citations.md\` zoom beside the doc.
+
+| forbidden | instead |
+|---|---|
+| a claim on a source with no \`[anchor]\` | add the anchor at the end of the claim |
+| a raw url, or the whole quote, in the body | the words the sentence needs, then \`[anchor]\` |
+| an anchor with no \`### anchor\` entry in the zoom | write the entry: grade, url with \`#:~:text=\`, location, capture, whole quote |
+| an inline fragment absent from its entry's full quote | re-pull; the fragment must sit inside the quote |
+| an entry's quote edited after a recheck no longer finds it | mark it \`deviated\`; never edit the quote |
+
+blocker: each row above.
+
+⇒ the form, and why the greats converge on it: \`rule.require.cite-by-anchor\`.
+
+</brief.say>
+
 <brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.forbid.unasked-research-routes.md.min">
 # rule.forbid.unasked-research-routes
 
@@ -1271,271 +1342,111 @@ blocker: \`init.research\` run with no human ask for a route.
 
 </brief.say>
 
+<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.forbid.unsourced-ranks.md">
+# rule.forbid.unsourced-ranks
+
+> **you are about to rank options, number a priority list, or write a superlative → never assert an
+> order no source supports.** a source per item is not a source for the order; if you cannot cite why
+> A precedes B, they share a tier.
+
+| forbidden | instead |
+|---|---|
+| an adjacency backed by *"felt more important"* or the order you typed | one tier, with a stated membership test |
+| an order a claim elsewhere in the yield contradicts | 🔴 fix the order; never leave the contradiction |
+| *"best"*, *"likeliest"*, *"top"* over an empty or unstated comparison class | name the class and the source that ranks it |
+| a re-sort to repair a challenged order | keep numerals as labels; declare tiers in words |
+
+blocker: each row above. nitpick: a tier with no membership test.
+
+⇒ the disguises and the repair: \`rule.require.cite-the-adjacency-not-the-item\`.
+
+</brief.say>
+
 <brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.forbid.websearch-and-webfetch.md.min">
 # rule.forbid.websearch-and-webfetch
 
-> **\`websearch\` and \`webfetch\` do not return a source. they return a MODEL'S SUMMARY of a source —
-> and they return it in the shape a source would take. so neither is used, for any read.**
+> **\`websearch\` and \`webfetch\` return a model's summary of a source, in a source's shape. never use
+> either — not for a lead, not for a url, not for a quote.** search in the browser instead.
 
-| the use | verdict |
-|---|---|
-| find a url, a name, a lead | 🔴 **forbidden** — search in \`bhrowser\` |
-| confirm a term exists | 🔴 **forbidden** — search in \`bhrowser\` |
-| quote it, cite it, or draw a conclusion from it | 🔴 **forbidden** |
-| assert what a source says, or what **no** source says, on their output | 🔴 **forbidden** |
+a summary that omits and one that invents look identical to a faithful read, and the tidy answer to
+your exact question is the summarizer's tell. measured 2026-08-30: one paraphrase in a blockquote
+dropped the word \`mixed\` and spread to four briefs.
 
-## 🔴 .the pointer is not a safe use either
+> **test: did I read the page, or an account of the page?** an account → open the page.
 
-- the leads are already filtered by a ranker you cannot inspect — the wrong three sources yield a
-  flawless report about the wrong three sources
-- \`bhrowser\` searches too, on a real results page, so no lead needs a search api
-- a side lane allowed *"when the browser is unavailable"* is reached for whenever it is inconvenient
-
-⇒ \`bhrowser\` does not resolve → **the browser is not set up**. halt with the setup fix; never
-search around it.
-
-## .why — a paraphrase in a quote's clothes
-
-| tool | hands back | drops, silently |
-|---|---|---|
-| \`websearch\` | the index's snippet, cut for your query | each passage outside the window |
-| \`webfetch\` | a model's answer to your prompt | details it judged irrelevant — and **adds** what it inferred |
-
-⇒ a summary that omits and one that invents look identical to a faithful read. and a citation is
-inherited without a re-check — **one defect per future reader, forever**.
-
-**measured, 2026-08-30, this repo:** one human paraphrase in a blockquote dropped the word \`mixed\`
-and spread to four briefs. these tools manufacture that artifact on every call.
-
-| when… | then… |
-|---|---|
-| you reach for \`websearch\` for a lead, a url, a name | 🔴 \`rhx browser.start --mode headfull --as ghost\`, and search there |
-| you reach for \`webfetch\` on a known url | 🔴 open it in the browser and snapshot it |
-| a summary answers your exact question, tidily | 🔴 the tidiness is the summarizer's tell |
-| you write *"per \`<source>\`, X"* or a blockquote | the words must come off the page, read in the browser |
-
-> **test: "did I read the page, or an account of the page?"** an account → open the page.
-
-blocker: a \`websearch\`/\`webfetch\` call for any read — lead, existence, evidence · a quote or
-\`"per <source>"\` built on their output · an unset browser answered with a search fallback.
+blocker: any \`websearch\`/\`webfetch\` call for a read · a quote or *"per \`<source>\`"* built on their
+output · a browser that will not resolve answered with a search fallback — halt with the setup.
 
 </brief.say>
 
-<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.require.cite-by-anchor.md.min">
-# rule.require.cite-by-anchor
+<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.forbid.yield-kind-picked-after-the-draft.md">
+# rule.forbid.yield-kind-picked-after-the-draft
 
-> **you are about to write a claim that rests on a source → cite it inline as \`[anchor]\`, and put
-> the full entry — url, location, capture, and the whole quote — in a \`.citations.md\` zoom beside
-> the doc.**
+> **you are about to draft a research yield → never pick its document kind after the draft.** a kind
+> picked at authorship classifies what you wrote; picked while the probes are open, it reveals the
+> brief you did not plan. classify at \`3.3.probes.absorb.gaps\`.
 
-\`\`\`
-$doc.md              # the claims — *"…the words the sentence needs…"* [wp-cite-short]
-$doc.citations.md    # one \`### anchor\` entry per quote
-\`\`\`
+kinds: \`whento\` judge fit · \`howto\` act · \`howdoes\` reason · \`hazard\` recognize · \`rule\` obey.
 
-\`\`\`md
-### wp-cite-short
-
-- grade: ✅ quote
-- source: Wikipedia:Citing sources
-- url: https://en.wikipedia.org/wiki/Wikipedia:Citing_sources#:~:text=A%20short%20citation%20is,details%20of%20the%20source.
-- at: § short and full citations
-- captured: 2026-12-06, bhrowser (headfull, ghost), session \`citations-v<DATE>-q1\`
-
-> A short citation is an inline citation that identifies the place in a source where specific information can be found, but without giving full details of the source.
-\`\`\`
-
-the anchor is lowercase with hyphens, so it doubles as the heading link (\`#wp-cite-short\`). the url
-carries a \`#:~:text=start,end\` fragment that deep-links the quote. the shape is the one the major
-styles share — a short marker at the claim, a full entry elsewhere, one name per source, the quote
-and its location on the entry — with their typography dropped.
-
-| when… | then… |
+| forbidden | instead |
 |---|---|
-| a sentence rests on a source | \`[anchor]\` at the end of the claim |
-| it quotes the source | the words it needs, *in italics and quotes*, then \`[anchor]\` |
-| one source backs two claims with two passages | two anchors, one per quote |
-| you write the entry | the whole quote, verbatim, and a text-fragment url |
-| a recheck no longer finds the quote | mark the entry \`deviated\`; never edit the quote |
+| a yield with no kind, or a kind chosen after the draft | ask *"what is the reader about to DO?"* while research is open |
+| a \`howto\` for a mechanism with no \`howdoes\` planned | plan the \`howdoes\`, or state why it is not owed |
+| a \`hazard\` whose content is *"do not do X"* | it is a \`rule\`; give it a severity |
+| a \`rule\` with no severity | it is a \`hazard\`; give it a fingerprint |
+| one brief that answers two kinds | split it |
 
-blocker: a claim on a source with no \`[anchor]\` · an anchor with no entry in the zoom · an inline
-fragment absent from its entry's full quote.
+blocker: each row above. nitpick: an anti-pattern table inside a \`howto\`.
 
-</brief.say>
-
-<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.require.cite-only-what-the-capture-shows.md.min">
-# rule.require.cite-only-what-the-capture-shows
-
-> **you are about to cite a source → cite only what the browser captured, and grade the citation by
-> what it holds: ✅ a verbatim quote, or ☑️ metadata only.**
-
-| grade | holds | may carry |
-|---|---|---|
-| ✅ quote | the words, from the publisher's own page as captured | the quote, and the fields the page showed |
-| ☑️ metadata | title, author, date, doi, venue — no body text | those fields. never a quote |
-
-| when… | then… |
-|---|---|
-| you write a citation field the capture did not show | 🔴 stop. leave it blank — a field from memory is a fabricated cite |
-| the source is paywalled | ☑️ the origin by title; ✅ the words from an open source that agrees, its own row |
-| you cleared a wall and landed on a publisher page | it is metadata until the page holds the words |
-| you cite a quote | name the url the browser landed on and the session that read it |
-| a hook blocks a quote | retry it verbatim. never reword it |
-| the source is a draft | cite it as a draft |
-
-blocker: a citation field absent from the capture · a quote on a ☑️ citation · a quote reworded to
-pass a hook.
-
-</brief.say>
-
-<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.require.classify-the-yields-document-kind._.md.min">
-# rule.require.classify-the-yields-document-kind
-
-> **pick the yield's document kind while the research is still open — never after the draft is
-> written.**
-
-five kinds, and the question each answers:
-
-| prefix | the question it answers | the reader is about to… |
-|---|---|---|
-| \`whento\` | under which conditions does this apply? | **judge fit** |
-| \`howto\` | what should I do, and how? — includes **selection** | **act** |
-| \`howdoes\` | how does the machine actually work? | **reason** |
-| \`hazard\` | what trap will bite me, and what is its fingerprint? | **recognize** a failure they are inside |
-| \`rule\` | what is enforceable here, and at what severity? | **obey** |
-
-## .why the choice belongs to the RESEARCH, not the draft
-
-**a kind picked at authorship classifies what you wrote. a kind picked mid-research reveals what you
-did not.**
-
-⇒ measured in \`…example=howdoes-gap.md\`: six briefs whose most valuable member was written last,
-with the least evidence, because the kind it belonged to surfaced only after the probes had closed.
-
-## 🔴 .the \`howto\` / \`howdoes\` split is the decisive one
-
-- **howto** = *what should I do* → the reader is about to **act**
-- **howdoes** = *how does it work* → the reader is about to **reason**
-
-a howto says *"reach for X"*. only a howdoes says **why X works and what it does NOT do.**
-
-⇒ **a repo with howtos and no howdoes teaches people to follow steps they cannot reason about.**
-outside the decision tree they have no ground, and no tree enumerates every case.
-
-## 🟡 .\`hazard\` vs \`rule\` — each can wear the other's prefix
-
-| kind | carries | the tell it is mis-prefixed |
-|---|---|---|
-| **rule** | a severity, and an enforceable claim | a \`hazard\` whose real content is *"do not do X"* is a **rule** in the wrong coat |
-| **hazard** | a **diagnostic fingerprint** — how to recognize a failure you are already inside | a \`rule\` with **no severity** is a **hazard** in the wrong coat |
-
-⇒ the discriminator is **tense**. a rule fires *before*; a hazard is read *after*, by someone who
-already has the symptom and needs to name it.
-
-| when… | then… |
-|---|---|
-| you finish \`3.3.probes.absorb.gaps\` | 🔴 classify **there**, one kind per planned brief — the last moment a missed kind is still cheap |
-| you plan a \`howto\` for a mechanism the reader must reason about | 🔴 the \`howdoes\` is owed too, and it is probably the more valuable |
-| you write an **anti-pattern table** inside a howto | those rows do hazard work with no hazard structure. split them out |
-| a doc's real content is *"do not do X"* | that is a \`rule\`. give it a severity |
-| a doc names a failure with no severity and no fix-forward | that is a \`hazard\`. give it a fingerprint |
-| you reach for a kind that **does not exist in the repo yet** | 🔴 the strongest signal — you found a gap the set does not cover. name the prefix |
-| you classify **after** the draft is finished | you classified the writeup, not the research. the gap it would have surfaced is already lost |
-
-## .the test — forced articulation, at the gap list
-
-> **"what is the reader about to DO — judge fit, act, reason, recognize, or obey?"**
-
-one answer → that is the kind · **two** → it is two briefs; split it · **an answer with no brief
-planned for it** → that is the gap. **probe for it while the research is still open**
-
-## .why this is TAUGHT, not guarded
-
-a guard fires **at yield time**, after the probes closed. it can catch an unclassified brief and it
-can never catch the **missed** one — which is the whole value. so it is taught at
-\`3.3.probes.absorb.gaps\`, where the gap list forms.
-
-## 🟡 .the set is open
-
-\`define\` and \`ref\` are live prefixes elsewhere in this org and are not among the five. *"the kind I
-need is absent"* is a **legitimate discovery** — name the prefix, say what question it answers, add
-it here.
-
-blocker: a research yield with no kind chosen · a kind chosen after the draft was finished · a
-\`howto\` for a mechanism with no \`howdoes\` planned and no reason it is not owed · a \`hazard\` whose
-content is *"do not do X"*, or a \`rule\` with no severity · a brief that answers **two** of the five.
-nitpick: an anti-pattern table inside a \`howto\`.
-not a violation: a new prefix proposed, with the question it answers stated.
-
-</brief.say>
-
-<brief.say path=".agent/repo=bhrain/role=researcher/briefs/rule.require.headful-browser-for-web-search.md.min">
-# rule.require.headful-browser-for-web-search
-
-> **you are about to run a search, or read a source site → start the browser headfull, as a ghost.**
-
-\`\`\`sh
-rhx browser.start --mode headfull --as ghost --session v<DATE>.sqs-retry-v1-q3
-\`\`\`
-
-a headless chrome carries a bot fingerprint. search engines and source sites answer it with a
-captcha, a stub, or an empty result list. ⇒ **zero hits from a headless search measure the bot
-filter, not the field.** a ghost is headfull on a virtual screen of its own: a human's fingerprint,
-no display needed, no window in the way.
-
-| when… | then… |
-|---|---|
-| you are about to search, on any engine | 🔴 \`--mode headfull --as ghost\` |
-| you are about to read docs, a forum, a vendor page, a help center | \`--mode headfull --as ghost\` |
-| a search returns zero hits | \`rhx browser.snapshot --focused\` first — a captcha is a wall, not an empty field |
-| a session was started headless | \`rhx browser.start --mode headfull --as ghost --session <name> --refresh\` |
-| the headfull start fails | halt, quote bhrowser's error and its fix. never degrade to headless |
-
-blocker: a search or source read run headless · an empty result taken as evidence with no snapshot ·
-a failed headfull start answered with a headless one.
+⇒ the kinds, the howto/howdoes split, and the measured gap: \`rule.require.classify-the-yields-document-kind._\`.
 
 </brief.say>
 
 <briefs.ref base=".agent/repo=bhrain/role=researcher/briefs/">
+catalog.of=research-tactic.tactic=accrue-reusable-facts.md
+catalog.of=research-tactic.tactic=cache-the-source-as-read.md
+catalog.of=research-tactic.tactic=census-against-a-complete-frame.md
+catalog.of=research-tactic.tactic=climb-facts-to-lines-to-todos.md
+catalog.of=research-tactic.tactic=fuse-social-and-formal-streams.md
+catalog.of=research-tactic.tactic=keep-a-source-ledger.md
+catalog.of=research-tactic.tactic=label-likelihood-as-buckets.md
+catalog.of=research-tactic.tactic=matrix-a-claim-across-its-set.md
+catalog.of=research-tactic.tactic=phrase-the-gaps-and-silences.md
+catalog.of=research-tactic.tactic=probe-a-perishable-fact.md
+catalog.of=research-tactic.tactic=sweep-for-what-sources-grant.md
+catalog.of=research-tactic.tactic=test-the-conclusion-blind.md
+catalog.of=research-tactic.tactic=trace-the-causal-chain.md
+catalog.of=research-tactic.tactic=verify-on-the-authoritative-record.md
+catalog.of=research-tactic.tactic=write-the-yield-as-you-go.md
 rule.forbid.render-artifacts-as-facts.example=vendor-price-compare.md
 rule.require.cite-by-anchor.example=how-the-greats-cite.citations.md
 rule.require.cite-by-anchor.example=how-the-greats-cite.md
+rule.require.cite-by-anchor.md
+rule.require.cite-only-what-the-capture-shows.md
+rule.require.cite-the-adjacency-not-the-item.md
+rule.require.classify-the-yields-document-kind._.md
 rule.require.classify-the-yields-document-kind.example=howdoes-gap.md
+rule.require.excerpt-carries-the-qualifier.md
+rule.require.headful-browser-for-web-search.md
+rule.require.hold-rivals-until-eliminated.md
+rule.require.source-kind-can-carry-the-claim.md
 </briefs.ref>
 
-<skill.say path=".agent/repo=bhrain/role=researcher/skills/init.research.sh">
-#!/usr/bin/env bash
-######################################################################
-# .what = shell entrypoint for init.research skill
-#
-# .why = enables direct invocation from CLI, CI/CD, git hooks
-#        via location-independent package import
-#
-# usage:
-#   ./init.research.sh --name "consensus-algorithms"
-#   ./init.research.sh --name "ddd-patterns" --dir "/path/to/project"
-#   ./init.research.sh --name "supply-chain" --open cursor
-#
-# options:
-#   --name   research topic slug (required)
-#   --dir    target directory (default: cwd)
-#   --open   open wish file in specified editor after init
-######################################################################
-
-# [implementation hidden - use skill to execute]
-</skill.say>
+<skills.ref base=".agent/repo=bhrain/role=researcher/skills/">
+init.research.sh
+</skills.ref>
 
 <stats>
 quant
-  ├── files = 17
-  │   ├── briefs = 15
-  │   │   ├── say = 11
-  │   │   └── ref = 4
+  ├── files = 46
+  │   ├── briefs = 44
+  │   │   ├── say = 17
+  │   │   └── ref = 27
   │   └── skills = 1
-  │       ├── say = 1
-  │       └── ref = 0
-  ├── tokens = 8,570 (full emitted payload, o200k_base)
-  └── budget = 8,570 / 8,750 tokens (98% used)
+  │       ├── say = 0
+  │       └── ref = 1
+  ├── tokens = 7,462 (full emitted payload, o200k_base)
+  └── budget = 7,462 / 7,500 tokens (99% used)
 </stats>
 
 "

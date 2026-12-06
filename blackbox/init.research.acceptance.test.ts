@@ -372,7 +372,7 @@ describe('init.research', () => {
         for (const rule of [
           'rule.always.reach-for-bhrowser',
           'rule.forbid.websearch-and-webfetch',
-          'rule.require.headful-browser-for-web-search',
+          'rule.forbid.headless-web-reads',
           'rule.always.escalate-bot-walls-headful-then-human',
           'rule.always.enumerate-before-an-absence-claim',
           'rule.forbid.render-artifacts-as-facts',

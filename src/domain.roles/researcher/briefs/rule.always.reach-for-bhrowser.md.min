@@ -1,27 +1,18 @@
 # rule.always.reach-for-bhrowser
 
-> **every web read goes through `bhrowser` — a real browser, headfull as a ghost. the search, the
-> page, the quote. `websearch` and `webfetch` are never the reach — and the yield names the tool
-> and mode it used, per source.**
-
-holds with or without a research route. a one-off question reaches the web the same way.
+> **every web read — search, page, quote — goes through `bhrowser`, headfull as a ghost. the yield
+> names tool and mode per source: `bhrowser (headfull, ghost)`.**
 
 ```sh
 rhx browser.start --mode headfull --as ghost --session <name>
 ```
 
-headfull presents a human's fingerprint, so most walls never fire. ghost renders off every screen,
-with no display needed; `browser.display set --as shown` puts it before the human when a wall needs
-them. **how to drive it is bhrowser's to teach** — `rhachet-roles-bhrowser`, role `playwright`.
-
-🔴 **the guard against a shared browser is the name.** the debug port is a hash of repo and name, so
-two names that hash alike share one browser, silently (bhrowser#21). in a route, use the names init
-stamped; with no route, `<topic>-v<yyyy_mm_dd>-q<N>`. before you quote, check the page landed on the
-host you sent it to (`www.` aside) — another host is a wall or not yours. at most 5 windows open at
-once, a window held at a wall included. when the probe settles: `rhx browser.stop --session <name>`,
-then `rhx rmsafe --path '.cache/browser.<name>' --recursive` — the profile holds cookies.
-
-🔴 **absent or broken → halt with the fix, never a fallback.** the peer is optional:
+- **name**: the one init stamped, else `<topic>-v<yyyy_mm_dd>-q<N>`. never `default` or no `--session`
+  — a shared name is every caller's tab
+- **read**: `rhx browser.snapshot --focused`; quote only the host you sent it to. a pdf or empty body
+  is `unreachable, wall = pdf`. at most 5 windows
+- **settle**: `rhx browser.stop --session <name>`, then `rhx rmsafe --path '.cache/browser.<name>' --recursive`
+- **fails or absent** → halt; quote the error and its fix, never a fallback. setup:
 
 ```sh
 npm install --save-dev rhachet-roles-bhrowser@0.3          # pnpm: pnpm add -D rhachet-roles-bhrowser@0.3 playwright
@@ -29,22 +20,7 @@ npx rhachet roles link --repo bhrowser --role playwright
 npx playwright install chromium
 ```
 
-any other start failure arrives as bhrowser's own error, with its fix — quote it and halt.
-the allowances a clone needs: `Edit(.play/temporary/**)`, `Bash(rhx browser*)`, `Bash(rhx rmsafe*)`.
+allowances: `Edit(.play/temporary/**)`, `Bash(rhx browser*)`, `Bash(rhx rmsafe*)`.
 
-| when… | then… |
-|---|---|
-| you are about to look anything up on the web | 🔴 `rhx browser.start --mode headfull --as ghost`. the search runs in the browser too |
-| you dispatch a probe subagent | the session init stamped for its question, never a name of its own |
-| a page loads | `rhx browser.snapshot --focused` before you assume |
-| the page has expanders, tabs, *"show more"* | open them first (`rule.always.enumerate-before-an-absence-claim`) |
-| a captcha, *"blocked"*, or an interstitial appears | `rule.always.escalate-bot-walls-headful-then-human` |
-| a value reads blank, `$`, or the same on every page | `rule.forbid.render-artifacts-as-facts` |
-| the target is a pdf or a download, or the body text comes back empty | no read: never quote it, never an absence. the row is `unreachable, wall = pdf` |
-| you cite what you read | `rule.require.cite-only-what-the-capture-shows` |
-| you write a yield | tool **and mode** per source — `bhrowser (headfull, ghost)` |
-| `rhx browser.start` fails | halt; quote the error and its fix. never fall back |
-
-blocker: a web read through `websearch`/`webfetch`, any purpose · a headless search · a yield with no
-tool and mode per source · a broken browser answered with a fallback · a page quoted from a host it was
-not sent to · a bare, shared, or self-chosen session name where init stamped one.
+blocker: `websearch`/`webfetch` · headless · no tool and mode per source · a fallback · a quote off
+another host · a self-chosen name where init stamped one · `default` or no `--session`.

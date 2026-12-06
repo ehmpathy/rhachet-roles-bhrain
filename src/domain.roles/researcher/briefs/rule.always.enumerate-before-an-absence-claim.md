@@ -133,6 +133,7 @@ tool was right; the read was shallow.
 
 - `rule.always.reuse-pavement-before-improvise` (learner) — its `grepsafe` clause is this rule's
   specialization for local files: a tool's silence has two causes
+- `rule.forbid.spray-and-pray-urls` — the conduct half: do not make the guess at all
 - `rule.forbid.render-artifacts-as-facts` — the peer for a value, where this one is for an absence
 - `rule.always.escalate-bot-walls-headful-then-human` — a walled page licenses no absence at all
 - `rule.require.headful-browser-for-web-search` — zero hits from a headless search are a bot filter

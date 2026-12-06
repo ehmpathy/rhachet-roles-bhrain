@@ -35,6 +35,7 @@ sessions whose names hash alike share one browser, with no error (`ehmpathy/rhac
 |---|---|
 | in a research route, use the names init stamped — `<prefix>-aim`, `<prefix>-v1-q<N>`, `<prefix>-v2-q<N>` | init drew the prefix so every name the route may open holds its own port |
 | with no route, name the session `<topic>-v<yyyy_mm_dd>-q<N>`, e.g. `sqs-retry-v2026_10_12-q3` | a bare `probe-q3` or `ask` recurs in every route and every clone |
+| never the shared `default` session, and never a call with `--session` omitted | `default` is every caller's tab. one action navigated it while a snapshot read another caller's focused tab — the snapshot failed its url check mid-read |
 | before you quote a page, compare the host it landed on to the host you sent it to, a leading `www.` aside | another host is a wall if it is a consent, sign-in, or captcha page; else not yours to quote |
 | the probe is done, or the human answered its wall | `rhx browser.stop --session <name>`, then `rhx rmsafe --path '.cache/browser.<name>' --recursive` — the profile holds the cookies of every site it saw |
 
@@ -94,6 +95,7 @@ a shallow tool does not error. it returns a result, so the yield reads complete 
 - an absent or broken browser answered with a fallback rather than a halt = **blocker**
 - a page quoted from a host other than the one it was sent to, a wall page aside = **blocker**
 - a session name of the probe's own where init stamped one, or a bare `probe-qN` = **blocker**
+- a read on the shared `default` session, or with `--session` omitted = **blocker**
 - a session left open, or its profile left on disk, after its probe settled = **nitpick**
 
 ## .see also

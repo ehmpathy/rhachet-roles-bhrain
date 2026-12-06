@@ -7,7 +7,7 @@ lives in the zoom,
 
 read through `bhrowser (headfull, ghost)` on 2026-12-06.
 
-## .what the styles agree on
+## .what the styles converge on
 
 | practice | the greats | so we |
 |---|---|---|
