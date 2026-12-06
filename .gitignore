@@ -9,6 +9,8 @@
 .artifact
 .cache/
 .claude/*.lock
+.play/temporary/
+.behavior/.radio/.locks/
 .claude/scheduled_tasks.lock
 .env
 .review

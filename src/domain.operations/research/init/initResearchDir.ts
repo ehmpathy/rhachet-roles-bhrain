@@ -4,6 +4,8 @@ import * as path from 'path';
 
 import { enumFilesFromGlob } from '@src/utils/enumFilesFromGlob';
 
+import { getOneProbeSessionPrefix } from './getOneProbeSessionPrefix';
+import { getOneResearchBindPlan } from './getOneResearchBindPlan';
 import { setResearchBind } from './setResearchBind';
 
 const TEMPLATES_DIR = path.join(__dirname, 'templates');
@@ -62,8 +64,20 @@ export const initResearchDir = async (input: {
   if (!/^[a-z0-9-]+$/.test(input.name))
     throw new BadRequestError(
       'research name must be lowercase alphanumeric with hyphens only',
-      { name: input.name },
+      {
+        name: input.name,
+        fix: 'name the research in lowercase, with hyphens, for example:',
+        run: ['rhx init.research --name consensus-algorithms'],
+      },
     );
+
+  // decide the bind before any write, so a refusal (no repo, protected branch, a prior bind)
+  // leaves no stray dir behind
+  await getOneResearchBindPlan({ researchDir: researchDirAbsolute, cwd });
+
+  // draw the browser session prefix, so no two probe sessions share a port; before any write,
+  // so a failed draw leaves no stray dir
+  const sessionPrefix = getOneProbeSessionPrefix({ researchDirName });
 
   // create research directory
   await fs.mkdir(researchDirAbsolute, { recursive: true });
@@ -104,6 +118,9 @@ export const initResearchDir = async (input: {
 
     // substitute $RESEARCH_DIR_REL
     content = content.replace(/\$RESEARCH_DIR_REL/g, researchDirRel);
+
+    // substitute $SESSION_PREFIX
+    content = content.replace(/\$SESSION_PREFIX/g, sessionPrefix);
 
     // write file
     await fs.writeFile(targetPath, content);

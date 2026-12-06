@@ -1,0 +1,24 @@
+# rule.require.headful-browser-for-web-search
+
+> **you are about to run a search, or read a source site → start the browser HEADFUL.**
+
+```sh
+rhx browser.start --mode HEADFUL --session v2026_10_12.sqs-retry-v1-q3
+```
+
+a headless chrome carries a bot fingerprint. search engines and source sites answer it with a
+captcha, a stub, or an empty result list. ⇒ **zero hits from a headless search measure the bot
+filter, not the field.**
+
+| when… | then… |
+|---|---|
+| you are about to search, on any engine | 🔴 `--mode HEADFUL` |
+| you are about to read docs, a forum, a vendor page, a help center | `--mode HEADFUL` |
+| a search returns zero hits | `rhx browser.snapshot --focused` first — a captcha is a wall, not an empty field |
+| a session started headless reads thin | `rhx browser.start --mode HEADFUL --session <name> --refresh` |
+| you are about to start, `$DISPLAY` and `$WAYLAND_DISPLAY` both empty | start HEADLESS from the first call, **label each source headless**, send any wall to the last rung of `rule.always.escalate-bot-walls-headful-then-human` |
+| a display set, HEADFUL fails with *"failed to get ws endpoint from CDP"* | retry once with `--refresh` — a slow launch prints the same error |
+| it fails again | halt and report it; never degrade |
+
+blocker: a search or source read HEADLESS where a display was present · an empty result taken as
+evidence with no snapshot · a headless read with no `headless` label in the yield.

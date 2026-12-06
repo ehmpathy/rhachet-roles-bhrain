@@ -1,0 +1,78 @@
+# rule.always.enumerate-before-an-absence-claim
+
+> **you are about to write *"X is not there"* — not on the page, not in the docs, not public →
+> open every expander and read the authoritative enumeration first. otherwise write *"i could not
+> find X"*, and say what you tried.**
+
+| you did | it proves |
+|---|---|
+| guessed a url → 404 | that **path** is wrong |
+| searched → no hit | that **query** missed |
+| read `/llms.txt`, a nav, a toc → no mention | that **index** omits it |
+| read the page with expanders shut → no mention | the **visible** text omits it |
+| opened every expander → no mention | the **page** omits it |
+| read the **authoritative enumeration** → no entry | it is **absent** |
+
+the authoritative enumeration lists everything: `sitemap.xml` · an api reference index · a package
+manifest · an openapi spec · a repo tree.
+
+expand before you read — `.play/temporary/<session>.expand-all-then-read.play.ts`. the page is
+typed inline and no `document` is touched, so the playbook needs no package and no dom lib:
+
+```ts
+type PageExpandable = {
+  goto: (url: string) => Promise<unknown>;
+  waitForLoadState: (state: 'load') => Promise<void>;
+  locator: (selector: string) => {
+    count: () => Promise<number>;
+    nth: (index: number) => { click: (options: { timeout: number }) => Promise<void> };
+  };
+  url: () => string;
+  innerText: (selector: string) => Promise<string>;
+};
+export const action = async (input: { page: PageExpandable }) => {
+  const target = 'https://support.google.com/google-ads/answer/2375433';
+  await input.page.goto(target);
+  await input.page.waitForLoadState('load');
+  const getShut = () => // a link is no fold: its click would leave the page
+    input.page.locator(
+      'details:not([open]) > summary:visible, [aria-expanded="false"]:not(a[href]):visible',
+    );
+  const urlExpandFrom = input.page.url(); // a click that navigates anyway shows as a new url
+  // re-query per click: a locator is lazy, an opened fold leaves, a nested one joins
+  const openFrom = async (skipped: number, clicks: number): Promise<void> => {
+    if (clicks >= 200 || (await getShut().count()) <= skipped) return;
+    const opened = await getShut() // a covered fold fails in 2s, stepped past; `shut` counts it
+      .nth(skipped)
+      .click({ timeout: 2000 })
+      .then(() => true, () => false);
+    return openFrom(opened ? skipped : skipped + 1, clicks + 1);
+  };
+  await openFrom(0, 0);
+  const shut = await getShut().count(); // above zero: partial, licenses no absence
+  const text = await input.page.innerText('body'); // text first; the url vouches for it
+  return { target, urlExpandFrom, url: input.page.url(), shut, text };
+};
+```
+
+`url` other than `urlExpandFrom` → a click navigated, and `text` is another page's: do not quote
+it. narrow `getShut` past that toggle and run again.
+
+`shut` above zero → an overlay covers a fold: dismiss it and run again, or write *"i could not find
+X"*. a site whose folds carry neither `<details>` nor `aria-expanded` needs its fold class added.
+a nav menu or language picker also carries `aria-expanded`: scope to `main [aria-expanded="false"]`.
+an accordion that shuts one fold as it opens the next: click and read each fold in turn.
+
+measured 2026-10-06, a google ads help page: the shut read held no mention of prepaid cards; the
+expanded read held the answer.
+
+| when… | then… |
+|---|---|
+| 🔴 you would write *"the page does not mention X"* | open every expander, re-read |
+| 🔴 you would write *"X is not public"* | read the enumeration first |
+| no enumeration exists | *"i could not find X"*, with the tool and paths tried |
+| the enumeration, read in full, has no entry | absence **licensed** — cite it, its size, the date |
+
+blocker: an absence claim from an unexpanded read · from a 404, a search miss, or a partial index
+alone.
+nitpick: *"could not find"* with no tool or paths named.

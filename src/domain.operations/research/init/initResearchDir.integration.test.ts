@@ -3,6 +3,9 @@ import * as fs from 'fs/promises';
 import * as path from 'path';
 import { genTempDir, getError, given, then, when } from 'test-fns';
 
+import { setStoneAsBlocked } from '@src/domain.operations/route/stones/setStoneAsBlocked';
+
+import { getOneProbeSessionPrefix } from './getOneProbeSessionPrefix';
 import { initResearchDir } from './initResearchDir';
 
 describe('initResearchDir', () => {
@@ -54,6 +57,20 @@ describe('initResearchDir', () => {
           const aimContent = await fs.readFile(aimPath, 'utf-8');
           expect(aimContent).toContain(result.researchDir);
           expect(aimContent).not.toContain('$RESEARCH_DIR_REL');
+
+          // verify the session prefix is stamped, from the full dir name
+          const emitContent = await fs.readFile(
+            path.join(tempDir, result.researchDir, '2.probes.emit.stone'),
+            'utf-8',
+          );
+          expect(emitContent).not.toContain('$SESSION_PREFIX');
+          expect(emitContent).toContain(
+            `--session ${getOneProbeSessionPrefix({
+              researchDirName: path.basename(result.researchDir),
+            })}-v1-q<N>`,
+          );
+          // a placeholder that reads as a shell var would expand to naught on paste
+          expect(emitContent).not.toContain('q$N');
         } finally {
           process.chdir(originalCwd);
         }
@@ -191,6 +208,68 @@ describe('initResearchDir', () => {
         const stat = await fs.stat(fullPath);
         expect(stat.isDirectory()).toBe(true);
       });
+    });
+  });
+
+  given('[case5] a laid route whose probe stone must halt', () => {
+    when('[t0] a clone follows each halting stone word for word', () => {
+      then(
+        'the articulation path the stone names is the one the halt accepts',
+        async () => {
+          const tempDir = genTempDir({
+            slug: 'test-init-research-halt',
+            git: true,
+          });
+          execSync('git checkout -b vlad/test-init-halt', { cwd: tempDir });
+          const { researchDir } = await initResearchDir({
+            name: 'sqs-retry',
+            dir: tempDir,
+          });
+          const route = path.join(tempDir, researchDir);
+
+          for (const stone of [
+            '1.2.probes.aim.external',
+            '2.probes.emit',
+            '4.probes.remit',
+          ]) {
+            // the path the laid stone tells the clone to write the ask into
+            const text = await fs.readFile(
+              path.join(route, `${stone}.stone`),
+              'utf-8',
+            );
+            const pathNamed = text.match(
+              /`([^`\s]+\/blocker\/[^`\s]+\.md)`/,
+            )?.[1];
+            expect({ stone, pathNamed }).toEqual({
+              stone,
+              pathNamed: `${researchDir}/blocker/${stone}.md`,
+            });
+
+            // the clone writes the ask, then runs the halt; the first call is a challenge
+            await fs.mkdir(path.dirname(path.join(tempDir, pathNamed!)), {
+              recursive: true,
+            });
+            await fs.writeFile(
+              path.join(tempDir, pathNamed!),
+              'wall: captcha on q3; window open on the left screen',
+            );
+            const callFirst = await setStoneAsBlocked({ stone, route });
+            expect({ stone, ...callFirst, emit: undefined }).toEqual({
+              stone,
+              blocked: false,
+              challenged: true,
+              emit: undefined,
+            });
+
+            // the second call, as the stone says, records the halt
+            const callSecond = await setStoneAsBlocked({ stone, route });
+            expect({ stone, blocked: callSecond.blocked }).toEqual({
+              stone,
+              blocked: true,
+            });
+          }
+        },
+      );
     });
   });
 });

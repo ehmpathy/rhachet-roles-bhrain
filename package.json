@@ -86,7 +86,13 @@
   },
   "peerDependencies": {
     "rhachet": ">=1.49.2",
-    "rhachet-brains-openrouter": ">=0.1.3"
+    "rhachet-brains-openrouter": ">=0.1.3",
+    "rhachet-roles-bhrowser": ">=0.1.0 <0.2.0"
+  },
+  "peerDependenciesMeta": {
+    "rhachet-roles-bhrowser": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@ehmpathy/as-command": "1.0.3",

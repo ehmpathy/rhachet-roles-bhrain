@@ -1,0 +1,24 @@
+# rule.forbid.render-artifacts-as-facts
+
+> **you are about to cite a value off a page — a price, a quota, a metric, a capability → check
+> that the page rendered a fact, not an artifact of how it renders.**
+
+| the artifact | what you see | what it is |
+|---|---|---|
+| a **template** value | the same figure beside unrelated subjects | a component default |
+| a **not-rendered** value | a bare `$`, an empty cell, a `—` | your read ran before the value arrived |
+| a **promotional** sample | one code form, one plan, one latency | what the vendor wants you to adopt |
+
+not-rendered → climb: wait for the element (never `networkidle` alone) → raw html
+(`rhx browser.snapshot html --focused`) → the request (`rhx browser.snapshot network --focused`) →
+a static surface that republishes it → **"unverifiable from public pages"**. that last rung is a
+finding; an invented number is not.
+
+| when… | then… |
+|---|---|
+| 🔴 you would cite a price, quota, or metric off a page | is the same string beside unrelated subjects? |
+| a value reads `$`, blank, `—` | not rendered. climb; never write it absent |
+| you would generalize from a landing page | read the api reference |
+
+blocker: a figure the page repeats beside unrelated subjects · an empty value written as absent or
+filled with a guess · a contract claim from a promotional page alone.

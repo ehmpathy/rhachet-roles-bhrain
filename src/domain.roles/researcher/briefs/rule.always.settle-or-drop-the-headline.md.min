@@ -1,0 +1,24 @@
+# rule.always.settle-or-drop-the-headline
+
+> **you are about to write a headline — a ratio, a multiple, a *"cheaper"*, a *"faster"* → settle
+> it, or drop it. a caveat beneath it is not a remedy.**
+
+| check | the question | if it fails |
+|---|---|---|
+| **units** | both sides on the same denominator, at our own volume? | publish neither as a ratio |
+| **disconfirm** | does a datum in my own notes weaken this? | 🔴 the claim does not ship |
+| **hedge** | could I settle this, rather than flag it? | settle it, or it gets no headline |
+| **magnitude** | ratio over 10x? what would make it false — checked? | check it before it ships |
+
+🔴 a flag beside a number you could have settled is **worse** than the bare number: it buys trust
+for the whole artifact and spends it on a claim you knew was soft.
+
+| when… | then… |
+|---|---|
+| 🔴 you would write *"X is Nx cheaper / faster"* | run all four checks |
+| you write a caveat beneath a headline | 🔴 the caveat is the tell. settle or drop |
+| plan price vs metered rate | one denominator at our volume, or neither |
+
+blocker: a headline shipped over a disconfirm in your own notes · a ratio across unmatched units ·
+a hedged headline you could have settled.
+nitpick: a ratio over 10x with no falsification check.

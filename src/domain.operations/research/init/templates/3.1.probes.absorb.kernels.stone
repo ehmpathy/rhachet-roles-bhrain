@@ -20,8 +20,13 @@ each kernel should:
 - cite the source with exact quote
 - cluster by domain within the probe
 
-each subagent emits to: $RESEARCH_DIR_REL/kernel/q$N.absorb.kernels.yield.md
-- where $N is the question number of the source probe
+only a source row with status `read` — quotes copied off the page — may yield a [FACT]. a row
+marked `could not find`, `unverifiable from public pages`, or `unreachable, wall = <kind>` yields
+a [KHUE] at most, never a fact and never an absence (see
+rule.always.enumerate-before-an-absence-claim)
+
+each subagent emits to: $RESEARCH_DIR_REL/kernel/q<N>.absorb.kernels.yield.md
+- where <N> is the question number of the source probe
 
 ---
 

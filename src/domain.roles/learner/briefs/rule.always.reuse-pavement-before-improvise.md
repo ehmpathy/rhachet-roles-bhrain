@@ -99,6 +99,9 @@ never a relation. a grep that found `markup` and `scaffold` together read as a s
 one read of the module between them showed a hierarchy (`scaffold ⊃ markup`) and retired a
 half-drafted blocker. a search proposes; only a read disposes.
 
+⇒ this is one specialization of a general law: **a tool's silence is a lower bound, and only an
+authoritative enumeration licenses an absence** — a manifest, an index, a full tree read.
+
 ## .the cues — when → then
 
 | when… | then… |
