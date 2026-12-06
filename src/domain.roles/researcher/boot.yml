@@ -10,8 +10,8 @@ always:
       # not an edit. so each must be in context before that moment passes, with or
       # without a research route: a clone asked a one-off question reads the web too
       #
-      # depth: fires when a tool is reached for. it names the tool (the headful
-      # browser), its skills, and its setup — the one source of the path
+      # depth: fires when a tool is reached for. it names the tool (the headfull
+      # browser, as a ghost), the start line, and the setup — the rest is bhrowser's
       - briefs/rule.always.reach-for-bhrowser.md
       # fidelity: the negative peer of the depth rule, and a DIFFERENT failure — search
       # returns a summary in a source's shape, so a citation built on it is a paraphrase
@@ -32,6 +32,15 @@ always:
       # headline: fires when a ratio or "Nx cheaper" is about to be written. a
       # disconfirm in hand, or a caveat beneath, does not rescue it
       - briefs/rule.always.settle-or-drop-the-headline.md
+      # citation: fires when a cite is about to be written. a field filled from memory,
+      # or a quote on a metadata-only source, reads as a fetched one
+      - briefs/rule.require.cite-only-what-the-capture-shows.md
+      # form: fires when a cite is about to be written. a claim marks its source as an
+      # anchor; the url, the location, and the full quote live in a .citations.md zoom
+      - briefs/rule.require.cite-by-anchor.md
+      # weight: fires when init.research is reached for. a question wants an answer,
+      # and the five-phase route is ceremony unless a human asked for it
+      - briefs/rule.forbid.unasked-research-routes.md
       # shape: fires at 3.3.probes.absorb.gaps, while the gap list forms. a kind picked
       # after the draft classifies the writeup — the gap it would have surfaced is gone
       - briefs/rule.require.classify-the-yields-document-kind._.md
@@ -40,6 +49,8 @@ always:
     ref:
       - briefs/rule.require.classify-the-yields-document-kind.example=howdoes-gap.md
       - briefs/rule.forbid.render-artifacts-as-facts.example=vendor-price-compare.md
+      - briefs/rule.require.cite-by-anchor.example=how-the-greats-cite.md
+      - briefs/rule.require.cite-by-anchor.example=how-the-greats-cite.citations.md
   skills:
     say:
       - skills/init.research.sh

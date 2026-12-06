@@ -139,7 +139,7 @@ describe('init.research', () => {
         // read the stones the built package laid, so dist is what is proven
         for (const stone of ['1.2.probes.aim.external.stone', '2.probes.emit.stone']) {
           const text = await fs.readFile(path.join(scene.researchDir, stone), 'utf-8');
-          expect(text).toContain('rhx browser.start --mode HEADFUL');
+          expect(text).toContain('rhx browser.start --mode headfull --as ghost');
           expect(text).toContain('rhx browser.describe');
           expect(text).toContain('.play/temporary/');
 
@@ -383,7 +383,7 @@ describe('init.research', () => {
           );
 
         // the path itself is booted, not merely the rule names
-        expect(booted).toContain('rhx browser.start --mode HEADFUL');
+        expect(booted).toContain('rhx browser.start --mode headfull --as ghost');
         expect(booted).toContain(
           'npx rhachet roles link --repo bhrowser --role playwright',
         );

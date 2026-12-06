@@ -94,7 +94,7 @@ an accordion that shuts one fold as it opens the next never reaches zero: click 
 fold in turn.
 
 ```sh
-rhx browser.action --session v2026_10_12.sqs-retry-v1-q5 --play "$PWD/.play/temporary/v2026_10_12.sqs-retry-v1-q5.expand-all-then-read.play.ts"
+rhx browser.action --session v2026_10_12.sqs-retry-v1-q5 --play .play/temporary/v2026_10_12.sqs-retry-v1-q5.expand-all-then-read.play.ts
 ```
 
 ## .why

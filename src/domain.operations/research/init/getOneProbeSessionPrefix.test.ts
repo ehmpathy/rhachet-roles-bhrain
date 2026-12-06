@@ -7,6 +7,8 @@ import {
 } from './getAllProbeSessionNames';
 import { getOneProbeSessionPrefix } from './getOneProbeSessionPrefix';
 
+const TREE = '/home/human/git/acme/svc-queue';
+
 const RESEARCH_DIR_NAMES = [
   'v2026_10_12.sqs-retry',
   'v2026_10_13.sqs-retry',
@@ -19,13 +21,13 @@ describe('getOneProbeSessionPrefix', () => {
   given('[case1] a set of research dir names', () => {
     when('[t0] a prefix is drawn for each', () => {
       const prefixes = RESEARCH_DIR_NAMES.map((researchDirName) =>
-        getOneProbeSessionPrefix({ researchDirName }),
+        getOneProbeSessionPrefix({ researchDirName, tree: TREE }),
       );
 
       then('every name the route may open holds its own port', () => {
         for (const prefix of prefixes) {
           const ports = getAllProbeSessionNames({ prefix }).map((session) =>
-            asBrowserCdpPort({ session }),
+            asBrowserCdpPort({ session, tree: TREE }),
           );
           expect(new Set(ports).size).toEqual(ports.length);
         }
@@ -56,9 +58,15 @@ describe('getOneProbeSessionPrefix', () => {
     when('[t1] the same name is drawn twice', () => {
       then('the prefix is the same, so a re-init stamps the same names', () => {
         expect(
-          getOneProbeSessionPrefix({ researchDirName: RESEARCH_DIR_NAMES[0]! }),
+          getOneProbeSessionPrefix({
+            researchDirName: RESEARCH_DIR_NAMES[0]!,
+            tree: TREE,
+          }),
         ).toEqual(
-          getOneProbeSessionPrefix({ researchDirName: RESEARCH_DIR_NAMES[0]! }),
+          getOneProbeSessionPrefix({
+            researchDirName: RESEARCH_DIR_NAMES[0]!,
+            tree: TREE,
+          }),
         );
       });
     });

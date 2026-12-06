@@ -1,0 +1,21 @@
+{
+  "key": "f2c9bf959d1e2c27",
+  "kind": "create",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "rhachet-roles-bhrowser"
+  },
+  "exid": null,
+  "title": "fix(action): resolve --play from cwd; find playwright from bhrowser, not the consumer root",
+  "description": "# 🌙 dream: `browser.action` must resolve `--play` from the cwd; skills must find their own playwright\n\nkind: reseed · owner: ehmpathy/rhachet-roles-bhrowser (role=playwright) · caught 2026-10-12\n\n## .the cue that fired\n\nan l3 peer review of the bhrain route `v2026_10_07.feat-researcher-via-bhrowser` doubted that the\ntaught `--play .play/temporary/…` form ever ran. a smoke run of the full flow (start, describe,\naction, snapshot, stop) on bhrowser 0.1.0, in a pnpm repo, confirmed it fails, along with two more\ndefects.\n\n## .the gap, precisely\n\n- `browser.action.ts:95` runs `await import(args.playbook)` on the raw flag value\n  - `--play .play/temporary/x.play.ts`, the form bhrowser's own usage block and its\n    `--play required` hint teach, fails with `ERR_INVALID_MODULE_SPECIFIER`: the path is read as\n    a package name\n  - `--play ./.play/temporary/x.play.ts` fails with `ERR_MODULE_NOT_FOUND`: the path resolves\n    against `dist/domain.roles/playwright/skills/`\n  - only an absolute path works\n- in a pnpm repo, `playwright` is not hoisted\n  - `browser.start.sh:179` runs `npx playwright install chromium --dry-run`, which fails, and\n    `pipefail` turns that into a bare `MalfunctionError: command failed` at line 194, with no hint\n  - `browser.snapshot` fails with `Cannot find module 'playwright'`, from a `require` run at the\n    repo root\n- bhrowser's usage block teaches `import type { Page } from 'playwright'` in a playbook. in a repo\n  that does not declare playwright, that import fails depcheck lint (`Missing dependencies:\n  playwright`)\n\n## .the shape of the fix\n\n- `browser.action.ts`: `await import(pathToFileURL(path.resolve(process.cwd(), args.playbook)).href)`,\n  plus a test that runs a playbook by its relative path\n- resolve playwright from bhrowser's own package, via\n  `require.resolve('playwright', { paths: [__dirname] })` or its cli path, never from the cwd.\n  add a test that runs inside a pnpm fixture\n- `get_chromium_version_from_playwright`: on failure, emit `chromium not found` with the install\n  hint, never a bare `command failed`\n- the usage block: a playbook typed inline, or a note that `playwright` must be declared\n\n## .why it is not done in this round\n\nnot clean: all three are bhrowser's code. the bhrain researcher works around them. its briefs and\nstones teach `--play \"$PWD/.play/temporary/…\"` and import-free playbooks, and the reach brief's\npnpm setup line adds `playwright` as a devDependency. a fix at the source would remove all three\nworkarounds.",
+  "status": null,
+  "via": "gh.issues",
+  "auth": "as-human",
+  "idem": null,
+  "heldAt": "2026-10-12T<hh:mm:ss>Z",
+  "heldSeq": 4,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "settledAt": "2026-10-12T<hh:mm:ss>Z",
+  "deliveredExid": "22"
+}

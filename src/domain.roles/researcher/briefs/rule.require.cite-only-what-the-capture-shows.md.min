@@ -1,0 +1,21 @@
+# rule.require.cite-only-what-the-capture-shows
+
+> **you are about to cite a source → cite only what the browser captured, and grade the citation by
+> what it holds: ✅ a verbatim quote, or ☑️ metadata only.**
+
+| grade | holds | may carry |
+|---|---|---|
+| ✅ quote | the words, from the publisher's own page as captured | the quote, and the fields the page showed |
+| ☑️ metadata | title, author, date, doi, venue — no body text | those fields. never a quote |
+
+| when… | then… |
+|---|---|
+| you write a citation field the capture did not show | 🔴 stop. leave it blank — a field from memory is a fabricated cite |
+| the source is paywalled | ☑️ the origin by title; ✅ the words from an open source that agrees, its own row |
+| you cleared a wall and landed on a publisher page | it is metadata until the page holds the words |
+| you cite a quote | name the url the browser landed on and the session that read it |
+| a hook blocks a quote | retry it verbatim. never reword it |
+| the source is a draft | cite it as a draft |
+
+blocker: a citation field absent from the capture · a quote on a ☑️ citation · a quote reworded to
+pass a hook.

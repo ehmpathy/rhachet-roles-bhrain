@@ -95,16 +95,12 @@ const getAllFlagsInSource = (input: { source: string }): Set<string> =>
   new Set(input.source.match(/--[a-z][a-z-]*/g) ?? []);
 
 /**
- * .what = the start and session errors the briefs and stones branch on
- * .why = a clone halts on one and degrades on another; a reworded error upstream would silently
- *        turn a halt into a degrade, so each must be both shipped by bhrowser and taught here
+ * .what = the session errors the briefs and stones branch on
+ * .why = every start failure halts with bhrowser's own error quoted, save one: on a resumed probe,
+ *        *"browser already active"* means proceed. a reworded error upstream would silently turn
+ *        that proceed into a halt, so it must be both shipped by bhrowser and taught here
  */
-const ERROR_SIGNATURES_TAUGHT = [
-  'chromium not found',
-  'failed to get ws endpoint from CDP',
-  'browser already active',
-  'command failed',
-];
+const ERROR_SIGNATURES_TAUGHT = ['browser already active'];
 
 /**
  * .what = every defect in one invocation: an absent skill, an absent subcommand, an absent flag
@@ -318,24 +314,26 @@ describe('bhrowserSurface', () => {
         expect(defects).toEqual([]);
       });
 
-      then('each playbook path is absolute, under .play/temporary/', () => {
-        // bhrowser 0.1.0 passes --play straight to import(): a relative path fails
-        const defects = invocations
-          .filter((invocation) => invocation.tokens.includes('--play'))
-          .map((invocation) => ({
-            ...invocation,
-            play: invocation.tokens[invocation.tokens.indexOf('--play') + 1],
-          }))
-          .filter(
-            (invocation) =>
-              !invocation.play?.startsWith('"$PWD/.play/temporary/'),
-          )
-          .map(
-            (invocation) =>
-              `${invocation.file}:${invocation.line} — ${invocation.play}`,
-          );
-        expect(defects).toEqual([]);
-      });
+      then(
+        'each playbook path sits under .play/temporary/, from the gitroot',
+        () => {
+          // bhrowser 0.3.0 resolves --play against the caller's cwd, which is always the gitroot
+          const defects = invocations
+            .filter((invocation) => invocation.tokens.includes('--play'))
+            .map((invocation) => ({
+              ...invocation,
+              play: invocation.tokens[invocation.tokens.indexOf('--play') + 1],
+            }))
+            .filter(
+              (invocation) => !invocation.play?.startsWith('.play/temporary/'),
+            )
+            .map(
+              (invocation) =>
+                `${invocation.file}:${invocation.line} — ${invocation.play}`,
+            );
+          expect(defects).toEqual([]);
+        },
+      );
     });
 
     when('[t1] each taught playbook is read', () => {
@@ -363,7 +361,6 @@ describe('bhrowserSurface', () => {
             'src/domain.roles/researcher/briefs',
           );
           const blocksPerMin = [
-            ['rule.always.reach-for-bhrowser.md.min', '.search.play.ts'],
             ['rule.always.enumerate-before-an-absence-claim.md.min', 'getShut'],
           ].map(([name, marker]) => ({
             name,
@@ -762,8 +759,8 @@ describe('bhrowserSurface', () => {
 
       then('the footer carries the setup commands, npm and pnpm', () => {
         expect(commands).toEqual([
-          'npm install --save-dev rhachet-roles-bhrowser@0.1',
-          'pnpm add -D rhachet-roles-bhrowser@0.1 playwright',
+          'npm install --save-dev rhachet-roles-bhrowser@0.3',
+          'pnpm add -D rhachet-roles-bhrowser@0.3 playwright',
           'npx rhachet roles link --repo bhrowser --role playwright',
           'npx playwright install chromium',
         ]);
@@ -772,7 +769,7 @@ describe('bhrowserSurface', () => {
       then(
         'each install pins the minor the peer range allows, so a later minor never breaks it',
         () => {
-          // the peer range is a floor and a cap one minor up: `>=0.1.0 <0.2.0`
+          // the peer range is a floor and a cap one minor up: `>=0.3.0 <0.4.0`
           const pkg = JSON.parse(
             fs.readFileSync(path.join(DIR_REPO, 'package.json'), 'utf-8'),
           ) as { peerDependencies: Record<string, string> };

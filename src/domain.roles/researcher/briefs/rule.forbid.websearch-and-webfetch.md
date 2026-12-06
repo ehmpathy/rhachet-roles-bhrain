@@ -66,7 +66,7 @@ tell at all.
 
 | when… | then… |
 |---|---|
-| you reach for `websearch` to find a lead, a url, a package name | 🔴 stop. `rhx browser.start --mode HEADFUL`, and search there |
+| you reach for `websearch` to find a lead, a url, a package name | 🔴 stop. `rhx browser.start --mode headfull --as ghost`, and search there |
 | you reach for `webfetch` on a url you already hold | 🔴 stop. open it in the browser and snapshot it |
 | a summary returns a clean, well-organized answer to your exact question | 🔴 that shape is the summarizer's, not the page's. the tidiness is the tell |
 | you are about to write *"per `<source>`, X"* | did you read `<source>` in the browser, or a summary of it? only the first licenses that sentence |
@@ -88,7 +88,7 @@ which is why it belongs on the cue list rather than in a review rubric.
 
 | rule | what it says |
 |---|---|
-| `rule.always.reach-for-bhrowser` | **which tool** — the headful browser, its skills, its setup |
+| `rule.always.reach-for-bhrowser` | **which tool** — the headfull browser, as a ghost, its start and its setup |
 | **this rule** | **which tools not** — and why their output is never a source, not even a lead |
 
 ## .enforcement

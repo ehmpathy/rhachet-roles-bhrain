@@ -93,7 +93,7 @@ describe('computeFooterOutput', () => {
           expect(lines[2]).toMatch(/^ {3}└─ .*tip: add --open <editor>/);
           expect(lines[3]).toEqual('');
           expect(lines[4]).toEqual(
-            '🔭 the probes read the web through bhrowser, headful',
+            '🔭 the probes read the web through bhrowser, headfull as a ghost',
           );
           expect(lines[5]).toMatch(/^ {3}├─ linux only/);
           expect(lines[6]).toMatch(/^ {3}├─ /);
@@ -117,7 +117,7 @@ describe('computeFooterOutput', () => {
   given('[case4] bhrowser guidance', () => {
     when('[t0] output is generated, with or without an opener', () => {
       then(
-        'names bhrowser headful, with the install, link, and chromium commands',
+        'names bhrowser headfull as a ghost, with the install, link, and chromium commands',
         () => {
           const withTip = computeFooterOutput({
             wishPathRel: '.research/v2026_02_10.test/0.wish.md',
@@ -129,10 +129,10 @@ describe('computeFooterOutput', () => {
 
           for (const result of [withTip, withOpener]) {
             expect(result).toContain(
-              'the probes read the web through bhrowser, headful',
+              'the probes read the web through bhrowser, headfull as a ghost',
             );
             expect(result).toContain(
-              'npm install --save-dev rhachet-roles-bhrowser@0.1',
+              'npm install --save-dev rhachet-roles-bhrowser@0.3',
             );
             expect(result).toContain(
               'npx rhachet roles link --repo bhrowser --role playwright',
@@ -140,7 +140,7 @@ describe('computeFooterOutput', () => {
             expect(result).toContain('npx playwright install chromium');
             // pnpm hoists no playwright, so without this line start dies bare
             expect(result).toContain(
-              'pnpm add -D rhachet-roles-bhrowser@0.1 playwright',
+              'pnpm add -D rhachet-roles-bhrowser@0.3 playwright',
             );
             expect(result).toContain('.play/temporary/ and .cache/browser.*/');
             // off linux, start fails bare; the human must learn that before the loop

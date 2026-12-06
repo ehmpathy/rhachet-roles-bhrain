@@ -1,0 +1,21 @@
+{
+  "key": "1bb165002a4cbd6b",
+  "kind": "create",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "rhachet-roles-bhuild"
+  },
+  "exid": null,
+  "title": "fix(dispatcher): radio records write second-precision timestamps into route artifacts",
+  "description": "# 🌙 dream: radio.task.push writes a timestamp into a route artifact\n\nkind: reseed · owner: ehmpathy/rhachet-roles-bhuild (role=dispatcher) · caught 2026-10-07\n\n## .the cue that fired\n\na human reviewed the diff of bhrain route `v2026_10_07.feat-researcher-via-bhrowser` and saw\n`\"heldAt\": \"2026-10-07T<hh:mm:ss>Z\"` in `$route/.radio/record.0d1f084b719198e5.json`, written by\n`rhx radio.task.push` when the global radio block held the task.\n\n## .the gap, precisely\n\n- `radio.task.push` records every push into `$route/.radio/record.$key.json` (or\n  `.behavior/.radio/` if unbound). nothing git-ignores that dir, so the record ships with the route\n  - precedent: `rhachet-roles-bhrain` has `.behavior/v2026_10_02.fix-reviewers-on-openrouter/.radio/record.cd49d29a23b8dcd2.json` in git\n- the record carries `heldAt` (and, once delivered, `settledAt`) at second precision\n- route artifacts forbid time precision (`rule.forbid.timestamps-in-route-artifacts`, bhrain): it\n  is false precision, a merge-conflict magnet, and noise in a diff\n- in a repo with a timestamp pre-commit hook (bhrain's `.husky/check.timestamps.sh` matches\n  `HH:MM:SS` in any staged non-`.ts`/`.sh` file), the record does not leak — it **halts the\n  commit** (exit 2). so every commit that stages the whole route trips on a file the route never\n  meant to ship\n- the order the backlog needs is already in `heldSeq`, so the time adds no information the queue uses\n\n## .the shape of the fix\n\npick one, in bhuild:\n\n- **date only:** `heldAt` / `settledAt` → `heldOn` / `settledOn` as `YYYY-MM-DD`; order by `heldSeq`\n- **or keep the record local:** write held records to a git-ignored path (e.g. `.radio/` covered by a\n  `.gitignore` the skill findserts), since a held queue is per-clone state, not a route artifact\n\nthen add a clamp: a record snapshot that asserts no `T..:..:..` field survives.\n\n## .why it is not done in this round\n\nthe writer lives in bhuild; a tree adopts only what is scoped to itself.",
+  "status": null,
+  "via": "gh.issues",
+  "auth": "as-human",
+  "idem": "findsert",
+  "heldAt": "2026-10-07T<hh:mm:ss>Z",
+  "heldSeq": 2,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "settledAt": "2026-10-12T<hh:mm:ss>Z",
+  "deliveredExid": "455"
+}

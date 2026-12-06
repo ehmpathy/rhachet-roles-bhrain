@@ -21,10 +21,16 @@ the wisher's verbatim words that changed this route's work. one entry per uttera
 | `S09-kind-is-fine` | settlement | bracket doctypes become `kind=$doctype`; `frame=` set aside (upholds F07) |
 | `S10-the-boot-carries-the-path-not-init` | correction | an enrolled researcher uses bhrowser and the rules with no route; the boot is the source, init only reinforces |
 | `S11-sketch-grade-accepted-no-playwright` | settlement | no `playwright` here; the live-browser critipaths pass verification as designed, not live-tested (closes F13, option b) |
+| `S12-ghost-by-default-at-the-latest-floor` | contract | the bhrowser peer floor is its latest minor; every start is `--mode headfull --as ghost` |
+| `S13-a-wall-goes-shown-for-the-human` | settlement | a wall moves the window off ghost (`browser.display set --as shown`) so the human can answer it, then back |
+| `S14-bhrowser-teaches-its-own-use` | correction | the researcher does not re-teach bhrowser; its briefs carry only what research adds |
+| `S15-many-walls-clear-within-a-minute` | settlement | the first rung of the wall ladder is a wait of up to sixty seconds |
+| `S16-init-research-only-when-asked` | correction | `init.research` runs only when a human asks for a route |
+| `S17-cite-by-anchor-into-a-citations-zoom` | contract | cite inline by `[anchor]`; the full bibliography is a `.citations.md` zoom, in the greats' slimmed form |
 
 ## .counts
 
-- 11 entries · 3 contracts · 5 settlements · 3 corrections · 0 coinages
+- 17 entries · 5 contracts · 7 settlements · 5 corrections · 0 coinages
 
 ## .gaps
 

@@ -1,99 +1,50 @@
 # rule.always.reach-for-bhrowser
 
-> **every web read goes through `bhrowser` — a real browser, HEADFUL by default. the search, the
+> **every web read goes through `bhrowser` — a real browser, headfull as a ghost. the search, the
 > page, the quote. `websearch` and `webfetch` are never the reach — and the yield names the tool
 > and mode it used, per source.**
 
 holds with or without a research route. a one-off question reaches the web the same way.
 
-## .the skills — `rhachet-roles-bhrowser`, role `playwright`
+```sh
+rhx browser.start --mode headfull --as ghost --session <name>
+```
+
+headfull presents a human's fingerprint, so most walls never fire. ghost renders off every screen,
+with no display needed; `browser.display set --as shown` puts it before the human when a wall needs
+them. **how to drive it is bhrowser's to teach** — `rhachet-roles-bhrowser`, role `playwright`.
+
+🔴 **the guard against a shared browser is the name.** the debug port is a hash of repo and name, so
+two names that hash alike share one browser, silently (bhrowser#21). in a route, use the names init
+stamped; with no route, `<topic>-v<yyyy_mm_dd>-q<N>`. before you quote, check the page landed on the
+host you sent it to (`www.` aside) — another host is a wall or not yours. at most 5 windows open at
+once, a window held at a wall included. when the probe settles: `rhx browser.stop --session <name>`,
+then `rhx rmsafe --path '.cache/browser.<name>' --recursive` — the profile holds cookies.
+
+🔴 **absent or broken → halt with the fix, never a fallback.** the peer is optional:
 
 ```sh
-rhx browser.start    --mode HEADFUL --session <name>        # --mode is required
-rhx browser.describe --session <name>                       # the window you will drive
-rhx browser.snapshot --session <name> --focused             # read the page before you assume
-rhx browser.snapshot html --session <name> --focused        # raw html, when the render lies
-rhx browser.snapshot network --session <name> --focused     # the xhr a value arrived through
-rhx browser.action   --session <name> --play "$PWD/.play/temporary/<name>.<step>.play.ts"  # absolute: a relative path fails
-rhx browser.stop     --session <name>                       # release the window
+npm install --save-dev rhachet-roles-bhrowser@0.3          # pnpm: pnpm add -D rhachet-roles-bhrowser@0.3 playwright
+npx rhachet roles link --repo bhrowser --role playwright
+npx playwright install chromium
 ```
 
-a playbook exports `action`, imports no package (type the page inline, no `document`), and returns
-`{ target, url, text }` — the url it was sent to beside the url it landed on, read after the text.
-bhrowser refuses any other export shape. delete it when the probe settles:
-`rhx rmsafe '.play/temporary/<name>.*'`.
-
-```ts
-// .play/temporary/<name>.search.play.ts
-export const action = async (input: {
-  page: {
-    goto: (url: string) => Promise<unknown>;
-    waitForLoadState: (state: 'load') => Promise<void>;
-    url: () => string;
-    innerText: (selector: string) => Promise<string>;
-  };
-}) => {
-  const target = 'https://duckduckgo.com/?q=sqs+fifo+retry+semantics';
-  await input.page.goto(target);
-  await input.page.waitForLoadState('load'); // a read before the render reads its template
-  const text = await input.page.innerText('body');
-  return { target, url: input.page.url(), text };
-};
-```
-
-🔴 **the guard against a shared browser is the name.** the debug port is a hash of the name, so two
-names that hash alike share one browser, silently, and a stop from either closes both. in a route,
-use the names init stamped — each holds its own port. with no route, or a route laid before init
-stamped names, `<topic>-v<yyyy_mm_dd>-q<N>`. before you quote, check the playbook's `url` sits on
-its `target`'s host, `www.` aside — a slash, a query, or a path change is a redirect, read on.
-another host: a consent, sign-in, or captcha page is a wall; else do not read it and do not stop
-it. the check misses a neighbour whose tab your `goto` took over — a residual between routes on
-one host, accepted until bhrowser#21. at most 5 headful windows open at once, a window held at a
-wall included.
-
-## 🔴 .the setup — three steps, linux only
-
-bhrowser 0.1.x needs linux (`fuser`, `grep -oP`). check `uname` before the first start; off
-linux, halt and name the platform — there the start dies with the bare `command failed` that, on
-linux, means the pnpm gap below.
-
-1. install, an optional peer:
-   - on npm: `npm install --save-dev rhachet-roles-bhrowser@0.1`
-   - on pnpm: `pnpm add -D rhachet-roles-bhrowser@0.1 playwright` — pnpm does not hoist playwright
-2. link: `npx rhachet roles link --repo bhrowser --role playwright` — or, enrolled:
-   `rhx enroll --roles +playwright`
-3. chromium: `npx playwright install chromium` — else *"chromium not found"*
-
-and gitignore `.play/temporary/` and `.cache/browser.*/` — the profiles hold cookies. a probe
-that waits on a permission prompt is a setup gap too: the allowances owed are
-`Edit(.play/temporary/**)`, `Bash(rhx browser*)`, and `Bash(rhx rmsafe*)` (the teardown's
-`rmsafe` is the ehmpathy `mechanic` role's). a `Write(...)` rule never matches a file write.
-
-check `$DISPLAY` and `$WAYLAND_DISPLAY` before the first start: both empty → start HEADLESS from
-the first call, and each wall is unreachable (`rule.require.headful-browser-for-web-search`).
-
-⇒ **on linux, any start failure but one means the browser is not set up** — an unresolved
-skill, *"chromium not found"*, a bare `MalfunctionError`: halt, quote it, name the fix. never
-fall back. the one exception, with a display set, *"failed to get ws endpoint from CDP"*: retry
-once with `--refresh`; a second failure halts.
-
-🟡 bhrowser's mascot is the chameleon 🦎, not the owl; its surfaces speak in their own voice.
+any other start failure arrives as bhrowser's own error, with its fix — quote it and halt.
+the allowances a clone needs: `Edit(.play/temporary/**)`, `Bash(rhx browser*)`, `Bash(rhx rmsafe*)`.
 
 | when… | then… |
 |---|---|
-| you are about to look anything up on the web | 🔴 `rhx browser.start --mode HEADFUL`. the search runs in the browser too |
+| you are about to look anything up on the web | 🔴 `rhx browser.start --mode headfull --as ghost`. the search runs in the browser too |
 | you dispatch a probe subagent | the session init stamped for its question, never a name of its own |
-| a playbook returns | `url` on `target`'s host (`www.` aside), or the page is a wall or not yours to quote |
-| *"browser already active"* on your own session | a held window; describe it and drive on, never `--refresh` |
-| you land on a page | `rhx browser.snapshot --focused` before you assume |
+| a page loads | `rhx browser.snapshot --focused` before you assume |
 | the page has expanders, tabs, *"show more"* | open them first (`rule.always.enumerate-before-an-absence-claim`) |
-| a captcha or *"blocked"* appears | `rule.always.escalate-bot-walls-headful-then-human` |
+| a captcha, *"blocked"*, or an interstitial appears | `rule.always.escalate-bot-walls-headful-then-human` |
 | a value reads blank, `$`, or the same on every page | `rule.forbid.render-artifacts-as-facts` |
 | the target is a pdf or a download, or the body text comes back empty | no read: never quote it, never an absence. the row is `unreachable, wall = pdf` |
-| you write a yield | tool **and mode** per source — `bhrowser (HEADFUL)` |
-| a probe is done | `browser.stop`, then delete its playbooks |
+| you cite what you read | `rule.require.cite-only-what-the-capture-shows` |
+| you write a yield | tool **and mode** per source — `bhrowser (headfull, ghost)` |
+| `rhx browser.start` fails | halt; quote the error and its fix. never fall back |
 
-blocker: a web read through `websearch`/`webfetch`, any purpose · a headless search where a display
-was present · a yield with no tool and mode per source · an unset browser answered with a fallback ·
-a page quoted with its `url` unchecked against its `target` · a bare, shared, or self-chosen session
-name where init stamped one.
+blocker: a web read through `websearch`/`webfetch`, any purpose · a headless search · a yield with no
+tool and mode per source · a broken browser answered with a fallback · a page quoted from a host it was
+not sent to · a bare, shared, or self-chosen session name where init stamped one.

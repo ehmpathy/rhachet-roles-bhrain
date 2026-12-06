@@ -3,7 +3,8 @@
 ## .what
 
 > **a page answers with a captcha, *"blocked"*, *"Just a moment..."*, or a `/sorry` url → escalate:
-> headful, then the human, and only then unreachable. never an absence. never a fabricated cite.**
+> wait, then show it to the human, and only then unreachable. never an absence. never a fabricated
+> cite.**
 
 a bot wall is a request for a human, not a verdict on the field.
 
@@ -11,9 +12,12 @@ a bot wall is a request for a human, not a verdict on the field.
 
 | rung | the move | who acts |
 |---|---|---|
-| 1. headful | was the session headless? `rhx browser.start --mode HEADFUL --session <name> --refresh`, and re-read | the probe |
-| 2. the human | the wall persists headful. leave the window open and ask the human to clear it | the probe reports; the clone asks; the human clicks |
-| 3. unreachable | no window can reach a human — no display, a display the human cannot see, or no human. record the source **unreachable, wall = `<kind>`**, and list it as a gap | the probe |
+| 1. wait | many walls clear on their own — a *"checking your browser"* interstitial most of all. wait up to 60 seconds, `rhx browser.snapshot --focused` every ~10, and read on the moment it clears | the probe |
+| 2. the human | the wall outlasts the wait. leave the window open; the clone shows it — `rhx browser.display set --session <name> --as shown` — and asks the human to clear it | the probe reports; the clone shows and asks; the human clicks |
+| 3. unreachable | the window cannot reach a human — `--as shown` fails (no screen, no mirror tools), or no human answers. record the source **unreachable, wall = `<kind>`**, and list it as a gap | the clone |
+
+🟡 **every rung assumes a headfull start.** a session started headless restarts first —
+`rhx browser.start --mode headfull --as ghost --session <name> --refresh` — and most walls never fire.
 
 the tiers against detection itself — stealth patches, real viewport, a saved session — are the
 browser's own: `stealth/ref.antibot-escalation` (foreign — `rhachet-roles-bhrowser`, role
@@ -32,12 +36,19 @@ its browser. it reads what else it can, then returns a **wall report** to the cl
 | wall kind | `captcha` · `block` · `interstitial` |
 | stall point | what the gather had read, and what it still needed |
 
-the clone asks the human **once**, every open session listed with its url and wall kind — so the
-human can tell five like captchas apart — and says where the windows are. it
+the clone shows each held window — `rhx browser.display set --session <name> --as shown`, one call
+per session — then asks the human **once**, every open session listed with its url and wall kind,
+so the human can tell five like captchas apart. it
 asks when the dispatch settles, or sooner, once every window the dispatch may hold open (5) is held
 at a wall and naught else can run. a held window counts toward that cap until it closes. so the
-human never faces more than five at once. on the human's go, each walled probe is re-dispatched
-with its wall report, and it resumes in the window the human just cleared.
+human never faces more than five at once. on the human's go, the clone sends each window back off
+screen — `rhx browser.display set --session <name> --as ghost` — and re-dispatches each walled probe
+with its wall report. it resumes in the window the human just cleared: a display switch never
+restarts chromium, so no page and no clear is lost.
+
+🟡 **a show that fails is rung 3 for that window.** `--as shown` needs a screen and bhrowser's mirror
+tools; where it refuses, quote its error and its fix in the ask, and record the source unreachable
+unless the human fixes it and says go.
 
 🔴 **a resumed probe never starts its browser again.** the session is still open — that is the
 whole point of the hold. so it skips `browser.start` and runs `browser.describe`. a start on a
@@ -94,31 +105,35 @@ session only — it kills whatever holds that session's port.
 
 walls seen in the field, all served to a headless datacenter fingerprint: reddit *"blocked by
 network security"*, google `/sorry/index`, duckduckgo's image captcha, cloudflare
-*"Just a moment..."*. headful clears most of them; an image captcha is human-only by design, and a
-human clears it in seconds.
+*"Just a moment..."*. headfull prevents most; a minute's wait clears many interstitials that do
+fire; an image captcha is human-only by design, and a human clears it in seconds.
 
 ## .the cues — when → then
 
 | when… | then… |
 |---|---|
 | the snapshot shows a captcha, a block, or an interstitial | name it as a wall in the read. it is not content |
-| the session was headless | rung 1: restart HEADFUL with `--refresh` |
-| you are a probe and the wall persists headful | rung 2: leave the session open, return a wall report. do not stop the browser |
-| you are the clone and wall reports arrive | ask the human once, every session listed — when the dispatch settles, or when all 5 windows are held |
+| the session was headless | restart it headfull, as a ghost, with `--refresh` |
+| a wall appears | rung 1: wait up to 60 seconds, a snapshot every ~10. read on the moment it clears |
+| you are a probe and the wall outlasts the wait | rung 2: leave the session open, return a wall report. do not stop the browser |
+| you are the clone and wall reports arrive | `browser.display set --as shown` per session, then ask the human once, every session listed — when the dispatch settles, or when all 5 windows are held |
+| the human says go | `browser.display set --as ghost` per session, then re-dispatch |
+| `--as shown` fails | quote its error and fix in the ask; unreachable unless the human fixes it |
 | you are a re-dispatched probe after the human's go | skip `browser.start`; `browser.describe` the session as it stands |
 | `browser.start` says *"browser already active"* on your own session | the window is still open. proceed — never `--refresh`, never *"not set up"* |
 | you drive a route and are about to ask | the ask is `--as blocked` on the stone — never a re-arrive, never a pass |
 | the human is away | the ask stands; the research waits. naught times out, naught is guessed |
 | the human cleared or declined the wall | the probe that owns the session stops it, once the read is done |
 | the wall still stands after the human's go | 🔴 no second ask. unreachable, wall = `<kind>`, with its url |
-| no display, or the window is out of the human's reach | rung 3: unreachable, wall = `<kind>`, a gap |
+| no human can reach the window | rung 3: unreachable, wall = `<kind>`, a gap |
 | you are about to write an absence, or a cite, from a walled source | 🔴 stop. a walled source yields neither |
 
 ## .enforcement
 
 - an absence claim drawn from a walled page = **blocker**
 - a citation of a source the yield could not read past its wall = **blocker**
-- a wall marked unreachable while rung 1 or rung 2 was still available = **blocker**
+- a wall marked unreachable, or shown to the human, before the 60-second wait = **blocker**
+- a wall marked unreachable while the human could still be shown it = **blocker**
 - in a driven route, a wall ask that is not a `--as blocked` halt = **blocker** — the stop hook and
   the reminder push the clone past it
 - a resumed probe that ran `--refresh`, or halted as *"not set up"*, on its own live session =
@@ -130,7 +145,7 @@ human clears it in seconds.
 
 ## .see also
 
-- `rule.require.headful-browser-for-web-search` — rung 1, taken up front, prevents most walls
+- `rule.require.headful-browser-for-web-search` — the headfull start that prevents most walls
 - `rule.always.enumerate-before-an-absence-claim` — why a walled page licenses no absence
 - `rule.always.reach-for-bhrowser` — the parent: every web read goes through the browser
 - `stealth/ref.antibot-escalation` (foreign — `rhachet-roles-bhrowser`, role `playwright`)

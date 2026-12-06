@@ -1,4 +1,5 @@
 import { execFileSync } from 'child_process';
+import * as fs from 'fs';
 import * as path from 'path';
 import { given, then, when } from 'test-fns';
 
@@ -17,7 +18,10 @@ const LIB_BROWSER = path.join(
   'node_modules/rhachet-roles-bhrowser/dist/domain.roles/playwright/skills/browser.lib.sh',
 );
 
-// the port the installed skill derives for each name, in one bash call
+// the tree bhrowser hashes: the physical path its skill runs from
+const TREE = fs.realpathSync(DIR_REPO);
+
+// the port the installed skill derives for each name, in one bash call, run from TREE
 const getAllPortsFromInstalledSkill = (input: {
   sessions: string[];
 }): number[] =>
@@ -29,7 +33,7 @@ const getAllPortsFromInstalledSkill = (input: {
       LIB_BROWSER,
       ...input.sessions,
     ],
-    { encoding: 'utf-8' },
+    { encoding: 'utf-8', cwd: DIR_REPO },
   )
     .trim()
     .split('\n')
@@ -52,7 +56,7 @@ describe('asBrowserCdpPort', () => {
 
       then('each port matches bhrowser exactly', () => {
         expect(
-          sessions.map((session) => asBrowserCdpPort({ session })),
+          sessions.map((session) => asBrowserCdpPort({ session, tree: TREE })),
         ).toEqual(portsInstalled);
       });
     });

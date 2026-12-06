@@ -4,14 +4,16 @@ import { asBrowserCdpPort } from './asBrowserCdpPort';
 
 /**
  * .what = known session names and the port bhrowser's formula gives each
- * .why = pins the transformer in isolation; each port is 9222 + md5(name)[0:4] % 778, worked by
- *        hand (e.g. md5('research-q1') opens `6930`; 0x6930 = 26928; 26928 % 778 = 476; 9698).
- *        the integration test cross-checks the same formula against the installed bhrowser skill
+ * .why = pins the transformer in isolation; each port is 9222 + md5(`tree:name`)[0:4] % 778,
+ *        worked by hand (e.g. md5('/tmp/acme-tree:research-q1') opens `fd36`; 0xfd36 = 64822;
+ *        64822 % 778 = 248; 9470). the integration test cross-checks the same formula against the
+ *        installed bhrowser skill
  */
+const TREE = '/tmp/acme-tree';
 const TEST_CASES = [
-  { session: 'research-q1', port: 9698 },
-  { session: 'v2026_10_12.consensus-algorithms-v1-q1', port: 9936 },
-  { session: '', port: 9841 },
+  { session: 'research-q1', port: 9470 },
+  { session: 'v2026_10_12.consensus-algorithms-v1-q1', port: 9369 },
+  { session: '', port: 9454 },
 ];
 
 describe('asBrowserCdpPort', () => {
@@ -23,7 +25,9 @@ describe('asBrowserCdpPort', () => {
         const session = testCase.session;
         when('[t0] the port is derived', () => {
           then(`the port is ${testCase.port}`, () => {
-            expect(asBrowserCdpPort({ session })).toEqual(testCase.port);
+            expect(asBrowserCdpPort({ session, tree: TREE })).toEqual(
+              testCase.port,
+            );
           });
         });
       },
@@ -34,7 +38,7 @@ describe('asBrowserCdpPort', () => {
     when('[t0] the port is derived', () => {
       then('it falls within bhrowser span, 9222 through 9999', () => {
         for (const session of ['a', 'b', 'research-q42', 'x'.repeat(200)]) {
-          const port = asBrowserCdpPort({ session });
+          const port = asBrowserCdpPort({ session, tree: TREE });
           expect(port).toBeGreaterThanOrEqual(9222);
           expect(port).toBeLessThanOrEqual(9999);
         }

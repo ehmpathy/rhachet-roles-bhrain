@@ -96,10 +96,11 @@ describe('getResearcherRole', () => {
                 ),
                 'utf-8',
               );
-              expect(text).toContain('rhx browser.start');
-              expect(text).toContain('--mode HEADFUL');
               expect(text).toContain(
-                'npm install --save-dev rhachet-roles-bhrowser@0.1',
+                'rhx browser.start --mode headfull --as ghost',
+              );
+              expect(text).toContain(
+                'npm install --save-dev rhachet-roles-bhrowser@0.3',
               );
               expect(text).toContain(
                 'npx rhachet roles link --repo bhrowser --role playwright',
@@ -144,7 +145,7 @@ describe('getResearcherRole', () => {
             ),
           );
           expect(pkg.peerDependencies?.['rhachet-roles-bhrowser']).toEqual(
-            '>=0.1.0 <0.2.0', // bound: init reproduces 0.1.x's port formula (bhrowser#21)
+            '>=0.3.0 <0.4.0', // bound: init reproduces 0.3.x's port formula (bhrowser#21)
           );
           expect(
             pkg.peerDependenciesMeta?.['rhachet-roles-bhrowser']?.optional,

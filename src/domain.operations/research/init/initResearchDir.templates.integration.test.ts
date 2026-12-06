@@ -50,18 +50,23 @@ describe('initResearchDir.templates', () => {
     });
 
     when('[t1] the external aim and emit stones are read', () => {
-      then('both reach the web through bhrowser in HEADFUL mode', async () => {
-        for (const stone of [
-          '1.2.probes.aim.external.stone',
-          '2.probes.emit.stone',
-        ]) {
-          const text = await fs.readFile(
-            path.join(TEMPLATES_DIR, stone),
-            'utf-8',
-          );
-          expect(text).toContain('rhx browser.start --mode HEADFUL');
-        }
-      });
+      then(
+        'both reach the web through bhrowser, headfull as a ghost',
+        async () => {
+          for (const stone of [
+            '1.2.probes.aim.external.stone',
+            '2.probes.emit.stone',
+          ]) {
+            const text = await fs.readFile(
+              path.join(TEMPLATES_DIR, stone),
+              'utf-8',
+            );
+            expect(text).toContain(
+              'rhx browser.start --mode headfull --as ghost',
+            );
+          }
+        },
+      );
 
       then(
         'both open only the session names init stamps, and check each landed url',
@@ -154,7 +159,7 @@ describe('initResearchDir.templates', () => {
               path.join(TEMPLATES_DIR, stone),
               'utf-8',
             );
-            // the wall ask and the not-set-up halt, so no hook pushes past either
+            // the wall ask and the failed-start halt, so no hook pushes past either
             const stonesNamed = [
               ...text.matchAll(
                 /rhx route\.stone\.set --stone\s+([0-9.a-z]+)\s+--as blocked/g,
@@ -164,7 +169,7 @@ describe('initResearchDir.templates', () => {
             expect(new Set(stonesNamed)).toEqual(
               new Set([stone.replace(/\.stone$/, '')]),
             );
-            expect(text).toContain('not set up');
+            expect(text).toContain('the error and the fix');
           }
         },
       );
@@ -203,7 +208,7 @@ describe('initResearchDir.templates', () => {
             expect(text).toMatch(/yield\s+so\s+far/);
             expect(text).toMatch(/mark\s+that\s+window\s*\n?\s*held/);
             // the tool, the mode, and the four row statuses, so later stones can grade each row
-            expect(text).toContain('bhrowser (HEADFUL)');
+            expect(text).toContain('bhrowser (headfull, ghost)');
             for (const status of [
               '`read`',
               '`could not find`',
@@ -297,14 +302,10 @@ describe('initResearchDir.templates', () => {
             expect(text).toContain('`Edit(.play/temporary/**)`');
             expect(text).toContain('`Bash(rhx browser*)`');
             expect(text).toContain('`Bash(rhx rmsafe*)`');
-            // off linux, a bare `command failed` is the platform, never a setup gap
-            expect(text).toMatch(/linux\s+only/);
-            // the platform is checked before any start, so a bare `command failed` has one sense
-            expect(text).toContain('`uname`');
-            // no display: headless from the first call, never two failed headful starts first
-            expect(text).toMatch(
-              /before\s+the\s+first\s+start|from\s+the\s+first\s+call/,
-            );
+            // a failed start halts with bhrowser's own error; it never degrades to headless
+            expect(text).not.toMatch(/--mode\s+headless/i);
+            // a wall waits first: many interstitials clear within a minute
+            expect(text).toMatch(/60\s+seconds/);
             // a wall that survives the human's go is a gap, never a loop of asks
             expect(text).toMatch(/no\s+second\s+ask/);
           }
@@ -390,15 +391,15 @@ describe('initResearchDir.templates', () => {
       );
 
       then(
-        'a start failure other than the ws endpoint halts, and that one retries before it degrades',
+        'a wall that outlasts the wait goes shown for the human, then back to ghost',
         async () => {
           const text = await fs.readFile(
             path.join(TEMPLATES_DIR, '2.probes.emit.stone'),
             'utf-8',
           );
-          expect(text).toContain('any error other than');
-          expect(text).toContain('`--refresh`');
-          expect(text).toContain('$DISPLAY');
+          expect(text).toContain('browser.display set');
+          expect(text).toContain('--as shown');
+          expect(text).toContain('--as ghost');
         },
       );
 
@@ -417,20 +418,20 @@ describe('initResearchDir.templates', () => {
           );
           expect(text).toContain('rule.forbid.render-artifacts-as-facts');
           expect(text).toContain('wall report');
-          expect(text).toContain('bhrowser (HEADFUL)');
+          expect(text).toContain('bhrowser (headfull, ghost)');
         },
       );
 
       then(
-        'the emit stone tells a probe on a box with no display how to degrade',
+        'the emit stone never degrades a failed start to headless',
         async () => {
           const text = await fs.readFile(
             path.join(TEMPLATES_DIR, '2.probes.emit.stone'),
             'utf-8',
           );
-          // case 5.b: headless, labelled, walls to unreachable — never a halt, never unlabelled
-          expect(text).toContain('--mode HEADLESS');
-          expect(text).toContain('bhrowser (HEADLESS)');
+          // a ghost needs no display, so a failed start is a broken browser: halt, never degrade
+          expect(text).toContain('never degrade to headless');
+          expect(text).not.toContain('bhrowser (HEADLESS)');
           expect(text).toContain('rule.require.headful-browser-for-web-search');
         },
       );

@@ -18,9 +18,11 @@ used to discover what is **not yet held**, so the librarian has knowledge to cur
 ⇒ the handoff is the route's last phase — `briefs.curate` — where discovered knowledge becomes a
 brief and the librarian's rules take over.
 
-### the route
+### the route — only when asked
 
-`init.research` lays a thought route with five phases:
+most questions need no route: read the web through the browser and answer. `init.research` lays a
+thought route with five phases, and it is heavy — run it only when a human asks for it
+(`rule.forbid.unasked-research-routes`).
 
 | phase | what happens |
 |---|---|
@@ -37,7 +39,7 @@ gap, so a researcher who stops there reports coverage it does not have.
 ### the web, through a real browser
 
 every web read goes through `bhrowser` — the `playwright` role of `rhachet-roles-bhrowser`, an
-optional peer — HEADFUL by default. the booted rules fire at the moments of a read, with or without
+optional peer — headfull, as a ghost, by default. the booted rules fire at the moments of a read, with or without
 a route:
 
 | the moment | the rule |
@@ -47,10 +49,12 @@ a route:
 | a captcha or block appears | `rule.always.escalate-bot-walls-headful-then-human` |
 | *"X is not there"* is about to be written | `rule.always.enumerate-before-an-absence-claim` |
 | a value is about to be cited off a page | `rule.forbid.render-artifacts-as-facts` |
+| a citation is about to be written | `rule.require.cite-only-what-the-capture-shows` · `rule.require.cite-by-anchor` |
 | a ratio or *"Nx cheaper"* is about to be written | `rule.always.settle-or-drop-the-headline` |
+| `init.research` is reached for | `rule.forbid.unasked-research-routes` |
 
-the setup — install, link, chromium, gitignore its scratch, and the three allowances — lives in
-`rule.always.reach-for-bhrowser`, booted with the role. a probe's teardown runs `rhx rmsafe`, a
+how to drive the browser is bhrowser's own role to teach. the setup — install, link, chromium, and
+the three allowances — lives in `rule.always.reach-for-bhrowser`, booted with the role. a probe's teardown runs `rhx rmsafe`, a
 skill of the ehmpathy `mechanic` role, so a researcher clone needs that role linked beside
 `playwright`, or the cookie-bearing profile stays on disk.
 
@@ -58,7 +62,7 @@ skill of the ehmpathy `mechanic` role, so a researcher clone needs that role lin
 
 | skill | purpose |
 |---|---|
-| `init.research` | lay a `.research/` route with the five phases above |
+| `init.research` | lay a `.research/` route with the five phases above — only when a human asks |
 
 ```sh
 npx rhachet run --repo bhrain --role researcher --skill init.research --name consensus-algorithms

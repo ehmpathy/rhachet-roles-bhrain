@@ -2,13 +2,14 @@
 
 ## .what
 
-> **you are about to run a search, or read a source site → start the browser HEADFUL.**
+> **you are about to run a search, or read a source site → start the browser headfull, as a ghost.**
 
 ```sh
-rhx browser.start --mode HEADFUL --session v2026_10_12.sqs-retry-v1-q3
+rhx browser.start --mode headfull --as ghost --session v2026_10_12.sqs-retry-v1-q3
 ```
 
 `--mode` is required by `browser.start`, so the choice is always made. this rule says which one.
+`--as ghost` is bhrowser's default for a headfull start; name it anyway, so the read is explicit.
 
 ## .why — a headless search fails as a silent absence
 
@@ -26,33 +27,32 @@ captcha, a stub page, an empty result list, or a block.
 silent absence `rule.always.reach-for-bhrowser` names, one layer down: the browser was used, and
 the browser was the bot.
 
-a headful browser opens a real window, renders on a real gpu, and presents the fingerprint a human
-presents. most walls never fire.
+a headfull browser presents the fingerprint a human presents, so most walls never fire. a ghost
+draws it on a virtual screen of its own, so it needs no display and puts no window in anyone's way —
+and `browser.display set --as shown` can still bring it before a human, with no restart.
 
 ## .the cues — when → then
 
 | when… | then… |
 |---|---|
-| you are about to search, on any engine | 🔴 `--mode HEADFUL` |
-| you are about to read a source site — docs, a forum, a vendor page, a help center | `--mode HEADFUL` |
+| you are about to search, on any engine | 🔴 `--mode headfull --as ghost` |
+| you are about to read a source site — docs, a forum, a vendor page, a help center | `--mode headfull --as ghost` |
 | a search returns zero hits | `rhx browser.snapshot --focused` first. a captcha or a block is a wall, not an empty field |
-| a session was started headless and a page reads thin | restart it: `rhx browser.start --mode HEADFUL --session <name> --refresh` |
-| you are about to start, and both `$DISPLAY` and `$WAYLAND_DISPLAY` are empty — the box has no display | start HEADLESS from the first call, **label each such source headless in the yield**, and send any wall straight to the last rung of `rule.always.escalate-bot-walls-headful-then-human`. a headful start there only fails twice first |
-| with a display set, HEADFUL fails with *"failed to get ws endpoint from CDP"* | chromium did not answer in ~3s: a slow launch or a crash. retry once with `--refresh` |
-| it fails again | halt and report it — chromium cannot start, and headless would hide that. (any other start error is a setup gap: `rule.always.reach-for-bhrowser`) |
+| a session was started headless | restart it: `rhx browser.start --mode headfull --as ghost --session <name> --refresh` |
+| the headfull start fails | halt and quote bhrowser's error — it names its fix. never degrade to headless, which would hide a broken browser behind a bot's view |
 
 ## .the boundary
 
 | a violation | not a violation |
 |---|---|
-| a headless search where a display was present | a headless read on a box with no display, labelled headless per source |
-| an empty headless result cited as evidence with no snapshot | a headless read where the box has no display, its wall listed unreachable |
+| a headless search or source read | a ghost — it is headfull, only off-screen |
+| an empty headless result cited as evidence with no snapshot | a read halted on a start failure, its error quoted |
 
 ## .enforcement
 
-- a search or source read run HEADLESS where a display was present = **blocker**
+- a search or source read run headless = **blocker**
 - an empty or thin result taken as evidence with no snapshot of what the page showed = **blocker**
-- a headless read in a yield with no `headless` label on the source = **blocker**
+- a failed headfull start answered with a headless one = **blocker**
 
 ## .see also
 
@@ -60,4 +60,4 @@ presents. most walls never fire.
 - `rule.always.escalate-bot-walls-headful-then-human` — what to do when a wall fires anyway
 - `rule.always.enumerate-before-an-absence-claim` — the absence a zero-hit search tempts you to write
 - `stealth/ref.antibot-escalation` (foreign — `rhachet-roles-bhrowser`, role `playwright`) — the
-  detection signals headful defeats
+  detection signals headfull defeats

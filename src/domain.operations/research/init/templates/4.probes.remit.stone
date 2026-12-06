@@ -9,7 +9,7 @@ formulate supplemental probes to fill the gaps:
 - dispatch parallel subagents to investigate (same pattern as 2.probes.emit)
 - at most 30 gaps per batch, and at most 5 windows open at once — a window held at a wall counts
   until the human clears it. past 30 gaps, batch as 2.probes.emit does, with the v2 names
-- each reads the web through `bhrowser`, headful, in the session init stamped for this round —
+- each reads the web through `bhrowser`, headfull as a ghost, in the session init stamped for this round —
   `$SESSION_PREFIX-v2-q<N>` — so a v1 window still held at a wall never blocks it, and no two
   probes share a port (see rule.always.reach-for-bhrowser)
 - before it quotes a page, a probe compares the host of the url its playbook returned to the
@@ -18,21 +18,20 @@ formulate supplemental probes to fill the gaps:
 - a write to `.play/temporary/`, a browser skill call, or the teardown's `rmsafe` that waits on a
   permission prompt is a setup gap: name the allowances owed, `Edit(.play/temporary/**)`,
   `Bash(rhx browser*)`, and `Bash(rhx rmsafe*)`
-- check the display before the first start, as 2.probes.emit does: with both `$DISPLAY` and
-  `$WAYLAND_DISPLAY` empty, start `--mode HEADLESS` from the first call, and a wall is unreachable
-- bhrowser 0.1.x runs on linux only: check `uname` before any start, and off linux halt and name
-  the platform, never a setup gap
+- a failed `browser.start` halts with bhrowser's error and its fix, as 2.probes.emit does — never a
+  fallback, never headless
 - a pdf, a download, or an empty body is no read: the row is `unreachable, wall = pdf`, never a
   quote and never an absence. a `wall = pdf` row from 3.3 stays a gap; a retry cannot read it
-- an unreachable source from 3.3 is retried headful; a wall that persists goes to the human, as in
-  2.probes.emit (see rule.always.escalate-bot-walls-headful-then-human)
+- an unreachable source from 3.3 is retried headfull as a ghost; a wall waits up to 60 seconds,
+  then is shown to the human and goes back to ghost on their go, as in 2.probes.emit (see
+  rule.always.escalate-bot-walls-headful-then-human)
 - a re-dispatched probe resumes its open window: skip `browser.start`, run `browser.describe`,
   and never `--refresh` it
 - a wall that still stands after the human's go is no second ask: the row is
   `unreachable, wall = <kind>`, with its url
 - a wall ask lists each held session with its url and its wall kind, so the human can tell the
   windows apart
-- each names the tool and mode per source — `bhrowser (HEADFUL)` or `bhrowser (HEADLESS)` — and
+- each names the tool and mode per source — `bhrowser (headfull, ghost)` — and
   gives each source row one status: `read`, `could not find`, `unverifiable from public pages`, or
   `unreachable, wall = <kind>`. only a `read` row may later yield a fact
 - once its read settles, a probe stops its session and deletes its playbooks and its profile:
@@ -41,7 +40,10 @@ formulate supplemental probes to fill the gaps:
   `rhx rmsafe --path '.cache/browser.$SESSION_PREFIX-v2-q<N>' --recursive`
 - before it returns a wall report, a probe writes its yield so far, every row with its status, so
   a re-dispatch adds only what is new
-- each subagent emits to $RESEARCH_DIR_REL/probe.v2/q<N>.probe.research.response.yield.md
+- each subagent emits to $RESEARCH_DIR_REL/probe.v2/q<N>.probe.research.response.yield.md, and its
+  citations — one `### anchor` entry per quote, the claims citing `[anchor]` — to
+  $RESEARCH_DIR_REL/probe.v2/q<N>.probe.research.response.yield.citations.md (see
+  rule.require.cite-by-anchor)
 
 in a driven route (`rhx route.drive`), each halt is
 `rhx route.stone.set --stone 4.probes.remit --as blocked` — the wall ask, with the sessions and

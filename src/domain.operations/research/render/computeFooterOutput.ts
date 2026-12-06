@@ -41,11 +41,11 @@ export const computeFooterOutput = (input: {
 
   // the web-read guidance, its own rooted block, so the wish block above reads as it always did
   const linesGuidance = [
-    `🔭 the probes read the web through bhrowser, headful`,
-    `   ├─ linux only: bhrowser 0.1.x needs fuser and grep -oP; on mac or windows the probes cannot run`,
+    `🔭 the probes read the web through bhrowser, headfull as a ghost`,
+    `   ├─ linux only: a ghost renders on xvfb; absent, sudo apt-get install xvfb xauth`,
     `   ├─ not installed? install the package`,
-    `   │  ├─ on npm: npm install --save-dev rhachet-roles-bhrowser@0.1`,
-    `   │  └─ on pnpm: pnpm add -D rhachet-roles-bhrowser@0.1 playwright`,
+    `   │  ├─ on npm: npm install --save-dev rhachet-roles-bhrowser@0.3`,
+    `   │  └─ on pnpm: pnpm add -D rhachet-roles-bhrowser@0.3 playwright`,
     `   ├─ not linked? link the playwright role`,
     `   │  └─ npx rhachet roles link --repo bhrowser --role playwright`,
     `   ├─ no chromium? install the binary`,

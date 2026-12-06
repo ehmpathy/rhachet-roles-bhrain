@@ -75,9 +75,12 @@ export const initResearchDir = async (input: {
   // leaves no stray dir behind
   await getOneResearchBindPlan({ researchDir: researchDirAbsolute, cwd });
 
-  // draw the browser session prefix, so no two probe sessions share a port; before any write,
-  // so a failed draw leaves no stray dir
-  const sessionPrefix = getOneProbeSessionPrefix({ researchDirName });
+  // draw the browser session prefix, so no two probe sessions share a port in the tree the
+  // stones run from; before any write, so a failed draw leaves no stray dir
+  const sessionPrefix = getOneProbeSessionPrefix({
+    researchDirName,
+    tree: await fs.realpath(cwd),
+  });
 
   // create research directory
   await fs.mkdir(researchDirAbsolute, { recursive: true });

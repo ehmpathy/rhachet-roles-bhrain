@@ -1,7 +1,7 @@
 read the wish in $RESEARCH_DIR_REL/0.wish.md
 read the internal probes in $RESEARCH_DIR_REL/1.1.probes.aim.internal.yield.md
 
-search the web through `bhrowser`, headful, to discover what additional questions to ask based on
+search the web through `bhrowser`, headfull as a ghost, to discover what additional questions to ask based on
 external sources:
 - what do experts in this domain ask?
 - what are the known unknowns?
@@ -11,9 +11,9 @@ external sources:
 the search runs in the browser, on a real results page (see rule.always.reach-for-bhrowser):
 
 ```sh
-rhx browser.start --mode HEADFUL --session $SESSION_PREFIX-aim
+rhx browser.start --mode headfull --as ghost --session $SESSION_PREFIX-aim
 rhx browser.describe --session $SESSION_PREFIX-aim
-rhx browser.action --session $SESSION_PREFIX-aim --play "$PWD/.play/temporary/$SESSION_PREFIX-aim.search.play.ts"
+rhx browser.action --session $SESSION_PREFIX-aim --play .play/temporary/$SESSION_PREFIX-aim.search.play.ts
 rhx browser.snapshot --session $SESSION_PREFIX-aim --focused
 ```
 
@@ -23,18 +23,11 @@ target's, a leading `www.` aside: a trailing slash, a locale query, or a new pat
 so read on. on another host, a consent, sign-in, or captcha page is a wall; any other page means a
 browser outside this route shares the port: do not read it, do not stop it.
 
-check the platform first: bhrowser 0.1.x runs on linux only. if `uname` is not `Linux`, halt
-before any start and name the platform — off linux the start dies with a bare `command failed`,
-which on linux means a setup gap, so the two must never meet.
+how to drive the browser is bhrowser's own role to teach; this stone adds only what research
+needs on top.
 
-check the display next. when both `$DISPLAY` and `$WAYLAND_DISPLAY` are empty, no window can
-open, so start `--mode HEADLESS` from the first call, and report each wall unreachable — no human
-can see it to clear it.
-
-if `rhx browser.start` fails with any error other than *"failed to get ws endpoint from CDP"*,
-halt: the browser is not set up. quote the error and name the fix (rule.always.reach-for-bhrowser)
-— never fall back to search. on linux, a bare `command failed` is the pnpm setup gap. on the ws
-endpoint error with a display set, retry once with `--refresh`; a second failure halts. in a
+if `rhx browser.start` fails, halt: quote bhrowser's error, which names its fix
+(rule.always.reach-for-bhrowser) — never fall back to search, never degrade to headless. in a
 driven route (`rhx route.drive`), the halt is
 `rhx route.stone.set --stone 1.2.probes.aim.external --as blocked`, with the error and the fix as
 the ask. a playbook write to `.play/temporary/`, a browser skill call, or the teardown's `rmsafe`
@@ -42,9 +35,12 @@ that waits on a permission prompt is the same gap: name the allowances owed,
 `Edit(.play/temporary/**)`, `Bash(rhx browser*)`, and `Bash(rhx rmsafe*)`.
 
 a captcha or block is a wall, not an empty field (see rule.always.escalate-bot-walls-headful-then-human).
-leave the window open, and ask the human to clear it — the ask names the session, its url, and
-the wall kind. in a driven route the ask is
-`rhx route.stone.set --stone 1.2.probes.aim.external --as blocked`. once they have, skip
+wait up to 60 seconds first, a snapshot every ~10 — many walls clear on their own. if it holds,
+leave the window open, show it to the human —
+`rhx browser.display set --session $SESSION_PREFIX-aim --as shown` — and ask them to clear it;
+the ask names the session, its url, and the wall kind. in a driven route the ask is
+`rhx route.stone.set --stone 1.2.probes.aim.external --as blocked`. once they have, send it back
+off screen with `--as ghost`, skip
 `browser.start` — the session is still open, and *"browser already active"* means just that —
 and resume with `browser.describe`. never `--refresh` it; that would close the cleared window.
 a wall that still stands after the human's go is no second ask: record the lead
@@ -69,4 +65,4 @@ rhx rmsafe --path '.cache/browser.$SESSION_PREFIX-aim' --recursive
 ---
 
 emit to $RESEARCH_DIR_REL/1.2.probes.aim.external.yield.md
-- name the tool and mode per lead, e.g. `bhrowser (HEADFUL)`
+- name the tool and mode per lead, e.g. `bhrowser (headfull, ghost)`

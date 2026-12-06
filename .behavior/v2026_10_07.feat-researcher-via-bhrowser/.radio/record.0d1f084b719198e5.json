@@ -1,0 +1,21 @@
+{
+  "key": "0d1f084b719198e5",
+  "kind": "create",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "rhachet-roles-bhrowser"
+  },
+  "exid": null,
+  "title": "feat(playwright): stock playbooks for research reads — search, and expand-then-read",
+  "description": "# 🌙 dream: stock playbooks for research reads — search, and expand-then-read\n\nkind: reseed · owner: ehmpathy/rhachet-roles-bhrowser (role=playwright) · caught 2026-10-07\n\n## .the cue that fired\n\nvision review of route `v2026_10_07.feat-researcher-via-bhrowser` (bhrain): every browser read\ngoes through `rhx browser.action --play ./x.play.ts`, so each researcher probe writes the same\ntwo playbooks by hand, every round — a search-engine query, and an expand-all-then-read. the\nleftover brain work after the skill call is the entool cue.\n\n## .the gap, precisely\n\n- bhrowser 0.1.0 ships 13 `browser.*` skills and **no stock playbooks**\n  (`dist/domain.roles/playwright/skills/*.sh`; `briefs/skills/howto.browser-action-playbooks.md`\n  shows only examples to copy)\n- its navigation pattern waits on `networkidle` alone (`howto.browser-action-playbooks.md` §\n  navigation), which a read of client-side-injected values outruns — the value renders after\n- the expander case (`support.google.com/google-ads/answer/2375433`, 2026-10-06): an unexpanded\n  `innerText` lacked the sentence an expanded one held\n\n## .the shape of the fix\n\nin bhrowser, two published playbooks the `browser.action --play` path can name directly:\n\n- `search.play.ts` — `ctx: { engine, query }` → goto the results url, wait for the result list\n  element (not `networkidle`), return `{ results: [{ title, url, snippet }] }` plus a wall flag\n  when the page is a captcha / `/sorry` / *\"Just a moment...\"*\n- `read.expanded.play.ts` — `ctx: { url, waitFor? }` → goto, open every\n  `[aria-expanded=\"false\"]`, `details:not([open])`, `.zippy`, wait for `ctx.waitFor` if given,\n  return `{ innerText, html, expanded: N, wall: kind | null }`\n\nthen the bhrain researcher's briefs point at them in place of inline snippets.\n\n## .why it is not done in this round\n\nnot clean: generic browser playbooks are bhrowser's surface, not bhrain's, and their tests need\na real browser. the bhrain route teaches the moves at rung 1 (briefs with the selectors), which\nthis dream would lift to rung 3.",
+  "status": null,
+  "via": "gh.issues",
+  "auth": "as-human",
+  "idem": "findsert",
+  "heldAt": "2026-10-07T<hh:mm:ss>Z",
+  "heldSeq": 1,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "settledAt": "2026-10-12T<hh:mm:ss>Z",
+  "deliveredExid": "20"
+}

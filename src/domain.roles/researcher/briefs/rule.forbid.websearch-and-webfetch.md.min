@@ -35,7 +35,7 @@ and spread to four briefs. these tools manufacture that artifact on every call.
 
 | when… | then… |
 |---|---|
-| you reach for `websearch` for a lead, a url, a name | 🔴 `rhx browser.start --mode HEADFUL`, and search there |
+| you reach for `websearch` for a lead, a url, a name | 🔴 `rhx browser.start --mode headfull --as ghost`, and search there |
 | you reach for `webfetch` on a known url | 🔴 open it in the browser and snapshot it |
 | a summary answers your exact question, tidily | 🔴 the tidiness is the summarizer's tell |
 | you write *"per `<source>`, X"* or a blockquote | the words must come off the page, read in the browser |

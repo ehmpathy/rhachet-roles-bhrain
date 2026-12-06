@@ -38,7 +38,7 @@ options:
   --open <editor>   open wish file in specified editor after init
 
 prerequisite:
-  the probes read the web through bhrowser, headful (rhachet-roles-bhrowser@0.1, linux only).
+  the probes read the web through bhrowser, headfull as a ghost (rhachet-roles-bhrowser@0.3, linux only).
   init prints the setup steps: install, link, chromium, and the allowances a clone needs.
 
 examples:

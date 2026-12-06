@@ -87,7 +87,7 @@
   "peerDependencies": {
     "rhachet": ">=1.49.2",
     "rhachet-brains-openrouter": ">=0.1.3",
-    "rhachet-roles-bhrowser": ">=0.1.0 <0.2.0"
+    "rhachet-roles-bhrowser": ">=0.3.0 <0.4.0"
   },
   "peerDependenciesMeta": {
     "rhachet-roles-bhrowser": {
@@ -152,7 +152,7 @@
     "rhachet-brains-openrouter": "0.1.4",
     "rhachet-brains-xai": "0.3.3",
     "rhachet-roles-bhrain": "link:.",
-    "rhachet-roles-bhrowser": "0.1.0",
+    "rhachet-roles-bhrowser": "0.3.0",
     "rhachet-roles-bhuild": "0.24.0",
     "rhachet-roles-ehmpathy": "1.43.0",
     "rhachet-roles-ghlitch": "0.4.0",

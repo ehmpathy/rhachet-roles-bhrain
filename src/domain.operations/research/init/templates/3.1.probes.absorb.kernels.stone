@@ -17,7 +17,9 @@ extract atomic knowledge units from the probe result, with labels:
 
 each kernel should:
 - be atomic (one idea per kernel)
-- cite the source with exact quote
+- cite the source by its anchor from the probe's `.citations.md` zoom — `[anchor]`, with the
+  words the kernel needs, which must sit inside that entry's full quote (see
+  rule.require.cite-by-anchor)
 - cluster by domain within the probe
 
 only a source row with status `read` — quotes copied off the page — may yield a [FACT]. a row

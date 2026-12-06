@@ -1,4 +1,5 @@
 import { execSync } from 'child_process';
+import { realpathSync } from 'fs';
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import { genTempDir, getError, given, then, when } from 'test-fns';
@@ -67,6 +68,7 @@ describe('initResearchDir', () => {
           expect(emitContent).toContain(
             `--session ${getOneProbeSessionPrefix({
               researchDirName: path.basename(result.researchDir),
+              tree: realpathSync(tempDir),
             })}-v1-q<N>`,
           );
           // a placeholder that reads as a shell var would expand to naught on paste
