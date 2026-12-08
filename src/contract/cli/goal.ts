@@ -975,9 +975,7 @@ export const goalMemorySet = async (): Promise<void> => {
     await runGoalMemorySet();
   } catch (error) {
     // a refusal the caller must fix reads as one ✋ block and exits 2, never a stack trace
-    if (
-      !(error instanceof BadRequestError || error instanceof ConstraintError)
-    )
+    if (!(error instanceof BadRequestError || error instanceof ConstraintError))
       throw error;
     console.error(asRefusalTree({ error }));
     process.exit(2);

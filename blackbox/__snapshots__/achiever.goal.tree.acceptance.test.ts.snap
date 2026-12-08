@@ -1,30 +1,48 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`achiever goal tree faces given: [case0] the two tree faces when: [t0] each face runs with --help then: goal.tree.get prints its usage and exits 0 1`] = `
-"#####################################################################
-.what = read the goal tree; same store and verb as goal.memory.get
+"🦉 to forget an ask is to break a promise. remember.
 
-usage:
-  rhx goal.tree.get --status inflight
-  rhx goal.tree.get --slug child
-
-help: rhx goal.tree.get --help
+💎 goal.tree.get
+   ├─ what: read the goal tree; same store and verb as goal.memory.get
+   │
+   ├─ usage
+   │  └─ rhx goal.tree.get [--slug <slug>] [--status <choice>]
+   │
+   ├─ options
+   │  ├─ --slug: read one goal with its links in full
+   │  ├─ --status: read the goals of one status
+   │  └─ --scope: repo or route; the default reads the bound scope
+   │
+   └─ examples
+      ├─ rhx goal.tree.get --status inflight
+      └─ rhx goal.tree.get --slug child
 "
 `;
 
 exports[`achiever goal tree faces given: [case0] the two tree faces when: [t0] each face runs with --help then: goal.tree.set prints its usage and exits 0 1`] = `
-"#####################################################################
-.what = persist a goal on the goal tree; same store and verb as
-        goal.memory.set, plus the links --under, --blends, --blocked-by
+"🦉 to forget an ask is to break a promise. remember.
 
-usage:
-  rhx goal.tree.set --slug child --under parent --blocked-by prior-goal
-
-help: rhx goal.tree.set --help
+💎 goal.tree.set
+   ├─ what: persist a goal on the goal tree; same store and verb as goal.memory.set
+   │
+   ├─ usage
+   │  └─ rhx goal.tree.set --slug <slug> [link flags] [goal flags]
+   │
+   ├─ options
+   │  ├─ --slug: the goal to set (required)
+   │  ├─ --under: the parent goal slug
+   │  ├─ --blends: slugs of goals this goal blends with
+   │  ├─ --blocked-by: slugs of goals that block this goal
+   │  └─ every flag of goal.memory.set: --why.ask, --what.outcome, --how.task, --status.choice, and the rest
+   │
+   └─ examples
+      ├─ rhx goal.tree.set --slug child --under parent
+      └─ rhx goal.tree.set --slug child --blocked-by prior-goal
 "
 `;
 
-exports[`achiever goal tree links given: [case1] a goal made under a parent, with blends and blockers when: [t0] the goal is set with the three link flags then: the links persist in the goal record 1`] = `
+exports[`achiever goal tree faces given: [case1] a goal made under a parent, with blends and blockers when: [t0] the goal is set with the three link flags then: the links persist in the goal record 1`] = `
 "🦉 to forget an ask is to break a promise. remember.
 
 💎 goal.memory.set --scope repo
@@ -84,7 +102,7 @@ exports[`achiever goal tree links given: [case1] a goal made under a parent, wit
 "
 `;
 
-exports[`achiever goal tree links given: [case1] a goal made under a parent, with blends and blockers when: [t1] a status update names no link flag then: the goal keeps every link it held 1`] = `
+exports[`achiever goal tree faces given: [case1] a goal made under a parent, with blends and blockers when: [t1] a status update names no link flag then: the goal keeps every link it held 1`] = `
 "🦉 to forget an ask is to break a promise. remember.
 
 💎 goal.memory.set --slug child --status inflight
@@ -144,7 +162,7 @@ exports[`achiever goal tree links given: [case1] a goal made under a parent, wit
 "
 `;
 
-exports[`achiever goal tree links given: [case1] a goal made under a parent, with blends and blockers when: [t2] the goal is set under another parent then: the parent changes and the other links stay 1`] = `
+exports[`achiever goal tree faces given: [case1] a goal made under a parent, with blends and blockers when: [t2] the goal is set under another parent then: the parent changes and the other links stay 1`] = `
 "🦉 to forget an ask is to break a promise. remember.
 
 💎 goal.memory.set --scope repo

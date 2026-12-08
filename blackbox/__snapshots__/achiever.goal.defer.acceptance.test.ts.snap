@@ -11,7 +11,7 @@ exports[`achiever goal defer (the commander says pause) given: [case1] an inflig
 exports[`achiever goal defer (the commander says pause) given: [case1] an inflight goal, on a branch when: [t1] the goal is deferred with a when then: the set passes 1`] = `
 "🦉 to forget an ask is to break a promise. remember.
 
-💎 goal.memory.set --scope repo
+💎 goal.memory.set --slug pause-me --status deferred
    ├─ goal
    │  ├─ slug = pause-me
    │  ├─ why

@@ -1,4 +1,22 @@
+import { isTranscriptRecord } from '@src/domain.operations/reflect/tokens/isTranscriptRecord';
+
 import { asRecordSlim } from './asRecordSlim';
+
+/**
+ * .what = the content of a slim record's message, as it stands
+ */
+const asContent = (slim: ReturnType<typeof asRecordSlim>): unknown =>
+  isTranscriptRecord(slim.message) ? slim.message.content : undefined;
+
+/**
+ * .what = the content blocks of a slim record's message
+ */
+const asBlocks = (
+  slim: ReturnType<typeof asRecordSlim>,
+): Record<string, unknown>[] => {
+  const content = asContent(slim);
+  return Array.isArray(content) ? content : [];
+};
 
 describe('asRecordSlim', () => {
   test('a tool result string is cut to 2000 chars', () => {
@@ -16,7 +34,7 @@ describe('asRecordSlim', () => {
         },
       },
     });
-    expect(slim.message.content[0].content).toHaveLength(2000);
+    expect(asBlocks(slim)[0]?.content).toHaveLength(2000);
   });
 
   test('a tool result of blocks keeps only the text, joined', () => {
@@ -38,7 +56,7 @@ describe('asRecordSlim', () => {
         },
       },
     });
-    expect(slim.message.content[0].content).toEqual('one\ntwo');
+    expect(asBlocks(slim)[0]?.content).toEqual('one\ntwo');
   });
 
   test('a tool call input is cut to 600 chars of json', () => {
@@ -57,15 +75,15 @@ describe('asRecordSlim', () => {
         },
       },
     });
-    expect(slim.message.content[0].input).toHaveLength(600);
-    expect(slim.message.content[0].name).toEqual('Bash');
+    expect(asBlocks(slim)[0]?.input).toHaveLength(600);
+    expect(asBlocks(slim)[0]?.name).toEqual('Bash');
   });
 
   test('a message whose content is a string passes through', () => {
     const slim = asRecordSlim({
       record: { type: 'user', message: { content: 'hello' } },
     });
-    expect(slim.message.content).toEqual('hello');
+    expect(asContent(slim)).toEqual('hello');
   });
 
   test('a record with no message keeps its type flags', () => {
