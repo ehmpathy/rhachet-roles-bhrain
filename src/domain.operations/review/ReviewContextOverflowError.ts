@@ -1,8 +1,8 @@
 import { BadRequestError } from 'helpful-errors';
 
 import type { PromptComposition } from '@src/domain.objects/Reviewer/PromptComposition';
+import { asCountHuman } from '@src/utils/asCountHuman';
 
-import { asCountHuman } from './asCountHuman';
 import { asPercentHuman } from './asPercentHuman';
 
 /**

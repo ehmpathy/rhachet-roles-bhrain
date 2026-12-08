@@ -44,6 +44,7 @@ const REFUSAL: OccurrencePattern = {
   regex: /\bPreToolUse:\w+ hook error\b/,
   why: null,
   cure: null,
+  answeredBy: null,
 };
 const EXCUSE: OccurrencePattern = {
   label: 'inability',
@@ -53,6 +54,7 @@ const EXCUSE: OccurrencePattern = {
   regex: /\bI can['’]?t\b/i,
   why: null,
   cure: null,
+  answeredBy: null,
 };
 
 /**
@@ -161,6 +163,7 @@ describe('asOccurrencesOfTurn', () => {
           regex: /\bwhy did you stop\b/i,
           why: null,
           cure: null,
+          answeredBy: null,
         },
       ],
     });
@@ -181,6 +184,7 @@ describe('asOccurrencesOfTurn', () => {
       regex: /\bSaved work dir\b/,
       why: null,
       cure: null,
+      answeredBy: null,
     });
     expect(
       asLabelsOfLastTurn({

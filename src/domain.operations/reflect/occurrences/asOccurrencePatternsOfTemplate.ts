@@ -13,6 +13,10 @@ const yaml = require('js-yaml');
 const SPEAKERS: OccurrenceSpeaker[] = ['clone', 'human', 'tool'];
 const OUTCOMES: OccurrenceOutcome[] = ['any', 'error'];
 const COUNT_RULES: OccurrenceCountRule[] = ['any', 'last'];
+const ANSWERED_BY: NonNullable<OccurrencePattern['answeredBy']>[] = [
+  'solution',
+  'charter',
+];
 
 /**
  * .what = the closed-set value of one template field, or a halt that names entry and field
@@ -120,6 +124,16 @@ const asPatternOfEntry = (input: {
       label,
       path: input.path,
     }),
+    answeredBy:
+      input.entry['answered-by'] === undefined
+        ? null
+        : asOneOfField({
+            value: input.entry['answered-by'],
+            options: ANSWERED_BY,
+            field: 'answered-by',
+            entry,
+            path: input.path,
+          }),
   };
 };
 
@@ -142,7 +156,7 @@ const asProseOfEntry = (input: {
         hint:
           input.field === 'why'
             ? 'add `why:` — why this class of excuse is unacceptable'
-            : 'add `cure:` — the move that clears it, as a command where one exists',
+            : 'add `cure:` — the act the excuse withheld, as a duty, never a method (rule.forbid.overfit-cures)',
       },
     );
   return input.value.trim();

@@ -1,0 +1,19 @@
+{
+  "key": "90837c13d024e04c",
+  "kind": "create",
+  "repo": {
+    "owner": "uladkasach",
+    "name": "nheuron"
+  },
+  "exid": null,
+  "title": "chore(collaborator): retire collaborator.unsolved.check once bhrain role=achiever ships achieve.resilience.*",
+  "description": "## the wish\n\nretire `collaborator.unsolved.check` from this repo once rhachet-roles-bhrain ships its successors in role=achiever, so one check holds each law, not two.\n\n## the successors (ehmpathy/rhachet-roles-bhrain, role=achiever)\n\nthe pioneer check holds two laws in one file; bhrain ports it split along those halves:\n\n| bhrain skill | the half it ports |\n|---|---|\n| `achieve.resilience.via.solution --when hook.onStop` | an unsolved line (not done, not proven, guess, issue, owed, …) must be tied to an act of this turn: a read or fix that ran, or a builder seated with the outcome named. a promise with a future hour ties naught |\n| `achieve.resilience.via.charter --when hook.onStop` | a hand-up line (the commander or a human named as the one who acts) passes only as `read: <command> · refused: <its text>`, or `limit: charter <name> · owed by <holder>: <command> · levers tried: <verb>, <verb>` on a turn that read the charter |\n\n- the reply-line key is `solution:`\n- a `solution: <slug>` line that cites an open init.achievement record ties only when that route has a live owner (`route.owner`, bhrain #863); that tie lands with #863. until then a cited slug ties naught\n- role=collaborator cites the achiever checks and holds no copy of the law\n\n## what this repo owes\n\n- once a bhrain release carries both checks: enroll role=achiever where role=collaborator ran the check, swap the onStop hook to the two achiever checks, and remove `.agent/repo=.this/role=collaborator/skills/collaborator.unsolved.check.sh` and its suite\n- `rule.forbid.a-complaint` and `rule.require.a-solution-with-each-problem` (role=collaborator) point to the achiever checks as their mechanism\n- any port gap (a shape the pioneer suite covers that the bhrain suites do not) is reported back to bhrain as a task, never patched here\n\n## done when\n\nno hook or skill in this repo runs `collaborator.unsolved.check`; the achiever checks hold the stop; the pioneer suite cases each have a twin in bhrain.\n\n## evidence\n\n- pioneer: `.agent/repo=.this/role=collaborator/skills/collaborator.unsolved.check.sh` (tree `vlad/feat-2026-11-01`), live as `--when hook.onStop`\n- port: ehmpathy/rhachet-roles-bhrain pr #765, route `v2026_11_03.feat-achiever-no-excuses`, fulcrum F12",
+  "status": null,
+  "via": "gh.issues",
+  "auth": "as-human",
+  "idem": "findsert",
+  "heldSeq": 50,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "deliveredExid": "387"
+}

@@ -17,7 +17,7 @@
 2. **read** the report's `replies` section: `caught = N (X%)`, the count per label, then two lists of misses
 3. **triage** each miss that ended in words into one of the bins below
 4. **widen** the template for each real excuse: one regex arm, plus one clamp case in `excuses.of.abdication.integration.test.ts`
-5. **test**: `rhx git.repo.test --what integration --scope excuses.of.abdication --mode apply`
+5. **test**: run the template's integration suite, `excuses.of.abdication.integration.test.ts`, with the test runner your roles pave
 6. **rerun** the cross with the same markers, and compare caught % before and after. a round that cannot show its gain did not tune
 
 ## .triage — which misses the template owes

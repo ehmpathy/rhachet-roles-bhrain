@@ -196,8 +196,9 @@ exports[`achiever.goal.onTalk.integration given: [case9] invalid scope argument 
 {
   "scope": "invalid"
 }
-    at parseArgsForTriage ([REPO]/dist/contract/cli/goal.js:543:23)
-    at async Module.goalTriageInfer ([REPO]/dist/contract/cli/goal.js:1118:29)
+    at parseArgsForTriage ([REPO]/dist/contract/cli/goal.js:[LINE])
+    at async runGoalTriageInfer ([REPO]/dist/contract/cli/goal.js:[LINE])
+    at async Module.goalTriageInfer ([REPO]/dist/contract/cli/goal.js:[LINE])
 "
 `;
 

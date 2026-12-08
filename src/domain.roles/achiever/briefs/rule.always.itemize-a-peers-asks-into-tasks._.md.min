@@ -1,0 +1,10 @@
+# rule.always.itemize-a-peers-asks-into-tasks
+
+> when a peer hands you asks, itemize each as its own task BEFORE the work starts; mark each as it moves. before = a receipt; after = a report.
+
+an unitemized ask reads as unheard; the peer repeats, which spends a human turn. one ask, one task: four asks → four tasks; one ask with two deliverables → two; four restatements of one → one, said so.
+an ask = work you would otherwise have to remember (imperative, correction, constraint, a question to investigate). a one-line answer is its own receipt; an ask you act on later → task it (latency decides, never size).
+declined → why; deferred → when; absorbed → which task. `in_progress` at start, `completed` the moment it lands; a stale list is worse than none.
+the list then binds: `rule.always.itemize-a-peers-asks-into-tasks.via-systematic-execution`.
+
+enforcement: work with no itemization · itemization after the work · asks collapsed unsaid · a stale list · an ask dropped = **blocker** · every remark a task = **nitpick**.

@@ -11,6 +11,9 @@ import { computeProjectSlug } from '@src/domain.operations/transcript/computePro
  *         (`computeProjectSlug`), so the match reads the dir name and never another repo's files
  * .note = the layout is the one `@all` searches: `~/git/<org>/<repo>` for the clone, and
  *         `~/git/<org>/_worktrees/<repo>.<branch>` for each worktree
+ * .note = the slug flattens `/`, `.`, `_`, and `-` to one glyph, so a repo whose name extends another's
+ *         after a hyphen (`rhachet` and `rhachet-roles-bhrain`) reads as a dir inside it; a
+ *         read of the short name counts the long name's sessions too. the slug cannot part them
  * .note = `tree` is a glob over the branch (`direct*`, `direction/*`); a main clone holds
  *         whatever branch is checked out, which its dir name cannot say, so a `tree` filter
  *         matches worktrees only

@@ -105,7 +105,7 @@ describe('formatOccurrenceTree', () => {
       });
 
       then('each pattern names its share of turns and of turn ends', () => {
-        expect(output).toContain('refusal by hook = 1 turns (3%)');
+        expect(output).toContain('refusal by hook = 1 turn (3%)');
         expect(output).toContain('then the turn ended = 1 (100%)');
       });
 

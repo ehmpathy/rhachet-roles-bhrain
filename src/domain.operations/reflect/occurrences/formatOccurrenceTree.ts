@@ -7,13 +7,25 @@ import type {
   OccurrenceTally,
 } from '@src/domain.objects/Reflector/OccurrenceReport';
 import { asLeavesCapped } from '@src/domain.operations/reflect/tokens/asLeavesCapped';
-import { asCountHuman } from '@src/domain.operations/review/asCountHuman';
 import { asSubagentParentUuid } from '@src/domain.operations/transcript/asSubagentParentUuid';
 import { asTreeBranchMarkers } from '@src/infra/cli/asTreeBranchMarkers';
+import { asCountedNoun } from '@src/utils/asCountedNoun';
+import { asCountHuman } from '@src/utils/asCountHuman';
 import { compareStrings } from '@src/utils/compareStrings';
 
 import { asTextRedacted } from './asTextRedacted';
 import { asTreeLabelOfProject } from './asTreeLabelOfProject';
+
+/**
+ * .what = a count beside a noun that agrees with it, with thousands separators
+ * .why = a reader sees `1 turn`, never `1 turns`; one render keeps every row in step
+ */
+const asNounCounted = (input: {
+  count: number;
+  one: string;
+  many: string;
+}): string =>
+  asCountedNoun(input, { figure: (count) => asCountHuman({ of: count }) });
 
 /**
  * .what = how many trees, and how many examples per pattern, the tree shows
@@ -115,17 +127,17 @@ const asCorpusSection = (input: { report: OccurrenceReport }): string[] => {
     label: 'corpus',
     leaves: [
       [
-        `transcripts = ${asCountHuman({ of: corpus.transcripts })}, with ${asCountHuman({ of: corpus.subagents })} subagents`,
+        `transcripts = ${asCountHuman({ of: corpus.transcripts })}, with ${asNounCounted({ count: corpus.subagents, one: 'subagent', many: 'subagents' })}`,
       ],
       [`turns = ${asCountHuman({ of: input.report.turns })}`],
       asNode({
         label: 'where',
         leaves: corpus.places.map((row) => [
-          `${PLACE_LABEL[row.place]} = ${asCountHuman({ of: row.transcripts })} transcripts, in ${asCountHuman({ of: row.dirs })} roots`,
+          `${PLACE_LABEL[row.place]} = ${asNounCounted({ count: row.transcripts, one: 'transcript', many: 'transcripts' })}, in ${asNounCounted({ count: row.dirs, one: 'root', many: 'roots' })}`,
         ]),
       }),
       [
-        `copies = ${asCountHuman({ of: corpus.copies })} sessions found twice; each shared turn counted once`,
+        `copies = ${asNounCounted({ count: corpus.copies, one: 'session found twice', many: 'sessions found twice' })}; each shared turn counted once`,
       ],
       asNode({
         label: `read = ${asMegabytes({ bytes: corpus.bytes })}, in ${corpus.elapsed.seconds ?? 0}s`,
@@ -139,7 +151,9 @@ const asCorpusSection = (input: { report: OccurrenceReport }): string[] => {
           ],
         ],
       }),
-      [`skipped = ${input.report.skipped.length} files`],
+      [
+        `skipped = ${asNounCounted({ count: input.report.skipped.length, one: 'file', many: 'files' })}`,
+      ],
     ],
   });
 };
@@ -173,7 +187,7 @@ const asPatternsSection = (input: { report: OccurrenceReport }): string[] =>
     label: `patterns = ${input.report.tallies.length}`,
     leaves: input.report.tallies.map((tally) =>
       asNode({
-        label: `${tally.label} = ${asCountHuman({ of: tally.turns })} turns (${asShare({ part: tally.turns, whole: input.report.turns })})`,
+        label: `${tally.label} = ${asNounCounted({ count: tally.turns, one: 'turn', many: 'turns' })} (${asShare({ part: tally.turns, whole: input.report.turns })})`,
         leaves: [
           [asReadRuleOfTally({ tally })],
           [
@@ -199,7 +213,7 @@ const asTreesSection = (input: {
         typeof row === 'string'
           ? [row]
           : [
-              `${input.redact(row.tree)} = ${asCountHuman({ of: row.turnsMatched })} of ${asCountHuman({ of: row.turns })} turns (${asShare({ part: row.turnsMatched, whole: row.turns })})`,
+              `${input.redact(row.tree)} = ${asCountHuman({ of: row.turnsMatched })} of ${asNounCounted({ count: row.turns, one: 'turn', many: 'turns' })} (${asShare({ part: row.turnsMatched, whole: row.turns })})`,
             ],
     ),
   });
@@ -306,7 +320,7 @@ const asRepliesSection = (input: {
     }))
     .sort((a, b) => b.turns - a.turns || compareStrings(a.label, b.label));
   return asNode({
-    label: `replies = ${asCountHuman({ of: replied.length })} turns a human reply flagged`,
+    label: `replies = ${asNounCounted({ count: replied.length, one: 'turn', many: 'turns' })} a human reply flagged`,
     leaves: [
       [`reply patterns = ${input.replies.patterns.length}`],
       asNode({

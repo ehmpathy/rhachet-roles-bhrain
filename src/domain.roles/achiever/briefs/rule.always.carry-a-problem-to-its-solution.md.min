@@ -5,13 +5,14 @@
 | the turn ends on… | it is | it owes |
 |---|---|---|
 | a problem named, no solution | a complaint | a solution, proposed and completed this turn |
-| a solution proposed, not completed, the goal waits on it | abdication | the solution completed, and a read that proves it |
+| a solution proposed, not completed, the goal waits on it | abdication | the solution completed, and a check that shows it |
 | a solution completed and proved | the work | naught |
 
 achievers do not complain. a find earns naught until its fix lands; whoever finds it holds the context to fix it.
 bound: stop at a proposal only at a charter wall, cited: `limit: charter <name> · owed by <holder>: <command> · levers tried: <verb>, <verb>`. a nicety beside the goal → catch a dream.
+a refused gate closes one path, never the goal: try each other lever the seat is chartered to use before the hand-up, and cite them beside the gate (`define.the-yard-stays-open`).
 test: **for each problem I named this turn: did I complete its solution, and what read proves it?**
 catch: `complaint` and `proposal` in `excuses.of.abdication.yml`.
 
-enforcement: a problem with no solution = **blocker** · a solution left undone that the goal waits on = **blocker** · a charter stop with no citation = **blocker**.
+enforcement: a problem with no solution = **blocker** · a solution left undone that the goal waits on = **blocker** · a charter stop with no citation = **blocker** · a hand-up at the first refused gate, other chartered levers untried = **blocker**.
 argument and sources: the `.md`.

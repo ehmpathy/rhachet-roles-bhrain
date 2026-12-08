@@ -14,17 +14,15 @@ import type {
   OccurrenceTreeTally,
 } from '@src/domain.objects/Reflector/OccurrenceReport';
 import { getAllTranscriptPaths } from '@src/domain.operations/reflect/tokens/getAllTranscriptPaths';
-import {
-  isTranscriptRecord,
-  type TranscriptRecord,
-} from '@src/domain.operations/reflect/tokens/isTranscriptRecord';
 import { asSubagentParentUuid } from '@src/domain.operations/transcript/asSubagentParentUuid';
 import { getAllSubagentPaths } from '@src/domain.operations/transcript/getAllSubagentPaths';
 import { compareStrings } from '@src/utils/compareStrings';
 
 import { asLastWordsOfTurn } from './asLastWordsOfTurn';
 import { asOccurrencesOfTurn } from './asOccurrencesOfTurn';
+import { asParsedLine } from './asParsedLine';
 import { asPoolSettled } from './asPoolSettled';
+import { asRecordSlim } from './asRecordSlim';
 import { asTextHead } from './asTextHead';
 import { asTreeLabelOfProject } from './asTreeLabelOfProject';
 import { asTurnKey } from './asTurnKey';
@@ -42,13 +40,6 @@ import { isTranscriptOfRepo } from './isTranscriptOfRepo';
  * .why = a corpus holds thousands of files; a bound keeps open handles flat while reads overlap
  */
 const READ_CONCURRENCY = 8;
-
-/**
- * .what = how much of a tool result the read keeps
- * .why = a gate names its refusal in the first lines; a regex over megabytes of command
- *        output costs more than it finds
- */
-const RESULT_HEAD_CHARS = 2000;
 
 /**
  * .what = one transcript file to read, and the thread it holds
@@ -134,28 +125,12 @@ export const getOneOccurrenceReport = async (
 
   // every main transcript of the repo filter, then each one's subagents beside it
   const { transcripts } = await getAllTranscriptPaths(input);
-  const files = transcripts
-    .map((transcript) => asTranscriptToRead({ path: transcript.path }))
-    .filter(
-      (file) =>
-        input.repo === null ||
-        isTranscriptOfRepo({
-          projectDir: file.projectDir,
-          home,
-          repo: input.repo,
-          tree: input.tree,
-        }),
-    )
-    .flatMap((file): TranscriptToRead[] => [
-      file,
-      ...(file.thread === 'main'
-        ? getAllSubagentPaths({ path: file.path }).map((subagent) => ({
-            ...file,
-            path: subagent,
-            thread: 'subagent' as const,
-          }))
-        : []),
-    ]);
+  const files = getAllFilesToRead({
+    transcripts,
+    home,
+    repo: input.repo,
+    tree: input.tree,
+  });
 
   // read every file through a bounded pool; a failed read is one skip
   const reads = await asPoolSettled({
@@ -173,31 +148,11 @@ export const getOneOccurrenceReport = async (
       context.onProgress?.({ read, total: files.length });
     },
   });
-  const read = reads.flatMap((settled) =>
-    settled.result.status === 'fulfilled'
-      ? [{ file: settled.item, value: settled.result.value }]
-      : [],
-  );
-  const skipped = reads.flatMap((settled) =>
-    settled.result.status === 'rejected'
-      ? [
-          {
-            path: settled.item.path,
-            cause: asCause({ error: settled.result.reason }),
-          },
-        ]
-      : [],
-  );
+  const read = asReadsFulfilled({ reads });
+  const skipped = asReadsSkipped({ reads });
 
   // a turn read from two copies of one session counts once; a copy that saw the reply wins
-  const verdicts = [
-    ...new Map(
-      read
-        .flatMap((entry) => entry.value.verdicts)
-        .sort((a, b) => Number(a.reply !== null) - Number(b.reply !== null))
-        .map((verdict) => [verdict.key, verdict] as const),
-    ).values(),
-  ];
+  const verdicts = asVerdictsUnique({ read });
   const occurrences = verdicts.flatMap((verdict) => verdict.occurrences);
 
   return {
@@ -216,6 +171,96 @@ export const getOneOccurrenceReport = async (
     skipped,
   };
 };
+
+/**
+ * .what = every file to read: each main transcript of the repo filter, then its subagents
+ * .why = a fork ends turns too, so each main transcript is read with its subagents
+ */
+const getAllFilesToRead = (input: {
+  transcripts: { path: string }[];
+  home: string;
+  repo: { org: string; name: string } | null;
+  tree: string | null;
+}): TranscriptToRead[] =>
+  input.transcripts
+    .map((transcript) => asTranscriptToRead({ path: transcript.path }))
+    .filter(
+      (file) =>
+        input.repo === null ||
+        isTranscriptOfRepo({
+          projectDir: file.projectDir,
+          home: input.home,
+          repo: input.repo,
+          tree: input.tree,
+        }),
+    )
+    .flatMap((file) => [file, ...asSubagentFilesOfFile({ file })]);
+
+/**
+ * .what = the subagent files that sit beside a main transcript; none for a subagent
+ */
+const asSubagentFilesOfFile = (input: {
+  file: TranscriptToRead;
+}): TranscriptToRead[] =>
+  input.file.thread === 'main'
+    ? getAllSubagentPaths({ path: input.file.path }).map((subagent) => ({
+        ...input.file,
+        path: subagent,
+        thread: 'subagent' as const,
+      }))
+    : [];
+
+/**
+ * .what = the reads that settled, each with the file it came from
+ */
+const asReadsFulfilled = (input: {
+  reads: { item: TranscriptToRead; result: PromiseSettledResult<FileRead> }[];
+}): { file: TranscriptToRead; value: FileRead }[] =>
+  input.reads.flatMap((settled) =>
+    settled.result.status === 'fulfilled'
+      ? [{ file: settled.item, value: settled.result.value }]
+      : [],
+  );
+
+/**
+ * .what = the reads that faulted, each with its path and cause
+ */
+const asReadsSkipped = (input: {
+  reads: { item: TranscriptToRead; result: PromiseSettledResult<FileRead> }[];
+}): { path: string; cause: string }[] =>
+  input.reads.flatMap((settled) =>
+    settled.result.status === 'rejected'
+      ? [
+          {
+            path: settled.item.path,
+            cause: asCause({ error: settled.result.reason }),
+          },
+        ]
+      : [],
+  );
+
+/**
+ * .what = the verdicts of every read, one per turn key
+ * .why = a turn read from two copies of one session counts once; a copy that saw the reply wins
+ */
+const asVerdictsUnique = (input: {
+  read: { value: FileRead }[];
+}): TurnVerdict[] => [
+  ...new Map(
+    input.read
+      .flatMap((entry) => entry.value.verdicts)
+      .sort((a, b) => Number(a.reply !== null) - Number(b.reply !== null))
+      .map((verdict) => [verdict.key, verdict] as const),
+  ).values(),
+];
+
+/**
+ * .what = the key a file's turns carry; a subagent keys under its parent session
+ */
+const asSessionKeyOfFile = (input: { file: TranscriptToRead }): string =>
+  input.file.thread === 'main'
+    ? input.file.session
+    : `${input.file.session}/${path.basename(input.file.path, '.jsonl')}`;
 
 /**
  * .what = every turn a human reply flagged, with the labels that caught it
@@ -259,10 +304,7 @@ const getVerdictsOfFile = async (input: {
   const { file } = input;
   const { size } = await fs.promises.stat(file.path);
   const fold = genTranscriptTurnFold({ thread: file.thread });
-  const sessionKey =
-    file.thread === 'main'
-      ? file.session
-      : `${file.session}/${path.basename(file.path, '.jsonl')}`;
+  const sessionKey = asSessionKeyOfFile({ file });
   const tree = asTreeLabelOfProject({
     projectDir: file.projectDir,
     home: input.home,
@@ -357,76 +399,6 @@ const asTranscriptToRead = (input: { path: string }): TranscriptToRead => {
     projectDir: path.dirname(path.dirname(path.dirname(input.path))),
     session: parent,
   };
-};
-
-/**
- * .what = a line parsed to a record; null for a json value that is not a record; `torn`
- *         for a line that is not json at all
- * .why = a live session's last line may be half-written, and a copied file may hold a torn
- *        line mid-file; either costs one line, never the file
- */
-const asParsedLine = (input: {
-  line: string;
-}): TranscriptRecord | null | 'torn' => {
-  try {
-    const value: unknown = JSON.parse(input.line);
-    return isTranscriptRecord(value) ? value : null;
-  } catch (error) {
-    if (error instanceof SyntaxError) return 'torn';
-    throw error;
-  }
-};
-
-/**
- * .what = a record cut to the fields the turn split reads
- * .why = a record holds megabytes of tool input and output; only the type flags, the text
- *        and call blocks, and the head of each tool result matter here
- */
-const asRecordSlim = (input: {
-  record: TranscriptRecord;
-}): TranscriptRecord => {
-  const message = input.record.message;
-  const content = isTranscriptRecord(message) ? message.content : null;
-  return {
-    type: input.record.type,
-    isMeta: input.record.isMeta,
-    isSidechain: input.record.isSidechain,
-    isCompactSummary: input.record.isCompactSummary,
-    message: {
-      model: isTranscriptRecord(message) ? message.model : undefined,
-      content: Array.isArray(content)
-        ? content.map((block: TranscriptRecord) => ({
-            type: block?.type,
-            text: block?.text,
-            id: block?.id,
-            name: block?.name,
-            tool_use_id: block?.tool_use_id,
-            content:
-              block?.type === 'tool_result'
-                ? asResultHead({ content: block.content })
-                : undefined,
-            is_error: block?.is_error,
-          }))
-        : content,
-    },
-  };
-};
-
-/**
- * .what = the head of a tool result's text, whether it arrived as a string or as blocks
- */
-const asResultHead = (input: { content: unknown }): string => {
-  if (typeof input.content === 'string')
-    return input.content.slice(0, RESULT_HEAD_CHARS);
-  if (!Array.isArray(input.content)) return '';
-  return input.content
-    .filter(
-      (block: { type?: unknown; text?: unknown }) =>
-        block?.type === 'text' && typeof block.text === 'string',
-    )
-    .map((block: { text: string }) => block.text)
-    .join('\n')
-    .slice(0, RESULT_HEAD_CHARS);
 };
 
 /**

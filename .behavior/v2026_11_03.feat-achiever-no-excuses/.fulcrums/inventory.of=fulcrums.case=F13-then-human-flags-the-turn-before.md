@@ -34,4 +34,7 @@ the flag name is a best guess; `--graded-by`, `--reply` were peers. the semantic
 
 ## .verdict
 
-open
+settled by the driver, 2026-12-06, under the delegation of S42. the skeptic's pass: the semantics
+were near certain; only the name was open. `--then-human` reads as the sense (the clone said X,
+then the human said Y), and F16 already leans on it as the miner, so a rename now would rework a
+settled peer for no gain

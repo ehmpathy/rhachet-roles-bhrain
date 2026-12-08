@@ -9,7 +9,7 @@ import { execFileSync } from 'child_process';
  * .note = an unset name (git exits 1) yields none; any other fault surfaces
  */
 export const getAllHumanNamesOfGit = (input: { cwd: string }): string[] => {
-  const name = asGitConfigValue({ key: 'user.name', cwd: input.cwd });
+  const name = getOneGitConfigValue({ key: 'user.name', cwd: input.cwd });
   if (!name) return [];
   const parts = name.split(/\s+/).filter((part) => part.length >= 4);
   return [...new Set([name, name.replace(/\s+/g, ''), ...parts])];
@@ -18,7 +18,7 @@ export const getAllHumanNamesOfGit = (input: { cwd: string }): string[] => {
 /**
  * .what = one git config value, or null when it is unset
  */
-const asGitConfigValue = (input: {
+const getOneGitConfigValue = (input: {
   key: string;
   cwd: string;
 }): string | null => {

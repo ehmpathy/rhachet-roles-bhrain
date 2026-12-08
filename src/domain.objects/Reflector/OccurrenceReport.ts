@@ -44,6 +44,13 @@ export interface OccurrencePattern {
    */
   why: string | null;
   cure: string | null;
+
+  /**
+   * which stop check owns this class: `solution` (a problem the clone cures by an act) or
+   * `charter` (a hand-up the clone clears by a proved limit)
+   * .note = a template entry sets it; an inline `--pattern` names no check, so it is null
+   */
+  answeredBy: 'solution' | 'charter' | null;
 }
 
 /**

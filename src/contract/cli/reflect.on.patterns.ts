@@ -90,6 +90,28 @@ const FLAGS_KNOWN = new Set([
   'role',
   'mode',
 ]);
+
+/**
+ * .what = the flags in argv that this command does not read
+ */
+const asUnknownFlagsFromArgv = (input: { argv: string[] }): string[] =>
+  input.argv.filter(
+    (arg) =>
+      arg.startsWith('--') && arg !== '--' && !FLAGS_KNOWN.has(arg.slice(2)),
+  );
+
+/**
+ * .what = where to read: the named selectors, else every repo clone for a repo filter, else the current
+ */
+const asSelectorsFromArgv = (input: {
+  argv: string[];
+  repo: { org: string; name: string } | null;
+}): string[] => {
+  const named = asValuesOfFlag({ argv: input.argv, flag: 'from' });
+  if (named.length > 0) return named;
+  return [input.repo ? '@all' : '@current'];
+};
+
 const SPEAKERS: OccurrenceSpeaker[] = ['clone', 'human', 'tool'];
 const OUTCOMES: OccurrenceOutcome[] = ['any', 'error'];
 const COUNT_RULES: OccurrenceCountRule[] = ['any', 'last'];
@@ -121,6 +143,8 @@ const asValueOfFlag = (input: {
   if (values.length > 1)
     throw new BadRequestError(`--${input.flag} may be passed once`, {
       values,
+      hint: `pass --${input.flag} once, with the one value you want`,
+      hintRun: 'rhx reflect.on.patterns --help',
     });
   return values[0] ?? null;
 };
@@ -184,6 +208,7 @@ const asPatternsFromArgv = (input: { argv: string[] }): OccurrencePattern[] => {
       regex: asRegex({ source }),
       why: null,
       cure: null,
+      answeredBy: null,
     }),
   );
   const patterns = [
@@ -269,10 +294,7 @@ export const reflectOnPatterns = async (): Promise<void> => {
 
   try {
     // an unknown flag halts before any read
-    const unknownFlags = argv.filter(
-      (arg) =>
-        arg.startsWith('--') && arg !== '--' && !FLAGS_KNOWN.has(arg.slice(2)),
-    );
+    const unknownFlags = asUnknownFlagsFromArgv({ argv });
     if (unknownFlags.length > 0)
       throw new BadRequestError('unrecognized flag(s)', {
         flags: unknownFlags,
@@ -289,14 +311,13 @@ export const reflectOnPatterns = async (): Promise<void> => {
         hint: 'a tree is a worktree of one repo; name the repo',
         hintRun: `rhx reflect.on.patterns --pattern 'blocked on' --in <org>/<repo> --tree '${tree}'`,
       });
-    const selectors = asValuesOfFlag({ argv, flag: 'from' });
+    const selectors = asSelectorsFromArgv({ argv, repo });
 
     // a corpus read can run minutes; progress rides stderr, so stdout stays the one tree
     const home = process.env.HOME ?? os.homedir();
     const report = await getOneOccurrenceReport(
       {
-        selectors:
-          selectors.length > 0 ? selectors : [repo ? '@all' : '@current'],
+        selectors,
         patterns,
         replies: asValuesOfFlag({ argv, flag: 'then-human' }).map((source) =>
           asRegex({ source }),
@@ -356,6 +377,7 @@ const genProgressWriter = (): ((progress: {
   read: number;
   total: number;
 }) => void) => {
+  // .note = deliberate mutation: the last step printed is private to this writer
   const state = { stepLast: 0 };
   return ({ read, total }) => {
     if (total < 2) return;

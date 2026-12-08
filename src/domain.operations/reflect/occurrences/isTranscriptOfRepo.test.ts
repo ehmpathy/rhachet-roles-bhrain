@@ -1,3 +1,5 @@
+import { computeProjectSlug } from '@src/domain.operations/transcript/computeProjectSlug';
+
 import { asTreeLabelOfProject } from './asTreeLabelOfProject';
 import { isTranscriptOfRepo } from './isTranscriptOfRepo';
 
@@ -8,7 +10,7 @@ const REPO = { org: 'acme', name: 'garden' };
  * .what = the project dir claude writes for a session started in this cwd
  */
 const asProjectDir = (cwd: string): string =>
-  `/x/projects/${cwd.replace(/[/._]/g, '-')}`;
+  `/x/projects/${computeProjectSlug({ cwd })}`;
 
 const TEST_CASES: {
   description: string;
@@ -88,9 +90,7 @@ describe('isTranscriptOfRepo', () => {
       ).toEqual(thisCase.expect);
     }),
   );
-});
 
-describe('asTreeLabelOfProject', () => {
   test('a worktree reads as its repo and branch, home dropped', () => {
     expect(
       asTreeLabelOfProject({

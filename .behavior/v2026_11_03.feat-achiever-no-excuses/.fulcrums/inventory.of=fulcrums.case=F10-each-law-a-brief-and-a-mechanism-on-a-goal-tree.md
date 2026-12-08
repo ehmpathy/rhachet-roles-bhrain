@@ -28,4 +28,11 @@
   - part 3 reads F2's "extend" as compatible with a rename and three fields. the commander may read the tree shape as the port F2 refused
   - part 2's history question is not ours to settle
 - where: `.gitignore` · `src/contract/cli/goal.ts` (`getScopeDir`, the store) · `src/domain.roles/achiever/` · the 5.1 plan in `3.3.1.blueprint.product.yield.md`
-- verdict: open — the commander's call, beside F8
+- verdict: settled (b) by the driver, 2026-12-06, under the delegation of S42
+  - part 2: no history rewrite. the five committed inventories hold 17 lines: greetings, work asks,
+    and background-task notices; a scan for secret and email shapes found none. the repo is public,
+    so a rewrite unpublishes naught and breaks every clone. the untrack (S44) is not a cure for a
+    leak, since none was found: it keeps the kind of file out of git, because the store holds
+    prompts verbatim and the next one may carry what these did not
+  - part 3: ruled by S53
+  - part 4: not a decision but owed work, done in 5.1 before the store is extended

@@ -11,7 +11,7 @@ import { isHumanTurn } from '@src/domain.operations/transcript/isHumanTurn';
  */
 export type TranscriptTurnStep =
   | { kind: 'text'; text: string }
-  | { kind: 'tool'; id: string; name: string }
+  | { kind: 'tool'; id: string; name: string; input: string }
   | { kind: 'result'; toolUseId: string; text: string; isError: boolean };
 
 /**
@@ -132,6 +132,7 @@ const asStepsOfRecord = (input: {
             kind: 'tool',
             id: String(block.id ?? ''),
             name: String(block.name ?? ''),
+            input: asToolInputText({ input: block.input }),
           },
         ];
       return [];
@@ -152,6 +153,16 @@ const asStepsOfRecord = (input: {
     });
 
   return [];
+};
+
+/**
+ * .what = a tool call's input as one text: the string a slim copy holds, or a raw input as json
+ * .why = a stop check asks whether a call named a command or a path; one text answers both
+ */
+const asToolInputText = (input: { input: unknown }): string => {
+  if (typeof input.input === 'string') return input.input;
+  if (input.input === undefined || input.input === null) return '';
+  return JSON.stringify(input.input);
 };
 
 /**

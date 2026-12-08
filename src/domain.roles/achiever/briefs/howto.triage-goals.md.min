@@ -1,0 +1,11 @@
+# howto: triage goals
+
+triage = review all peer input; ensure each ask is covered by a goal. run it on new peer input, before a session ends, when an ask may be uncovered.
+
+1. `rhx goal.triage.infer` — shows uncovered asks, extant goals, coverage count
+2. per uncovered ask: new goal · add to an extant goal · link to an extant goal
+3. create: `rhx goal.memory.set --slug <s> --why.ask … --why.purpose … --why.benefit … --what.outcome … --how.task … --how.gate … --status.choice enqueued --status.reason … --source peer:human --covers $askHash`
+   extant: `rhx goal.memory.set --slug <s> --status.choice inflight --covers $askHash`
+4. re-run `rhx goal.triage.infer`; uncovered = 0 → done
+
+every ask gets a goal · why, what, how are articulated · coverage is explicit (`--covers`) · `.goals/` is auditable.

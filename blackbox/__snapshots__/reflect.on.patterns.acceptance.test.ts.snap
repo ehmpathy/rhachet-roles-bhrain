@@ -1,0 +1,102 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`reflect.on.patterns given: [case1] the help flag when: [t0] the skill runs with --help then: it prints the usage and exits 0 1`] = `
+"🦉 the pond shows what the current carried
+
+🌕 reflect.on.patterns
+   ├─ .what = where a pattern occurs across transcripts, per turn, and whether the turn ended after
+   ├─ usage
+   │  └─ rhx reflect.on.patterns (--patterns <file> | --pattern '<regex>')... [options]
+   ├─ what to look for
+   │  ├─ --patterns <file>     repeatable; a yaml list of entries: label, said-by, when, counts-if, regex, why, cure
+   │  │  └─ e.g. the achiever excuse template:
+   │  │     node_modules/rhachet-roles-bhrain/dist/domain.roles/achiever/templates/excuses.of.abdication.yml
+   │  ├─ --pattern '<regex>'   repeatable; case-blind; each is its own row
+   │  ├─ --said-by <who>       whose words a --pattern reads (default = clone)
+   │  │  ├─ clone              the assistant prose; code, quotes, inline code cut
+   │  │  ├─ human              the prompt that opened the turn
+   │  │  └─ tool               a tool result
+   │  ├─ --when <outcome>      with --said-by tool: which results it reads (default = any)
+   │  │  ├─ any                every result
+   │  │  └─ error              only a result flagged as an error
+   │  └─ --counts-if <rule>    which --pattern matches count (default = any)
+   │     ├─ any                any match in the turn
+   │     └─ last               only a match that is the turn's last act: no tool call after it
+   ├─ what to grade against
+   │  └─ --then-human '<regex>'  repeatable; case-blind; a human prompt that matches flags the turn before it
+   │     └─ the report then lists which labels caught each flagged turn, and the turns none caught
+   ├─ where to look
+   │  ├─ --from <selector>     repeatable (default = @current; @all when --in is passed)
+   │  │  ├─ @current           this session, else the newest in this dir
+   │  │  ├─ @all               every transcript on this machine, with subagents
+   │  │  │  ├─ $CLAUDE_CONFIG_DIR/projects and ~/.claude/projects
+   │  │  │  └─ actor dirs: ~/git/<org>/<repo> and ~/git/<org>/_worktrees/<tree>
+   │  │  ├─ <path>.jsonl       one transcript file
+   │  │  ├─ <uuid>             a session id
+   │  │  └─ '<glob>'           many transcripts (quote it)
+   │  ├─ --in <org>/<repo>     only sessions that ran in a clone or worktree of this repo
+   │  └─ --tree '<glob>'       with --in: only worktrees whose branch matches (e.g. 'direct*')
+   ├─ notes
+   │  ├─ a turn opens at each human prompt; a pattern counts once per turn
+   │  ├─ printed text is redacted: home paths, your git name, emails, token-shaped secrets
+   │  └─ --help, -h shows this usage
+   └─ examples
+      ├─ rhx reflect.on.patterns --patterns ./excuses.of.abdication.yml --in <org>/<repo>
+      ├─ rhx reflect.on.patterns --patterns ./excuses.of.abdication.yml --in <org>/<repo> --tree 'direct*'
+      ├─ rhx reflect.on.patterns --patterns ./excuses.of.abdication.yml --in <org>/<repo> --then-human '\\bgo do it\\b'
+      ├─ rhx reflect.on.patterns --pattern 'git stash' --said-by clone --from @all
+      └─ rhx reflect.on.patterns --pattern 'hook error' --said-by tool --when error --counts-if last
+"
+`;
+
+exports[`reflect.on.patterns given: [case2] a flag the command does not read when: [t0] the skill runs with an unknown flag then: it exits 2 with a constraint that names the flag 1`] = `
+"🦉 the pond is still; naught to reflect
+
+🌕 reflect.on.patterns
+   └─ ✋ ConstraintError: unrecognized flag(s)
+      ├─ flags (1)
+      │  └─ --bogus
+      └─ fix: see --help for every flag
+         └─ rhx reflect.on.patterns --help
+"
+`;
+
+exports[`reflect.on.patterns given: [case3] a tree with no repo when: [t0] the skill runs with --tree and no --in then: it exits 2 and names the flag to add 1`] = `
+"🦉 the pond is still; naught to reflect
+
+🌕 reflect.on.patterns
+   └─ ✋ ConstraintError: --tree needs --in
+      └─ fix: a tree is a worktree of one repo; name the repo
+         └─ rhx reflect.on.patterns --pattern 'blocked on' --in <org>/<repo> --tree 'main'
+"
+`;
+
+exports[`reflect.on.patterns given: [case4] a patterns file that is absent when: [t0] the skill runs with --patterns on a path with no file then: it exits 2 and names the path and the fix 1`] = `
+"🦉 the pond is still; naught to reflect
+
+🌕 reflect.on.patterns
+   └─ ✋ ConstraintError: --patterns file not found
+      ├─ path = no/such/template.yml
+      └─ fix: pass the path to a yaml template, relative to the repo root
+"
+`;
+
+exports[`reflect.on.patterns given: [case5] a repo flag in the wrong shape when: [t0] the skill runs with --in that is no org/repo then: it exits 2 and names the shape 1`] = `
+"🦉 the pond is still; naught to reflect
+
+🌕 reflect.on.patterns
+   └─ ✋ ConstraintError: --in takes <org>/<repo>
+      └─ value = justone
+"
+`;
+
+exports[`reflect.on.patterns given: [case6] an error pattern with no speaker when: [t0] the skill runs with --when error and no --said-by then: it exits 2 and names the flag to add 1`] = `
+"🦉 the pond is still; naught to reflect
+
+🌕 reflect.on.patterns
+   └─ ✋ ConstraintError: --when error needs --said-by tool
+      ├─ saidBy = clone
+      └─ fix: only a tool result has an outcome; drop --when, or pass --said-by tool
+         └─ rhx reflect.on.patterns --pattern 'hook error' --said-by tool --when error
+"
+`;

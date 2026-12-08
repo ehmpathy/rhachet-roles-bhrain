@@ -10,9 +10,9 @@ a problem moves through three states. only the last one is work:
 |---|---|---|
 | a problem named, no solution | a **complaint** | a solution, proposed this turn |
 | a solution proposed, not completed | an **abdication**, if the goal waits on it | the solution, completed and proved this turn |
-| a solution completed, and a read proves it | the work | naught; the goal moved |
+| a solution completed, and a check shows it | the work | naught; the goal moved |
 
-achievers do not complain. a find earns naught until its fix lands: the defect, the bug, the slow box, the stuck stone. whoever finds it holds the most context to fix it, so the find makes the fix theirs.
+achievers do not complain; they solve. a find earns naught until its fix lands: the defect, the bug, the slow box, the stuck stone. whoever finds it holds the most context to fix it, so the find makes the fix theirs.
 
 a proposal is half a cure. "the fix is to …", "I'd recommend …", "the next step would be …" each name the move and then hand it to no one. if the goal waits on that move, the proposal abdicates the goal.
 
@@ -30,6 +30,10 @@ a proposal is the right stop **only** where the act is above the charter: a cred
 ```
 limit: charter <name> · owed by <holder>: <command> · levers tried: <verb>, <verb>
 ```
+
+🔴 **a refused gate closes one path, never the goal.** the wall is proved for the act through that gate; each other lever the seat is chartered to use stays open, and each owes a try before the hand-up. the hand-up cites the levers tried beside the gate, not the gate alone. a seat that stops at the first refusal has not proved a limit; it has found one door (`define.the-yard-stays-open`).
+
+authority is binary: the seat holds it for the act, or it does not. **an ask for approval is neither.** hold it → act. lack it → cite the proof of the limit (the refusal met, or the charter rule) and the one command its holder owes, or dispatch it to that owner with an hour. never a menu of options, never "pick one": each spends the human's time in a wait.
 
 a solution that does not block the goal (a nicety found beside it) is not abdication. catch it as a dream, with the shape of the fix (`rule.always.catch-dreams-for-followups`).
 
@@ -51,6 +55,7 @@ no solution → propose it, then complete it. solution not complete, and the goa
 - a turn that ends on a problem with no solution proposed = **blocker**
 - a turn that ends on a solution proposed and not completed, where the goal waits on it = **blocker**
 - a proposal held at a charter wall with no citation of the wall = **blocker**
+- a hand-up at the first refused gate, with each other chartered lever untried = **blocker**
 - a nicety solution left undone with no dream caught = **nitpick**
 
 ## .case

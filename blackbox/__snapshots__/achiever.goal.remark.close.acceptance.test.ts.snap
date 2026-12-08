@@ -1,0 +1,9 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`achiever.goal.remark.close given: [case1] a remark that one line answers when: [t2] the close states a reason in one line then: stdout matches snapshot 1`] = `
+"🦉 to forget an ask is to break a promise. remember.
+
+💎 goal.memory.set --closed.why
+   └─ closed [HASH] with no goal: answered in one line: the stop reads the last turn
+"
+`;

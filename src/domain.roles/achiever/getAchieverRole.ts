@@ -48,6 +48,24 @@ export const ROLE_ACHIEVER: Role = Role.build({
           timeout: 'PT5S',
         },
       ],
+      // onStop: hold the stop on an ask with no goal, and on an excuse with no solution
+      onStop: [
+        {
+          command:
+            './node_modules/.bin/rhx goal.triage.infer --when hook.onStop',
+          timeout: 'PT60S',
+        },
+        {
+          command:
+            './node_modules/.bin/rhx achieve.resilience.via.solution --when hook.onStop',
+          timeout: 'PT60S',
+        },
+        {
+          command:
+            './node_modules/.bin/rhx achieve.resilience.via.charter --when hook.onStop',
+          timeout: 'PT60S',
+        },
+      ],
     },
   },
 });
