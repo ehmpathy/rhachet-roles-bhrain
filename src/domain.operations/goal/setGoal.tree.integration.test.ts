@@ -41,7 +41,7 @@ describe('goal tree links', () => {
     '[case1] a goal written under a parent, with blends and blockers',
     () => {
       when('[t0] the goal is read back', () => {
-        const { goals } = useThen('set, then get', async () => {
+        const result = useThen('set, then get', async () => {
           const scopeDir = await asScopeDir();
           await setGoal({
             goal: genGoal({ slug: 'child', under: 'parent' }),
@@ -53,7 +53,7 @@ describe('goal tree links', () => {
         then(
           'under, blends, and blockedBy round trip through the store',
           () => {
-            expect(goals[0]).toMatchObject({
+            expect(result.goals[0]).toMatchObject({
               under: 'parent',
               blends: ['peer-goal'],
               blockedBy: ['prior-goal'],
@@ -63,7 +63,7 @@ describe('goal tree links', () => {
       });
 
       when('[t1] its status changes', () => {
-        const { goals } = useThen('set, set status, get', async () => {
+        const result = useThen('set, set status, get', async () => {
           const scopeDir = await asScopeDir();
           await setGoal({
             goal: genGoal({ slug: 'child', under: 'parent' }),
@@ -78,7 +78,7 @@ describe('goal tree links', () => {
         });
 
         then('the status change keeps the links the goal already holds', () => {
-          expect(goals[0]).toMatchObject({
+          expect(result.goals[0]).toMatchObject({
             under: 'parent',
             blends: ['peer-goal'],
             blockedBy: ['prior-goal'],
@@ -90,15 +90,15 @@ describe('goal tree links', () => {
 
   given('[case2] a goal written with no links', () => {
     when('[t0] the goal is read back', () => {
-      const { goals } = useThen('set, then get', async () => {
+      const result = useThen('set, then get', async () => {
         const scopeDir = await asScopeDir();
         await setGoal({ goal: genGoal({ slug: 'solo' }), scopeDir });
         return getGoals({ scopeDir });
       });
 
       then('it reads with none', () => {
-        expect(goals[0]?.under).toBeUndefined();
-        expect(goals[0]?.blockedBy).toBeUndefined();
+        expect(result.goals[0]?.under).toBeUndefined();
+        expect(result.goals[0]?.blockedBy).toBeUndefined();
       });
     });
   });

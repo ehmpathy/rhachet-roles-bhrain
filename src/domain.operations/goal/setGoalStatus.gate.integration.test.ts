@@ -79,7 +79,7 @@ describe('setGoalStatus, the done check on a close', () => {
 
   given('[case2] a goal whose gate exits 0', () => {
     when('[t0] it is closed as fulfilled', () => {
-      const { goals } = useThen('set, close, get', async () => {
+      const result = useThen('set, close, get', async () => {
         const scopeDir = await asScopeDir();
         await setGoal({
           goal: genGoal({ slug: 'g', gate: 'true' }),
@@ -94,14 +94,14 @@ describe('setGoalStatus, the done check on a close', () => {
       });
 
       then('the gate closes the goal', () => {
-        expect(goals[0]?.status.choice).toEqual('fulfilled');
+        expect(result.goals[0]?.status.choice).toEqual('fulfilled');
       });
     });
   });
 
   given('[case3] a prose gate that carries its why', () => {
     when('[t0] it is closed as fulfilled', () => {
-      const { goals } = useThen('set, close, get', async () => {
+      const result = useThen('set, close, get', async () => {
         const scopeDir = await asScopeDir();
         await setGoal({
           goal: genGoal({
@@ -120,7 +120,7 @@ describe('setGoalStatus, the done check on a close', () => {
       });
 
       then('it closes with no run', () => {
-        expect(goals[0]?.status.choice).toEqual('fulfilled');
+        expect(result.goals[0]?.status.choice).toEqual('fulfilled');
       });
     });
   });
@@ -150,7 +150,7 @@ describe('setGoalStatus, the done check on a close', () => {
       });
 
       when('[t1] the close states a reason', () => {
-        const { goals } = useThen('set, close, get', async () => {
+        const result = useThen('set, close, get', async () => {
           const scopeDir = await asScopeDir();
           await setGoal({
             goal: genGoal({ slug: 'g', gate: 'exit 1' }),
@@ -166,7 +166,7 @@ describe('setGoalStatus, the done check on a close', () => {
         });
 
         then('the goal closes with that reason', () => {
-          expect(goals[0]?.status).toMatchObject({ choice, reason });
+          expect(result.goals[0]?.status).toMatchObject({ choice, reason });
         });
       });
     });
