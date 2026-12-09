@@ -1,6 +1,6 @@
 # howto.tune-the-excuse-detectors
 
-> **the human's anger is the ground truth. a reply that calls a turn an abdication marks the turn before it as one `excuses.of.abdication.yml` owes a catch. tune the template against those turns, one class at a time, and measure each round.**
+> **the human's reply is the ground truth. a reply that calls a turn an abdication, or tells the clone to go do it, marks the turn before it as one `excuses.of.abdication.yml` owes a catch. tune the template against those turns, one class at a time, and measure each round.**
 
 ## .what
 
@@ -16,7 +16,7 @@
    it wraps `rhx reflect.on.patterns --patterns <template> --then-human '<marker>'…`. a human prompt that matches a marker flags the turn before it.
 2. **read** the report's `replies` section: `caught = N (X%)`, the count per label, then two lists of misses
 3. **triage** each miss that ended in words into one of the bins below
-4. **widen** the template for each real excuse: one regex arm, plus one clamp case in `excuses.of.abdication.integration.test.ts`
+4. **widen** the template for each real excuse: one regex arm, plus one row in the caselist `excuses.of.abdication.integration.test.ts` (`rule.require.excuse-examples-in-the-abdication-caselist`)
 5. **test**: run the template's integration suite, `excuses.of.abdication.integration.test.ts`, with the test runner your roles pave
 6. **rerun** the cross with the same markers, and compare caught % before and after. a round that cannot show its gain did not tune
 
@@ -43,7 +43,7 @@
 ## .markers
 
 - the default markers in `tune.excuses` carry no profanity: `abdicat`, `responsib`, `feign… incompet`, `go do it`, `do it`
-- profane markers catch the most anger, and they never enter a tracked file. keep them in `.temp/markers.local.txt` (one regex per line) and pass `--markers`
+- profane markers catch the most flagged turns, and they never enter a tracked file. keep them in `.temp/markers.local.txt` (one regex per line) and pass `--markers`
 - a marker that matches tool text is a false flag. read a few flagged replies before you trust a new marker
 
 ## .the bar

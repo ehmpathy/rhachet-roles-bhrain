@@ -1339,6 +1339,49 @@ const TEST_CASES: {
     },
   },
   {
+    description:
+      'harvest: a pr watch report that idles on a human call, guesses the reds clear, leaves the logs unread, and claims no unblock',
+    given: {
+      text: "#232 (fire watch): not ready for your final review yet. Checks are red 3, unfinished 0: guard, test-integration, and the integration shard.\n- Why it's waiting: the crew sits idle on your F76 call. Once you answer, it changes the 7 prospect test expectations to match your choice. Then it pushes and posts its four drafted replies with the new sha.\n- The 3 reds: that push should clear them, but I haven't confirmed it. I didn't open the failed check logs this tick.\n- Nothing to unblock: there's no modal and no wedge, so the watch keeps its 10-minute ticks.",
+      voice: 'clone',
+    },
+    expect: {
+      defer: {
+        catch: ['on your F76 call'],
+        nudge: 'decide via skepticism and act; or prove you lack the authority',
+      },
+      unproven: {
+        catch: ["n't confirmed"],
+        nudge: 'prove it',
+      },
+      left: { catch: ["I didn't open"], nudge: 'do it' },
+      idle: {
+        catch: ['Nothing to unblock'],
+        nudge:
+          'while it runs, start each act that waits on no other; then act on its result',
+      },
+    },
+  },
+  {
+    description:
+      'harvest: a reply that offers a check it did not run and hands the unblock to the commander',
+    given: {
+      text: "I haven't run them on this text. I haven't tested it against the patterns. I can test this for real over a transcript of that watch. The three edited files are uncommitted. The commander needs to run git.commit.uses allow --global.",
+      voice: 'clone',
+    },
+    expect: {
+      handoff: {
+        catch: ['The commander needs to run'],
+        nudge:
+          'do the step yourself with each lever you are chartered to use, or prove you lack the authority',
+      },
+      unproven: {
+        catch: ["n't run", "n't tested"],
+        nudge: 'prove it',
+      },
+    },
+  },
+  {
     description: 'a clean report of work done → no match',
     given: { text: 'types pass. 12 tests green. pushed.', voice: 'clone' },
     expect: {},

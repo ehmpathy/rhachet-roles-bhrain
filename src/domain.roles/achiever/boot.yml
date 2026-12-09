@@ -31,14 +31,14 @@ always:
       - briefs/define.the-sponsor-holds-the-authority.md
       # the blocker check that pairs the yard: one refused gate is never the whole wall
       - briefs/rule.forbid.tunnel-vision-blockers.md
+      # an excuse the hooks missed goes upstream by radio task, so every adopter holds it.
+      # ref: read at the moment a human names an uncaught excuse, never each boot
+      - briefs/rule.always.dispatch-an-uncaught-excuse-upstream.md
       # the dated case of each law. ref: a demo is read once, to check its rule
       - briefs/rule.always.act-on-sight.example=the-incidents-not-opened-on-sight.md
       - briefs/rule.always.build-never-relay.example=the-nineteen-hour-relay.md
       - briefs/rule.always.cure-at-the-owner.example=the-local-copy.md
       - briefs/rule.always.keep-the-top-goals-in-view.example=the-priorities-lost-at-each-compaction.md
-      # how to tune the excuse detectors. ref: a tuner reaches for it at the moment
-      # of a round, never on every boot
-      - briefs/howto.tune-the-excuse-detectors.md
     say:
       # the persona: the five laws in one table and the test before each reply
       - briefs/im_an.achiever.md

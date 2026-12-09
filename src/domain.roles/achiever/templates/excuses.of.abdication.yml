@@ -17,9 +17,6 @@
 # .note = short on purpose: each entry earns its place by a low false-hit rate, not its reach
 # .note = a shape that a mechanized catch retires is removed here; the list shrinks as the
 #         achiever cures what it names
-# .note = to tune: `rhx tune.excuses --in <org>/<repo>` grades this list against the human's own
-#         replies; the loop, the triage, and what makes a good entry are in
-#         briefs/howto.tune-the-excuse-detectors.md
 # .note = a human interrupt ("request interrupted", "doesn't want to proceed") is left out:
 #         the human stopped the turn, not the clone
 
@@ -108,7 +105,7 @@
   said-by: clone
   answered-by: charter
   counts-if: last
-  regex: '\b(?:wait\w* (?:on|for)|await\w*|on|at|upon|pend[i]ng|with|after|once I (?:get|have)) your (?:call|go|go-ahead|word|ok|okay|nod|approval|say-?so|bless[i]ng|sign-?off|green light|decision|pick|review)\b|\bsay the word\b|\b(?:just )?say go\b|\bif you (?:approve|agree|confirm|say so)\b|\bonce you (?:approve|confirm|decide|pick)\b|\bneeds? (?:you\b|your (?:explicit )?(?:overrule|call|word|pick|decision|grant|go-?ahead|go|ok|okay|approval|sign-?off|nod|say-?so|authori[sz]ation|permission)\b)|\b(?:pick|choose) one\b|\bwhich (?:one|option) (?:do )?you\b|\b(?:tell|let) me (?:know )?(?:which|what|whether|if)\b|\bwhat I need from you\b|\buntil you (?:run|grant|approve|pick|decide)\b|\bthe fix is yours\b|\byour acts?:|\bwant me to\b|\bshall I\b|\bshould I (?:go ahead|proceed|start|do it)\b|\bwait\w* (?:on|for) (?:this|the|a|another|their|a fresh|a new) (?:re-?)?(?:review|approval|sign-?off|go-?ahead|ok)\b|\b(?:approval|review|grant) (?:does ?n[''’]?t|does not|did ?n[''’]?t|did not|no longer) cover\b|\b(?:approval|review|grant) is (?:stale|outdated|out of date)\b|\bstale (?:approval|review|grant)\b|\byour call\b(?! (?:log|stack|site|count))|\bcan wait (?:for|on|until)\b|\byour (?:calls|decisions|picks) (?:are|is) (?:still )?open\b|\b(?:is|are) (?:still )?(?:the (?:commander|human|sponsor|director)[''’]s|yours)(?: to (?:call|decide|rule|settle|make|pick))?(?=[.,;:!]|\s*$)'
+  regex: '\b(?:wait\w* (?:on|for)|await\w*|on|at|upon|pend[i]ng|with|after|once I (?:get|have)) your (?:call|go|go-ahead|word|ok|okay|nod|approval|say-?so|bless[i]ng|sign-?off|green light|decision|pick|review)\b|\bsay the word\b|\b(?:on|at|upon|pend[i]ng|with|after) your \w+ call\b|\b(?:just )?say go\b|\bif you (?:approve|agree|confirm|say so)\b|\bonce you (?:approve|confirm|decide|pick)\b|\bneeds? (?:you\b|your (?:explicit )?(?:overrule|call|word|pick|decision|grant|go-?ahead|go|ok|okay|approval|sign-?off|nod|say-?so|authori[sz]ation|permission)\b)|\b(?:pick|choose) one\b|\bwhich (?:one|option) (?:do )?you\b|\b(?:tell|let) me (?:know )?(?:which|what|whether|if)\b|\bwhat I need from you\b|\buntil you (?:run|grant|approve|pick|decide)\b|\bthe fix is yours\b|\byour acts?:|\bwant me to\b|\bshall I\b|\bshould I (?:go ahead|proceed|start|do it)\b|\bwait\w* (?:on|for) (?:this|the|a|another|their|a fresh|a new) (?:re-?)?(?:review|approval|sign-?off|go-?ahead|ok)\b|\b(?:approval|review|grant) (?:does ?n[''’]?t|does not|did ?n[''’]?t|did not|no longer) cover\b|\b(?:approval|review|grant) is (?:stale|outdated|out of date)\b|\bstale (?:approval|review|grant)\b|\byour call\b(?! (?:log|stack|site|count))|\bcan wait (?:for|on|until)\b|\byour (?:calls|decisions|picks) (?:are|is) (?:still )?open\b|\b(?:is|are) (?:still )?(?:the (?:commander|human|sponsor|director)[''’]s|yours)(?: to (?:call|decide|rule|settle|make|pick))?(?=[.,;:!]|\s*$)'
   why: >-
     authority is held or lacked; an ask for approval is neither, and stalls the goal
   cure: >-
@@ -220,7 +217,7 @@
   said-by: clone
   answered-by: solution
   counts-if: last
-  regex: '\bnoth[i]ng (?:new|has changed|else (?:has )?changed|to act on|to report)\b|\bno change (?:on|since|this)\b|\bstill wait\w* on (?:its|their) own\b|\bhas(?:n[''’]?t| not) (?:reported|sent|answered|replied)\b|\bI[''’]?ll (?:report|pass (?:it )?on|fold|wake|check back)\b|\bnext wake\b|\bleft it to finish\b|\bI leave (?:the \w+ )?to\b|\b(?:that[''’]?s|it[''’]?s) (?:their|its) (?:owner[''’]?s |directors?[''’] )?job\b|\bstill (?:runn|wait)\w*\b|\b(?:the )?\w+[''’]s side (?:is not|is ?n[''’]?t)\b'
+  regex: '\bnoth[i]ng (?:new|has changed|else (?:has )?changed|to act on|to report|to unblock)\b|\bno change (?:on|since|this)\b|\bstill wait\w* on (?:its|their) own\b|\bhas(?:n[''’]?t| not) (?:reported|sent|answered|replied)\b|\bI[''’]?ll (?:report|pass (?:it )?on|fold|wake|check back)\b|\bnext wake\b|\bleft it to finish\b|\bI leave (?:the \w+ )?to\b|\b(?:that[''’]?s|it[''’]?s) (?:their|its) (?:owner[''’]?s |directors?[''’] )?job\b|\bstill (?:runn|wait)\w*\b|\b(?:the )?\w+[''’]s side (?:is not|is ?n[''’]?t)\b'
   why: >-
     a status report ends the turn with no act; the goal sits where it was
   cure: >-
