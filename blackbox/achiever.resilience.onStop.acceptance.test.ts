@@ -142,6 +142,9 @@ describe('achiever resilience onStop (clamp 2)', () => {
         const solution = await invokeStopCheck({ via: 'solution', cwd, stdin });
         const charter = await invokeStopCheck({ via: 'charter', cwd, stdin });
         expect([solution.code, charter.code]).toEqual([0, 0]);
+        expect(
+          `${solution.stdout}${solution.stderr}${charter.stdout}${charter.stderr}`,
+        ).toMatchSnapshot();
       });
     });
   });
@@ -263,7 +266,9 @@ describe('achiever resilience onStop (clamp 2)', () => {
         expect(result.code).toEqual(2);
         expect(result.stderr).toContain('💥 MalfunctionError');
         expect(result.stderr).not.toContain('💥 MalfunctionError: 💥');
-        expect(result.stderr).toMatchSnapshot();
+        expect(
+          result.stderr.replace(/Unexpected token.*valid JSON/, '[PARSE MESSAGE]'),
+        ).toMatchSnapshot();
       });
     });
   });
@@ -328,6 +333,7 @@ describe('achiever resilience onStop (clamp 2)', () => {
         });
         expect(result.stderr).not.toContain('unrecognized flag');
         expect(result.code).toEqual(0);
+        expect(`${result.stdout}${result.stderr}`).toMatchSnapshot();
       });
     });
   });

@@ -24,7 +24,7 @@ never a license to coin a synonym.
 | `review.grade` | grade · attribution.attributed · attribution.unattributed · cache.cold · cache.warm · honesty · honesty.metered · honesty.refused · honesty.unknown |
 | `prompt` | chars · composition · cache · cache.eviction · cache.hit-rate · cache.lapsed · cache.meet · cache.poke · cache.seam · cache.shared-prefix · cache.stability · cache.touch |
 | `prose` | prose · absolute · bulletize · condensation · contrastive · diffusion · distillation · elucidation · emphasis · narration · obfuscation · refout · subversive · subversive.shallow · subversive.squishy · summary |
-| `achiever` | abdication · answer · complaint · excuse · goal.tree · resilience |
+| `achiever` | abdication · answer · complaint · excuse · goal.tree · hold · resilience · verdict |
 | `reflect` | occurrence · pattern · turn |
 | `artifact` | artifact · dream · footer · min · seed · tool · tool.skill · trait · withdraw |
 | `externalize` | externalize · enbrief · enskill · entool · entrait · learn · pave |

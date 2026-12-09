@@ -42,6 +42,7 @@ however dirty its rework.
 | F35 | `reflect.on.patterns` gets its own experience catalog under its own behavior; this catalog holds the achiever only | clean | none — route docs | taken: the driver's best guess | 65% |
 | F41 | the `goal.memory.*` skills stay as an alias of `goal.tree.*` for one release, then go | dirty | none — skill names in a local role; no credential, no prod write | taken: the driver's best guess | 70% |
 | F40 | a goal with every field complete but still open holds the stop | clean | none — one assertion and two snapshots | taken: the driver's best guess; twin of F33 | 88% |
+| F42 | the extant tests that changed a criterion keep the new criterion, listed in the preserved-intentions review | clean | none — each rule is one check or one render | taken: the driver's best guess | 80% |
 
 entries: `inventory.of=fulcrums.case=F$n-$slug.md`. the director's verdicts: <owner>/nheuron, tree
 direction/rhachet-accelerate, `.route/v2026_10_18_directive_acceleration/verdicts/2026-11-20.rhachet-roles-bhrain.beav.feat-achiever-no-excuses.3.3.1.blueprint.coach.md`,
