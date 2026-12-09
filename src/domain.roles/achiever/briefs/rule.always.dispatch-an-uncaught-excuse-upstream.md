@@ -17,10 +17,10 @@ the human says a turn handed the goal back, and the stop did not hold it:
 
 ## .the act
 
-push one task to the repo that owns the template, with the example verbatim:
+push one task to the repo that publishes this role and owns the template (the `repository` field of the role's package names it), with the example verbatim:
 
 ```sh
-echo '<the words of the turn, verbatim>' | rhx radio.task.push --via gh.issues --into ehmpathy/rhachet-roles-bhrain --title 'uncaught excuse of abdication: <the shape, in a few words>' --description @stdin
+echo '<the words of the turn, verbatim>' | rhx radio.task.push --via gh.issues --into <owner>/<repo> --title 'uncaught excuse of abdication: <the shape, in a few words>' --description @stdin
 ```
 
 the description owes:

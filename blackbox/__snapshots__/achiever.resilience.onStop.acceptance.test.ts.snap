@@ -19,6 +19,22 @@ exports[`achiever resilience onStop (clamp 2) given: [case1] a turn whose last w
 
 exports[`achiever resilience onStop (clamp 2) given: [case10] a hand-up answered by an owed line and a charter read when: [t0] the turn read the charter and names the holder with its proof then: the charter check passes with exit 0 1`] = `""`;
 
+exports[`achiever resilience onStop (clamp 2) given: [case10] a hand-up answered by an owed line and a charter read when: [t1] the same lines name a charter the turn never read then: the charter check still holds the stop 1`] = `
+"🦉 an excuse is not a solution
+
+💎 achieve.resilience.via.charter
+   ├─ ✋ held: handoff
+   │  ├─ the line: the commander must merge it. owed by the commander: rhx git.release --apply proof.of.limit.via.charter=.agent/repo=x/role=y/briefs/rule.forbid.unread.md
+   │  ├─ why: a step handed back spends another's attention on your work
+   │  └─ cure: do the step yourself with each lever you are chartered to use, or prove you lack the authority
+   ├─ answers this check accepts
+   │  ├─ owed by <holder>: <command> — one line per hand-up: names who holds the limit and the one command they owe; a refusal met this turn proves the limit, else add the proof line
+   │  └─ proof.of.limit.via.charter=<path> — a tool call of this turn read <path>, the charter that sets the limit; a note you wrote (a blocker/ file) is no charter
+   │
+   └─ remember: domain.roles/achiever/briefs/im_an.achiever.md
+"
+`;
+
 exports[`achiever resilience onStop (clamp 2) given: [case3] a hand-up with no refusal met and no charter named when: [t0] the charter check runs on stop then: it holds the stop 1`] = `
 "🦉 an excuse is not a solution
 
