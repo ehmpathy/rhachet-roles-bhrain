@@ -12,8 +12,8 @@ one class of line in a clone's reply that stands in the place of a solution: a p
 ## .refs
 - src/domain.roles/achiever/templates/excuses.of.abdication.yml
 - src/domain.operations/achieve/resilience/getAllExcusesOfTurn.ts
-- src/domain.operations/achieve/resilience/isExcuseTiedBySolution.ts
-- src/domain.operations/achieve/resilience/isExcuseTiedByCharter.ts
+- src/domain.operations/achieve/resilience/isExcuseAnsweredBySolution.ts
+- src/domain.operations/achieve/resilience/isExcuseAnsweredByCharter.ts
 
 ## .qualifiers
 - `solution`: the check, and the tie, for a problem the clone cures by an act it ran (`act: <command>`)

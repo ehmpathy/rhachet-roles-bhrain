@@ -198,6 +198,7 @@ describe('achiever resilience onStop (clamp 2)', () => {
         });
         const result = await invokeStopCheck({ via: 'charter', cwd, stdin });
         expect(result.code).toEqual(2);
+        expect(result.stderr).toMatchSnapshot();
       });
     });
   });

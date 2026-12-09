@@ -59,6 +59,7 @@ describe('achiever.goal.remark.close', () => {
 
       then('triage shows one uncovered ask', () => {
         expect(res.stdout).toContain('uncovered = 1');
+        expect(sanitizeGoalOutputForSnapshot(res.stdout)).toMatchSnapshot();
       });
     });
 
@@ -73,6 +74,7 @@ describe('achiever.goal.remark.close', () => {
 
       then('the close is refused with exit 2', () => {
         expect(res.code).toEqual(2);
+        expect(sanitizeGoalOutputForSnapshot(res.stderr)).toMatchSnapshot();
       });
 
       then('the ask stays uncovered', async () => {

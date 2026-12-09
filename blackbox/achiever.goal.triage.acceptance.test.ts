@@ -1035,6 +1035,10 @@ describe('achiever.goal.triage.acceptance', () => {
       then('exit code is 0', () => {
         expect(result.code).toEqual(0);
       });
+
+      then('stdout has good vibes', () => {
+        expect(sanitizeGoalOutputForSnapshot(result.stdout)).toMatchSnapshot();
+      });
     });
 
     when('[t5] hook.onStop fires with no open goal', () => {

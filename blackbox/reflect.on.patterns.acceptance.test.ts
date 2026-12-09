@@ -187,6 +187,14 @@ describe('reflect.on.patterns', () => {
         expect(res.stdout.length).toBeGreaterThan(0);
         expect(res.stdout).not.toContain('ConstraintError');
         expect(res.stderr).not.toContain('ConstraintError');
+        expect(
+          sanitizeReflectOutputForSnapshot(
+            res.stdout
+              .split(sceneRead.tempDir)
+              .join('[TEMP_DIR]')
+              .replace(/\bin \d+(\.\d+)?s\b/g, 'in [N]s'),
+          ),
+        ).toMatchSnapshot();
       });
     });
   });

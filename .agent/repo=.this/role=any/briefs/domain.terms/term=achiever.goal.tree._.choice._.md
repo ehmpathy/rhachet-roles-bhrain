@@ -10,7 +10,7 @@ term.synonyms.forbidden:
 the store of a clone's goals, linked into a tree. a goal sits `under` a parent, `blends` peer goals into one act, and is `blockedBy` goals that must close first.
 
 ## .refs
-- src/domain.objects/Achiever/Goal.ts (`under`, `blends`, `blockedBy`)
+- src/domain.objects/Achiever/AchieverGoal.ts (`under`, `blends`, `blockedBy`)
 - src/domain.operations/goal/setGoal.ts
 - src/domain.roles/achiever/skills/goal.tree.set.sh · goal.tree.get.sh
 

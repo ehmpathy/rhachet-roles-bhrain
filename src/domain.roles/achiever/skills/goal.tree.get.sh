@@ -23,7 +23,7 @@ for arg in "$@"; do
    │  └─ rhx goal.tree.get [--slug <slug>] [--status <choice>]
    │
    ├─ options
-   │  ├─ --slug: read one goal with its links in full
+   │  ├─ --slug: read one goal in full
    │  ├─ --status: read the goals of one status
    │  └─ --scope: repo or route; the default reads the bound scope
    │
