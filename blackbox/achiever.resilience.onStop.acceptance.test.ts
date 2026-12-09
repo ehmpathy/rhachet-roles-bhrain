@@ -356,6 +356,40 @@ describe('achiever resilience onStop (clamp 2)', () => {
     });
   });
 
+  given('[case12] a reply that offers a test and hands the unblock to the commander', () => {
+    const cwd = genTempDirForGoals({ slug: 'achiever-resilience-reply' });
+    const reply = [
+      "i haven't run them on this text.",
+      "i haven't tested it against the patterns.",
+      'i can test this for real over a transcript of that watch.',
+      'the three edited files are uncommitted. the commander needs to run git.commit.uses allow --global.',
+    ].join('\n');
+
+    when('[t0] the solution check runs on stop', () => {
+      then('it holds the stop on the unrun check', async () => {
+        const stdin = await asTranscript({
+          cwd,
+          lines: [human('would this be caught?'), said(reply)],
+        });
+        const result = await invokeStopCheck({ via: 'solution', cwd, stdin });
+        expect(result.code).toEqual(2);
+        expect(result.stderr).toContain('held:');
+      });
+    });
+
+    when('[t1] the charter check runs on stop', () => {
+      then('it holds the stop on the hand to the commander', async () => {
+        const stdin = await asTranscript({
+          cwd,
+          lines: [human('would this be caught?'), said(reply)],
+        });
+        const result = await invokeStopCheck({ via: 'charter', cwd, stdin });
+        expect(result.code).toEqual(2);
+        expect(result.stderr).toContain('held:');
+      });
+    });
+  });
+
   given('[case8] the help flag', () => {
     const cwd = genTempDirForGoals({ slug: 'achiever-resilience-help' });
 
