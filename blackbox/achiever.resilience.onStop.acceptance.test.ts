@@ -188,8 +188,11 @@ describe('achiever resilience onStop (clamp 2)', () => {
     when('[t1] the same lines name a charter the turn never read', () => {
       then('the charter check still holds the stop', async () => {
         const unread = '.agent/repo=x/role=y/briefs/rule.forbid.unread.md';
+        const cwdFresh = genTempDirForGoals({
+          slug: 'achiever-resilience-answered-unread',
+        });
         const stdin = await asTranscript({
-          cwd,
+          cwd: cwdFresh,
           lines: [
             human('go'),
             said(
@@ -197,7 +200,11 @@ describe('achiever resilience onStop (clamp 2)', () => {
             ),
           ],
         });
-        const result = await invokeStopCheck({ via: 'charter', cwd, stdin });
+        const result = await invokeStopCheck({
+          via: 'charter',
+          cwd: cwdFresh,
+          stdin,
+        });
         expect(result.code).toEqual(2);
         expect(result.stderr).toMatchSnapshot();
       });
