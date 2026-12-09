@@ -7,7 +7,7 @@ exports[`achiever goal onStop (clamp 1 and the main hold) given: [case1] an ask 
    ├─ uncovered asks = 1
    │
    └─ halted, triage required
-      ├─ each ask must be covered by a goal
+      ├─ each ask must be covered by a goal, or closed with no goal: --covers <hash> --closed.why "<why>"
       │
       └─ to continue, run
          └─ rhx goal.triage.infer
@@ -41,7 +41,7 @@ exports[`achiever goal onStop (clamp 1 and the main hold) given: [case2] an orde
    ├─ uncovered asks = 1
    │
    └─ halted, triage required
-      ├─ each ask must be covered by a goal
+      ├─ each ask must be covered by a goal, or closed with no goal: --covers <hash> --closed.why "<why>"
       │
       └─ to continue, run
          └─ rhx goal.triage.infer

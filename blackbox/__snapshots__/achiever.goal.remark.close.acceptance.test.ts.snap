@@ -25,8 +25,10 @@ exports[`achiever.goal.remark.close given: [case1] a remark that one line answer
       └─ create a goal for each uncovered ask
          ├─ new goal for asks not yet represented
          │  └─ rhx goal.memory.set --slug $new --covers [hash]
-         └─ append to open goal for related asks
-            └─ rhx goal.memory.set --slug $open --covers [hash]
+         ├─ append to open goal for related asks
+         │  └─ rhx goal.memory.set --slug $open --covers [hash]
+         └─ close a remark or question with no goal
+            └─ rhx goal.memory.set --covers [hash] --closed.why "<why no goal is owed>"
 "
 `;
 

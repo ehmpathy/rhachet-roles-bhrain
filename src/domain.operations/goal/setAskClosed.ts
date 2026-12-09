@@ -17,7 +17,7 @@ export const setAskClosed = async (input: {
 }): Promise<{ coverage: AchieverCoverage[] }> => {
   if (!input.why.trim())
     throw new ConstraintError('a close with no goal owes a why', {
-      hint: 'set --closed.why "<why no goal is owed>"',
+      hint: `rhx goal.memory.set --covers ${input.hashes.join(',')} --closed.why "<why no goal is owed>"`,
     });
 
   const coveredAt = today();

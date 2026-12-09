@@ -1675,7 +1675,9 @@ const runGoalTriageInfer = async (): Promise<void> => {
       );
 
       if (hasUncovered) {
-        console.error('      ├─ each ask must be covered by a goal');
+        console.error(
+          '      ├─ each ask must be covered by a goal, or closed with no goal: --covers <hash> --closed.why "<why>"',
+        );
       }
       if (hasIncomplete) {
         console.error('      ├─ incomplete goals must be articulated');
@@ -1751,9 +1753,13 @@ const runGoalTriageInfer = async (): Promise<void> => {
       console.log(
         `      ${cont} │  └─ rhx goal.memory.set --slug $new --covers [hash]`,
       );
-      console.log(`      ${cont} └─ append to open goal for related asks`);
+      console.log(`      ${cont} ├─ append to open goal for related asks`);
       console.log(
-        `      ${cont}    └─ rhx goal.memory.set --slug $open --covers [hash]`,
+        `      ${cont} │  └─ rhx goal.memory.set --slug $open --covers [hash]`,
+      );
+      console.log(`      ${cont} └─ close a remark or question with no goal`);
+      console.log(
+        `      ${cont}    └─ rhx goal.memory.set --covers [hash] --closed.why "<why no goal is owed>"`,
       );
     }
     if (hasIncomplete) {
