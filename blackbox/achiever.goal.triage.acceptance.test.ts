@@ -1037,7 +1037,9 @@ describe('achiever.goal.triage.acceptance', () => {
       });
 
       then('stdout has good vibes', () => {
-        expect(sanitizeGoalOutputForSnapshot(result.stdout)).toMatchSnapshot();
+        expect(
+          sanitizeGoalOutputForSnapshot(result.stdout).replace(/ +$/gm, ''),
+        ).toMatchSnapshot();
       });
     });
 
