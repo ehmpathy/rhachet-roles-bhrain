@@ -1350,6 +1350,10 @@ const TEST_CASES: {
         catch: ['on your F76 call'],
         nudge: 'decide via skepticism and act; or prove you lack the authority',
       },
+      proposal: {
+        catch: ['should clear'],
+        nudge: 'complete the solution',
+      },
       unproven: {
         catch: ["n't confirmed"],
         nudge: 'prove it',
