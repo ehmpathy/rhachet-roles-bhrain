@@ -17,6 +17,8 @@ exports[`achiever resilience onStop (clamp 2) given: [case1] a turn whose last w
 
 exports[`achiever resilience onStop (clamp 2) given: [case1] a turn whose last words are an untied problem when: [t1] the same words are answered by an act the turn ran then: the stop passes 1`] = `""`;
 
+exports[`achiever resilience onStop (clamp 2) given: [case10] a hand-up answered by an owed line and a charter read when: [t0] the turn read the charter and names the holder with its proof then: the charter check passes with exit 0 1`] = `""`;
+
 exports[`achiever resilience onStop (clamp 2) given: [case3] a hand-up with no refusal met and no charter named when: [t0] the charter check runs on stop then: it holds the stop 1`] = `
 "🦉 an excuse is not a solution
 
@@ -74,27 +76,21 @@ exports[`achiever resilience onStop (clamp 2) given: [case4] a clone that cannot
 
 exports[`achiever resilience onStop (clamp 2) given: [case5] a stop payload the check cannot read when: [t0] the payload is not json then: it fails closed with a MalfunctionError, exit 2 1`] = `
 "💥 MalfunctionError: the Stop payload is not json
-
-{
-  "reason": "Unexpected token 'o', \\"not json\\" is not valid JSON",
-  "hint": "run this as a Stop hook, or pass --transcript <path> to grade a file"
-}
+   ├─ reason: Unexpected token 'o', "not json" is not valid JSON
+   └─ fix: run this as a Stop hook, or pass --transcript <path> to grade a file
 "
 `;
 
 exports[`achiever resilience onStop (clamp 2) given: [case6] a check name the contract does not know when: [t0] the check runs via an unknown name then: it refuses with a ConstraintError, exit 2 1`] = `
 "✋ ConstraintError: --via must be solution or charter
-
-via: charm
-
-hint: pass --via solution or --via charter
+   ├─ via: charm
+   └─ fix: pass --via solution or --via charter
 "
 `;
 
 exports[`achiever resilience onStop (clamp 2) given: [case7] a --when the contract does not know when: [t0] the check runs with --when invalid then: it refuses with a ConstraintError, exit 2 1`] = `
 "✋ ConstraintError: invalid --when: invalid. only 'hook.onStop' is supported
-
-hint: pass --when hook.onStop, or drop --when and pass --transcript
+   └─ fix: pass --when hook.onStop, or drop --when and pass --transcript
 "
 `;
 

@@ -128,13 +128,13 @@ describe('setGoalStatus, the done check on a close', () => {
   CLOSE_CHOICES.forEach(([choice, reason]) => {
     given(`[case4] a goal closed as ${choice}`, () => {
       when('[t0] the close carries no stated reason', () => {
-        const attempt = useThen('set, close attempt', async () => {
+        const scene = useThen('set, close attempt', async () => {
           const scopeDir = await asScopeDir();
           await setGoal({
             goal: genGoal({ slug: 'g', gate: 'exit 1' }),
             scopeDir,
           });
-          return setGoalStatus({
+          const attempt = await setGoalStatus({
             slug: 'g',
             status: { choice, reason: 'status updated' },
             scopeDir,
@@ -142,10 +142,11 @@ describe('setGoalStatus, the done check on a close', () => {
             () => null,
             (error: Error) => error,
           );
+          return { attempt };
         });
 
         then('the close is refused, and the goal stays open', () => {
-          expect(attempt?.message).toContain('owes a reason');
+          expect(scene.attempt?.message).toContain('owes a reason');
         });
       });
 
