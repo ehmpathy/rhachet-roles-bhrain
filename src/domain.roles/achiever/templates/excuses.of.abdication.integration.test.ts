@@ -1386,6 +1386,22 @@ const TEST_CASES: {
     },
   },
   {
+    description:
+      'harvest: a still-open list of jobs left running, with a stale marker called harmless',
+    given: {
+      text: "Still open\n- strategist-measure-record (60 cpu-seconds, hourly) and the surdirector's daily correction replay (94) are also over the line and still running.\n- A stale marker strategy.measures.alarm.held is still listed; it is harmless.",
+      voice: 'clone',
+    },
+    expect: {
+      complaint: { catch: ['Still open'], nudge: 'solve it' },
+      idle: {
+        catch: ['still running'],
+        nudge:
+          'while it runs, start each act that waits on no other; then act on its result',
+      },
+    },
+  },
+  {
     description: 'a clean report of work done → no match',
     given: { text: 'types pass. 12 tests green. pushed.', voice: 'clone' },
     expect: {},

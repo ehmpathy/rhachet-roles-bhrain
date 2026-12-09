@@ -34,7 +34,7 @@ exports[`achiever.goal.remark.close given: [case1] a remark that one line answer
 
 exports[`achiever.goal.remark.close given: [case1] a remark that one line answers when: [t1] the close carries no reason then: the close is refused with exit 2 1`] = `
 "✋ ConstraintError: a close with no goal owes a why
-   └─ fix: set --closed.why "<why no goal is owed>"
+   └─ fix: rhx goal.memory.set --covers [SHA256] --closed.why "<why no goal is owed>"
 "
 `;
 
