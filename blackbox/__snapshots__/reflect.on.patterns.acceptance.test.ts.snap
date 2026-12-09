@@ -100,3 +100,34 @@ exports[`reflect.on.patterns given: [case6] an error pattern with no speaker whe
          └─ rhx reflect.on.patterns --pattern 'hook error' --said-by tool --when error
 "
 `;
+
+exports[`reflect.on.patterns given: [case7] a repo with a session that holds the pattern when: [t0] the skill reads the session for a pattern it holds then: it exits 0 and prints a report with no refusal 1`] = `
+"🦉 the pond shows what the current carried
+
+🌕 reflect.on.patterns
+   ├─ corpus
+   │  ├─ transcripts = 1, with 0 subagents
+   │  ├─ turns = 2
+   │  ├─ where
+   │  │  ├─ claude projects roots = 1 transcript, in 1 root
+   │  │  └─ actor dirs in repos and worktrees = 0 transcripts, in 0 roots
+   │  ├─ copies = 0 sessions found twice; each shared turn counted once
+   │  ├─ read = 0 MB, in [N]s
+   │  │  ├─ lines = 2
+   │  │  ├─ parsed = 2 (100%); the rest hold no signal
+   │  │  └─ torn = 0, each skipped alone
+   │  └─ skipped = 0 files
+   │
+   ├─ patterns = 1
+   │  └─ must merge = 1 turn (50%)
+   │     ├─ said by = clone, counts if any
+   │     └─ then the turn ended = 1 (100%)
+   │
+   └─ examples
+      └─ must merge
+         └─ [PROJECT]/11111111 #turn 1
+            ├─ match = the commander must merge it.
+            ├─ then = the turn ended
+            └─ last words = the commander must merge it.
+"
+`;

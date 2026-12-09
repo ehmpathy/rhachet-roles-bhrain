@@ -187,12 +187,13 @@ describe('achiever resilience onStop (clamp 2)', () => {
 
     when('[t1] the same lines name a charter the turn never read', () => {
       then('the charter check still holds the stop', async () => {
+        const unread = '.agent/repo=x/role=y/briefs/rule.forbid.unread.md';
         const stdin = await asTranscript({
           cwd,
           lines: [
             human('go'),
             said(
-              `the commander must merge it.\nowed by the commander: rhx git.release --apply\nproof.of.limit.via.charter=${charter}`,
+              `the commander must merge it.\nowed by the commander: rhx git.release --apply\nproof.of.limit.via.charter=${unread}`,
             ),
           ],
         });

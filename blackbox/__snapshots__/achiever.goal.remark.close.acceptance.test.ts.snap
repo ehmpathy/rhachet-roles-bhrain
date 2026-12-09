@@ -1,5 +1,41 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`achiever.goal.remark.close given: [case1] a remark that one line answers when: [t0] the remark is uncovered then: triage shows one uncovered ask 1`] = `
+"🦉 to forget an ask is to break a promise. remember.
+
+💎 goal.triage.infer --scope repo
+   │
+   ├─ stats
+   │  ├─ asks = 1
+   │  ├─ uncovered = 1
+   │  ├─ goals = 0
+   │  │  ├─ complete = 0
+   │  │  └─ incomplete = 0
+   │  └─ coverage = 0
+   │
+   ├─ uncovered asks
+   │  └─ [HASH]
+   │     ├─
+   │     │
+   │     │  what does the stop hook read?
+   │     │
+   │     └─
+   │
+   └─ triage required
+      └─ create a goal for each uncovered ask
+         ├─ new goal for asks not yet represented
+         │  └─ rhx goal.memory.set --slug $new --covers [hash]
+         └─ append to open goal for related asks
+            └─ rhx goal.memory.set --slug $open --covers [hash]
+"
+`;
+
+exports[`achiever.goal.remark.close given: [case1] a remark that one line answers when: [t1] the close carries no reason then: the close is refused with exit 2 1`] = `
+"✋ ConstraintError: a close with no goal owes a why
+   └─ fix: set --closed.why "<why no goal is owed>"
+"
+`;
+
 exports[`achiever.goal.remark.close given: [case1] a remark that one line answers when: [t2] the close states a reason in one line then: stdout matches snapshot 1`] = `
 "🦉 to forget an ask is to break a promise. remember.
 

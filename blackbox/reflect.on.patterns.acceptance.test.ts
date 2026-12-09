@@ -192,7 +192,8 @@ describe('reflect.on.patterns', () => {
             res.stdout
               .split(sceneRead.tempDir)
               .join('[TEMP_DIR]')
-              .replace(/\bin \d+(\.\d+)?s\b/g, 'in [N]s'),
+              .replace(/\bin \d+(\.\d+)?s\b/g, 'in [N]s')
+              .replace(/-tmp-\S*?\/11111111/g, '[PROJECT]/11111111'),
           ),
         ).toMatchSnapshot();
       });
