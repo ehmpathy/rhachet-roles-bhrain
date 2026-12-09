@@ -173,6 +173,54 @@ describe('setGoalStatus, the done check on a close', () => {
     });
   });
 
+  given('[case6] a gate that fails, is cured, and then passes', () => {
+    when('[t0] the close is refused, cured, and retried', () => {
+      const scene = useThen('refuse, cure, retry', async () => {
+        const scopeDir = await asScopeDir();
+        const marker = path.join(scopeDir, 'cured.flag');
+        await setGoal({
+          goal: genGoal({ slug: 'g', gate: `test -f ${marker}` }),
+          scopeDir,
+        });
+
+        // the done check fails: the close is refused
+        const refused = await setGoalStatus({
+          slug: 'g',
+          status: { choice: 'fulfilled', reason: 'done' },
+          scopeDir,
+        }).then(
+          () => null,
+          (error: Error) => error,
+        );
+        const afterRefusal = (await getGoals({ scopeDir })).goals[0]?.status
+          .choice;
+
+        // the clone runs the cure the check names, then retries the close
+        await fs.writeFile(marker, 'cured');
+        await setGoalStatus({
+          slug: 'g',
+          status: { choice: 'fulfilled', reason: 'done' },
+          scopeDir,
+        });
+        const afterRetry = (await getGoals({ scopeDir })).goals[0]?.status
+          .choice;
+        return { refused, afterRefusal, afterRetry };
+      });
+
+      then('the first close is refused as not proven done', () => {
+        expect(scene.refused?.message).toContain('is not proven done');
+      });
+
+      then('the goal is open, never blocked, after the refusal', () => {
+        expect(scene.afterRefusal).toEqual('enqueued');
+      });
+
+      then('the retried close passes and the goal is fulfilled', () => {
+        expect(scene.afterRetry).toEqual('fulfilled');
+      });
+    });
+  });
+
   given('[case5] a prose gate with no why', () => {
     when('[t0] it is closed as fulfilled', () => {
       const error = useThen('set, close attempt', async () => {
