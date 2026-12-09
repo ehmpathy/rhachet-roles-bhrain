@@ -1,0 +1,17 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`asStopHaltLines a solution halt names the line, why, cure, answers, and the remember path 1`] = `
+[
+  "🦉 an excuse is not a solution",
+  "",
+  "💎 achieve.resilience.via.solution",
+  "   ├─ ✋ held: undone",
+  "   │  ├─ the line: the deploy is not verified.",
+  "   │  ├─ why: a goal left undone is a promise broken",
+  "   │  └─ cure: do it",
+  "   ├─ answers this check accepts",
+  "   │  └─ act: <command> — a tool call of this turn ran <command>; the line sits in the paragraph that names the problem",
+  "   │",
+  "   └─ remember: briefs/im_an.achiever.md",
+]
+`;

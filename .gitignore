@@ -1,4 +1,5 @@
 **/.claude/scheduled_tasks*
+**/asks.inventory.jsonl
 *.bak.*
 *.local.json
 *.log

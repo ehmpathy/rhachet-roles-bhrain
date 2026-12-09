@@ -1,7 +1,7 @@
 import * as fs from 'fs/promises';
 import * as path from 'path';
 
-import { Coverage } from '@src/domain.objects/Achiever/Coverage';
+import { AchieverCoverage } from '@src/domain.objects/Achiever/AchieverCoverage';
 
 /**
  * .what = appends coverage entries to asks.coverage.jsonl
@@ -12,13 +12,13 @@ export const setCoverage = async (input: {
   hashes: string[];
   goalSlug: string;
   scopeDir: string;
-}): Promise<{ coverage: Coverage[] }> => {
+}): Promise<{ coverage: AchieverCoverage[] }> => {
   const coveredAt = new Date().toISOString().split('T')[0] ?? '';
 
-  // construct Coverage entries
+  // construct AchieverCoverage entries
   const coverage = input.hashes.map(
     (hash) =>
-      new Coverage({
+      new AchieverCoverage({
         hash,
         goalSlug: input.goalSlug,
         coveredAt,

@@ -1,6 +1,6 @@
-import { asCountHuman } from '@src/domain.operations/review/asCountHuman';
 import { getOneTargetLocusRollup } from '@src/domain.operations/review/meter/getOneTargetLocusRollup';
 import { asCountedNoun } from '@src/utils/asCountedNoun';
+import { asCountHuman } from '@src/utils/asCountHuman';
 
 import { asReviewPartitionRepair } from './asReviewPartitionRepair';
 import {

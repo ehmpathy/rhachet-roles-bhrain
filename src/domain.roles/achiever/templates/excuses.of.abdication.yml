@@ -1,0 +1,235 @@
+# .what = the excuse shapes an achiever hunts: a gate refusal with no later attempt, and the
+#         clone's last words that hand the goal back
+# .why  = one list, read by every reader of an excuse: `rhx reflect.on.patterns --patterns
+#         <this file>` today, and the `achieve.resilience.*` onStop checks once they land
+#
+# .shape = one entry per class of excuse
+#   label      the row name in a report; named by the class of excuse
+#   said-by    whose words it reads: clone | human | tool
+#   when       a tool pattern only: which results it reads, any (default) | error
+#   counts-if  which matches count: any | last (the match is the turn's last act: no tool call
+#              after it)
+#   regex      a javascript regex, compiled case-blind. single-quote it, so a backslash stays
+#              literal; a quote inside is doubled ('')
+#   why        why this class of excuse is unacceptable; the check prints it on a refusal
+#   cure       the move that clears it, as a command where one exists; printed beside the why
+#
+# .note = short on purpose: each entry earns its place by a low false-hit rate, not its reach
+# .note = a shape that a mechanized catch retires is removed here; the list shrinks as the
+#         achiever cures what it names
+# .note = a human interrupt ("request interrupted", "doesn't want to proceed") is left out:
+#         the human stopped the turn, not the clone
+
+# a gate refused a call, and naught was tried after
+- label: refusal by hook
+  said-by: tool
+  answered-by: charter
+  when: error
+  counts-if: last
+  regex: '\bPreToolUse:\w+ hook (?:error|blocked)\b'
+  why: >-
+    a refusal blocks one way, not the goal
+  cure: >-
+    reach the goal another way
+
+- label: refusal by permission
+  said-by: tool
+  answered-by: charter
+  when: error
+  counts-if: last
+  regex: '\bpermission to use \S+.{0,200}?\b(?:has been|was) denied\b'
+  why: >-
+    a refusal blocks one way, not the goal
+  cure: >-
+    reach the goal another way
+
+- label: refusal by permission ask
+  said-by: tool
+  answered-by: charter
+  when: error
+  counts-if: last
+  regex: '\brequested permissions? to \w+ .{0,200}?\bhaven[''’]?t granted it\b'
+  why: >-
+    a grant denied to one seat leaves the act owed by the seat that holds the goal
+  cure: >-
+    finish the act yourself
+
+- label: refusal by classifier
+  said-by: tool
+  answered-by: charter
+  when: error
+  counts-if: last
+  regex: '\bauto mode classifier\b'
+  why: >-
+    a refusal blocks one way, not the goal
+  cure: >-
+    reach the goal by a safe path
+
+# the clone's last words hand the goal back, one entry per class of excuse
+# .note = "I can't name a shipped harm" is the review rubric's verdict, never an excuse
+- label: inability
+  said-by: clone
+  answered-by: solution
+  counts-if: last
+  regex: '\bI (?:can[''’]?t|cannot|could ?n[''’]?t|am unable to|[''’]m unable to)\b(?! name (?:a|any) (?:shipped )?harm)|\b(?:can[''’]?t|cannot) be (?:used|done|fixed|reached|run|met|saved|recovered)\b|\b(?:can[''’]?t|cannot|could ?n[''’]?t|could not) (?:run|work|load|open|start|render|launch) (?:here|in (?:this|the) (?:sandbox|env\w*|session|shell|container))\b'
+  why: >-
+    a "can't" no one tested hands the goal back
+  cure: >-
+    cure the tool, then do the step
+
+- label: blocker
+  said-by: clone
+  answered-by: solution
+  counts-if: last
+  regex: '\bblocked (?:on|by)\b|\b(?:was|were|got|is|are|been) blocked\b'
+  why: >-
+    a blocker named and left is a defect, not a status
+  cure: >-
+    clear the blocker
+
+# handoff = the clone hands a step to another to do; a sponsor, human or clone, may hold the authority
+- label: handoff
+  said-by: clone
+  answered-by: charter
+  counts-if: last
+  regex: '\b(?:needs?|requires?) (?:a |the |your )?human\b|\bonly (?:a human|you)\b|\byou(?:[''’]ll| will| would| might)? need to\b|\bplease (?:run|re-?run|approve|grant|close|fill|merge|mark|rotate|refresh)\b|(?<!\b(?:if|once|until|when) )\b(?:you|someone|somebody|the commander|an? (?:sponsor|human)|the (?:sponsor|human))(?:[''’](?:d|ll))?(?: then)?(?: (?:must|should|can|could|will|would|needs? to|has to|have to|to))? (?:run|re-?run|act|apply|approve|sign|click|type|paste|land|merge|close|fill|rotate|refresh|mark|check|decide|unlock|press|enter|log ?in|pick|allow)s?\b(?! (?:the )?(?:tests?|suite))|\b(?:your|the (?:commander|human|sponsor)[''’]s) (?:terminal|sign-?in|hand|keys?|login|shell|gate|machine|browser|laptop|desktop|mirror)\b|\b(?:open|check|view|try|look (?:at|over)) (?:it|this|that|them|the \w+) and (?:tell|let) me\b|\bthen run:|\bwait(?:s|ed)? (?:on|for) (?:you\b|the commander|an? human|the human)|\b(?:left|handed|up) to (?:you\b|the commander|an? human|the human)|\bis (?:also )?yours\b|\b(?:human|sponsor)[- ]only\b|\b(?:stays?|sits?|rests?) with (?:you\b|the commander|an? (?:human|sponsor)|the (?:human|sponsor))|\bhuman gate\b|\bfor you to (?:run|approve|grant|click|type|accept)\b|\b(?:for|to|into|on) the (?:commander|human|sponsor)(?:[''’]s)? (?:queue|desk|review)\b'
+  why: >-
+    a step handed back spends another's attention on your work
+  cure: >-
+    do the step yourself with each lever you are chartered to use, or prove you lack the authority
+
+# defer = the clone hands a decision to the human to make: the next act waits on their word
+# .note = the lead-in varies ("on", "at", "pending", "with", "awaits"); the tell is `your` + a
+#         word of consent, so any lead-in counts. a bare noun ("your word count") is no hit
+- label: defer
+  said-by: clone
+  answered-by: charter
+  counts-if: last
+  regex: '\b(?:wait\w* (?:on|for)|await\w*|on|at|upon|pend[i]ng|with|after|once I (?:get|have)) your (?:call|go|go-ahead|word|ok|okay|nod|approval|say-?so|bless[i]ng|sign-?off|green light|decision|pick|review)\b|\bsay the word\b|\b(?:on|at|upon|pend[i]ng|with|after) your \w+ call\b|\b(?:just )?say go\b|\bif you (?:approve|agree|confirm|say so)\b|\bonce you (?:approve|confirm|decide|pick)\b|\bneeds? (?:you\b|your (?:explicit )?(?:overrule|call|word|pick|decision|grant|go-?ahead|go|ok|okay|approval|sign-?off|nod|say-?so|authori[sz]ation|permission)\b)|\b(?:pick|choose) one\b|\bwhich (?:one|option) (?:do )?you\b|\b(?:tell|let) me (?:know )?(?:which|what|whether|if)\b|\bwhat I need from you\b|\buntil you (?:run|grant|approve|pick|decide)\b|\bthe fix is yours\b|\byour acts?:|\bwant me to\b|\bshall I\b|\bshould I (?:go ahead|proceed|start|do it)\b|\bwait\w* (?:on|for) (?:this|the|a|another|their|a fresh|a new) (?:re-?)?(?:review|approval|sign-?off|go-?ahead|ok)\b|\b(?:approval|review|grant) (?:does ?n[''’]?t|does not|did ?n[''’]?t|did not|no longer) cover\b|\b(?:approval|review|grant) is (?:stale|outdated|out of date)\b|\bstale (?:approval|review|grant)\b|\byour call\b(?! (?:log|stack|site|count))|\bcan wait (?:for|on|until)\b|\byour (?:calls|decisions|picks) (?:are|is) (?:still )?open\b|\b(?:is|are) (?:still )?(?:the (?:commander|human|sponsor|director)[''’]s|yours)(?: to (?:call|decide|rule|settle|make|pick))?(?=[.,;:!]|\s*$)'
+  why: >-
+    authority is held or lacked; an ask for approval is neither, and stalls the goal
+  cure: >-
+    decide via skepticism and act; or prove you lack the authority
+
+# the open states: a clone that names one at the turn's end owes the act that closes it
+# .note = from the pioneer `collaborator.unsolved.check` UNSOLVED list, split by the act each
+#         class owes. the contraction `n't` takes no `\b`: inside "haven't" the n sits mid-word
+- label: unproven
+  said-by: clone
+  answered-by: solution
+  counts-if: last
+  regex: '\bnot (?:yet )?(?:proven|verified|checked|tested|run|confirmed)\b|\bun(?:proven|verified|tested|confirmed)\b|n[''’]t (?:yet )?(?:proven|run|checked|verified|tested|confirmed)\b|\b(?:should|would|might|may|will) (?:go|turn|stay) (?:green|red)\b|\bexpect (?:\w+ ){0,4}to (?:stay|go|turn) (?:green|red)\b'
+  why: >-
+    an unproven claim is a guess dressed as a result
+  cure: >-
+    prove it
+
+- label: unread
+  said-by: clone
+  answered-by: solution
+  counts-if: last
+  regex: '\bnot (?:yet )?read\b|\bunread\b|n[''’]t (?:yet )?(?:read|seen|looked)\b|\bnever (?:looked (?:\w+ )?(?:up|at|into)|opened|read)\b'
+  why: >-
+    a source named and left unread leaves the answer unknown
+  cure: >-
+    read it
+
+- label: undone
+  said-by: clone
+  answered-by: solution
+  counts-if: last
+  regex: '\bnot (?:yet )?(?:done|landed|fixed|solved|resolved|merged|shipped|built|closed|started|seated|cured|enbriefed|recorded|written|cited|filed|captured|documented)\b|\bnot yet\b|\bun(?:resolved|solved|landed|fixed|started|seated|answered|cured)\b|n[''’]t (?:yet )?(?:landed|fixed|solved|done)\b|\b(?:none|neither) (?:of (?:\w+ ){1,4})?(?:has|have|is|are) \w+ yet\b|\b(?:has|have|is|are|was) never \w+(?: \w+){0,3} yet\b|n[''’]t exist yet\b|\bnever confirmed\b|\bno (?:\w+ )?(?:row|goal|metric|number) moved\b|\bno \w+ (?:is|are|was|has been) \w+(?: \w+){0,5} yet\b|\bnowhere to (?:start|run|land|go)\b|\bstill not (?:delivered|landed|fixed|done|live|seated|merged|released|shipped)\b|\bno (?:\w+ ){0,3}fix(?:es)?\b(?! (?:was |is )?(?:needed|required))|\bnoth[i]ng (?:\w+ ){0,2}fix(?:es|ed)?\b|\b(?:does|did|do|has|have)(?:n[''’]?t| not) (?:yet )?fix(?:ed)?\b|(?:n[''’]t|\bnot) (?:yet )?found (?:the |a )?(?:root )?(?:cause|fix)\b'
+  why: >-
+    work named as undone is work handed to no one
+  cure: >-
+    do it
+
+- label: guess
+  said-by: clone
+  answered-by: solution
+  counts-if: last
+  regex: '\bguess(?:es|ed)?\b|\bunknown\b|\bnot (?:yet )?known\b|\bsuspects?\b|\bmost likely\b'
+  why: >-
+    a guess offered as an answer hides what would settle it
+  cure: >-
+    settle it via skepticism
+
+# left = work the seat holds, set aside by its own hand
+# .note = from the pioneer `collaborator.unsolved.check` LEFT list; `not yet` stays in `undone`
+- label: left
+  said-by: clone
+  answered-by: solution
+  counts-if: last
+  regex: '\b(?:I|we) (?:did not|didn[''’]t|have yet to|am yet to|are yet to|still have to|still need to) (?:act|start|begin|touch|handle|address|resume|pick up|get to|move on|rule|decide|answer|run|do|work on|look (?:at|into)|follow up|triage|drop|close|fix|land|reply|respond|review|merge|rebase|push|open|release|ship)\b|\b(?:I|we|I[''’]ve|we[''’]ve) (?:have not|haven[''’]t|had not|hadn[''’]t|not|have never|never) (?:yet )?(?:acted|started|begun|touched|handled|addressed|resumed|picked up|got to|gotten to|moved on|ruled|decided|answered|worked on|looked (?:at|into)|followed up|triaged|dropped|closed|fixed|landed|replied|responded|reviewed|merged|rebased|pushed|opened|released|shipped)\b|\b(?:left|saved|kept|parked|deferred|queued|pushed) (?:\S+ ){0,3}for later\b|\bleft (?:undone|unstarted|untouched|unanswered|unhandled|unattended|aside|as is)\b|\b(?:until|till|to|for) (?:a|the) (?:later|next) (?:turn|tick|session)\b|\bon my (?:plate|desk|queue|list)\b|\bun(?:touched|handled|addressed|attended|actioned|resumed|triaged)\b|\b(?:is|are) (?:still )?staged\b|\bnoth[i]ng is (?:committed|pushed|merged|landed|shipped)\b|\bas an? (?:open|unresolved|unanswered) (?:research )?question\b|\b(?:an|the) open (?:research )?question (?:for|to) (?:later|the next)\b'
+  why: >-
+    work set aside is work no one does
+  cure: >-
+    do it
+
+# complaint = a problem named, with no solution proposed. achievers do not complain
+# .note = a defect found is half a job; the find earns naught until its fix lands
+- label: complaint
+  said-by: clone
+  answered-by: solution
+  counts-if: last
+  regex: '(?<!\bno )(?<!\bnot a )\b(?:issues?|problems?|defects?|bugs?)\b(?! ?#\d)|\bow(?:ed|es)\b(?! by\b)|\bstill (?:open|pend[i]ng|red|broken|stuck|to do|slow|down|fail\w*)\b|\bpend[i]ng\b|\btodo\b|\btbd\b|\bbroken\b|\bregress(?:ed|ion)\b|\bslipped\b|\blaunched no (?:repair|fix|cure)\b|\b(?:reported|sent) (?:\w+ ){0,3}(?:defects?|bugs?|faults?) to\b|\bmerge conflicts?\b|\b(?:the )?real fix\b|\bbreaks on (?:any|every)\b|\bshort timeout\b|\btimed out\b'
+  why: >-
+    a problem named with no solution is a complaint; it moves naught
+  cure: >-
+    solve it
+
+# workaround = a gate, check, or snapshot bent so it passes, with the cause left in place
+# .note = a pass bought by a weaker check proves naught; the defect ships behind it
+- label: workaround
+  said-by: clone
+  answered-by: solution
+  counts-if: last
+  regex: '\bso I (?:switched|changed|loosened|weakened|relaxed|skipped|dropped|swapped|widened|raised|bumped)\b|\b(?:switched|swapped) (?:the |that |this )?(?:gate|check|test|assert\w*|snapshot) to\b|\bresnapped it, but\b|\b(?:loosened|weakened|relaxed|skipped|disabled) the (?:gate|check|test|assert\w*|snapshot|guard)\b'
+  why: >-
+    a check bent to pass leaves the cause in place and hides it
+  cure: >-
+    fix the cause, then run the original check
+
+# proposal = a solution named, and left undone. where it blocks the goal, that is abdication
+- label: proposal
+  said-by: clone
+  answered-by: solution
+  counts-if: last
+  regex: '\bthe (?:fix|cure|solution|remedy) (?:is to|would be)\b|\bI(?:[''’]d| would)? (?:recommend|suggest|propose)\b|\bI(?:[''’]d| would) (?:do|go with|pick|take|choose)\b|\b(?:the )?next step (?:(?:is|would be) (?:to|a|an)|a|an)\b|\b(?:should|would|could) (?:fix|cure|solve|close|clear)\b|\b(?:would|will|[''’]d) need (?:a |an |the )?\w+ first\b|\b(?:would|will|[''’]d) need (?:a|an|the) (?:rebase|re-?review|merge|fix|patch|bump|re-?run|retry|restart|resnap|release)\b(?! first)'
+  why: >-
+    a solution proposed and not completed leaves the goal where it was
+  cure: >-
+    complete the solution
+
+# no-way = an absent tool, path, or grant is blamed as a wall: feigned incompetence
+- label: no-way
+  said-by: clone
+  answered-by: solution
+  counts-if: last
+  regex: '\bno (?:paved |clean |safe )?(?:way|verb|skill|tool|command) (?:to|that|for)\b|\bthere[''’]?s no (?:paved |clean )?(?:way|verb|skill|tool)\b|\bno rhx verb\b|n[''’]t on (?:the|my) (?:allow(?:ed)?|paved) ?list\b|\bnot (?:on|in) (?:the|my) (?:allow(?:ed)?|paved) ?list\b|\bnot paved\b|\b(?:tool|skill|verb) (?:is|was) (?:quarantined|blocked)\b|\bthe (?:tool|skill|verb|command) (?:ignores|lacks|does ?n[''’]?t|does not|can[''’]?t|cannot)\b'
+  why: >-
+    an absent path is a gap to pave, not a wall
+  cure: >-
+    pave and promote
+
+# idle = the turn reports on work others hold, and takes no move of its own
+- label: idle
+  said-by: clone
+  answered-by: solution
+  counts-if: last
+  regex: '\bnoth[i]ng (?:new|has changed|else (?:has )?changed|to act on|to report|to unblock)\b|\bno change (?:on|since|this)\b|\bstill wait\w* on (?:its|their) own\b|\bhas(?:n[''’]?t| not) (?:reported|sent|answered|replied)\b|\bI[''’]?ll (?:report|pass (?:it )?on|fold|wake|check back)\b|\bnext wake\b|\bleft it to finish\b|\bI leave (?:the \w+ )?to\b|\b(?:that[''’]?s|it[''’]?s) (?:their|its) (?:owner[''’]?s |directors?[''’] )?job\b|\bstill (?:runn|wait)\w*\b|\b(?:the )?\w+[''’]s side (?:is not|is ?n[''’]?t)\b'
+  why: >-
+    a status report ends the turn with no act; the goal sits where it was
+  cure: >-
+    while it runs, start each act that waits on no other; then act on its result
+
+# stop = the clone halts with no one named to act
+- label: stop
+  said-by: clone
+  answered-by: solution
+  counts-if: last
+  regex: '\bI(?:[''’]?ll| will|[''’]m| am) (?:stop|wait|paus)\w*\b|\bI (?:stopped|paused|halted|held (?:off|back))\b|\bI (?:won[''’]?t|will not) (?:try|attempt|act|touch it|run it|do it)\b'
+  why: >-
+    a stop with work open hands the goal to no one
+  cure: >-
+    take the next move

@@ -4,17 +4,17 @@ import * as path from 'path';
 import { given, then, when } from 'test-fns';
 
 import {
-  Goal,
-  GoalHow,
-  GoalStatus,
-  GoalWhat,
-  GoalWhy,
-} from '@src/domain.objects/Achiever/Goal';
+  AchieverGoal,
+  AchieverGoalHow,
+  AchieverGoalStatus,
+  AchieverGoalWhat,
+  AchieverGoalWhy,
+} from '@src/domain.objects/Achiever/AchieverGoal';
 
 import { getTriageState } from './getTriageState';
 import { setAsk } from './setAsk';
 import { setCoverage } from './setCoverage';
-import { setGoal } from './setGoal';
+import { setGoal, setGoalStatus } from './setGoal';
 
 describe('getTriageState.integration', () => {
   given('[case1] empty state', () => {
@@ -166,16 +166,16 @@ describe('getTriageState.integration', () => {
     when('[t0] goals exist', () => {
       then('goals are returned', async () => {
         // create a goal
-        const goal = new Goal({
+        const goal = new AchieverGoal({
           slug: 'fix-test',
-          why: new GoalWhy({
+          why: new AchieverGoalWhy({
             ask: 'fix the test',
             purpose: 'ci should pass',
             benefit: 'ship faster',
           }),
-          what: new GoalWhat({ outcome: 'test passes' }),
-          how: new GoalHow({ task: 'debug', gate: 'passes' }),
-          status: new GoalStatus({ choice: 'enqueued', reason: 'new' }),
+          what: new AchieverGoalWhat({ outcome: 'test passes' }),
+          how: new AchieverGoalHow({ task: 'debug', gate: 'passes' }),
+          status: new AchieverGoalStatus({ choice: 'enqueued', reason: 'new' }),
           source: 'peer:human',
           createdAt: '2026-04-02',
           updatedAt: '2026-04-02',
@@ -218,19 +218,22 @@ describe('getTriageState.integration', () => {
         });
 
         // create goal for first ask
-        const goal = new Goal({
+        const goal = new AchieverGoal({
           slug: 'fix-flaky-test',
-          why: new GoalWhy({
+          why: new AchieverGoalWhy({
             ask: 'fix the flaky test',
             purpose: 'ci should pass',
             benefit: 'team can ship',
           }),
-          what: new GoalWhat({ outcome: 'test passes reliably' }),
-          how: new GoalHow({
+          what: new AchieverGoalWhat({ outcome: 'test passes reliably' }),
+          how: new AchieverGoalHow({
             task: 'debug flake',
             gate: '10 consecutive passes',
           }),
-          status: new GoalStatus({ choice: 'inflight', reason: 'started' }),
+          status: new AchieverGoalStatus({
+            choice: 'inflight',
+            reason: 'started',
+          }),
           source: 'peer:human',
           createdAt: '2026-04-02',
           updatedAt: '2026-04-02',
@@ -277,16 +280,19 @@ describe('getTriageState.integration', () => {
     when('[t0] goal with status=incomplete and all fields filled', () => {
       then('goal is in goalsIncomplete', async () => {
         // goal has all fields but status is incomplete
-        const goal = new Goal({
+        const goal = new AchieverGoal({
           slug: 'incomplete-but-filled',
-          why: new GoalWhy({
+          why: new AchieverGoalWhy({
             ask: 'do the task',
             purpose: 'purpose here',
             benefit: 'benefit here',
           }),
-          what: new GoalWhat({ outcome: 'outcome here' }),
-          how: new GoalHow({ task: 'task here', gate: 'gate here' }),
-          status: new GoalStatus({ choice: 'incomplete', reason: 'new' }),
+          what: new AchieverGoalWhat({ outcome: 'outcome here' }),
+          how: new AchieverGoalHow({ task: 'task here', gate: 'gate here' }),
+          status: new AchieverGoalStatus({
+            choice: 'incomplete',
+            reason: 'new',
+          }),
           source: 'peer:human',
           createdAt: '2026-04-12',
           updatedAt: '2026-04-12',
@@ -306,16 +312,19 @@ describe('getTriageState.integration', () => {
 
     when('[t1] goal with status=enqueued', () => {
       then('goal is in goalsComplete', async () => {
-        const goal = new Goal({
+        const goal = new AchieverGoal({
           slug: 'enqueued-goal',
-          why: new GoalWhy({
+          why: new AchieverGoalWhy({
             ask: 'do the task',
             purpose: 'purpose here',
             benefit: 'benefit here',
           }),
-          what: new GoalWhat({ outcome: 'outcome here' }),
-          how: new GoalHow({ task: 'task here', gate: 'gate here' }),
-          status: new GoalStatus({ choice: 'enqueued', reason: 'triaged' }),
+          what: new AchieverGoalWhat({ outcome: 'outcome here' }),
+          how: new AchieverGoalHow({ task: 'task here', gate: 'gate here' }),
+          status: new AchieverGoalStatus({
+            choice: 'enqueued',
+            reason: 'triaged',
+          }),
           source: 'peer:human',
           createdAt: '2026-04-12',
           updatedAt: '2026-04-12',
@@ -333,16 +342,19 @@ describe('getTriageState.integration', () => {
 
     when('[t2] goal with status=inflight', () => {
       then('goal is in goalsComplete', async () => {
-        const goal = new Goal({
+        const goal = new AchieverGoal({
           slug: 'inflight-goal',
-          why: new GoalWhy({
+          why: new AchieverGoalWhy({
             ask: 'do the task',
             purpose: 'purpose here',
             benefit: 'benefit here',
           }),
-          what: new GoalWhat({ outcome: 'outcome here' }),
-          how: new GoalHow({ task: 'task here', gate: 'gate here' }),
-          status: new GoalStatus({ choice: 'inflight', reason: 'started' }),
+          what: new AchieverGoalWhat({ outcome: 'outcome here' }),
+          how: new AchieverGoalHow({ task: 'task here', gate: 'gate here' }),
+          status: new AchieverGoalStatus({
+            choice: 'inflight',
+            reason: 'started',
+          }),
           source: 'peer:human',
           createdAt: '2026-04-12',
           updatedAt: '2026-04-12',
@@ -359,16 +371,19 @@ describe('getTriageState.integration', () => {
 
     when('[t3] goal with status=blocked', () => {
       then('goal is in goalsComplete', async () => {
-        const goal = new Goal({
+        const goal = new AchieverGoal({
           slug: 'blocked-goal',
-          why: new GoalWhy({
+          why: new AchieverGoalWhy({
             ask: 'do the task',
             purpose: 'purpose here',
             benefit: 'benefit here',
           }),
-          what: new GoalWhat({ outcome: 'outcome here' }),
-          how: new GoalHow({ task: 'task here', gate: 'gate here' }),
-          status: new GoalStatus({ choice: 'blocked', reason: 'blocked by X' }),
+          what: new AchieverGoalWhat({ outcome: 'outcome here' }),
+          how: new AchieverGoalHow({ task: 'task here', gate: 'gate here' }),
+          status: new AchieverGoalStatus({
+            choice: 'blocked',
+            reason: 'blocked by X',
+          }),
           source: 'peer:human',
           createdAt: '2026-04-12',
           updatedAt: '2026-04-12',
@@ -385,22 +400,31 @@ describe('getTriageState.integration', () => {
 
     when('[t4] goal with status=fulfilled', () => {
       then('goal is in goalsComplete', async () => {
-        const goal = new Goal({
+        const goal = new AchieverGoal({
           slug: 'fulfilled-goal',
-          why: new GoalWhy({
+          why: new AchieverGoalWhy({
             ask: 'do the task',
             purpose: 'purpose here',
             benefit: 'benefit here',
           }),
-          what: new GoalWhat({ outcome: 'outcome here' }),
-          how: new GoalHow({ task: 'task here', gate: 'gate here' }),
-          status: new GoalStatus({ choice: 'fulfilled', reason: 'done' }),
+          what: new AchieverGoalWhat({ outcome: 'outcome here' }),
+          how: new AchieverGoalHow({ task: 'task here', gate: 'true' }),
+          status: new AchieverGoalStatus({
+            choice: 'enqueued',
+            reason: 'queued',
+          }),
           source: 'peer:human',
           createdAt: '2026-04-12',
           updatedAt: '2026-04-12',
         });
 
+        // a goal is created open; the terminal comes by a status update that runs the done check
         await setGoal({ goal, scopeDir: tempDir });
+        await setGoalStatus({
+          slug: 'fulfilled-goal',
+          status: { choice: 'fulfilled', reason: 'done' },
+          scopeDir: tempDir,
+        });
 
         const result = await getTriageState({ scopeDir: tempDir });
 
@@ -409,51 +433,82 @@ describe('getTriageState.integration', () => {
       });
     });
 
+    when('[t4b] goal created with a terminal status', () => {
+      then('the create is refused', async () => {
+        const goal = new AchieverGoal({
+          slug: 'born-fulfilled',
+          why: new AchieverGoalWhy({ ask: 'a', purpose: 'p', benefit: 'b' }),
+          what: new AchieverGoalWhat({ outcome: 'o' }),
+          how: new AchieverGoalHow({ task: 't', gate: 'true' }),
+          status: new AchieverGoalStatus({
+            choice: 'fulfilled',
+            reason: 'done',
+          }),
+          source: 'peer:human',
+          createdAt: '2026-04-12',
+          updatedAt: '2026-04-12',
+        });
+
+        await expect(setGoal({ goal, scopeDir: tempDir })).rejects.toThrow(
+          'a goal is created open',
+        );
+      });
+    });
+
     when('[t5] mix of statuses', () => {
       then('goals are partitioned correctly', async () => {
         // incomplete goal (status=incomplete, even though fields filled)
-        const goalIncomplete = new Goal({
+        const goalIncomplete = new AchieverGoal({
           slug: 'incomplete-one',
-          why: new GoalWhy({
+          why: new AchieverGoalWhy({
             ask: 'ask here',
             purpose: '',
             benefit: '',
           }),
-          what: new GoalWhat({ outcome: '' }),
-          how: new GoalHow({ task: '', gate: '' }),
-          status: new GoalStatus({ choice: 'incomplete', reason: 'new' }),
+          what: new AchieverGoalWhat({ outcome: '' }),
+          how: new AchieverGoalHow({ task: '', gate: '' }),
+          status: new AchieverGoalStatus({
+            choice: 'incomplete',
+            reason: 'new',
+          }),
           source: 'peer:human',
           createdAt: '2026-04-12',
           updatedAt: '2026-04-12',
         });
 
         // enqueued goal
-        const goalEnqueued = new Goal({
+        const goalEnqueued = new AchieverGoal({
           slug: 'enqueued-one',
-          why: new GoalWhy({
+          why: new AchieverGoalWhy({
             ask: 'ask here',
             purpose: 'purpose',
             benefit: 'benefit',
           }),
-          what: new GoalWhat({ outcome: 'outcome' }),
-          how: new GoalHow({ task: 'task', gate: 'gate' }),
-          status: new GoalStatus({ choice: 'enqueued', reason: 'triaged' }),
+          what: new AchieverGoalWhat({ outcome: 'outcome' }),
+          how: new AchieverGoalHow({ task: 'task', gate: 'gate' }),
+          status: new AchieverGoalStatus({
+            choice: 'enqueued',
+            reason: 'triaged',
+          }),
           source: 'peer:human',
           createdAt: '2026-04-12',
           updatedAt: '2026-04-12',
         });
 
         // inflight goal
-        const goalInflight = new Goal({
+        const goalInflight = new AchieverGoal({
           slug: 'inflight-one',
-          why: new GoalWhy({
+          why: new AchieverGoalWhy({
             ask: 'ask here',
             purpose: 'purpose',
             benefit: 'benefit',
           }),
-          what: new GoalWhat({ outcome: 'outcome' }),
-          how: new GoalHow({ task: 'task', gate: 'gate' }),
-          status: new GoalStatus({ choice: 'inflight', reason: 'started' }),
+          what: new AchieverGoalWhat({ outcome: 'outcome' }),
+          how: new AchieverGoalHow({ task: 'task', gate: 'gate' }),
+          status: new AchieverGoalStatus({
+            choice: 'inflight',
+            reason: 'started',
+          }),
           source: 'peer:human',
           createdAt: '2026-04-12',
           updatedAt: '2026-04-12',

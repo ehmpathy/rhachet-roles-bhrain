@@ -306,6 +306,7 @@ describe('achiever.goal.triage.acceptance', () => {
             scope: 'repo',
             slug: 'lifecycle-goal',
             'status.choice': 'blocked',
+            'status.reason': 'waits on the vendor, held by the commander',
           },
           cwd: scene.tempDir,
           stdin: 'blocked on external dependency',
@@ -360,6 +361,8 @@ describe('achiever.goal.triage.acceptance', () => {
             scope: 'repo',
             slug: 'lifecycle-goal',
             'status.choice': 'fulfilled',
+            'how.gate.self-attested-why':
+              'the fixture gate is prose, so no command can prove it',
           },
           cwd: scene.tempDir,
           stdin: 'all transitions verified successfully',
@@ -991,8 +994,57 @@ describe('achiever.goal.triage.acceptance', () => {
       });
     });
 
-    when('[t3] hook.onStop fires with complete goals', () => {
-      const result = useThen('invoke goal.triage.infer --when hook.onStop after completion', async () => {
+    when('[t3] hook.onStop fires with a complete goal still open', () => {
+      const result = useThen('invoke goal.triage.infer --when hook.onStop with an open goal', async () => {
+        return invokeGoalSkill({
+          skill: 'goal.triage.infer',
+          args: { scope: 'repo', when: 'hook.onStop' },
+          cwd: scene.tempDir,
+        });
+      });
+
+      then('exit code is 2 (an open goal owes an act)', () => {
+        expect(result.code).toEqual(2);
+      });
+
+      then('stderr names the open goal and the concurrent move', () => {
+        expect(result.stderr).toContain('open goals = 1');
+        expect(result.stderr).toContain('incomplete-blocks-session');
+        expect(result.stderr).toContain('start at once each one that waits on no other');
+      });
+
+      then('stderr has good vibes', () => {
+        expect(sanitizeGoalOutputForSnapshot(result.stderr)).toMatchSnapshot();
+      });
+    });
+
+    when('[t4] the open goal is closed with a stated reason', () => {
+      const result = useThen('invoke goal.memory.set --status declined', async () => {
+        return invokeGoalSkill({
+          skill: 'goal.memory.set',
+          args: {
+            scope: 'repo',
+            slug: 'incomplete-blocks-session',
+            'status.choice': 'declined',
+            'status.reason': 'the journey proves the hold, not the work',
+          },
+          cwd: scene.tempDir,
+        });
+      });
+
+      then('exit code is 0', () => {
+        expect(result.code).toEqual(0);
+      });
+
+      then('stdout has good vibes', () => {
+        expect(
+          sanitizeGoalOutputForSnapshot(result.stdout).replace(/ +$/gm, ''),
+        ).toMatchSnapshot();
+      });
+    });
+
+    when('[t5] hook.onStop fires with no open goal', () => {
+      const result = useThen('invoke goal.triage.infer --when hook.onStop after the close', async () => {
         return invokeGoalSkill({
           skill: 'goal.triage.infer',
           args: { scope: 'repo', when: 'hook.onStop' },

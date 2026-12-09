@@ -1,12 +1,12 @@
 import { given, then, when } from 'test-fns';
 
 import {
-  Goal,
-  GoalHow,
-  GoalStatus,
-  GoalWhat,
-  GoalWhy,
-} from '@src/domain.objects/Achiever/Goal';
+  AchieverGoal,
+  AchieverGoalHow,
+  AchieverGoalStatus,
+  AchieverGoalWhat,
+  AchieverGoalWhy,
+} from '@src/domain.objects/Achiever/AchieverGoal';
 
 import { parseStdinPrompt } from './goal';
 
@@ -97,21 +97,21 @@ describe('goal cli output', () => {
   given('[case4] goal domain object construction', () => {
     when('[t0] goal created with all fields', () => {
       then('goal holds all field values', () => {
-        const goal = new Goal({
+        const goal = new AchieverGoal({
           slug: 'fix-auth-test',
-          why: new GoalWhy({
+          why: new AchieverGoalWhy({
             ask: 'fix the flaky test',
             purpose: 'ci should pass before merge',
             benefit: 'team can ship',
           }),
-          what: new GoalWhat({
+          what: new AchieverGoalWhat({
             outcome: 'auth.test.ts passes reliably',
           }),
-          how: new GoalHow({
+          how: new AchieverGoalHow({
             task: 'run test in isolation, identify flake source',
             gate: '10 consecutive passes',
           }),
-          status: new GoalStatus({
+          status: new AchieverGoalStatus({
             choice: 'enqueued',
             reason: 'goal created from triage',
           }),
@@ -246,6 +246,18 @@ describe('parseStdinPrompt', () => {
         const result = parseStdinPrompt(raw);
         expect(result).toMatchSnapshot();
         expect(result).toEqual('fix the test 🐢');
+      });
+    });
+  });
+
+  given('[case7] a notice the harness wrote', () => {
+    when('[t0] the prompt is a background task notice', () => {
+      then('returns null, so no ask is logged', () => {
+        const raw = JSON.stringify({
+          prompt:
+            '<task-notification>\n<status>completed</status>\n</task-notification>',
+        });
+        expect(parseStdinPrompt(raw)).toEqual(null);
       });
     });
   });

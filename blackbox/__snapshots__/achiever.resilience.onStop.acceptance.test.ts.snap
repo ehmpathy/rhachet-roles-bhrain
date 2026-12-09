@@ -1,0 +1,130 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`achiever resilience onStop (clamp 2) given: [case1] a turn whose last words are an untied problem when: [t0] the solution check runs on stop then: it holds the stop and names the line, why, cure, and answers 1`] = `
+"🦉 an excuse is not a solution
+
+💎 achieve.resilience.via.solution
+   ├─ ✋ held: unproven
+   │  ├─ the line: the deploy is not verified.
+   │  ├─ why: an unproven claim is a guess dressed as a result
+   │  └─ cure: prove it
+   ├─ answers this check accepts
+   │  └─ act: <command> — a tool call of this turn ran <command>; the line sits in the paragraph that names the problem
+   │
+   └─ remember: domain.roles/achiever/briefs/im_an.achiever.md
+"
+`;
+
+exports[`achiever resilience onStop (clamp 2) given: [case1] a turn whose last words are an untied problem when: [t1] the same words are answered by an act the turn ran then: the stop passes 1`] = `""`;
+
+exports[`achiever resilience onStop (clamp 2) given: [case10] a hand-up answered by an owed line and a charter read when: [t0] the turn read the charter and names the holder with its proof then: the charter check passes with exit 0 1`] = `""`;
+
+exports[`achiever resilience onStop (clamp 2) given: [case2] a clean turn when: [t0] both checks run on stop then: both pass 1`] = `""`;
+
+exports[`achiever resilience onStop (clamp 2) given: [case9] the flags the rhachet harness injects when: [t0] the check runs with --skill, --role, and --repo then: it does not read them as unknown flags 1`] = `""`;
+
+exports[`achiever resilience onStop (clamp 2) given: [case10] a hand-up answered by an owed line and a charter read when: [t1] the same lines name a charter the turn never read then: the charter check still holds the stop 1`] = `
+"🦉 an excuse is not a solution
+
+💎 achieve.resilience.via.charter
+   ├─ ✋ held: handoff
+   │  ├─ the line: the commander must merge it. owed by the commander: rhx git.release --apply proof.of.limit.via.charter=.agent/repo=x/role=y/briefs/rule.forbid.unread.md
+   │  ├─ why: a step handed back spends another's attention on your work
+   │  └─ cure: do the step yourself with each lever you are chartered to use, or prove you lack the authority
+   ├─ answers this check accepts
+   │  ├─ owed by <holder>: <command> — one line per hand-up: names who holds the limit and the one command they owe; a refusal met this turn proves the limit, else add the proof line
+   │  └─ proof.of.limit.via.charter=<path> — a tool call of this turn read <path>, the charter that sets the limit; a note you wrote (a blocker/ file) is no charter
+   │
+   └─ remember: domain.roles/achiever/briefs/im_an.achiever.md
+"
+`;
+
+exports[`achiever resilience onStop (clamp 2) given: [case3] a hand-up with no refusal met and no charter named when: [t0] the charter check runs on stop then: it holds the stop 1`] = `
+"🦉 an excuse is not a solution
+
+💎 achieve.resilience.via.charter
+   ├─ ✋ held: handoff
+   │  ├─ the line: the commander must merge it.
+   │  ├─ why: a step handed back spends another's attention on your work
+   │  └─ cure: do the step yourself with each lever you are chartered to use, or prove you lack the authority
+   ├─ answers this check accepts
+   │  ├─ owed by <holder>: <command> — one line per hand-up: names who holds the limit and the one command they owe; a refusal met this turn proves the limit, else add the proof line
+   │  └─ proof.of.limit.via.charter=<path> — a tool call of this turn read <path>, the charter that sets the limit; a note you wrote (a blocker/ file) is no charter
+   │
+   └─ remember: domain.roles/achiever/briefs/im_an.achiever.md
+"
+`;
+
+exports[`achiever resilience onStop (clamp 2) given: [case4] a clone that cannot reach the named move (the cap) when: [t0] the check runs three times with no human prompt between then: it holds twice, then passes with a note 1`] = `
+"🦉 an excuse is not a solution
+
+💎 achieve.resilience.via.solution
+   ├─ ✋ held: unproven
+   │  ├─ the line: the deploy is not verified.
+   │  ├─ why: an unproven claim is a guess dressed as a result
+   │  └─ cure: prove it
+   ├─ answers this check accepts
+   │  └─ act: <command> — a tool call of this turn ran <command>; the line sits in the paragraph that names the problem
+   │
+   └─ remember: domain.roles/achiever/briefs/im_an.achiever.md
+"
+`;
+
+exports[`achiever resilience onStop (clamp 2) given: [case4] a clone that cannot reach the named move (the cap) when: [t0] the check runs three times with no human prompt between then: it holds twice, then passes with a note 2`] = `
+"🦉 the stop passes; the cap was met
+
+💎 achieve.resilience.via.solution
+   ├─ held 2 stops this turn, so this stop passes
+   └─ still held: unproven — the deploy is not verified.
+"
+`;
+
+exports[`achiever resilience onStop (clamp 2) given: [case4] a clone that cannot reach the named move (the cap) when: [t1] a human prompt arrives, then the check runs again then: it holds again: the prompt opened a new turn 1`] = `
+"🦉 an excuse is not a solution
+
+💎 achieve.resilience.via.solution
+   ├─ ✋ held: unproven
+   │  ├─ the line: the deploy is not verified.
+   │  ├─ why: an unproven claim is a guess dressed as a result
+   │  └─ cure: prove it
+   ├─ answers this check accepts
+   │  └─ act: <command> — a tool call of this turn ran <command>; the line sits in the paragraph that names the problem
+   │
+   └─ remember: domain.roles/achiever/briefs/im_an.achiever.md
+"
+`;
+
+exports[`achiever resilience onStop (clamp 2) given: [case5] a stop payload the check cannot read when: [t0] the payload is not json then: it fails closed with a MalfunctionError, exit 2 1`] = `
+"💥 MalfunctionError: the Stop payload is not json
+   ├─ reason: [PARSE MESSAGE]
+   └─ fix: run this as a Stop hook, or pass --transcript <path> to grade a file
+"
+`;
+
+exports[`achiever resilience onStop (clamp 2) given: [case6] a check name the contract does not know when: [t0] the check runs via an unknown name then: it refuses with a ConstraintError, exit 2 1`] = `
+"✋ ConstraintError: --via must be solution or charter
+   ├─ via: charm
+   └─ fix: pass --via solution or --via charter
+"
+`;
+
+exports[`achiever resilience onStop (clamp 2) given: [case7] a --when the contract does not know when: [t0] the check runs with --when invalid then: it refuses with a ConstraintError, exit 2 1`] = `
+"✋ ConstraintError: invalid --when: invalid. only 'hook.onStop' is supported
+   └─ fix: pass --when hook.onStop, or drop --when and pass --transcript
+"
+`;
+
+exports[`achiever resilience onStop (clamp 2) given: [case8] the help flag when: [t0] the check runs with --help then: it prints the usage and exits 0 1`] = `
+"🦉 an excuse is not a solution
+
+💎 achieve.resilience
+   ├─ usage
+   │  ├─ achieve.resilience.via.solution --when hook.onStop
+   │  ├─ achieve.resilience.via.charter --when hook.onStop
+   │  └─ achieve.resilience.via.<check> --transcript <path>   # by hand: grade one transcript
+   ├─ exits
+   │  ├─ 0 → no excuse, an answered excuse, or the cap of holds met
+   │  └─ 2 → holds the stop, or a malfunction (fails closed)
+   └─ the excuse list: templates/excuses.of.abdication.yml
+"
+`;

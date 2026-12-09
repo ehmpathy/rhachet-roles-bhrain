@@ -1,9 +1,9 @@
 import { asDidYouKnowLines } from '@src/domain.operations/asDidYouKnowLines';
 import { asTreeLinesClosed } from '@src/domain.operations/asTreeLinesClosed';
 import { HUMAN_OF_ROUTE_ARTIFACT_ALLOWED } from '@src/domain.operations/isTargetPolluter';
-import { asCountHuman } from '@src/domain.operations/review/asCountHuman';
 import { asReviewScopeTargetLines } from '@src/domain.operations/review/asReviewScopeTargetLines';
 import { isGlobJoinedByComma } from '@src/domain.operations/review/isGlobJoinedByComma';
+import { asCountHuman } from '@src/utils/asCountHuman';
 
 /**
  * .what = the refusal's tree: the targets, and the cause of the empty scope where it is known

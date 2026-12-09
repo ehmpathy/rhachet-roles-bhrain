@@ -1,0 +1,19 @@
+{
+  "key": "ae3d5b7039fba553",
+  "kind": "create",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "rhachet-roles-bhuild"
+  },
+  "exid": null,
+  "title": "feat(collaborator): take pushback curious, never defensive",
+  "description": "# 🌙 dream: the collaborator takes pushback curious, never defensive\n\n- kind: reseed\n- owner: ehmpathy/rhachet-roles-bhuild, role=collaborator\n- caught: 2026-12-06\n\n## .the cue that fired\n\nthe achiever gained `define.achievers-are-curious`: a miss is data about the goal, never an\naccusation. that brief owns the stance toward the PROBLEM. the stance toward the PERSON (how a peer\nhears a critique, a correction, a pushback) belongs to the collaborator, which is promoted into\nbhuild.\n\n## .the gap, precisely\n\nthe collaborator holds no brief on how to receive pushback. the observed shapes are an alibi (\"you\ntold me to hold, so I did\"), a record (\"the approved commit was all there was to report\"), and a\nrestatement of the same hold as a goal.\n\n## .the shape of the fix\n\n- a collaborator brief: hear pushback as the cheapest signal the goal has; answer with what was\n  missed and the act that closes it, never with proof of innocence\n- cite `define.achievers-are-curious` (bhrain, achiever) for the goal side, and\n  `rule.forbid.defensive-prose` (bhrain, telepath) for the prose side; restate neither\n- optional: a collaborator excuse template entry for the alibi coat (`you told me to`, `as\n  instructed`, `I did, and`), measured against real turns before it ships\n\n## .why it is not done in this round\n\nthe collaborator role is promoted into bhuild; this repo may not adopt another repo's lesson\n(`rule.always.scope-onetime-lessons-to-the-behavior`). it is re-seeded there, where it lands, not\nin the pioneer tree it is promoted from.",
+  "status": null,
+  "via": "gh.issues",
+  "auth": null,
+  "idem": "findsert",
+  "heldSeq": 52,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "deliveredExid": "793"
+}

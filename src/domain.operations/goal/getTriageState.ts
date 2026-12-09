@@ -1,10 +1,11 @@
 import * as fs from 'fs/promises';
 import * as path from 'path';
 
-import { Ask } from '@src/domain.objects/Achiever/Ask';
-import { Coverage } from '@src/domain.objects/Achiever/Coverage';
-import type { Goal } from '@src/domain.objects/Achiever/Goal';
+import { AchieverAsk } from '@src/domain.objects/Achiever/AchieverAsk';
+import { AchieverCoverage } from '@src/domain.objects/Achiever/AchieverCoverage';
+import type { AchieverGoal } from '@src/domain.objects/Achiever/AchieverGoal';
 
+import { asRowsOfJsonl } from './asRowsOfJsonl';
 import { getGoals } from './getGoals';
 
 /**
@@ -14,23 +15,26 @@ import { getGoals } from './getGoals';
 export const getTriageState = async (input: {
   scopeDir: string;
 }): Promise<{
-  asks: Ask[];
-  asksUncovered: Ask[];
-  goals: Goal[];
-  goalsComplete: Goal[];
-  goalsIncomplete: Goal[];
-  coverage: Coverage[];
+  asks: AchieverAsk[];
+  asksUncovered: AchieverAsk[];
+  goals: AchieverGoal[];
+  goalsComplete: AchieverGoal[];
+  goalsIncomplete: AchieverGoal[];
+  goalsOpen: AchieverGoal[];
+  coverage: AchieverCoverage[];
 }> => {
   // read asks inventory
-  const asks: Ask[] = [];
+  const asks: AchieverAsk[] = [];
   const inventoryPath = path.join(input.scopeDir, 'asks.inventory.jsonl');
   try {
     const inventoryContent = await fs.readFile(inventoryPath, 'utf-8');
-    const lines = inventoryContent.trim().split('\n').filter(Boolean);
-    for (const line of lines) {
-      const parsed = JSON.parse(line);
-      asks.push(new Ask(parsed));
-    }
+    for (const row of asRowsOfJsonl<
+      ConstructorParameters<typeof AchieverAsk>[0]
+    >({
+      text: inventoryContent,
+      path: inventoryPath,
+    }))
+      asks.push(new AchieverAsk(row));
   } catch (error) {
     // allowlist ENOENT (file not found), rethrow real errors
     const fsError = error as NodeJS.ErrnoException;
@@ -39,15 +43,17 @@ export const getTriageState = async (input: {
   }
 
   // read coverage
-  const coverage: Coverage[] = [];
+  const coverage: AchieverCoverage[] = [];
   const coveragePath = path.join(input.scopeDir, 'asks.coverage.jsonl');
   try {
     const coverageContent = await fs.readFile(coveragePath, 'utf-8');
-    const lines = coverageContent.trim().split('\n').filter(Boolean);
-    for (const line of lines) {
-      const parsed = JSON.parse(line);
-      coverage.push(new Coverage(parsed));
-    }
+    for (const row of asRowsOfJsonl<
+      ConstructorParameters<typeof AchieverCoverage>[0]
+    >({
+      text: coverageContent,
+      path: coveragePath,
+    }))
+      coverage.push(new AchieverCoverage(row));
   } catch (error) {
     // allowlist ENOENT (file not found), rethrow real errors
     const fsError = error as NodeJS.ErrnoException;
@@ -70,12 +76,19 @@ export const getTriageState = async (input: {
   const goalsComplete = goals.filter((g) => g.status.choice !== 'incomplete');
   const goalsIncomplete = goals.filter((g) => g.status.choice === 'incomplete');
 
+  // open = work the seat still owes: queued or in flight. a blocked goal names its holder,
+  // and a deferred or closed goal owes naught this turn
+  const goalsOpen = goals.filter(
+    (g) => g.status.choice === 'enqueued' || g.status.choice === 'inflight',
+  );
+
   return {
     asks,
     asksUncovered,
     goals,
     goalsComplete,
     goalsIncomplete,
+    goalsOpen,
     coverage,
   };
 };

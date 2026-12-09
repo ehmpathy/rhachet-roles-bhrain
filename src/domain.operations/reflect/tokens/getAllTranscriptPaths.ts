@@ -5,6 +5,7 @@ import * as path from 'path';
 
 import { computeProjectSlug } from '@src/domain.operations/transcript/computeProjectSlug';
 import { getAllClaudeProjectsRoots } from '@src/domain.operations/transcript/getAllClaudeProjectsRoots';
+import { getAllTranscriptGlobsOfMachine } from '@src/domain.operations/transcript/getAllTranscriptGlobsOfMachine';
 import { compareStrings } from '@src/utils/compareStrings';
 import { enumFilesFromGlob } from '@src/utils/enumFilesFromGlob';
 
@@ -57,13 +58,29 @@ export const getAllTranscriptPaths = async (input: {
     )
   ).flat();
 
-  // keep one entry per path: the first selector that named it decides its chosen-by
+  // keep one entry per file: a link and its target are one file, read once; the first
+  // selector that named it decides its chosen-by
   return {
     transcripts: asGroupsByKey({
       items: found,
-      keyOf: (entry) => entry.path,
+      keyOf: (entry) => asRealPath({ path: entry.path }),
     }).map((group) => group[0]!),
   };
+};
+
+/**
+ * .what = the path a file resolves to through every link, or the path itself if absent
+ * .why = one transcript reached through two paths (a linked actor dir) must count once
+ * .note = a file removed since the list is kept by its own path; the read names its cause
+ */
+const asRealPath = (input: { path: string }): string => {
+  try {
+    return fs.realpathSync(input.path);
+  } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT')
+      return input.path;
+    throw error;
+  }
 };
 
 /**
@@ -91,6 +108,34 @@ const asPathsFromSelector = async (input: {
         },
       ];
     return [{ path: getNewestPathForCwd(input), chosenBy: 'mtime' }];
+  }
+
+  // @all: every transcript on this machine; a root that holds none is simply empty
+  if (kind === 'all') {
+    const globs = getAllTranscriptGlobsOfMachine({
+      roots: input.roots,
+      home: input.env.HOME ?? os.homedir(),
+    });
+    const matches = (
+      await Promise.all(
+        globs.map((glob) =>
+          enumFilesFromGlob({
+            glob,
+            cwd: input.cwd,
+            dot: true,
+            ignore: ['**/node_modules/**', '**/subagents/**'],
+          }),
+        ),
+      )
+    )
+      .flat()
+      .sort();
+    if (matches.length === 0)
+      throw new BadRequestError('no transcript found on this machine', {
+        globs,
+        hint: 'pass a path, a session uuid, or a glob',
+      });
+    return matches.map((match) => ({ path: match, chosenBy: 'glob' as const }));
   }
 
   // a bare uuid: look it up under the roots

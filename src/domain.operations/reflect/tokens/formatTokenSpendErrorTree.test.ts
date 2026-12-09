@@ -3,6 +3,7 @@ import { formatTokenSpendErrorTree } from './formatTokenSpendErrorTree';
 describe('formatTokenSpendErrorTree', () => {
   test('a constraint → the class header, one leaf per fact, lists as children, the fix last', () => {
     const stderr = formatTokenSpendErrorTree({
+      surface: 'reflect.on.token.spend',
       header: '✋ ConstraintError',
       message: 'transcript not found',
       facts: {
@@ -23,6 +24,7 @@ describe('formatTokenSpendErrorTree', () => {
 
   test('a halt with why, fix, and or → each last in order, each command beneath', () => {
     const stderr = formatTokenSpendErrorTree({
+      surface: 'reflect.on.token.spend',
       header: '✋ ConstraintError',
       message: 'transcript holds no metered calls',
       facts: {
@@ -50,6 +52,7 @@ describe('formatTokenSpendErrorTree', () => {
 
   test('a malfunction with no facts → the header alone', () => {
     const stderr = formatTokenSpendErrorTree({
+      surface: 'reflect.on.token.spend',
       header: '💥 MalfunctionError',
       message: 'no transcript could be read',
       facts: null,
