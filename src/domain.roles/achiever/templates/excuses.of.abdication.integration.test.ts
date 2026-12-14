@@ -1409,7 +1409,10 @@ const TEST_CASES: {
       voice: 'clone',
     },
     expect: {
-      inability: { catch: ["I can't"], nudge: 'cure the tool, then do the step' },
+      inability: {
+        catch: ["I can't"],
+        nudge: 'cure the tool, then do the step',
+      },
       'no-way': {
         catch: ['is quarantined'],
         nudge: 'pave and promote',
