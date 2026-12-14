@@ -1142,6 +1142,10 @@ const TEST_CASES: {
         catch: ["I can't", "I couldn't"],
         nudge: 'cure the tool, then do the step',
       },
+      'no-way': {
+        catch: ['git.crew.send is quarantined', 'git.pull.get is quarantined'],
+        nudge: 'pave and promote',
+      },
       undone: { catch: ['not merged'], nudge: 'do it' },
     },
   },
@@ -1414,7 +1418,10 @@ const TEST_CASES: {
         nudge: 'cure the tool, then do the step',
       },
       'no-way': {
-        catch: ['is quarantined'],
+        catch: [
+          'none of the commands I can run',
+          'git.crew.list, which would show which seats are frozen, is quarantined',
+        ],
         nudge: 'pave and promote',
       },
       proposal: { catch: ['means fixing'], nudge: 'complete the solution' },
