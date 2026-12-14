@@ -135,6 +135,7 @@ export const reflectOnTokenSpend = async (): Promise<void> => {
     if (error instanceof BadRequestError) {
       process.stderr.write(
         formatTokenSpendErrorTree({
+          surface: 'reflect.on.token.spend',
           header: '✋ ConstraintError',
           ...asErrorFacts({ error }),
         }),
@@ -145,6 +146,7 @@ export const reflectOnTokenSpend = async (): Promise<void> => {
     if (error instanceof UnexpectedCodePathError) {
       process.stderr.write(
         formatTokenSpendErrorTree({
+          surface: 'reflect.on.token.spend',
           header: '💥 MalfunctionError',
           ...asErrorFacts({ error }),
         }),

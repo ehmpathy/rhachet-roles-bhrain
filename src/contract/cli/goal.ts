@@ -3,31 +3,49 @@
  * .why = enables shell invocation via package-level import
  */
 import { execSync } from 'child_process';
-import { BadRequestError } from 'helpful-errors';
+import { BadRequestError, ConstraintError } from 'helpful-errors';
 
-import type { Ask } from '@src/domain.objects/Achiever/Ask';
+import type { AchieverAsk } from '@src/domain.objects/Achiever/AchieverAsk';
 import {
+  AchieverGoal,
+  AchieverGoalHow,
+  AchieverGoalStatus,
+  type AchieverGoalStatusChoice,
+  AchieverGoalWhat,
+  AchieverGoalWhy,
   computeGoalCompleteness,
-  Goal,
-  GoalHow,
-  GoalStatus,
-  type GoalStatusChoice,
-  GoalWhat,
-  GoalWhy,
-} from '@src/domain.objects/Achiever/Goal';
+} from '@src/domain.objects/Achiever/AchieverGoal';
+import { asStopCappedLines } from '@src/domain.operations/achieve/resilience/asStopCappedLines';
+import { getStopHoldState } from '@src/domain.operations/achieve/resilience/getStopHoldState';
+import { STOP_HOLD_CAP } from '@src/domain.operations/achieve/resilience/STOP_HOLD_CAP';
+import { setStopHoldState } from '@src/domain.operations/achieve/resilience/setStopHoldState';
 import {
   asDidYouKnowLines,
   HEADER_OF_DID_YOU_KNOW,
 } from '@src/domain.operations/asDidYouKnowLines';
+import { asDeferredGoalLines } from '@src/domain.operations/goal/asDeferredGoalLines';
+import { asGoalStatusChoice } from '@src/domain.operations/goal/asGoalStatusChoice';
+import { asHashesOfCoversArgs } from '@src/domain.operations/goal/asHashesOfCoversArgs';
+import { asSlugList } from '@src/domain.operations/goal/asSlugList';
 import { delGoalBlockerState } from '@src/domain.operations/goal/delGoalBlockerState';
 import { expandAbbreviatedHashes } from '@src/domain.operations/goal/expandAbbreviatedHashes';
+import { getAllHeldAsks } from '@src/domain.operations/goal/getAllHeldAsks';
 import { getGoalGuardVerdict } from '@src/domain.operations/goal/getGoalGuardVerdict';
 import { getGoals } from '@src/domain.operations/goal/getGoals';
 import { getTriageState } from '@src/domain.operations/goal/getTriageState';
+import { isPromptOfHarness } from '@src/domain.operations/goal/isPromptOfHarness';
 import { setAsk } from '@src/domain.operations/goal/setAsk';
+import { setAskClosed } from '@src/domain.operations/goal/setAskClosed';
+import { setAskHeld } from '@src/domain.operations/goal/setAskHeld';
 import { setGoal, setGoalStatus } from '@src/domain.operations/goal/setGoal';
 import { setGoalBlockerState } from '@src/domain.operations/goal/setGoalBlockerState';
+import { setGoalsDirIgnored } from '@src/domain.operations/goal/setGoalsDirIgnored';
+import { setHeldAsksMoved } from '@src/domain.operations/goal/setHeldAsksMoved';
 import { getRouteBindByBranch } from '@src/domain.operations/route/bind/getRouteBindByBranch';
+import { getRepoRootWithFallback } from '@src/domain.operations/route/guard/getRepoRootWithFallback';
+
+import { asRefusalTree } from './asRefusalTree';
+import { asStopFaultText } from './asStopFaultText';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const yaml = require('js-yaml');
@@ -95,7 +113,8 @@ const asTruncatedText = (text: string, limit: number): string =>
  * .what = get first goal from goals array
  * .why = after filter by slug, result contains at most one goal
  */
-const getFirstGoal = (goals: Goal[]): Goal | undefined => goals[0];
+const getFirstGoal = (goals: AchieverGoal[]): AchieverGoal | undefined =>
+  goals[0];
 
 /**
  * .what = check if triage state is all clear
@@ -113,7 +132,7 @@ const isTriageClear = (state: {
  */
 const isStatusUpdateMode = (
   slug: string | undefined,
-  status: GoalStatusChoice | undefined,
+  status: AchieverGoalStatusChoice | undefined,
   hasFieldFlags: boolean,
 ): boolean => Boolean(slug && status && !hasFieldFlags);
 
@@ -186,7 +205,7 @@ const emitSubBucket = (content: string, indent: string): void => {
  * .why = vision requires full nested display for single goal operations
  * .note = shows ✋ omitted inline for absent fields
  */
-const emitGoalFull = (goal: Goal, indent: string = '   '): void => {
+const emitGoalFull = (goal: AchieverGoal, indent: string = '   '): void => {
   const meta = computeGoalCompleteness(goal);
   const isAbsent = (field: string) => meta.absent.includes(field);
 
@@ -254,7 +273,7 @@ const emitGoalFull = (goal: Goal, indent: string = '   '): void => {
  * .note = shows ✋ omitted inline for absent fields instead of separate meta section
  */
 const emitGoalCondensed = (
-  goal: Goal,
+  goal: AchieverGoal,
   index: number,
   total: number,
   indent: string = '      ',
@@ -322,7 +341,10 @@ const emitGoalCondensed = (
  * .what = emit single goal directly under command header (no "└─ goal" wrapper)
  * .why = for single goal view, the redundant header adds noise
  */
-const emitGoalCondensedForSingle = (goal: Goal, hasCovers: boolean): void => {
+const emitGoalCondensedForSingle = (
+  goal: AchieverGoal,
+  hasCovers: boolean,
+): void => {
   const meta = computeGoalCompleteness(goal);
   const isAbsent = (field: string) => meta.absent.includes(field);
 
@@ -371,7 +393,7 @@ const emitGoalCondensedForSingle = (goal: Goal, hasCovers: boolean): void => {
  * .why = encapsulates loop logic for narrative flow in orchestrator
  */
 const emitGoalsList = (
-  goals: Goal[],
+  goals: AchieverGoal[],
   coversBySlug?: Map<string, number>,
 ): void => {
   goals.forEach((goal, index) => {
@@ -384,7 +406,7 @@ const emitGoalsList = (
  * .what = emit list of uncovered asks in treestruct format with full content
  * .why = clone needs to see full ask to create meaningful goal that covers it
  */
-const emitUncoveredAsksList = (asks: Ask[]): void => {
+const emitUncoveredAsksList = (asks: AchieverAsk[]): void => {
   asks.forEach((ask, index) => {
     const isLast = index === asks.length - 1;
     const branch = isLast ? '└─' : '├─';
@@ -406,7 +428,7 @@ const emitUncoveredAsksList = (asks: Ask[]): void => {
  * .why = encapsulates loop logic for narrative flow in orchestrator
  */
 const emitIncompleteGoalsList = (
-  goals: Goal[],
+  goals: AchieverGoal[],
   options?: { emit?: typeof console.log; showStatus?: boolean },
 ): void => {
   const emit = options?.emit ?? console.log;
@@ -430,7 +452,7 @@ const emitIncompleteGoalsList = (
  * .what = emit list of complete goals in treestruct format
  * .why = encapsulates loop logic for narrative flow in orchestrator
  */
-const emitCompleteGoalsList = (goals: Goal[]): void => {
+const emitCompleteGoalsList = (goals: AchieverGoal[]): void => {
   goals.forEach((goal, index) => {
     const isLast = index === goals.length - 1;
     const branch = isLast ? '└─' : '├─';
@@ -461,6 +483,47 @@ const getDefaultScope = async (): Promise<'route' | 'repo'> => {
 };
 
 /**
+ * .what = whether a status ends the work on a goal: it is done, or it waits on a limit or a time
+ */
+const isStatusTerminal = (input: { status: string | undefined }): boolean =>
+  ['fulfilled', 'blocked', 'declined', 'deferred'].includes(input.status ?? '');
+
+/**
+ * .what = whether the clone sits on main or master, where the goal store refuses a scope
+ */
+const getIsBranchOfMain = (): boolean => {
+  const branch = execSync('git branch --show-current', {
+    encoding: 'utf-8',
+  }).trim();
+  // a detached HEAD names no branch, so an order taken there would land at the store root
+  return branch === '' || branch === 'main' || branch === 'master';
+};
+
+/**
+ * .what = counts one held stop toward the cap, or passes it with a note once the cap is met
+ * .why = every stop check shares one count, so a clone that cannot reach the named move is
+ *        never looped past two holds per turn
+ */
+const setStopHoldCounted = async (input: {
+  check: string;
+  stillHeld: string;
+}): Promise<'hold' | 'capped'> => {
+  const repoRoot = await getRepoRootWithFallback({ from: process.cwd() });
+  const { holds } = await getStopHoldState({ repoRoot });
+  if (holds >= STOP_HOLD_CAP) {
+    console.log(
+      asStopCappedLines({
+        check: input.check,
+        stillHeld: [input.stillHeld],
+      }).join('\n'),
+    );
+    return 'capped';
+  }
+  await setStopHoldState({ repoRoot, holds: holds + 1 });
+  return 'hold';
+};
+
+/**
  * .what = get scope directory based on --scope flag
  * .why = route vs repo scope determines persistence location
  */
@@ -469,13 +532,17 @@ const getScopeDir = async (scope: 'route' | 'repo'): Promise<string> => {
     const branch = execSync('git branch --show-current', {
       encoding: 'utf-8',
     }).trim();
-    if (branch === 'main' || branch === 'master') {
-      throw new BadRequestError('goals on main/master branch are forbidden', {
-        branch,
-      });
+    if (branch === '' || branch === 'main' || branch === 'master') {
+      throw new BadRequestError(
+        'goals on main/master or a detached HEAD are forbidden',
+        { branch },
+      );
     }
     // flatten branch name: vlad/feat-achiever → vlad.feat-achiever
     const branchFlat = asBranchSlug(branch);
+
+    // the goals root never reaches git, whichever branch dir lands under it
+    await setGoalsDirIgnored({ scopeDir: '.goals' });
     return `.goals/${branchFlat}`;
   }
 
@@ -487,7 +554,10 @@ const getScopeDir = async (scope: 'route' | 'repo'): Promise<string> => {
     });
   }
 
-  return `${bind.route}/.goals`;
+  // the route's goals dir never reaches git
+  const scopeDir = `${bind.route}/.goals`;
+  await setGoalsDirIgnored({ scopeDir });
+  return scopeDir;
 };
 
 /**
@@ -501,6 +571,11 @@ const FIELD_FLAGS = [
   '--what.outcome',
   '--how.task',
   '--how.gate',
+  '--how.gate.self-attested-why',
+  '--status.when',
+  '--under',
+  '--blends',
+  '--blocked-by',
   '--source',
   '--status.reason',
 ] as const;
@@ -518,6 +593,11 @@ interface ParsedFields {
   'what.outcome'?: string;
   'how.task'?: string;
   'how.gate'?: string;
+  'how.gate.self-attested-why'?: string;
+  'status.when'?: string;
+  under?: string;
+  blends?: string;
+  'blocked-by'?: string;
   source?: string;
   'status.reason'?: string;
 }
@@ -576,7 +656,8 @@ const parseArgsForSet = async (
   scope: 'route' | 'repo';
   covers?: string[];
   slug?: string;
-  status?: GoalStatusChoice;
+  closedWhy?: string;
+  status?: AchieverGoalStatusChoice;
   fields: ParsedFields;
   hasFieldFlags: boolean;
 }> => {
@@ -587,7 +668,8 @@ const parseArgsForSet = async (
   let scope: 'route' | 'repo' = await getDefaultScope();
   let covers: string[] | undefined;
   let slug: string | undefined;
-  let status: GoalStatusChoice | undefined;
+  let closedWhy: string | undefined;
+  let status: AchieverGoalStatusChoice | undefined;
   const flagValues = new Map<string, string>();
   let hasFieldFlags = false;
 
@@ -606,8 +688,9 @@ const parseArgsForSet = async (
       continue;
     }
     if (arg === '--covers' && nextArg) {
-      covers = nextArg.split(',');
-      i++;
+      const coversRead = asHashesOfCoversArgs({ args, from: i + 1 });
+      covers = coversRead.hashes;
+      i += coversRead.consumed;
       continue;
     }
     if (arg === '--slug' && nextArg) {
@@ -615,8 +698,13 @@ const parseArgsForSet = async (
       i++;
       continue;
     }
+    if (arg === '--closed.why' && nextArg) {
+      closedWhy = nextArg;
+      i++;
+      continue;
+    }
     if ((arg === '--status' || arg === '--status.choice') && nextArg) {
-      status = nextArg as GoalStatusChoice;
+      status = asGoalStatusChoice({ value: nextArg });
       i++;
       continue;
     }
@@ -642,7 +730,7 @@ const parseArgsForSet = async (
     (fields as Record<string, string>)[key] = value;
   }
 
-  return { scope, covers, slug, status, fields, hasFieldFlags };
+  return { scope, covers, slug, closedWhy, status, fields, hasFieldFlags };
 };
 
 /**
@@ -653,7 +741,7 @@ const parseArgsForGet = async (
   argv: string[],
 ): Promise<{
   scope: 'route' | 'repo';
-  status?: GoalStatusChoice;
+  status?: AchieverGoalStatusChoice;
   slug?: string;
   withAsks: boolean;
 }> => {
@@ -662,7 +750,7 @@ const parseArgsForGet = async (
   const args = isNodeEvalMode() ? argv.slice(1) : argv.slice(2);
 
   let scope: 'route' | 'repo' = await getDefaultScope();
-  let status: GoalStatusChoice | undefined;
+  let status: AchieverGoalStatusChoice | undefined;
   let slug: string | undefined;
   let withAsks = false;
 
@@ -680,7 +768,7 @@ const parseArgsForGet = async (
       i++;
     }
     if ((arg === '--status' || arg === '--status.choice') && args[i + 1]) {
-      status = args[i + 1] as GoalStatusChoice;
+      status = asGoalStatusChoice({ value: args[i + 1] as string });
       i++;
     }
     if (arg === '--slug' && args[i + 1]) {
@@ -769,6 +857,9 @@ export const parseStdinPrompt = (raw: string): string | null => {
     const json = JSON.parse(raw);
     const prompt = json.prompt;
     if (typeof prompt !== 'string' || !prompt.trim()) return null;
+
+    // a notice the harness wrote carries no order, so it is no ask
+    if (isPromptOfHarness({ prompt })) return null;
     return prompt;
   } catch (error) {
     // allowlist SyntaxError (malformed JSON)
@@ -817,15 +908,15 @@ const emitOnTalkReminder = (content: string): void => {
 const buildGoalFromFlags = (
   slug: string,
   fields: ParsedFields,
-  status?: GoalStatusChoice,
-): Goal => {
+  status?: AchieverGoalStatusChoice,
+): AchieverGoal => {
   const now = asCurrentDateString();
 
   // build why if any field present
   const hasWhy =
     fields['why.ask'] || fields['why.purpose'] || fields['why.benefit'];
   const why = hasWhy
-    ? new GoalWhy({
+    ? new AchieverGoalWhy({
         ask: fields['why.ask'] ?? '',
         purpose: fields['why.purpose'] ?? '',
         benefit: fields['why.benefit'] ?? '',
@@ -835,7 +926,7 @@ const buildGoalFromFlags = (
   // build what if any field present
   const hasWhat = fields['what.outcome'];
   const what = hasWhat
-    ? new GoalWhat({
+    ? new AchieverGoalWhat({
         outcome: fields['what.outcome'] ?? '',
       })
     : undefined;
@@ -843,9 +934,10 @@ const buildGoalFromFlags = (
   // build how if any field present
   const hasHow = fields['how.task'] || fields['how.gate'];
   const how = hasHow
-    ? new GoalHow({
+    ? new AchieverGoalHow({
         task: fields['how.task'] ?? '',
         gate: fields['how.gate'] ?? '',
+        gateSelfAttestedWhy: fields['how.gate.self-attested-why'],
       })
     : undefined;
 
@@ -854,18 +946,21 @@ const buildGoalFromFlags = (
 
   // status defaults based on completeness: incomplete goals get 'incomplete', complete goals get 'enqueued'
   const defaultStatus = meta.complete ? 'enqueued' : 'incomplete';
-  const goalStatus = new GoalStatus({
+  const goalStatus = new AchieverGoalStatus({
     choice: status ?? defaultStatus,
     reason: fields['status.reason'] ?? 'goal created',
   });
 
-  return new Goal({
+  return new AchieverGoal({
     slug,
     why,
     what,
     how,
     status: goalStatus,
-    source: (fields.source as Goal['source']) ?? 'peer:human',
+    under: fields.under,
+    blends: asSlugList({ value: fields.blends }),
+    blockedBy: asSlugList({ value: fields['blocked-by'] }),
+    source: (fields.source as AchieverGoal['source']) ?? 'peer:human',
     createdAt: now,
     updatedAt: now,
   });
@@ -876,11 +971,28 @@ const buildGoalFromFlags = (
  * .why = enables shell invocation via package-level import
  */
 export const goalMemorySet = async (): Promise<void> => {
+  try {
+    await runGoalMemorySet();
+  } catch (error) {
+    // a refusal the caller must fix reads as one ✋ block and exits 2, never a stack trace
+    if (!(error instanceof BadRequestError || error instanceof ConstraintError))
+      throw error;
+    console.error(asRefusalTree({ error }));
+    process.exit(2);
+  }
+};
+
+/**
+ * .what = the body of goal.memory.set, apart from its refusal render
+ * .why = the entrypoint turns a caller-fix error into exit 2 at one boundary
+ */
+const runGoalMemorySet = async (): Promise<void> => {
   const stdinContent = readStdin();
   const {
     scope,
     covers: coversRaw,
     slug,
+    closedWhy,
     status,
     fields,
     hasFieldFlags,
@@ -897,6 +1009,28 @@ export const goalMemorySet = async (): Promise<void> => {
     covers = fullHashes;
   }
 
+  // mode 0: a no-work close (--covers with --closed.why, no goal): the ask is covered by a why
+  if (closedWhy !== undefined) {
+    if (!covers?.length || slug)
+      throw new BadRequestError(
+        '--closed.why closes asks with no goal: set --covers <hashes>, and no --slug',
+        { covers: coversRaw, slug },
+      );
+    const { coverage } = await setAskClosed({
+      hashes: covers,
+      why: closedWhy,
+      scopeDir,
+    });
+    emitOwlHeader();
+    console.log(`💎 goal.memory.set --closed.why`);
+    coverage.forEach((entry, index) =>
+      console.log(
+        `   ${index === coverage.length - 1 ? '└─' : '├─'} closed [${asHashShort(entry.hash)}] with no goal: ${entry.closedWhy}`,
+      ),
+    );
+    return;
+  }
+
   // mode 1: status update (--slug and --status, with optional --status.reason)
   // note: --status.reason @stdin requires explicit flag (no implicit stdin consumption)
   if (isStatusUpdateMode(slug, status, hasFieldFlags)) {
@@ -904,13 +1038,17 @@ export const goalMemorySet = async (): Promise<void> => {
 
     const result = await setGoalStatus({
       slug: slug!,
-      status: { choice: status!, reason },
+      status: {
+        choice: status!,
+        reason,
+        reasonStated: Boolean(fields['status.reason']?.trim()),
+      },
       covers,
       scopeDir,
     });
 
     // clear blocker state on terminal status (progress was made)
-    if (status === 'fulfilled' || status === 'blocked') {
+    if (isStatusTerminal({ status })) {
       await delGoalBlockerState({ scopeDir });
     }
 
@@ -950,7 +1088,13 @@ export const goalMemorySet = async (): Promise<void> => {
         status: status
           ? {
               choice: status,
-              reason: fields['status.reason'] || 'status updated',
+              reason:
+                fields['status.reason'] ||
+                fields['status.when'] ||
+                'status updated',
+              reasonStated: Boolean(
+                (fields['status.reason'] || fields['status.when'])?.trim(),
+              ),
             }
           : undefined,
         fields: {
@@ -965,14 +1109,20 @@ export const goalMemorySet = async (): Promise<void> => {
           how: omitUndefinedFields({
             task: fields['how.task'],
             gate: fields['how.gate'],
+            gateSelfAttestedWhy: fields['how.gate.self-attested-why'],
           }),
+        },
+        tree: {
+          under: fields.under,
+          blends: asSlugList({ value: fields.blends }),
+          blockedBy: asSlugList({ value: fields['blocked-by'] }),
         },
         covers,
         scopeDir,
       });
 
       // clear blocker state on terminal status (progress was made)
-      if (status === 'fulfilled' || status === 'blocked') {
+      if (isStatusTerminal({ status })) {
         await delGoalBlockerState({ scopeDir });
       }
 
@@ -981,8 +1131,13 @@ export const goalMemorySet = async (): Promise<void> => {
       const updatedGoal = getFirstGoal(updatedGoals.goals);
 
       // emit treestruct output with full goal display
+      // a status change keeps the status-update header, so an added field flag never hides the act
       emitOwlHeader();
-      console.log(`💎 goal.memory.set --scope ${scope}`);
+      console.log(
+        status
+          ? `💎 goal.memory.set --slug ${slug} --status ${status}`
+          : `💎 goal.memory.set --scope ${scope}`,
+      );
       if (updatedGoal) {
         emitGoalFull(updatedGoal);
         console.log(`   │`);
@@ -1046,8 +1201,13 @@ export const goalMemorySet = async (): Promise<void> => {
       const updatedGoal = getFirstGoal(updatedGoals.goals);
 
       // emit treestruct output with full goal display
+      // a status change keeps the status-update header, so an added field flag never hides the act
       emitOwlHeader();
-      console.log(`💎 goal.memory.set --scope ${scope}`);
+      console.log(
+        status
+          ? `💎 goal.memory.set --slug ${slug} --status ${status}`
+          : `💎 goal.memory.set --scope ${scope}`,
+      );
       if (updatedGoal) {
         emitGoalFull(updatedGoal);
         console.log(`   │`);
@@ -1093,7 +1253,7 @@ export const goalMemorySet = async (): Promise<void> => {
   // mode 3: full goal via YAML stdin
   if (!stdinContent.trim()) {
     console.error(
-      'error: goal YAML required via stdin, or use --slug with field flags',
+      '✋ ConstraintError: goal YAML required via stdin, or use --slug with field flags',
     );
     console.error('');
     console.error('usage (full goal via YAML):');
@@ -1110,7 +1270,7 @@ export const goalMemorySet = async (): Promise<void> => {
 
   // validate: slug is required
   if (!parsed.slug) {
-    console.error('error: slug is required');
+    console.error('✋ ConstraintError: slug is required');
     process.exit(2);
   }
 
@@ -1124,7 +1284,7 @@ export const goalMemorySet = async (): Promise<void> => {
 
   // build why if present in YAML
   const why = parsedWhy
-    ? new GoalWhy({
+    ? new AchieverGoalWhy({
         ask: parsedWhy.ask ?? '',
         purpose: parsedWhy.purpose ?? '',
         benefit: parsedWhy.benefit ?? '',
@@ -1133,14 +1293,14 @@ export const goalMemorySet = async (): Promise<void> => {
 
   // build what if present in YAML
   const what = parsedWhat
-    ? new GoalWhat({
+    ? new AchieverGoalWhat({
         outcome: parsedWhat.outcome ?? '',
       })
     : undefined;
 
   // build how if present in YAML
   const how = parsedHow
-    ? new GoalHow({
+    ? new AchieverGoalHow({
         task: parsedHow.task ?? '',
         gate: parsedHow.gate ?? '',
       })
@@ -1151,18 +1311,18 @@ export const goalMemorySet = async (): Promise<void> => {
 
   // status defaults based on completeness (complete goals get 'enqueued')
   const goalStatus = parsedStatus
-    ? new GoalStatus({
-        choice: parsedStatus.choice as GoalStatusChoice,
+    ? new AchieverGoalStatus({
+        choice: asGoalStatusChoice({ value: String(parsedStatus.choice) }),
         reason: parsedStatus.reason ?? 'goal created',
       })
-    : new GoalStatus({
+    : new AchieverGoalStatus({
         choice: meta.complete ? 'enqueued' : 'incomplete',
         reason: 'goal created',
       });
 
   // validate: full YAML via stdin requires complete schema
   if (!meta.complete) {
-    console.error('error: incomplete schema');
+    console.error('✋ ConstraintError: incomplete schema');
     console.error(`absent fields: ${meta.absent.join(', ')}`);
     console.error('');
     console.error('full goals via YAML stdin require all fields.');
@@ -1173,13 +1333,13 @@ export const goalMemorySet = async (): Promise<void> => {
     process.exit(2);
   }
 
-  const goal = new Goal({
+  const goal = new AchieverGoal({
     slug: parsed.slug as string,
     why,
     what,
     how,
     status: goalStatus,
-    source: (parsed.source as Goal['source']) ?? 'peer:human',
+    source: (parsed.source as AchieverGoal['source']) ?? 'peer:human',
     createdAt: (parsed.createdAt as string) || now,
     updatedAt: (parsed.updatedAt as string) || now,
   });
@@ -1189,7 +1349,7 @@ export const goalMemorySet = async (): Promise<void> => {
   const extantGoal = extantGoals.goals.find((g) => g.slug === goal.slug);
 
   let result: { path: string; covered: string[] };
-  let updatedGoal: Goal | undefined;
+  let updatedGoal: AchieverGoal | undefined;
 
   if (extantGoal) {
     // goal exists, update in place with new fields
@@ -1197,7 +1357,7 @@ export const goalMemorySet = async (): Promise<void> => {
       slug: goal.slug,
       status: parsedStatus
         ? {
-            choice: parsedStatus.choice as GoalStatusChoice,
+            choice: asGoalStatusChoice({ value: String(parsedStatus.choice) }),
             reason: parsedStatus.reason ?? 'goal updated',
           }
         : undefined,
@@ -1283,6 +1443,8 @@ export const goalMemoryGet = async (): Promise<void> => {
   // compute coverage counts per goal slug
   const coversBySlug = new Map<string, number>();
   for (const coverage of triageState.coverage) {
+    // a no-work close covers no goal, so it adds to no goal's count
+    if (coverage.goalSlug === null) continue;
     const current = coversBySlug.get(coverage.goalSlug) ?? 0;
     coversBySlug.set(coverage.goalSlug, current + 1);
   }
@@ -1377,10 +1539,78 @@ export const goalMemoryGet = async (): Promise<void> => {
  * .why = enables shell invocation via package-level import
  */
 export const goalTriageInfer = async (): Promise<void> => {
+  try {
+    await runGoalTriageInfer();
+  } catch (error) {
+    // only the Stop gate fails closed: exit 1 there reads as a pass, so a fault must exit 2
+    if (!process.argv.includes('hook.onStop')) throw error;
+    if (!(error instanceof Error)) throw error;
+    console.error(asStopFaultText({ error }));
+    process.exit(2);
+  }
+};
+
+/**
+ * .what = the body of the goal.triage.infer entrypoint
+ * .why = the entrypoint wraps it, so a fault on the Stop gate fails closed
+ */
+const runGoalTriageInfer = async (): Promise<void> => {
   // parse and validate args
   const { scope, mode } = await parseArgsForTriage(process.argv);
 
+  // a human prompt opens a new turn, so the stop hold count starts clean; first of all, so a
+  // store that refuses the scope cannot strand a held count
+  if (mode === 'hook.onTalk')
+    await setStopHoldState({
+      repoRoot: await getRepoRootWithFallback({ from: process.cwd() }),
+      holds: 0,
+    });
+
+  // on main the store forbids a scope; an order is held, never lost or thrown away
+  if (scope === 'repo' && getIsBranchOfMain()) {
+    if (mode === 'hook.onTalk') {
+      const prompt = extractPromptFromStdin();
+      if (prompt) {
+        await setAskHeld({ content: prompt, holdDir: null });
+        console.error('🦉 to forget an ask is to break a promise. remember.');
+        console.error('');
+        console.error(
+          '✋ ConstraintError: this order was not recorded — the goal store forbids main',
+        );
+        console.error(`   ├─ order: "${asTruncatedText(prompt, 80)}"`);
+        console.error(
+          "   └─ fix: branch first; the held order moves to the branch's store at the next triage",
+        );
+        console.error(
+          '      └─ git checkout -b <branch> && rhx goal.triage.infer',
+        );
+      }
+      process.exit(0);
+    }
+    if (mode === 'hook.onStop') {
+      const held = await getAllHeldAsks({ holdDir: null });
+      if (!held.length) return;
+      const verdict = await setStopHoldCounted({
+        check: 'goal.triage.infer --when hook.onStop',
+        stillHeld: `${held.length} asks held on main`,
+      });
+      if (verdict === 'capped') return;
+      console.error('🦉 to forget an ask is to break a promise. remember.');
+      console.error('');
+      console.error('💎 goal.triage.infer --when hook.onStop');
+      console.error(`   ├─ held asks = ${held.length}`);
+      console.error('   └─ halted, a branch is required');
+      console.error(
+        '      └─ git checkout -b <branch> && rhx goal.triage.infer',
+      );
+      process.exit(2);
+    }
+  }
+
   const scopeDir = await getScopeDir(scope);
+
+  // asks held on main join the branch scope the moment a branch can hold them
+  await setHeldAsksMoved({ scopeDir, holdDir: null });
 
   // hook.onTalk mode: accumulate ask, emit reminder, exit 0
   if (mode === 'hook.onTalk') {
@@ -1394,12 +1624,20 @@ export const goalTriageInfer = async (): Promise<void> => {
 
   const state = await getTriageState({ scopeDir });
 
-  // hook.onStop mode: halt if uncovered asks OR incomplete goals, silent if all clear
+  // hook.onStop mode: halt on uncovered asks, incomplete goals, or open goals; silent if clear
   if (mode === 'hook.onStop') {
     const hasUncovered = state.asksUncovered.length > 0;
     const hasIncomplete = state.goalsIncomplete.length > 0;
+    const hasOpen = state.goalsOpen.length > 0;
 
-    if (hasUncovered || hasIncomplete) {
+    if (hasUncovered || hasIncomplete || hasOpen) {
+      // the cap met: the stop passes, and the note names the cause
+      const verdict = await setStopHoldCounted({
+        check: 'goal.triage.infer --when hook.onStop',
+        stillHeld: `${state.asksUncovered.length} uncovered asks, ${state.goalsIncomplete.length} incomplete goals, ${state.goalsOpen.length} open goals`,
+      });
+      if (verdict === 'capped') return;
+
       console.error('🦉 to forget an ask is to break a promise. remember.');
       console.error('');
       console.error('💎 goal.triage.infer --when hook.onStop');
@@ -1416,15 +1654,41 @@ export const goalTriageInfer = async (): Promise<void> => {
           showStatus: false,
         });
       }
+      if (hasOpen) {
+        console.error(`   ├─ open goals = ${state.goalsOpen.length}`);
+        state.goalsOpen.forEach((goal, index) => {
+          const isLast = index === state.goalsOpen.length - 1;
+          console.error(
+            `   │  ${isLast ? '└─' : '├─'} ${goal.slug} [${goal.status.choice}]`,
+          );
+          console.error(
+            `   │  ${isLast ? '   ' : '│  '}└─ outcome: ${goal.what?.outcome ?? '(none stated)'}`,
+          );
+        });
+      }
 
       console.error('   │');
-      console.error('   └─ halted, triage required');
+      console.error(
+        hasUncovered || hasIncomplete
+          ? '   └─ halted, triage required'
+          : '   └─ halted, open goals owe an act',
+      );
 
       if (hasUncovered) {
-        console.error('      ├─ each ask must be covered by a goal');
+        console.error(
+          '      ├─ each ask must be covered by a goal, or closed with no goal: --covers <hash> --closed.why "<why>"',
+        );
       }
       if (hasIncomplete) {
         console.error('      ├─ incomplete goals must be articulated');
+      }
+      if (hasOpen) {
+        console.error(
+          '      ├─ take the next act on each open goal; start at once each one that waits on no other',
+        );
+        console.error(
+          '      ├─ or close it with proof: --status fulfilled, declined, deferred, or blocked with its holder',
+        );
       }
 
       console.error('      │');
@@ -1489,9 +1753,13 @@ export const goalTriageInfer = async (): Promise<void> => {
       console.log(
         `      ${cont} │  └─ rhx goal.memory.set --slug $new --covers [hash]`,
       );
-      console.log(`      ${cont} └─ append to open goal for related asks`);
+      console.log(`      ${cont} ├─ append to open goal for related asks`);
       console.log(
-        `      ${cont}    └─ rhx goal.memory.set --slug $open --covers [hash]`,
+        `      ${cont} │  └─ rhx goal.memory.set --slug $open --covers [hash]`,
+      );
+      console.log(`      ${cont} └─ close a remark or question with no goal`);
+      console.log(
+        `      ${cont}    └─ rhx goal.memory.set --covers [hash] --closed.why "<why no goal is owed>"`,
       );
     }
     if (hasIncomplete) {
@@ -1620,14 +1888,11 @@ const parseArgsForTriageNext = async (
  *        `tip:` row inside it (rule.require.coconut-hints). one goal names its own slug, so
  *        each command pastes as is; several share one block under a `$slug` stand-in
  */
-const asGoalNextMoveLines = (input: { goals: Goal[] }): string[] => {
+const asGoalNextMoveLines = (input: { goals: AchieverGoal[] }): string[] => {
   const slug =
-    input.goals.length === 1 ? (input.goals[0] as Goal).slug : '$slug';
+    input.goals.length === 1 ? (input.goals[0] as AchieverGoal).slug : '$slug';
   return asDidYouKnowLines({
-    rows: [
-      `to see the goal, run \`rhx goal.memory.get --slug ${slug}\``,
-      `if blocked, run \`rhx goal.memory.set --slug ${slug} --status.choice blocked --status.reason "..."\``,
-    ],
+    rows: [`to see the goal, run \`rhx goal.memory.get --slug ${slug}\``],
   });
 };
 
@@ -1664,16 +1929,29 @@ export const goalTriageNext = async (): Promise<void> => {
     filter: { status: 'enqueued' },
   });
 
-  // if no unfinished goals, silent exit
+  // the boot brings the deferred goals back in view; the stop reads them as terminal
+  const deferredLines: string[] =
+    when === 'hook.onBoot'
+      ? asDeferredGoalLines({
+          goals: (await getGoals({ scopeDir, filter: { status: 'deferred' } }))
+            .goals,
+        })
+      : [];
+
+  // if no unfinished goals, the boot exits 0 and the deferred lines ride stdout
   if (inflightGoals.goals.length === 0 && enqueuedGoals.goals.length === 0) {
+    deferredLines.forEach((line) => console.log(line));
     return;
   }
+
+  // unfinished goals exit 2 below, so the deferred lines ride stderr with the halt
+  deferredLines.forEach((line) => console.error(line));
 
   // track blocker state for escalation
   const priorityGoal =
     inflightGoals.goals.length > 0
-      ? (inflightGoals.goals[0] as Goal)
-      : (enqueuedGoals.goals[0] as Goal);
+      ? (inflightGoals.goals[0] as AchieverGoal)
+      : (enqueuedGoals.goals[0] as AchieverGoal);
   const { state: blockerState } = await setGoalBlockerState({
     scopeDir,
     goalSlug: priorityGoal.slug,
@@ -1688,7 +1966,7 @@ export const goalTriageNext = async (): Promise<void> => {
   if (inflightGoals.goals.length > 0) {
     console.error(`   └─ inflight (${inflightGoals.goals.length})`);
     for (let i = 0; i < inflightGoals.goals.length; i++) {
-      const goal = inflightGoals.goals[i] as Goal;
+      const goal = inflightGoals.goals[i] as AchieverGoal;
       const isLast = i === inflightGoals.goals.length - 1;
       const branch = isLast ? '└─' : '├─';
       const cont = isLast ? '   ' : '│  ';
@@ -1709,7 +1987,7 @@ export const goalTriageNext = async (): Promise<void> => {
   if (enqueuedGoals.goals.length > 0) {
     console.error(`   └─ enqueued (${enqueuedGoals.goals.length})`);
     for (let i = 0; i < enqueuedGoals.goals.length; i++) {
-      const goal = enqueuedGoals.goals[i] as Goal;
+      const goal = enqueuedGoals.goals[i] as AchieverGoal;
       const isLast = i === enqueuedGoals.goals.length - 1;
       const branch = isLast ? '└─' : '├─';
       const cont = isLast ? '   ' : '│  ';

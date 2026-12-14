@@ -1,0 +1,19 @@
+{
+  "key": "340fa8ae7f8ff874",
+  "kind": "create",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "rhachet-roles-ehmpathy"
+  },
+  "exid": null,
+  "title": "fix(mechanic): rebase take must not drift a lockfile past the side it took",
+  "description": "# 🌙 dream: rebase take must not drift a lockfile past the side it took\n\n- kind: reseed\n- owner: ehmpathy/rhachet-roles-ehmpathy (role=mechanic, skill=git.branch.rebase)\n- caught: 2026-11-18\n\n## .the cue that fired\n\na rebase of #765 onto main conflicted only in `pnpm-lock.yaml`. `rhx git.branch.rebase take\n--whos theirs pnpm-lock.yaml` auto-ran `lock refresh`, and the staged lockfile differed from main's\nwhile `package.json` matched main byte for byte.\n\n## .the gap, precisely\n\nthe refresh re-resolves rather than keeps the side taken:\n\n- `with-simple-cache` 0.17.3 → 0.15.1 (a downgrade, a peer of `simple-on-disk-cache`)\n- `@smithy/core` 3.39.0 → 3.41.0\n\nso a branch whose `package.json` equals main still ships a lockfile diff that changes deps. the\nonly cure was to stage main's lockfile by hand, which a global commit block also refuses.\n\n## .the shape of the fix\n\n- when `package.json` (and patches) equal the taken side after the merge, `take` keeps that\n  side's lockfile verbatim and skips the refresh\n- else refresh with `pnpm install --lockfile-only` and assert no installed version moves backward\n  versus the taken side; refuse with the downgraded packages named\n- a `--refresh skip` flag for the case a human knows the taken side is right\n\n## .why it is not done in this round\n\nthe skill lives in another repo; this route's stone is a blueprint review, not mechanic tools.",
+  "status": null,
+  "via": "gh.issues",
+  "auth": null,
+  "idem": "findsert",
+  "heldSeq": 49,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "deliveredExid": "1444"
+}

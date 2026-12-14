@@ -52,6 +52,8 @@ export const sanitizeGoalOutputForSnapshot = (output: string): string => {
     // collapse absolute repo-root prefix in stack traces (machine-specific)
     // e.g. /home/vlad/.../<worktree>/dist/... or /home/runner/work/.../dist/... -> [REPO]/dist/...
     .replace(/\/[^\s()]*\/dist\//g, '[REPO]/dist/')
+    // collapse line:col of each dist stack frame, so an edit above the frame moves no snapshot
+    .replace(/(\[REPO\]\/dist\/[^\s():]+):\d+:\d+/g, '$1:[LINE]')
     .replace(/\.goals\/[^\s\/]+\//g, '.goals/[BRANCH]/') // branch names in paths
     .replace(/\d{4}-\d{2}-\d{2}/g, '[DATE]'); // ISO dates
 };

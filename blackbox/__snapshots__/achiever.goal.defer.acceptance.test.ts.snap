@@ -1,0 +1,81 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`achiever goal defer (the commander says pause) given: [case1] an inflight goal, on a branch when: [t0] the goal is deferred with no when then: the set refuses and names the flag to add 1`] = `
+"✋ ConstraintError: status 'deferred' owes a reason
+   ├─ slug: pause-me
+   ├─ owed: when the goal resumes: a time or an event
+   └─ fix: rhx goal.memory.set --slug pause-me --status.choice deferred --status.when "after the release ships"
+"
+`;
+
+exports[`achiever goal defer (the commander says pause) given: [case1] an inflight goal, on a branch when: [t1] the goal is deferred with a when then: the set passes 1`] = `
+"🦉 to forget an ask is to break a promise. remember.
+
+💎 goal.memory.set --slug pause-me --status deferred
+   ├─ goal
+   │  ├─ slug = pause-me
+   │  ├─ why
+   │  │  ├─ ask
+   │  │  │  ├─
+   │  │  │  │  
+   │  │  │  │    ship the notes
+   │  │  │  │  
+   │  │  │  └─
+   │  │  ├─ purpose
+   │  │  │  ├─
+   │  │  │  │  
+   │  │  │  │    readers need them
+   │  │  │  │  
+   │  │  │  └─
+   │  │  └─ benefit
+   │  │     ├─
+   │  │     │  
+   │  │     │    the release reads well
+   │  │     │  
+   │  │     └─
+   │  ├─ what
+   │  │  └─ outcome
+   │  │     ├─
+   │  │     │  
+   │  │     │    notes are published
+   │  │     │  
+   │  │     └─
+   │  ├─ how
+   │  │  ├─ task
+   │  │  │  ├─
+   │  │  │  │  
+   │  │  │  │    write and publish
+   │  │  │  │  
+   │  │  │  └─
+   │  │  └─ gate
+   │  │     ├─
+   │  │     │  
+   │  │     │    true
+   │  │     │  
+   │  │     └─
+   │  ├─ status
+   │  │  ├─ choice = deferred
+   │  │  └─ reason
+   │  │     ├─
+   │  │     │  
+   │  │     │    the commander returns
+   │  │     │  
+   │  │     └─
+   │  └─ source = peer:human
+   │
+   ├─ path = .goals/feat.defer/0000000.pause-me.goal.yaml
+   └─ persisted
+"
+`;
+
+exports[`achiever goal defer (the commander says pause) given: [case1] an inflight goal, on a branch when: [t2] the next session boots then: the boot lists the deferred goal and when it resumes 1`] = `
+"🦉 deferred goals wait for you
+
+💎 goal.triage.next --when hook.onBoot
+   └─ deferred (1)
+      └─ (1)
+         ├─ slug = pause-me
+         ├─ why.ask = ship the notes
+         └─ resumes = the commander returns
+"
+`;

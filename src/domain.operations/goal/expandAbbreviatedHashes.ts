@@ -1,7 +1,8 @@
 import * as fs from 'fs/promises';
+import { ConstraintError } from 'helpful-errors';
 import * as path from 'path';
 
-import { Ask } from '@src/domain.objects/Achiever/Ask';
+import { AchieverAsk } from '@src/domain.objects/Achiever/AchieverAsk';
 
 /**
  * .what = expands abbreviated hashes to full SHA256 hashes
@@ -13,14 +14,14 @@ export const expandAbbreviatedHashes = async (input: {
   scopeDir: string;
 }): Promise<{ fullHashes: string[] }> => {
   // read asks inventory
-  const asks: Ask[] = [];
+  const asks: AchieverAsk[] = [];
   const inventoryPath = path.join(input.scopeDir, 'asks.inventory.jsonl');
   try {
     const inventoryContent = await fs.readFile(inventoryPath, 'utf-8');
     const lines = inventoryContent.trim().split('\n').filter(Boolean);
     for (const line of lines) {
       const parsed = JSON.parse(line);
-      asks.push(new Ask(parsed));
+      asks.push(new AchieverAsk(parsed));
     }
   } catch (error) {
     const fsError = error as NodeJS.ErrnoException;
@@ -41,15 +42,18 @@ export const expandAbbreviatedHashes = async (input: {
     const matches = asks.filter((a) => a.hash.startsWith(abbrev));
 
     if (matches.length === 0) {
-      throw new Error(`ask hash not found: ${abbrev}`);
+      throw new ConstraintError(`ask hash not found: ${abbrev}`, {
+        hint: 'copy the hash from the uncovered asks the triage lists',
+      });
     }
 
     // dedupe by full hash — duplicate asks with identical content have the same hash
     const uniqueHashes = [...new Set(matches.map((m) => m.hash))];
 
     if (uniqueHashes.length > 1) {
-      throw new Error(
+      throw new ConstraintError(
         `ask hash ambiguous: ${abbrev} matches ${uniqueHashes.length} distinct hashes`,
+        { hint: 'pass more characters of the hash, until one ask matches' },
       );
     }
 

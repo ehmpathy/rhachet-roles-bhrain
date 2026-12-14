@@ -31,6 +31,27 @@ describe('getAchieverRole', () => {
         expect((dirs as { uri: string }[])[0]?.uri).toContain('/skills');
       });
 
+      then('holds the stop on an ask with no goal (clamp 1)', () => {
+        const commands = (ROLE_ACHIEVER.hooks?.onBrain?.onStop ?? []).map(
+          (hook) => hook.command,
+        );
+        expect(commands).toContain(
+          './node_modules/.bin/rhx goal.triage.infer --when hook.onStop',
+        );
+      });
+
+      then('holds the stop on an excuse with no solution (clamp 2)', () => {
+        const commands = (ROLE_ACHIEVER.hooks?.onBrain?.onStop ?? []).map(
+          (hook) => hook.command,
+        );
+        expect(commands).toEqual(
+          expect.arrayContaining([
+            './node_modules/.bin/rhx achieve.resilience.via.solution --when hook.onStop',
+            './node_modules/.bin/rhx achieve.resilience.via.charter --when hook.onStop',
+          ]),
+        );
+      });
+
       then('has briefs directory configured', () => {
         const dirs = ROLE_ACHIEVER.briefs.dirs;
         expect(Array.isArray(dirs)).toBe(true);

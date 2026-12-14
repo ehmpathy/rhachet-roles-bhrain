@@ -5,15 +5,17 @@ import * as path from 'path';
 const yaml = require('js-yaml');
 
 import {
-  Goal,
-  GoalHow,
-  type GoalSource,
-  GoalStatus,
-  type GoalStatusChoice,
-  GoalWhat,
-  GoalWhen,
-  GoalWhy,
-} from '@src/domain.objects/Achiever/Goal';
+  AchieverGoal,
+  AchieverGoalHow,
+  type AchieverGoalSource,
+  AchieverGoalStatus,
+  type AchieverGoalStatusChoice,
+  AchieverGoalWhat,
+  AchieverGoalWhen,
+  AchieverGoalWhy,
+} from '@src/domain.objects/Achiever/AchieverGoal';
+
+import { asSlugOfGoalFile } from './asSlugOfGoalFile';
 
 /**
  * .what = retrieves all goals from the goals directory
@@ -22,10 +24,10 @@ import {
 export const getGoals = async (input: {
   scopeDir: string;
   filter?: {
-    status?: GoalStatusChoice;
+    status?: AchieverGoalStatusChoice;
     slug?: string;
   };
-}): Promise<{ goals: Goal[] }> => {
+}): Promise<{ goals: AchieverGoal[] }> => {
   // check if directory exists
   try {
     await fs.access(input.scopeDir);
@@ -45,11 +47,14 @@ export const getGoals = async (input: {
 
   // if slug filter, narrow to match
   const filteredGoalFiles = input.filter?.slug
-    ? goalFiles.filter((f) => f.includes(`.${input.filter?.slug}.goal.yaml`))
+    ? goalFiles.filter(
+        (f) =>
+          asSlugOfGoalFile({ file: f, kind: 'goal' }) === input.filter?.slug,
+      )
     : goalFiles;
 
   // parse each goal file
-  const goals: Goal[] = [];
+  const goals: AchieverGoal[] = [];
   for (const goalFile of filteredGoalFiles) {
     const goalPath = path.join(input.scopeDir, goalFile);
     const content = await fs.readFile(goalPath, 'utf-8');
@@ -66,36 +71,51 @@ export const getGoals = async (input: {
     );
 
     // extract status.choice from filename
-    let statusChoice: GoalStatusChoice = 'enqueued';
+    let statusChoice: AchieverGoalStatusChoice = 'enqueued';
     if (statusFile) {
       const match = statusFile.match(/\.status=([^.]+)\.flag$/);
       if (match?.[1]) {
-        statusChoice = match[1] as GoalStatusChoice;
+        statusChoice = match[1] as AchieverGoalStatusChoice;
       }
     }
 
-    // construct Goal domain object (handle partial goals)
-    const parsedWhy = parsed.why as Partial<GoalWhy> | undefined;
-    const parsedWhat = parsed.what as Partial<GoalWhat> | undefined;
-    const parsedHow = parsed.how as Partial<GoalHow> | undefined;
-    const parsedWhen = parsed.when as GoalWhen | undefined;
+    // construct AchieverGoal domain object (handle partial goals)
+    const parsedWhy = parsed.why as Partial<AchieverGoalWhy> | undefined;
+    const parsedWhat = parsed.what as Partial<AchieverGoalWhat> | undefined;
+    const parsedHow = parsed.how as Partial<AchieverGoalHow> | undefined;
+    const parsedWhen = parsed.when as AchieverGoalWhen | undefined;
 
     // build partial fields if present
-    const why = parsedWhy ? new GoalWhy(parsedWhy as GoalWhy) : undefined;
-    const what = parsedWhat ? new GoalWhat(parsedWhat as GoalWhat) : undefined;
-    const how = parsedHow ? new GoalHow(parsedHow as GoalHow) : undefined;
+    const why = parsedWhy
+      ? new AchieverGoalWhy(parsedWhy as AchieverGoalWhy)
+      : undefined;
+    const what = parsedWhat
+      ? new AchieverGoalWhat(parsedWhat as AchieverGoalWhat)
+      : undefined;
+    const how = parsedHow
+      ? new AchieverGoalHow(parsedHow as AchieverGoalHow)
+      : undefined;
 
-    const goal = new Goal({
+    const goal = new AchieverGoal({
       slug: parsed.slug as string,
       why,
       what,
       how,
-      status: new GoalStatus({
+      status: new AchieverGoalStatus({
         choice: statusChoice,
         reason: (parsed.status as { reason?: string })?.reason ?? '',
       }),
-      when: parsedWhen ? (new GoalWhen(parsedWhen) as Goal['when']) : undefined,
-      source: parsed.source as GoalSource,
+      when: parsedWhen
+        ? (new AchieverGoalWhen(parsedWhen) as AchieverGoal['when'])
+        : undefined,
+      under: typeof parsed.under === 'string' ? parsed.under : undefined,
+      blends: Array.isArray(parsed.blends)
+        ? parsed.blends.filter((s): s is string => typeof s === 'string')
+        : undefined,
+      blockedBy: Array.isArray(parsed.blockedBy)
+        ? parsed.blockedBy.filter((s): s is string => typeof s === 'string')
+        : undefined,
+      source: parsed.source as AchieverGoalSource,
       createdAt: parsed.createdAt as string,
       updatedAt: parsed.updatedAt as string,
     });

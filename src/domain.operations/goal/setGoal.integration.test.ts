@@ -4,13 +4,14 @@ import * as path from 'path';
 import { given, then, when } from 'test-fns';
 
 import {
-  Goal,
-  GoalHow,
-  GoalStatus,
-  GoalWhat,
-  GoalWhy,
-} from '@src/domain.objects/Achiever/Goal';
+  AchieverGoal,
+  AchieverGoalHow,
+  AchieverGoalStatus,
+  AchieverGoalWhat,
+  AchieverGoalWhy,
+} from '@src/domain.objects/Achiever/AchieverGoal';
 
+import { getGoals } from './getGoals';
 import { setGoal, setGoalStatus } from './setGoal';
 
 describe('setGoal.integration', () => {
@@ -26,21 +27,21 @@ describe('setGoal.integration', () => {
 
     when('[t0] goal is created with full schema', () => {
       then('goal.yaml file exists on disk', async () => {
-        const goal = new Goal({
+        const goal = new AchieverGoal({
           slug: 'fix-auth-test',
-          why: new GoalWhy({
+          why: new AchieverGoalWhy({
             ask: 'fix the flaky test',
             purpose: 'ci should pass',
             benefit: 'team can ship',
           }),
-          what: new GoalWhat({
+          what: new AchieverGoalWhat({
             outcome: 'auth.test.ts passes reliably',
           }),
-          how: new GoalHow({
+          how: new AchieverGoalHow({
             task: 'run test in isolation, find flake source',
             gate: 'test passes 10 consecutive runs',
           }),
-          status: new GoalStatus({
+          status: new AchieverGoalStatus({
             choice: 'enqueued',
             reason: 'goal created from triage',
           }),
@@ -69,21 +70,21 @@ describe('setGoal.integration', () => {
       });
 
       then('status flag file exists on disk', async () => {
-        const goal = new Goal({
+        const goal = new AchieverGoal({
           slug: 'update-readme',
-          why: new GoalWhy({
+          why: new AchieverGoalWhy({
             ask: 'update the readme',
             purpose: 'docs should be current',
             benefit: 'new contributors onboard faster',
           }),
-          what: new GoalWhat({
+          what: new AchieverGoalWhat({
             outcome: 'readme mentions env var',
           }),
-          how: new GoalHow({
+          how: new AchieverGoalHow({
             task: 'edit readme, add env var section',
             gate: 'readme contains env var name and example',
           }),
-          status: new GoalStatus({
+          status: new AchieverGoalStatus({
             choice: 'enqueued',
             reason: 'created from triage',
           }),
@@ -108,21 +109,21 @@ describe('setGoal.integration', () => {
 
     when('[t1] goal is created with coverage', () => {
       then('coverage entries are appended to asks.coverage.jsonl', async () => {
-        const goal = new Goal({
+        const goal = new AchieverGoal({
           slug: 'fix-test',
-          why: new GoalWhy({
+          why: new AchieverGoalWhy({
             ask: 'fix the test',
             purpose: 'ci should pass',
             benefit: 'ship faster',
           }),
-          what: new GoalWhat({
+          what: new AchieverGoalWhat({
             outcome: 'test passes',
           }),
-          how: new GoalHow({
+          how: new AchieverGoalHow({
             task: 'debug and fix',
             gate: 'test passes',
           }),
-          status: new GoalStatus({
+          status: new AchieverGoalStatus({
             choice: 'enqueued',
             reason: 'triage',
           }),
@@ -164,21 +165,21 @@ describe('setGoal.integration', () => {
     when('[t0] goal status is updated', () => {
       then('old status flag is removed, new flag created', async () => {
         // first create a goal
-        const goal = new Goal({
+        const goal = new AchieverGoal({
           slug: 'my-goal',
-          why: new GoalWhy({
+          why: new AchieverGoalWhy({
             ask: 'do the task',
             purpose: 'needs done',
             benefit: 'progress',
           }),
-          what: new GoalWhat({
+          what: new AchieverGoalWhat({
             outcome: 'task is done',
           }),
-          how: new GoalHow({
+          how: new AchieverGoalHow({
             task: 'do it',
             gate: 'done',
           }),
-          status: new GoalStatus({
+          status: new AchieverGoalStatus({
             choice: 'enqueued',
             reason: 'initial',
           }),
@@ -217,21 +218,22 @@ describe('setGoal.integration', () => {
 
       then('goal yaml is updated with new reason', async () => {
         // create a goal
-        const goal = new Goal({
+        const goal = new AchieverGoal({
           slug: 'test-goal',
-          why: new GoalWhy({
+          why: new AchieverGoalWhy({
             ask: 'test',
             purpose: 'test',
             benefit: 'test',
           }),
-          what: new GoalWhat({
+          what: new AchieverGoalWhat({
             outcome: 'test',
           }),
-          how: new GoalHow({
+          how: new AchieverGoalHow({
             task: 'test',
             gate: 'test',
+            gateSelfAttestedWhy: 'the gate is a stand-in word in this fixture',
           }),
-          status: new GoalStatus({
+          status: new AchieverGoalStatus({
             choice: 'enqueued',
             reason: 'initial reason',
           }),
@@ -299,16 +301,16 @@ describe('setGoal.integration', () => {
         const future = new Date(Date.now() + 60 * 60 * 1000);
         await fs.utimes(tempDir, future, future);
 
-        const goal = new Goal({
+        const goal = new AchieverGoal({
           slug: 'future-goal',
-          why: new GoalWhy({
+          why: new AchieverGoalWhy({
             ask: 'ask',
             purpose: 'purpose',
             benefit: 'benefit',
           }),
-          what: new GoalWhat({ outcome: 'outcome' }),
-          how: new GoalHow({ task: 'task', gate: 'gate' }),
-          status: new GoalStatus({ choice: 'enqueued', reason: 'new' }),
+          what: new AchieverGoalWhat({ outcome: 'outcome' }),
+          how: new AchieverGoalHow({ task: 'task', gate: 'gate' }),
+          status: new AchieverGoalStatus({ choice: 'enqueued', reason: 'new' }),
           source: 'peer:human',
           createdAt: '2026-04-02',
           updatedAt: '2026-04-02',
@@ -321,6 +323,93 @@ describe('setGoal.integration', () => {
         const offsetStr = fileName.split('.')[0] ?? '';
         expect(offsetStr).toMatch(/^\d{7}$/);
         expect(offsetStr).toEqual('0000000');
+      });
+    });
+  });
+
+  given('[case4] a slug that nests in another slug', () => {
+    const tempDir = path.join(
+      os.tmpdir(),
+      `test-setGoal-nested-slug-${Date.now()}`,
+    );
+    const genGoalOf = (slug: string): AchieverGoal =>
+      new AchieverGoal({
+        slug,
+        why: new AchieverGoalWhy({
+          ask: 'ask',
+          purpose: 'purpose',
+          benefit: 'benefit',
+        }),
+        what: new AchieverGoalWhat({ outcome: 'outcome' }),
+        how: new AchieverGoalHow({ task: 'task', gate: 'true' }),
+        status: new AchieverGoalStatus({ choice: 'enqueued', reason: 'new' }),
+        source: 'peer:human',
+        createdAt: '2026-04-02',
+        updatedAt: '2026-04-02',
+      });
+
+    afterEach(async () => {
+      await fs.rm(tempDir, { recursive: true, force: true });
+    });
+
+    when('[t0] the outer slug is set aside', () => {
+      then('the nested goal keeps its own status flag', async () => {
+        await setGoal({ goal: genGoalOf('v1.fix'), scopeDir: tempDir });
+        await setGoal({ goal: genGoalOf('fix'), scopeDir: tempDir });
+
+        await setGoalStatus({
+          slug: 'fix',
+          status: {
+            choice: 'declined',
+            reason: 'not wanted',
+            reasonStated: true,
+          },
+          scopeDir: tempDir,
+        });
+
+        const files = await fs.readdir(tempDir);
+        expect(
+          files.some((f) => f.endsWith('.v1.fix.status=enqueued.flag')),
+        ).toBe(true);
+        expect(files.some((f) => f.endsWith('.fix.status=declined.flag'))).toBe(
+          true,
+        );
+      });
+    });
+
+    when('[t0b] the outer slug is read by name', () => {
+      then('only the outer goal is returned', async () => {
+        await setGoal({ goal: genGoalOf('v1.fix'), scopeDir: tempDir });
+        await setGoal({ goal: genGoalOf('fix'), scopeDir: tempDir });
+
+        const result = await getGoals({
+          scopeDir: tempDir,
+          filter: { slug: 'fix' },
+        });
+
+        expect(result.goals.map((g) => g.slug)).toEqual(['fix']);
+      });
+    });
+
+    when('[t0c] a goal is set blocked with no stated reason', () => {
+      then('the status halts and names what the reason owes', async () => {
+        await setGoal({ goal: genGoalOf('fix'), scopeDir: tempDir });
+
+        await expect(
+          setGoalStatus({
+            slug: 'fix',
+            status: { choice: 'blocked', reason: 'status updated' },
+            scopeDir: tempDir,
+          }),
+        ).rejects.toThrow("status 'blocked' owes a reason");
+      });
+    });
+
+    when('[t1] a slug holds a slash', () => {
+      then('the create is refused', async () => {
+        await expect(
+          setGoal({ goal: genGoalOf('../escape'), scopeDir: tempDir }),
+        ).rejects.toThrow('unrecognized slug');
       });
     });
   });

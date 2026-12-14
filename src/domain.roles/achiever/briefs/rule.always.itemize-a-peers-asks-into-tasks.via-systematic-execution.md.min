@@ -1,0 +1,10 @@
+# rule.always.itemize-a-peers-asks-into-tasks.via-systematic-execution
+
+> the list is a commitment. work EVERY task to a terminal state, one `in_progress` at a time, in order, before new ground.
+
+three drops pass the receipt rule: the abandoned tail (ask 1 done, 2-4 left open) · the absorbed remainder ("the rest are covered", unchecked) · the new-ground jump (a fresh ask worked over an open list; a new ask is louder).
+terminal: **completed** · **declined** (the reason) · **deferred** (the when). an open mark is not terminal. absorbed → `completed` only after a read shows the work satisfies it.
+a new ask over open tasks: itemize it, finish the open one first, unless the peer re-orders; a displaced task is deferred or declined, marked.
+test, before you report done: **is every task terminal?** no → the report names the open ones.
+
+enforcement: done reported over a non-terminal task · a new ask worked over an open one, unsaid · `completed` by absorption, unchecked · `deferred` with no when = **blocker** · two `in_progress` = **nitpick**.

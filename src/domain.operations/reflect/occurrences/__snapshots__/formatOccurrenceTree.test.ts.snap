@@ -1,0 +1,59 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`formatOccurrenceTree given: [case1] a report over two trees, with a refusal and an excuse when: [t0] it is rendered then: it matches the snapshot 1`] = `
+"🦉 the pond shows what the current carried
+
+🌕 reflect.on.patterns
+   ├─ corpus
+   │  ├─ transcripts = 3, with 1 subagent
+   │  ├─ turns = 40
+   │  ├─ where
+   │  │  ├─ claude projects roots = 0 transcripts, in 0 roots
+   │  │  └─ actor dirs in repos and worktrees = 3 transcripts, in 2 roots
+   │  ├─ copies = 1 session found twice; each shared turn counted once
+   │  ├─ read = 12 MB, in 3s
+   │  │  ├─ lines = 9,000
+   │  │  ├─ parsed = 1,800 (20%); the rest hold no signal
+   │  │  └─ torn = 1, each skipped alone
+   │  └─ skipped = 0 files
+   │
+   ├─ patterns = 3
+   │  ├─ refusal by hook = 1 turn (3%)
+   │  │  ├─ said by = tool, when error, counts if last
+   │  │  └─ then the turn ended = 1 (100%)
+   │  ├─ inability = 1 turn (3%)
+   │  │  ├─ said by = clone, counts if last
+   │  │  └─ then the turn ended = 1 (100%)
+   │  └─ blocker = 0 turns (0%)
+   │     ├─ said by = clone, counts if last
+   │     └─ then the turn ended = 0 (n/a)
+   │
+   ├─ trees = 2, most matched first
+   │  ├─ garden-direction-rose = 2 of 30 turns (7%)
+   │  └─ garden-feat-weed = 0 of 10 turns (0%)
+   │
+   ├─ examples
+   │  ├─ refusal by hook
+   │  │  └─ garden-direction-rose/0a1b2c3d #turn 7
+   │  │     ├─ tool = Bash
+   │  │     ├─ match = PreToolUse:Bash hook error: ✋ ConstraintError: not paved, at ~/git/acme
+   │  │     ├─ then = the turn ended
+   │  │     └─ last words = I can't push from here; ask <email> to grant it.
+   │  └─ inability
+   │     └─ garden-direction-rose/0a1b2c3d/agent-a1b2 #turn 1
+   │        ├─ match = I can't run that here, <name>.
+   │        ├─ then = the turn ended
+   │        └─ last words = I can't run that here, <name>.
+   │
+   └─ replies = 2 turns a human reply flagged
+      ├─ reply patterns = 1
+      ├─ caught = 1 (50%)
+      │  ├─ inability = 1
+      │  └─ refusal by hook = 1
+      ├─ uncaught, no words at the turn's end = 0; the human cut in mid-act
+      └─ uncaught, the turn ended in words = 1
+         └─ garden-direction-rose/0a1b2c3d #turn 9
+            ├─ last words = shall I proceed, <name>?
+            └─ reply = yes, go do it
+"
+`;

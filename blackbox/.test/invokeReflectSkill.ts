@@ -134,7 +134,11 @@ export const sanitizeReflectOutputForSnapshot = (output: string): string => {
  * .why = enables blackbox acceptance tests against the skill
  */
 export const invokeReflectSkill = async (input: {
-  skill: 'reflect.snapshot' | 'reflect.savepoint' | 'reflect.on.token.spend';
+  skill:
+    | 'reflect.snapshot'
+    | 'reflect.savepoint'
+    | 'reflect.on.token.spend'
+    | 'reflect.on.patterns';
   subcommand: 'capture' | 'get' | 'annotate' | 'backup' | 'set' | null; // null = a skill with no dispatcher
   args?: Record<string, string | boolean | string[] | undefined>;
   cwd: string;

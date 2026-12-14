@@ -1,8 +1,8 @@
 import type { AttributionGrade } from '@src/domain.objects/Reviewer/AttributionGrade';
 import type { ReviewRunMetricsExpected } from '@src/domain.objects/Reviewer/ReviewRunMetricsExpected';
-import { asCountHuman } from '@src/domain.operations/review/asCountHuman';
 import { asPercentHuman } from '@src/domain.operations/review/asPercentHuman';
 import { asScopeFlagHuman } from '@src/domain.operations/review/asScopeFlagHuman';
+import { asCountHuman } from '@src/utils/asCountHuman';
 
 /**
  * .what = the last rows of the tokens branch — the context share, then each caveat

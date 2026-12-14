@@ -1,4 +1,3 @@
-import { asCountHuman } from '@src/domain.operations/review/asCountHuman';
 import {
   asPromptSectionRows,
   GUTTER_OF_SECTION_ROWS,
@@ -12,6 +11,7 @@ import {
   LIMIT_OF_LOCUS_ROWS,
 } from '@src/domain.operations/review/meter/asTargetLocusLines';
 import { asCountedNoun } from '@src/utils/asCountedNoun';
+import { asCountHuman } from '@src/utils/asCountHuman';
 
 /**
  * .what = the left gutter every census row is drawn at before it is re-seated

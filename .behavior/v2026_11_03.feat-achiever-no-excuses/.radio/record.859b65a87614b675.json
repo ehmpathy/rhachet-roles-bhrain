@@ -1,0 +1,19 @@
+{
+  "key": "859b65a87614b675",
+  "kind": "create",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "rhachet-roles-ehmpathy"
+  },
+  "exid": null,
+  "title": "fix(mechanic): git.repo.get --words must search a pattern that opens with a dash",
+  "description": "# 🌙 dream: git.repo.get --words must search a pattern that opens with a dash\n\n- kind: reseed\n- owner: ehmpathy/rhachet-roles-ehmpathy (role=mechanic, skill=git.repo.get)\n- caught: 2026-11-20\n\n## .the cue that fired\n\n`rhx git.repo.get lines --in uladkasach/nheuron --tree vlad/feat-2026-11-01 --paths '<file>'\n--words '--evidence-read'` failed with `error: unknown option 'evidence-read'` from `git grep`, and\nthe skill reported \"could not search this tree\" with a hint to check that the tree is intact.\n\n## .the gap, precisely\n\nthe `--words` value reaches `git grep` as a bare argument, so a pattern that opens with `-` parses\nas a git option. the error then blames the tree, which is intact. any search for a cli flag in a\nskill's source (the common case for a read of usage) hits it.\n\n## .the shape of the fix\n\n- pass the pattern as `git grep -e \"$WORDS\"` (or after `--` where the grammar allows)\n- clamp: `--words '--some-flag'` against a fixture file that holds `--some-flag` finds one match\n\n## .why it is not done in this round\n\nthe skill lives in another repo.",
+  "status": null,
+  "via": "gh.issues",
+  "auth": null,
+  "idem": "findsert",
+  "heldSeq": 48,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "deliveredExid": "1443"
+}

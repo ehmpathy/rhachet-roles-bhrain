@@ -12,7 +12,7 @@
 #
 # options:
 #   --scope   where to read from: repo | route (required)
-#   --status  filter by status: blocked | enqueued | inflight | fulfilled
+#   --status  filter by status: incomplete | blocked | enqueued | inflight | fulfilled | declined | deferred
 #   --slug    filter by specific goal slug
 ######################################################################
 set -euo pipefail

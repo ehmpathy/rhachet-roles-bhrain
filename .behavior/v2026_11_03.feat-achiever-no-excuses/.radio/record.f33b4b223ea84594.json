@@ -1,0 +1,19 @@
+{
+  "key": "f33b4b223ea84594",
+  "kind": "create",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "rhachet-roles-bhrowser"
+  },
+  "exid": null,
+  "title": "fix(playwright): browser.start finds playwright in its own package; playbook brief matches the action contract",
+  "description": "# 🌙 dream: bhrowser finds playwright in its own package, and its playbook brief matches the tool\n\n- kind: reseed\n- owner: ehmpathy/rhachet-roles-bhrowser, role=playwright\n- caught: 2026-12-06\n\n## .the cue that fired\n\n`rhx browser.start --mode headfull` failed in a pnpm consumer (rhachet-roles-bhrain) with a bare\n`💥 MalfunctionError: command failed` at `CHROMIUM_VERSION=$(get_chromium_version_from_playwright)`.\nthen a playbook written to the role's own brief was refused.\n\n## .the gap, precisely\n\n1. `browser.start.sh` runs a bare `npx playwright install chromium` probe from the consumer's cwd.\n   pnpm does not hoist bhrowser's `playwright` dependency, so the consumer has no\n   `node_modules/.bin/playwright` and the probe fails. under `set -euo pipefail` the failed pipe\n   aborts the skill before its own `✋ ConstraintError: chromium not found` hint can print\n2. `howto.browser-action-playbooks.md` teaches `export default async (page, ctx) => …`; the tool\n   (`browser.action.ts`) requires `export const action = async ({ page, browser }) => …` and\n   refuses a default export. the brief also shows a `ctx`, but the cli offers no flag to pass one\n\n## .the shape of the fix\n\n- find playwright in bhrowser's own package dir (the `node_modules/.bin` under the package root,\n  or a node lookup relative to the skill), never a bare `npx` in the caller's cwd. clamp: a pnpm\n  consumer with no hoisted playwright starts a browser\n- let a failed version probe fall through to the friendly ConstraintError, with its fix printed\n- rewrite the playbook brief to the `export const action` contract the tool enforces, and either\n  add a `--ctx <json|@stdin>` flag or drop `ctx` from the brief\n\n## .why it is not done in this round\n\nthe skills are bhrowser's; this repo pinned `playwright@1.60.0` (bhrowser's own version) as a\nbridge, and the root fix is re-seeded at the owner (`rule.always.cure-at-the-owner`).",
+  "status": null,
+  "via": "gh.issues",
+  "auth": null,
+  "idem": "findsert",
+  "heldSeq": 51,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "deliveredExid": "62"
+}

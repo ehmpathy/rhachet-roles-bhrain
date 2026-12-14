@@ -144,6 +144,8 @@ describe('achiever.goal.lifecycle.acceptance', () => {
             scope: 'repo',
             slug: 'fix-auth-test',
             'status.choice': 'fulfilled',
+            'how.gate.self-attested-why':
+              'the fixture gate is prose, so no command can prove it',
           },
           cwd: scene.tempDir,
           stdin: 'test passes 10 consecutive runs after mock stabilization',

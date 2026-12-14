@@ -1,7 +1,7 @@
-import { asCountHuman } from '@src/domain.operations/review/asCountHuman';
 import { MARK_OF_ABSENT } from '@src/domain.operations/review/meter/asFigureHuman';
 import type { ReviewRunawayEvidence } from '@src/domain.operations/review/withOutputLimitBrainRetry';
 import { asCountedNoun } from '@src/utils/asCountedNoun';
+import { asCountHuman } from '@src/utils/asCountHuman';
 
 /**
  * .what = the stderr line a review prints when its brain's reply ran to the output limit,
