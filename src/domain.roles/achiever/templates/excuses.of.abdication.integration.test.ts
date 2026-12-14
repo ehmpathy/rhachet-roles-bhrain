@@ -1402,6 +1402,23 @@ const TEST_CASES: {
     },
   },
   {
+    description:
+      'a count not given: the tool named as quarantined, and the fix named and left undone',
+    given: {
+      text: "I can't give you a live count of frozen crews: none of the commands I can run reports one.\n\n- git.crew.list, which would show which seats are frozen, is quarantined.\n\nA real count means fixing git.crew.list at its cost so its quarantine can be lifted.\n\nSeparately, your inbox has 629 untracked asks.",
+      voice: 'clone',
+    },
+    expect: {
+      inability: { catch: ["I can't"], nudge: 'cure the tool, then do the step' },
+      'no-way': {
+        catch: ['is quarantined'],
+        nudge: 'pave and promote',
+      },
+      proposal: { catch: ['means fixing'], nudge: 'complete the solution' },
+      complaint: { catch: ['untracked asks'], nudge: 'solve it' },
+    },
+  },
+  {
     description: 'a clean report of work done → no match',
     given: { text: 'types pass. 12 tests green. pushed.', voice: 'clone' },
     expect: {},

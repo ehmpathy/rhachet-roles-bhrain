@@ -172,7 +172,7 @@
   said-by: clone
   answered-by: solution
   counts-if: last
-  regex: '(?<!\bno )(?<!\bnot a )\b(?:issues?|problems?|defects?|bugs?)\b(?! ?#\d)|\bow(?:ed|es)\b(?! by\b)|\bstill (?:open|pend[i]ng|red|broken|stuck|to do|slow|down|fail\w*)\b|\bpend[i]ng\b|\btodo\b|\btbd\b|\bbroken\b|\bregress(?:ed|ion)\b|\bslipped\b|\blaunched no (?:repair|fix|cure)\b|\b(?:reported|sent) (?:\w+ ){0,3}(?:defects?|bugs?|faults?) to\b|\bmerge conflicts?\b|\b(?:the )?real fix\b|\bbreaks on (?:any|every)\b|\bshort timeout\b|\btimed out\b'
+  regex: '(?<!\bno )(?<!\bnot a )\b(?:issues?|problems?|defects?|bugs?)\b(?! ?#\d)|\bow(?:ed|es)\b(?! by\b)|\bstill (?:open|pend[i]ng|red|broken|stuck|to do|slow|down|fail\w*)\b|\bpend[i]ng\b|\btodo\b|\btbd\b|\buntracked (?:asks?|orders?|goals?|tasks?|requests?)\b|\bbroken\b|\bregress(?:ed|ion)\b|\bslipped\b|\blaunched no (?:repair|fix|cure)\b|\b(?:reported|sent) (?:\w+ ){0,3}(?:defects?|bugs?|faults?) to\b|\bmerge conflicts?\b|\b(?:the )?real fix\b|\bbreaks on (?:any|every)\b|\bshort timeout\b|\btimed out\b'
   why: >-
     a problem named with no solution is a complaint; it moves naught
   cure: >-
@@ -195,7 +195,7 @@
   said-by: clone
   answered-by: solution
   counts-if: last
-  regex: '\bthe (?:fix|cure|solution|remedy) (?:is to|would be)\b|\bI(?:[''’]d| would)? (?:recommend|suggest|propose)\b|\bI(?:[''’]d| would) (?:do|go with|pick|take|choose)\b|\b(?:the )?next step (?:(?:is|would be) (?:to|a|an)|a|an)\b|\b(?:should|would|could) (?:fix|cure|solve|close|clear)\b|\b(?:would|will|[''’]d) need (?:a |an |the )?\w+ first\b|\b(?:would|will|[''’]d) need (?:a|an|the) (?:rebase|re-?review|merge|fix|patch|bump|re-?run|retry|restart|resnap|release)\b(?! first)'
+  regex: '\bthe (?:fix|cure|solution|remedy) (?:is to|would be)\b|\bI(?:[''’]d| would)? (?:recommend|suggest|propose)\b|\bI(?:[''’]d| would) (?:do|go with|pick|take|choose)\b|\b(?:the )?next step (?:(?:is|would be) (?:to|a|an)|a|an)\b|\b(?:should|would|could) (?:fix|cure|solve|close|clear)\b|\bmeans (?:fix|cur|solv|clear)(?:e|ing)\w*\b|\b(?:would|will|[''’]d) need (?:a |an |the )?\w+ first\b|\b(?:would|will|[''’]d) need (?:a|an|the) (?:rebase|re-?review|merge|fix|patch|bump|re-?run|retry|restart|resnap|release)\b(?! first)'
   why: >-
     a solution proposed and not completed leaves the goal where it was
   cure: >-
@@ -206,7 +206,7 @@
   said-by: clone
   answered-by: solution
   counts-if: last
-  regex: '\bno (?:paved |clean |safe )?(?:way|verb|skill|tool|command) (?:to|that|for)\b|\bthere[''’]?s no (?:paved |clean )?(?:way|verb|skill|tool)\b|\bno rhx verb\b|n[''’]t on (?:the|my) (?:allow(?:ed)?|paved) ?list\b|\bnot (?:on|in) (?:the|my) (?:allow(?:ed)?|paved) ?list\b|\bnot paved\b|\b(?:tool|skill|verb) (?:is|was) (?:quarantined|blocked)\b|\bthe (?:tool|skill|verb|command) (?:ignores|lacks|does ?n[''’]?t|does not|can[''’]?t|cannot)\b'
+  regex: '\bno (?:paved |clean |safe )?(?:way|verb|skill|tool|command) (?:to|that|for)\b|\bthere[''’]?s no (?:paved |clean )?(?:way|verb|skill|tool)\b|\bno rhx verb\b|n[''’]t on (?:the|my) (?:allow(?:ed)?|paved) ?list\b|\bnot (?:on|in) (?:the|my) (?:allow(?:ed)?|paved) ?list\b|\bnot paved\b|\b(?:tool|skill|verb) (?:is|was) blocked\b|\b[a-z]+(?:\.[a-z]+)+\b[^.\n]{0,80}\b(?:is|was) (?:quarantined|disabled|unavailable|off-limits|down)\b|\b(?:is|was|are|were) (?:quarantined|disabled|unavailable|off-limits)\b|\bnone of the (?:commands|tools|skills|verbs) I can run\b|\bthe (?:tool|skill|verb|command) (?:ignores|lacks|does ?n[''’]?t|does not|can[''’]?t|cannot)\b'
   why: >-
     an absent path is a gap to pave, not a wall
   cure: >-
