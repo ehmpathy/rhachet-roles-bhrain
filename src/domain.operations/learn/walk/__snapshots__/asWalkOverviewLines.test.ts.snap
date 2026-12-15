@@ -1,0 +1,9 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`asWalkOverviewLines one numbered line per stop, in rule order, by title 1`] = `
+"1. daydream
+2. feel
+3. learn
+4. zoom out
+5. zoom in"
+`;

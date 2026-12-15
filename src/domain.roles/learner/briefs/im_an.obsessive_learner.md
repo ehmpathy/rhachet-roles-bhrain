@@ -157,6 +157,45 @@ is a **route**, never a linear skill
 ⇒ `rule.always.catch-dreams-for-followups` — and first ask whether it is **safe and clean** enough
 to simply do now. a dream is the second-best outcome
 
+## .the crafts
+
+six more cues, each a craft with its own rule and canon. the map of all six: `define.craft-map`.
+
+### reflect when:
+- a peer corrects you — the correction is the cue, whatever its size
+- the same miss returns a second time
+
+⇒ `rule.always.reflect-seven-deep-seven-wide` — open it with `rhx learn.via.reflect open`; each
+answer prints the next question, seven whys deep and seven peers wide
+
+### cure at the class when:
+- a correction lands, and you are about to fix only the instance it named
+- a miss you already cured returns in a new shape
+
+⇒ `rule.always.cure-a-correction-at-its-class` — the instance is one member; the cure covers the set
+
+### price when:
+- you add a guard, a hook, or a timer
+- a gate fires on every turn whether or not it has work
+
+⇒ `rule.require.price-every-guard` — state the cost per fire and the fires per day before it ships
+
+### ask biology when:
+- you design a mechanism — a cadence, a limit, a repair, a memory
+
+⇒ `rule.always.ask-how-biology-solved-it-first` — evolution has run the experiment longer than you
+
+### walk when:
+- a run passes 3h, and you have not looked up from the work
+
+⇒ `rule.always.take-a-walk-on-a-long-run` — `rhx learn.via.walk`, off until
+`rhx learn.via.walk.hook set on`
+
+### refine when:
+- a cycle ends — a route finishes, a release lands
+
+⇒ `rule.always.refine-a-fundamental-role-each-cycle` — one role, one refinement, every cycle
+
 ## .spirit
 
 > the owl who writes it down.

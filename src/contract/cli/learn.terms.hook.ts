@@ -19,6 +19,7 @@ import { asTermsHookAlsoRemovedLeaf } from '@src/contract/cli/asTermsHookAlsoRem
 import { asTermsHookDriftLeaf } from '@src/contract/cli/asTermsHookDriftLeaf';
 import { asTermsHookReachLeaves } from '@src/contract/cli/asTermsHookReachLeaves';
 import { getOwnInvocationArgs } from '@src/domain.operations/cli/getOwnInvocationArgs';
+import { emitLearnerHeader } from '@src/domain.operations/learn/emitLearnerHeader';
 import { SWEEP_STALENESS_THRESHOLD_MS } from '@src/domain.operations/learn/isSweepStale';
 import { asTermsHookAuthors } from '@src/domain.operations/learn/termsHook/asTermsHookAuthors';
 import { getOneTermsHookSettings } from '@src/domain.operations/learn/termsHook/getOneTermsHookSettings';
@@ -93,16 +94,6 @@ const asRefusalReasonLine = (input: { headline: string }): string =>
   input.headline.split('\n')[0] ?? input.headline;
 
 /**
- * .what = emit the two-line header: the vibe, then the scroll and the command
- * .why = every face of the learner opens the same way (`learn.ts` emitHeader)
- */
-const emitHeader = (input: { vibe: string; command: string }): void => {
-  console.log(`🦉 ${input.vibe}`);
-  console.log('');
-  console.log(`📜 ${input.command}`);
-};
-
-/**
  * .what = what the hook costs a session, in plain words
  * .why = the hold at the stop is why the nudge was withdrawn, so a caller learns it before
  *        and after they turn it on. the window is read from the face's own threshold
@@ -155,7 +146,7 @@ const runGet = async (input: { repoRoot: string }): Promise<void> => {
   const target = getOneTermsHookTarget({ repoRoot: input.repoRoot });
   const settings = await getOneTermsHookSettings(target);
   const state = getOneTermsHookState({ settings });
-  emitHeader({ vibe: 'stillness', command: 'learn.terms.hook get' });
+  emitLearnerHeader({ vibe: 'stillness', command: 'learn.terms.hook get' });
 
   // off, with the cost named before the caller turns it on
   if (state.status === 'off') {
@@ -222,7 +213,7 @@ const runToggle = async (input: {
   });
   const isWrite = isOutcomeWrite({ outcome: result.outcome });
   const vibe = input.mode === 'on' ? 'so it is' : 'as leaves fall';
-  emitHeader({ vibe, command: `learn.terms.hook ${input.verb}` });
+  emitLearnerHeader({ vibe, command: `learn.terms.hook ${input.verb}` });
   console.log(`   ├─ status = ${STATUS_OF_OUTCOME[result.outcome]}`);
 
   // a no-op names the file and stops
@@ -252,7 +243,7 @@ const runToggle = async (input: {
  * .why = every user-faced op explains itself on demand (rule.require.help-on-demand)
  */
 const emitHelp = (): void => {
-  emitHeader({ vibe: 'tend the terms', command: 'learn.terms.hook' });
+  emitLearnerHeader({ vibe: 'tend the terms', command: 'learn.terms.hook' });
   console.log(
     "   ├─ what = turn the learner's onStop term hook on or off for this repo",
   );

@@ -32,6 +32,7 @@ never a license to coin a synonym.
 | `education` | education · pedigree · pedigree.index · pedigree.stamp · pursuit · pursuit.ledger · pursuit.course · pursuit.course.exit · pursuit.course.greats · pursuit.course.proof · pursuit.course.vitro · pursuit.plot |
 | `git` | grove · tree |
 | `fs.error` | absence · denial |
+| `learn` | reflection · reflection.depth · reflection.marker · reflection.wide · reflection.wide.solid · reflection.wide.fluid · refusal · section · section.marker · stall · step · turn · walk · walk.activity · walk.due · walk.idle · walk.journal · walk.rearm · walk.stop |
 | `learn.terms.hook` | hook · drift · hold · reach · state · target · toggle |
 | `memory.guard` | guard · act · nudge · scene · unjudgeable · verdict |
 | — (flat) | active · breaker · crash · daemon · display · emit · fault · glyph · jitter · orphan · reminder · slug · stdout.body · survival |

@@ -1,0 +1,1063 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`learn.via.walk given: [case1] the due test, on time and on idle when: [t0] due is called on seats seeded old, young, busy, prompted, walked, and open then: every render of the case matches the snapshot 1`] = `
+{
+  "badEnv": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: LEARN_WALK_EVERY_MINS takes a number of minutes, got 'soon'
+   └─ fix: set LEARN_WALK_EVERY_MINS to a number of minutes, or unset it for the default (180)
+",
+    "stdout": "",
+  },
+  "busy": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk (due check)
+   ├─ cadence = every 3h · idle more than 10m
+   └─ not due: idle only <n>m (the time since the last Stop, as no prompt hook was recorded); a walk waits for more than 10m
+",
+  },
+  "busyEnv": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk (due check)
+   ├─ cadence = every 3h · idle more than 1m
+   ├─ why = 4h since the first activity seen; idle <n>m (the time since the last Stop, as no prompt hook was recorded)
+   └─ walk due. take it: rhx learn.via.walk open
+",
+  },
+  "noHook": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk (due check)
+   ├─ cadence = every 3h · idle more than 10m
+   └─ not due: idle unknown (4h since the first activity seen); the prompt hook has not yet recorded this turn (wait a turn)
+",
+  },
+  "none": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk (due check)
+   ├─ cadence = every 3h · idle more than 10m
+   └─ not due: no baseline; no walk yet and the hooks have not yet seen this seat run (wait a turn)
+",
+  },
+  "old": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk (due check)
+   ├─ cadence = every 3h · idle more than 10m
+   ├─ why = 4h since the first activity seen; idle <n>m (the time since the last Stop, as no prompt hook was recorded)
+   └─ walk due. take it: rhx learn.via.walk open
+",
+  },
+  "oldEnvIdle": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk (due check)
+   ├─ cadence = every 3h · idle more than 60m
+   └─ not due: idle only <n>m (the time since the last Stop, as no prompt hook was recorded); a walk waits for more than 60m
+",
+  },
+  "open": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk (due check)
+   ├─ cadence = every 3h · idle more than 10m
+   └─ walk open (<id>): owed stop 1 of 5, daydream. rhx learn.via.walk get
+",
+  },
+  "prompt": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk (due check)
+   ├─ cadence = every 3h · idle more than 10m
+   ├─ why = 4h since the first activity seen; idle <n>m (the gap before this turn began)
+   └─ walk due. take it: rhx learn.via.walk open
+",
+  },
+  "promptShort": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk (due check)
+   ├─ cadence = every 3h · idle more than 10m
+   └─ not due: idle only <n>m (the gap before this turn began); a walk waits for more than 10m
+",
+  },
+  "walked": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk (due check)
+   ├─ cadence = every 3h · idle more than 10m
+   └─ not due: <n>m since the last walk, under the 3h between walks
+",
+  },
+  "walkedEnv": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk (due check)
+   ├─ cadence = every 30m · idle more than 10m
+   ├─ why = <n>m since the last walk; idle <n>m (the time since the last Stop, as no prompt hook was recorded)
+   └─ walk due. take it: rhx learn.via.walk open
+",
+  },
+  "young": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk (due check)
+   ├─ cadence = every 3h · idle more than 10m
+   └─ not due: 2h since the first activity seen, under the 3h between walks
+",
+  },
+  "youngEnv": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk (due check)
+   ├─ cadence = every 30m · idle more than 10m
+   ├─ why = 2h since the first activity seen; idle <n>m (the time since the last Stop, as no prompt hook was recorded)
+   └─ walk due. take it: rhx learn.via.walk open
+",
+  },
+}
+`;
+
+exports[`learn.via.walk given: [case1] the due test, on time and on idle when: [t0] due is called on seats seeded old, young, busy, prompted, walked, and open then: the due render matches the snapshot 1`] = `
+"🦉 the pond reflects
+
+📜 learn.via.walk (due check)
+   ├─ cadence = every 3h · idle more than 10m
+   ├─ why = 4h since the first activity seen; idle <n>m (the time since the last Stop, as no prompt hook was recorded)
+   └─ walk due. take it: rhx learn.via.walk open
+"
+`;
+
+exports[`learn.via.walk given: [case2] the stops, one per turn when: [t0] a walk is opened, and stops are set, refused, and hooked then: every render of the case matches the snapshot 1`] = `
+{
+  "afterRefusal": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk get <id>
+   ├─ state = open · stops 1/5
+   ├─ daydream (turn 0): I would like to see a fleet where no human types a keystroke for a crew, where every gate opens on …
+   ├─ journal = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.walk/journal.md
+   └─ owed = stop 2 of 5, feel, in a turn of its own
+",
+  },
+  "badStop": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: --stop takes daydream | feel | learn | zoomout | zoomin, not 'nap'
+",
+    "stdout": "",
+  },
+  "d": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 noted
+
+📜 learn.via.walk set --stop daydream
+   ├─ recorded = stop 1/5 (turn 0)
+   └─ next = end this turn; the next stop gets a turn of its own
+",
+  },
+  "dAgain": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: stop 'daydream' is already recorded; records are append-only
+   └─ fix: see what is owed: rhx learn.via.walk get
+",
+    "stdout": "",
+  },
+  "f": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 noted
+
+📜 learn.via.walk set --stop feel
+   ├─ recorded = stop 2/5 (turn 1)
+   └─ next = end this turn; the next stop gets a turn of its own
+",
+  },
+  "feelSameTurn": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: stop 'daydream' was recorded in this turn (turn 0): one stop per turn, so 'feel' waits for a turn of its own
+   └─ fix: end this turn: the Stop hook opens the next one with the next stop
+",
+    "stdout": "",
+  },
+  "hook": {
+    "status": 2,
+    "stderr": "learn.via.walk <id>: stop 2 of 5, feel is owed, in a turn of its own. one stop per turn; give this one fresh thought.
+feel: what do you notice in yourself right now? where does your attention pull, what feels heavy, off, or alive? name the sense and where it sits, before you explain it.
+record it: rhx learn.via.walk set --stop feel --say '<text>'
+(this block lifts after 2 stops with no record, so a walk never traps the seat.)
+",
+    "stdout": "",
+  },
+  "noWalk": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: no open walk
+   └─ fix: rhx learn.via.walk open
+",
+    "stdout": "",
+  },
+  "opened": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 tea first
+
+📜 learn.via.walk open <id>
+   ├─ 5 stops, one per turn: the Stop hook serves each next stop in a turn of its own
+   │  ├─ 1. daydream
+   │  ├─ 2. feel
+   │  ├─ 3. learn
+   │  ├─ 4. zoom out
+   │  └─ 5. zoom in
+   └─ owed: stop 1 of 5, daydream
+      ├─ ask: daydream: past today's queue, what would you like to see in the world? picture it whole: what exists, who it serves, what is gone. no row, no tool, no deadline.
+      └─ run: rhx learn.via.walk set --stop daydream --say '<text>'
+",
+  },
+  "outOfOrder": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: stop 'zoomout' is out of order: stops go in order, none skipped. owed: daydream
+   └─ fix: rhx learn.via.walk set --stop daydream --say '<text>'
+",
+    "stdout": "",
+  },
+  "reopened": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 tea first
+
+📜 learn.via.walk open <id>
+   ├─ status = already open (findsert)
+   └─ owed: stop 1 of 5, daydream
+      ├─ ask: daydream: past today's queue, what would you like to see in the world? picture it whole: what exists, who it serves, what is gone. no row, no tool, no deadline.
+      └─ run: rhx learn.via.walk set --stop daydream --say '<text>'
+",
+  },
+  "repeat": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: stop 'feel' refused, naught recorded (retry it at once)
+   └─ --say repeats the daydream stop: each stop looks from a new place, it never restates one
+",
+    "stdout": "",
+  },
+  "thin": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: stop 'daydream' refused, naught recorded (retry it at once)
+   └─ --say is thin: it needs 80+ chars and 12+ words that say a point (got 20 chars). a thin stop is a walk not taken
+",
+    "stdout": "",
+  },
+}
+`;
+
+exports[`learn.via.walk given: [case2] the stops, one per turn when: [t0] a walk is opened, and stops are set, refused, and hooked then: the open render matches the snapshot 1`] = `
+"🦉 tea first
+
+📜 learn.via.walk open <id>
+   ├─ 5 stops, one per turn: the Stop hook serves each next stop in a turn of its own
+   │  ├─ 1. daydream
+   │  ├─ 2. feel
+   │  ├─ 3. learn
+   │  ├─ 4. zoom out
+   │  └─ 5. zoom in
+   └─ owed: stop 1 of 5, daydream
+      ├─ ask: daydream: past today's queue, what would you like to see in the world? picture it whole: what exists, who it serves, what is gone. no row, no tool, no deadline.
+      └─ run: rhx learn.via.walk set --stop daydream --say '<text>'
+"
+`;
+
+exports[`learn.via.walk given: [case2] the stops, one per turn when: [t0] a walk is opened, and stops are set, refused, and hooked then: the same-turn refusal matches the snapshot 1`] = `
+"✋ ConstraintError: learn.via.walk: stop 'daydream' was recorded in this turn (turn 0): one stop per turn, so 'feel' waits for a turn of its own
+   └─ fix: end this turn: the Stop hook opens the next one with the next stop
+"
+`;
+
+exports[`learn.via.walk given: [case3] the learn stop owes a tag per item when: [t0] the learn stop is set with untagged, repair, thin, and bracket items then: every render of the case matches the snapshot 1`] = `
+{
+  "bracket": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 noted
+
+📜 learn.via.walk set --stop learn
+   ├─ recorded = stop 3/5 (turn 2)
+   └─ next = end this turn; the next stop gets a turn of its own
+",
+  },
+  "repair": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: stop 'learn' refused, naught recorded (retry it at once)
+   └─ learn item is untagged: 'repair: the crew was slow because the prompt sat unread for…'. every item starts with \`prevent:\` (a defect to stop from a repeat) or \`protect:\` (what worked, to keep), one item per line
+",
+    "stdout": "",
+  },
+  "thinItem": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: stop 'learn' refused, naught recorded (retry it at once)
+   └─ learn item 'prevent: slow crews.' is thin: 20+ chars after the tag, say what and why
+",
+    "stdout": "",
+  },
+  "untagged": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: stop 'learn' refused, naught recorded (retry it at once)
+   └─ learn item is untagged: 'The crew was slow because the prompt sat unread for a whole…'. every item starts with \`prevent:\` (a defect to stop from a repeat) or \`protect:\` (what worked, to keep), one item per line
+",
+    "stdout": "",
+  },
+  "view": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk get <id>
+   ├─ state = open · stops 3/5
+   ├─ daydream (turn 0): I would like to see a fleet where no human types a keystroke for a crew, where every gate opens on …
+   ├─ feel (turn 1): My attention pulls hard toward the red rows at the top of the board, and a weight sits in me about …
+   ├─ learn (turn 2): [prevent] the crew sat parked a day behind a prompt that no check ever read aloud.; [protect] the r…
+   ├─ journal = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.walk/journal.md
+   └─ owed = stop 4 of 5, zoom out, in a turn of its own
+",
+  },
+}
+`;
+
+exports[`learn.via.walk given: [case4] close when: [t0] a walk is closed early, closed whole, and closed again then: every render of the case matches the snapshot 1`] = `
+{
+  "afterStop": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "",
+  },
+  "again": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: no open walk to close
+",
+    "stdout": "",
+  },
+  "closeAtFour": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: the walk is incomplete: zoomin owed. a walk closes whole
+",
+    "stdout": "",
+  },
+  "closeNoWalk": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: no open walk to close
+",
+    "stdout": "",
+  },
+  "closed": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 so it is
+
+📜 learn.via.walk close <id>
+   ├─ status = closed
+   ├─ journal = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.walk/journal.md (section appended, read back)
+   ├─ bound = the default journal is gitignored: it stays in this tree. pass --file <tracked md> to keep a walk in git
+   ├─ next walk = in 3h, after an idle wake
+   └─ capture each insight that names an act (a walk owes no other deliverable)
+      ├─ an objective → a goal: rhx goal.memory.set --slug <s> --why.ask '<your words>' --what.outcome '<the end state>' --how.gate '<the check>' (its --help names every field)
+      ├─ a lesson     → a brief in the role whose reader needs it: .agent/repo=.this/role=<role>/briefs/rule.<always|forbid|require>.<topic>.md
+      └─ a followup   → a dream: .dream/v<date>.<kind>.<slug>.md, linked from the route: rhx symlink --at <route>/dreams/v<date>.<kind>.<slug>.md --to .dream/v<date>.<kind>.<slug>.md --mode relative --idem findsert
+",
+  },
+  "dueAfter": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk (due check)
+   ├─ cadence = every 3h · idle more than 10m
+   └─ not due: <n>m since the last walk, under the 3h between walks
+",
+  },
+  "dueBefore": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk (due check)
+   ├─ cadence = every 3h · idle more than 10m
+   ├─ why = 4h since the first activity seen; idle <n>m (the time since the last Stop, as no prompt hook was recorded)
+   └─ walk due. take it: rhx learn.via.walk open
+",
+  },
+  "view": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk get <id>
+   ├─ state = closed <date> · stops 5/5
+   ├─ daydream (turn 0): I would like to see a fleet where no human types a keystroke for a crew, where every gate opens on …
+   ├─ feel (turn 1): My attention pulls hard toward the red rows at the top of the board, and a weight sits in me about …
+   ├─ learn (turn 2): prevent: a crew sat parked for a day behind a prompt that nobody read, because no check ever fired …
+   ├─ zoomout (turn 3): Across seats and days the same shape returns: work stalls at an edge between two owners, and the cu…
+   ├─ zoomin (turn 4): I opened the oldest closed goal out of idle curiosity, and its check read a file nobody writes any …
+   ├─ journal = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.walk/journal.md
+   └─ owed = naught
+",
+  },
+  "whole": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 noted
+
+📜 learn.via.walk set --stop zoomin
+   ├─ recorded = stop 5/5 (turn 4)
+   └─ owed: close
+      ├─ ask: the walk is whole. close it: it lands in the walk journal, so the walk outlives the session.
+      └─ run: rhx learn.via.walk close [--captured '<what you captured>'] [--file <journal md>]
+",
+  },
+}
+`;
+
+exports[`learn.via.walk given: [case5] the prompt hook records the idle gap when: [t0] the prompt hook is called by hand and with a payload then: every render of the case matches the snapshot 1`] = `
+{
+  "byHand": {
+    "status": 0,
+    "stderr": "learn.via.walk --when hook.onTalk: no hook payload on stdin; naught moved
+",
+    "stdout": "",
+  },
+  "hooked": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "",
+  },
+}
+`;
+
+exports[`learn.via.walk given: [case6] the Stop hook opens a walk when due when: [t0] the stop hook is called on seats that are due, busy, young, unprompted, new, and by hand then: every render of the case matches the snapshot 1`] = `
+{
+  "busy": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "",
+  },
+  "byHand": {
+    "status": 0,
+    "stderr": "learn.via.walk --when hook.onStop: no hook payload on stdin; naught moved
+",
+    "stdout": "",
+  },
+  "dueView": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk (due check)
+   ├─ cadence = every 3h · idle more than 10m
+   └─ walk open (<id>): owed stop 1 of 5, daydream. rhx learn.via.walk get
+",
+  },
+  "noPrompt": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "",
+  },
+  "noPromptByHand": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk (due check)
+   ├─ cadence = every 3h · idle more than 10m
+   ├─ why = 4h since the first activity seen; idle <n>m (the time since the last Stop, as no prompt hook was recorded)
+   └─ walk due. take it: rhx learn.via.walk open
+",
+  },
+  "none": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "",
+  },
+  "opened": {
+    "status": 2,
+    "stderr": "learn.via.walk: a walk is due: 4h since the first activity seen; idle <n>m (the gap before this turn began). take it now: 5 stops, one per turn, each with fresh thought.
+1. daydream
+2. feel
+3. learn
+4. zoom out
+5. zoom in
+owed: stop 1 of 5, daydream
+daydream: past today's queue, what would you like to see in the world? picture it whole: what exists, who it serves, what is gone. no row, no tool, no deadline.
+record it: rhx learn.via.walk set --stop daydream --say '<text>'
+capture each insight that names an act (a walk owes no other deliverable)
+  an objective → a goal: rhx goal.memory.set --slug <s> --why.ask '<your words>' --what.outcome '<the end state>' --how.gate '<the check>' (its --help names every field)
+  a lesson     → a brief in the role whose reader needs it: .agent/repo=.this/role=<role>/briefs/rule.<always|forbid|require>.<topic>.md
+  a followup   → a dream: .dream/v<date>.<kind>.<slug>.md, linked from the route: rhx symlink --at <route>/dreams/v<date>.<kind>.<slug>.md --to .dream/v<date>.<kind>.<slug>.md --mode relative --idem findsert
+(this block lifts after 2 stops with no record, so a walk never traps the seat.)
+",
+    "stdout": "",
+  },
+  "young": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "",
+  },
+}
+`;
+
+exports[`learn.via.walk given: [case7] a walk open: serve each next stop, lift on a stall, defer to a reflection, re-arm when: [t0] the stop hook is called on an open walk, a reflection, and lifted walks then: every render of the case matches the snapshot 1`] = `
+{
+  "afterFeel": {
+    "status": 2,
+    "stderr": "learn.via.walk <id>: stop 3 of 5, learn is owed, in a turn of its own. one stop per turn; give this one fresh thought.
+learn: what happened since the last walk that you can learn from? one item per line, each tagged: \`prevent: <a defect to stop from a repeat>\` or \`protect: <what worked, to keep>\`.
+record it: rhx learn.via.walk set --stop learn --say '<text>'
+(this block lifts after 2 stops with no record, so a walk never traps the seat.)
+",
+    "stdout": "",
+  },
+  "afterRecord": {
+    "status": 2,
+    "stderr": "learn.via.walk <id>: stop 2 of 5, feel is owed, in a turn of its own. one stop per turn; give this one fresh thought.
+feel: what do you notice in yourself right now? where does your attention pull, what feels heavy, off, or alive? name the sense and where it sits, before you explain it.
+record it: rhx learn.via.walk set --stop feel --say '<text>'
+(this block lifts after 2 stops with no record, so a walk never traps the seat.)
+",
+    "stdout": "",
+  },
+  "afterReflect": {
+    "status": 2,
+    "stderr": "learn.via.walk: a walk is due: 4h since the first activity seen; idle <n>m (the gap before this turn began). take it now: 5 stops, one per turn, each with fresh thought.
+1. daydream
+2. feel
+3. learn
+4. zoom out
+5. zoom in
+owed: stop 1 of 5, daydream
+daydream: past today's queue, what would you like to see in the world? picture it whole: what exists, who it serves, what is gone. no row, no tool, no deadline.
+record it: rhx learn.via.walk set --stop daydream --say '<text>'
+capture each insight that names an act (a walk owes no other deliverable)
+  an objective → a goal: rhx goal.memory.set --slug <s> --why.ask '<your words>' --what.outcome '<the end state>' --how.gate '<the check>' (its --help names every field)
+  a lesson     → a brief in the role whose reader needs it: .agent/repo=.this/role=<role>/briefs/rule.<always|forbid|require>.<topic>.md
+  a followup   → a dream: .dream/v<date>.<kind>.<slug>.md, linked from the route: rhx symlink --at <route>/dreams/v<date>.<kind>.<slug>.md --to .dream/v<date>.<kind>.<slug>.md --mode relative --idem findsert
+(this block lifts after 2 stops with no record, so a walk never traps the seat.)
+",
+    "stdout": "",
+  },
+  "held": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "",
+  },
+  "lifted": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "",
+  },
+  "liftedAgain": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "",
+  },
+  "opened": {
+    "status": 2,
+    "stderr": "learn.via.walk: a walk is due: 4h since the first activity seen; idle <n>m (the gap before this turn began). take it now: 5 stops, one per turn, each with fresh thought.
+1. daydream
+2. feel
+3. learn
+4. zoom out
+5. zoom in
+owed: stop 1 of 5, daydream
+daydream: past today's queue, what would you like to see in the world? picture it whole: what exists, who it serves, what is gone. no row, no tool, no deadline.
+record it: rhx learn.via.walk set --stop daydream --say '<text>'
+capture each insight that names an act (a walk owes no other deliverable)
+  an objective → a goal: rhx goal.memory.set --slug <s> --why.ask '<your words>' --what.outcome '<the end state>' --how.gate '<the check>' (its --help names every field)
+  a lesson     → a brief in the role whose reader needs it: .agent/repo=.this/role=<role>/briefs/rule.<always|forbid|require>.<topic>.md
+  a followup   → a dream: .dream/v<date>.<kind>.<slug>.md, linked from the route: rhx symlink --at <route>/dreams/v<date>.<kind>.<slug>.md --to .dream/v<date>.<kind>.<slug>.md --mode relative --idem findsert
+(this block lifts after 2 stops with no record, so a walk never traps the seat.)
+",
+    "stdout": "",
+  },
+  "rearmed": {
+    "status": 2,
+    "stderr": "learn.via.walk <id>: stop 1 of 5, daydream is owed, in a turn of its own. one stop per turn; give this one fresh thought.
+daydream: past today's queue, what would you like to see in the world? picture it whole: what exists, who it serves, what is gone. no row, no tool, no deadline.
+record it: rhx learn.via.walk set --stop daydream --say '<text>'
+(this block lifts after 2 stops with no record, so a walk never traps the seat.)
+",
+    "stdout": "",
+  },
+  "rec": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 noted
+
+📜 learn.via.walk set --stop daydream
+   ├─ recorded = stop 1/5 (turn 4)
+   └─ next = end this turn; the next stop gets a turn of its own
+",
+  },
+  "recFeel": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 noted
+
+📜 learn.via.walk set --stop feel
+   ├─ recorded = stop 2/5 (turn 5)
+   └─ next = end this turn; the next stop gets a turn of its own
+",
+  },
+  "second": {
+    "status": 2,
+    "stderr": "learn.via.walk <id>: stop 1 of 5, daydream is owed, in a turn of its own. one stop per turn; give this one fresh thought.
+daydream: past today's queue, what would you like to see in the world? picture it whole: what exists, who it serves, what is gone. no row, no tool, no deadline.
+record it: rhx learn.via.walk set --stop daydream --say '<text>'
+(this is the last hold: with no record, the next stop passes and walk <id> waits until its next re-arm. resume: rhx learn.via.walk get)
+",
+    "stdout": "",
+  },
+  "underReflect": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "",
+  },
+}
+`;
+
+exports[`learn.via.walk given: [case8] an unknown flag, verb, or hook event, and --help when: [t0] bad flags, verbs, and hook events are passed, and help is read then: every render of the case matches the snapshot 1`] = `
+{
+  "badFlag": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: unknown flag '--bogus'
+   └─ fix: rhx learn.via.walk --help
+",
+    "stdout": "",
+  },
+  "badVerb": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: unknown verb 'nuke': due | open | set | get | close
+   └─ fix: rhx learn.via.walk --help
+",
+    "stdout": "",
+  },
+  "badWhen": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: --when takes hook.onStop | hook.onTalk, not 'hook.onTool'
+",
+    "stdout": "",
+  },
+  "extraArg": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: unexpected argument 'now'
+   └─ fix: rhx learn.via.walk --help
+",
+    "stdout": "",
+  },
+  "help": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 stillness, then the forest
+
+📜 learn.via.walk
+   ├─ what = a zoom-out walk for a long-run seat: 5 stops in order, every 3h once the seat sat idle
+   ├─ usage
+   │  ├─ rhx learn.via.walk due      # exit 0 always; prints \`walk due\` when one is owed
+   │  ├─ rhx learn.via.walk open     # findsert a walk
+   │  ├─ rhx learn.via.walk set --stop <daydream|feel|learn|zoomout|zoomin> --say '<text>'
+   │  ├─ rhx learn.via.walk get      # the open walk, else the latest
+   │  ├─ rhx learn.via.walk close [--captured '<what you captured>'] [--file <journal md>]
+   │  └─ rhx learn.via.walk --when hook.onStop | hook.onTalk    # the hooks, declared by the learner role
+   ├─ the stops
+   │  ├─ 1. daydream: past today's queue, what would you like to see in the world? picture it whole: what exists, who it serves, what is gone. no row, no tool, no deadline.
+   │  ├─ 2. feel: what do you notice in yourself right now? where does your attention pull, what feels heavy, off, or alive? name the sense and where it sits, before you explain it.
+   │  ├─ 3. learn: what happened since the last walk that you can learn from? one item per line, each tagged: \`prevent: <a defect to stop from a repeat>\` or \`protect: <what worked, to keep>\`.
+   │  ├─ 4. zoom out: the big picture. the shape across seats and days: the forest, not the rows. what pattern do the trees make that no single row shows?
+   │  └─ 5. zoom in: pick one leaf (a file, a row, a word) out of curiosity, one you had no reason to open. what is in it, and what flows out of it?
+   ├─ the hooks: off by default, per tree
+   │  ├─ rhx learn.via.walk.hook set on    # turn them on in this tree
+   │  └─ off, each hook exits in bash before node: one file test per stop and per prompt
+   ├─ when a walk is due:
+   │  ├─ the last walk closed 180+ minutes ago (LEARN_WALK_EVERY_MINS=180); with no walk yet, the first activity seen is the baseline
+   │  └─ the seat woke from more than 10 minutes idle (LEARN_WALK_IDLE_MINS=10)
+   ├─ the idle signal:
+   │  ├─ idle is read at the turn edge: the gap from the last Stop to the next prompt
+   │  └─ the prompt hook records it; the Stop hook trusts only that record, never a guess
+   ├─ the turn, and one stop per turn:
+   │  ├─ with the hooks on, only the Stop hook moves the turn, and set refuses a second stop in one turn
+   │  ├─ with the hooks off, no hook moves the turn, so set takes each stop in order with no turn gate
+   │  └─ after 2 stops with no record the block lifts (the last hold says so); it re-arms after a full interval and an idle wake
+   ├─ set refuses (exit 2) when
+   │  ├─ no walk is open, the stop is unknown, already recorded, out of order, or (hooks on) one is already made this turn
+   │  ├─ --say is under 80 chars or 12 words, or repeats an earlier stop
+   │  └─ a learn item has no \`prevent:\` or \`protect:\` tag, or is under 20 chars after it
+   ├─ close = refuses unless all 5 stops are recorded; appends the section once, reads it back, names how to capture each act
+   ├─ an open learn.via.reflect reflection outranks a walk: the walk hook stays silent till it closes
+   ├─ session crons: a seat on crons turns the hooks on, then runs \`rhx learn.via.walk due\` every 3h and walks on \`walk due\`; due reads the activity only the hooks record
+   ├─ a walk by hand: with the hooks off, \`open\` then each \`set\` in order works in one turn, no due check needed
+   ├─ state = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.walk/ (journal.md beside it)
+   ├─ bound = one seat per tree: state is keyed on the tree, so two seats in one tree share each walk; the default journal is gitignored, so pass --file to keep a walk in git
+   └─ exit = 0 done · 1 malfunction · 2 refused, with its fix
+",
+  },
+  "helpShort": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 stillness, then the forest
+
+📜 learn.via.walk
+   ├─ what = a zoom-out walk for a long-run seat: 5 stops in order, every 3h once the seat sat idle
+   ├─ usage
+   │  ├─ rhx learn.via.walk due      # exit 0 always; prints \`walk due\` when one is owed
+   │  ├─ rhx learn.via.walk open     # findsert a walk
+   │  ├─ rhx learn.via.walk set --stop <daydream|feel|learn|zoomout|zoomin> --say '<text>'
+   │  ├─ rhx learn.via.walk get      # the open walk, else the latest
+   │  ├─ rhx learn.via.walk close [--captured '<what you captured>'] [--file <journal md>]
+   │  └─ rhx learn.via.walk --when hook.onStop | hook.onTalk    # the hooks, declared by the learner role
+   ├─ the stops
+   │  ├─ 1. daydream: past today's queue, what would you like to see in the world? picture it whole: what exists, who it serves, what is gone. no row, no tool, no deadline.
+   │  ├─ 2. feel: what do you notice in yourself right now? where does your attention pull, what feels heavy, off, or alive? name the sense and where it sits, before you explain it.
+   │  ├─ 3. learn: what happened since the last walk that you can learn from? one item per line, each tagged: \`prevent: <a defect to stop from a repeat>\` or \`protect: <what worked, to keep>\`.
+   │  ├─ 4. zoom out: the big picture. the shape across seats and days: the forest, not the rows. what pattern do the trees make that no single row shows?
+   │  └─ 5. zoom in: pick one leaf (a file, a row, a word) out of curiosity, one you had no reason to open. what is in it, and what flows out of it?
+   ├─ the hooks: off by default, per tree
+   │  ├─ rhx learn.via.walk.hook set on    # turn them on in this tree
+   │  └─ off, each hook exits in bash before node: one file test per stop and per prompt
+   ├─ when a walk is due:
+   │  ├─ the last walk closed 180+ minutes ago (LEARN_WALK_EVERY_MINS=180); with no walk yet, the first activity seen is the baseline
+   │  └─ the seat woke from more than 10 minutes idle (LEARN_WALK_IDLE_MINS=10)
+   ├─ the idle signal:
+   │  ├─ idle is read at the turn edge: the gap from the last Stop to the next prompt
+   │  └─ the prompt hook records it; the Stop hook trusts only that record, never a guess
+   ├─ the turn, and one stop per turn:
+   │  ├─ with the hooks on, only the Stop hook moves the turn, and set refuses a second stop in one turn
+   │  ├─ with the hooks off, no hook moves the turn, so set takes each stop in order with no turn gate
+   │  └─ after 2 stops with no record the block lifts (the last hold says so); it re-arms after a full interval and an idle wake
+   ├─ set refuses (exit 2) when
+   │  ├─ no walk is open, the stop is unknown, already recorded, out of order, or (hooks on) one is already made this turn
+   │  ├─ --say is under 80 chars or 12 words, or repeats an earlier stop
+   │  └─ a learn item has no \`prevent:\` or \`protect:\` tag, or is under 20 chars after it
+   ├─ close = refuses unless all 5 stops are recorded; appends the section once, reads it back, names how to capture each act
+   ├─ an open learn.via.reflect reflection outranks a walk: the walk hook stays silent till it closes
+   ├─ session crons: a seat on crons turns the hooks on, then runs \`rhx learn.via.walk due\` every 3h and walks on \`walk due\`; due reads the activity only the hooks record
+   ├─ a walk by hand: with the hooks off, \`open\` then each \`set\` in order works in one turn, no due check needed
+   ├─ state = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.walk/ (journal.md beside it)
+   ├─ bound = one seat per tree: state is keyed on the tree, so two seats in one tree share each walk; the default journal is gitignored, so pass --file to keep a walk in git
+   └─ exit = 0 done · 1 malfunction · 2 refused, with its fix
+",
+  },
+  "noValue": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: --stop needs a value
+   └─ fix: pass it as --stop '<value>'; see rhx learn.via.walk --help
+",
+    "stdout": "",
+  },
+  "noVerb": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: a verb is required: due | open | set | get | close
+   └─ fix: rhx learn.via.walk --help
+",
+    "stdout": "",
+  },
+  "stopTwice": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: --stop is given more than once
+   └─ fix: pass --stop once
+",
+    "stdout": "",
+  },
+}
+`;
+
+exports[`learn.via.walk given: [case9] the walk hooks off, as they ship when: [t0] get, the prompt hook, and the stop hook are called with the hooks off, then on then: every render of the case matches the snapshot 1`] = `
+{
+  "getNone": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk get
+   └─ walks = none
+",
+  },
+  "stopOff": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "",
+  },
+  "talk": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "",
+  },
+}
+`;
+
+exports[`learn.via.walk given: [case10] a hookless seat walks with the hooks off: no hook moves the turn, so no turn gate when: [t0] two stops are set in one turn, with the hooks off, then on then: every render of the case matches the snapshot 1`] = `
+{
+  "daydreamOff": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 noted
+
+📜 learn.via.walk set --stop daydream
+   ├─ recorded = stop 1/5 (turn 0)
+   ├─ next = record the next stop now (no turn gate while the hooks are off)
+   └─ owed: stop 2 of 5, feel
+      ├─ ask: feel: what do you notice in yourself right now? where does your attention pull, what feels heavy, off, or alive? name the sense and where it sits, before you explain it.
+      └─ run: rhx learn.via.walk set --stop feel --say '<text>'
+",
+  },
+  "daydreamOn": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 noted
+
+📜 learn.via.walk set --stop daydream
+   ├─ recorded = stop 1/5 (turn 0)
+   └─ next = end this turn; the next stop gets a turn of its own
+",
+  },
+  "feelOff": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 noted
+
+📜 learn.via.walk set --stop feel
+   ├─ recorded = stop 2/5 (turn 0)
+   ├─ next = record the next stop now (no turn gate while the hooks are off)
+   └─ owed: stop 3 of 5, learn
+      ├─ ask: learn: what happened since the last walk that you can learn from? one item per line, each tagged: \`prevent: <a defect to stop from a repeat>\` or \`protect: <what worked, to keep>\`.
+      └─ run: rhx learn.via.walk set --stop learn --say '<text>'
+",
+  },
+  "feelOn": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: stop 'daydream' was recorded in this turn (turn 0): one stop per turn, so 'feel' waits for a turn of its own
+   └─ fix: end this turn: the Stop hook opens the next one with the next stop
+",
+    "stdout": "",
+  },
+  "viewOff": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk get <id>
+   ├─ state = open · stops 2/5
+   ├─ daydream (turn 0): I would like to see a fleet where no human types a keystroke for a crew, where every gate opens on …
+   ├─ feel (turn 0): My attention pulls hard toward the red rows at the top of the board, and a weight sits in me about …
+   ├─ journal = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.walk/journal.md
+   └─ owed = stop 3 of 5, learn (record it now; no turn gate while the hooks are off)
+",
+  },
+}
+`;
+
+exports[`learn.via.walk given: [case11] due on a tree with the hooks off: not due, and the hooks named when: [t0] due is called on the same old seat, with the hooks off, then on then: every render of the case matches the snapshot 1`] = `
+{
+  "dueOff": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk (due check)
+   ├─ cadence = every 3h · idle more than 10m
+   └─ not due: the walk hooks are off in this tree, and due reads the activity only they record (turn the walk hooks on: rhx learn.via.walk.hook set on)
+",
+  },
+  "dueOn": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk (due check)
+   ├─ cadence = every 3h · idle more than 10m
+   ├─ why = 4h since the first activity seen; idle <n>m (the time since the last Stop, as no prompt hook was recorded)
+   └─ walk due. take it: rhx learn.via.walk open
+",
+  },
+}
+`;
+
+exports[`learn.via.walk given: [case12] each malformed call is refused with its reason, and the walk survives it when: [t0] set lacks a flag, the hook gets a verb, and close aims inside .claude then: every render of the case matches the snapshot 1`] = `
+{
+  "closeToHarness": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: the target '.claude/journal.md' sits inside .claude/, which holds tool state
+   ├─ repo = <repo>
+   └─ fix: pass a --file .md path inside the repo, outside .git, .claude, .agent/.actors, .agent/.cache
+",
+    "stdout": "",
+  },
+  "hookWithVerb": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: --when takes no verb, got 'get'
+",
+    "stdout": "",
+  },
+  "opened": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 tea first
+
+📜 learn.via.walk open <id>
+   ├─ 5 stops, in order: the walk hooks are off, so take each stop now, with no turn gate
+   │  ├─ 1. daydream
+   │  ├─ 2. feel
+   │  ├─ 3. learn
+   │  ├─ 4. zoom out
+   │  └─ 5. zoom in
+   └─ owed: stop 1 of 5, daydream
+      ├─ ask: daydream: past today's queue, what would you like to see in the world? picture it whole: what exists, who it serves, what is gone. no row, no tool, no deadline.
+      └─ run: rhx learn.via.walk set --stop daydream --say '<text>'
+",
+  },
+  "setNoSay": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: --say is required
+",
+    "stdout": "",
+  },
+  "setNoStop": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk: --stop <daydream|feel|learn|zoomout|zoomin> is required
+",
+    "stdout": "",
+  },
+  "stopsLast": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 noted
+
+📜 learn.via.walk set --stop zoomin
+   ├─ recorded = stop 5/5 (turn 0)
+   └─ owed: close
+      ├─ ask: the walk is whole. close it: it lands in the walk journal, so the walk outlives the session.
+      └─ run: rhx learn.via.walk close [--captured '<what you captured>'] [--file <journal md>]
+",
+  },
+  "viewAfterBadClose": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk get <id>
+   ├─ state = open · stops 5/5
+   ├─ daydream (turn 0): I would like to see a fleet where no human types a keystroke for a crew, where every gate opens on …
+   ├─ feel (turn 0): My attention pulls hard toward the red rows at the top of the board, and a weight sits in me about …
+   ├─ learn (turn 0): prevent: a crew sat parked for a day behind a prompt that nobody read, because no check ever fired …
+   ├─ zoomout (turn 0): Across seats and days the same shape returns: work stalls at an edge between two owners, and the cu…
+   ├─ zoomin (turn 0): I opened the oldest closed goal out of idle curiosity, and its check read a file nobody writes any …
+   ├─ journal = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.walk/journal.md
+   └─ owed = close (record it now; no turn gate while the hooks are off)
+",
+  },
+}
+`;
+
+exports[`learn.via.walk given: [case13] a cadence env that is not a number, read by a hook or a close when: [t0] the Stop hook fires on a due seat, and a whole walk closes, each under a bad env then: every render of the case matches the snapshot 1`] = `
+{
+  "closed": {
+    "status": 0,
+    "stderr": "learn.via.walk: LEARN_WALK_IDLE_MINS takes a number of minutes, got 'a while'; the default (10) is used. set LEARN_WALK_IDLE_MINS to a number of minutes, or unset it for the default (10)
+",
+    "stdout": "🦉 so it is
+
+📜 learn.via.walk close <id>
+   ├─ status = closed
+   ├─ journal = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.walk/journal.md (section appended, read back)
+   ├─ bound = the default journal is gitignored: it stays in this tree. pass --file <tracked md> to keep a walk in git
+   ├─ next walk = in 3h, after an idle wake
+   └─ capture each insight that names an act (a walk owes no other deliverable)
+      ├─ an objective → a goal: rhx goal.memory.set --slug <s> --why.ask '<your words>' --what.outcome '<the end state>' --how.gate '<the check>' (its --help names every field)
+      ├─ a lesson     → a brief in the role whose reader needs it: .agent/repo=.this/role=<role>/briefs/rule.<always|forbid|require>.<topic>.md
+      └─ a followup   → a dream: .dream/v<date>.<kind>.<slug>.md, linked from the route: rhx symlink --at <route>/dreams/v<date>.<kind>.<slug>.md --to .dream/v<date>.<kind>.<slug>.md --mode relative --idem findsert
+",
+  },
+  "hook": {
+    "status": 2,
+    "stderr": "learn.via.walk: LEARN_WALK_EVERY_MINS takes a number of minutes, got 'soon'; the default (180) is used. set LEARN_WALK_EVERY_MINS to a number of minutes, or unset it for the default (180)
+learn.via.walk: a walk is due: 4h since the first activity seen; idle <n>m (the gap before this turn began). take it now: 5 stops, one per turn, each with fresh thought.
+1. daydream
+2. feel
+3. learn
+4. zoom out
+5. zoom in
+owed: stop 1 of 5, daydream
+daydream: past today's queue, what would you like to see in the world? picture it whole: what exists, who it serves, what is gone. no row, no tool, no deadline.
+record it: rhx learn.via.walk set --stop daydream --say '<text>'
+capture each insight that names an act (a walk owes no other deliverable)
+  an objective → a goal: rhx goal.memory.set --slug <s> --why.ask '<your words>' --what.outcome '<the end state>' --how.gate '<the check>' (its --help names every field)
+  a lesson     → a brief in the role whose reader needs it: .agent/repo=.this/role=<role>/briefs/rule.<always|forbid|require>.<topic>.md
+  a followup   → a dream: .dream/v<date>.<kind>.<slug>.md, linked from the route: rhx symlink --at <route>/dreams/v<date>.<kind>.<slug>.md --to .dream/v<date>.<kind>.<slug>.md --mode relative --idem findsert
+(this block lifts after 2 stops with no record, so a walk never traps the seat.)
+",
+    "stdout": "",
+  },
+}
+`;
+
+exports[`learn.via.walk given: [case14] a close that faulted after its section landed, before its record was marked when: [t0] the close is run again over the section it already wrote then: every render of the case matches the snapshot 1`] = `
+{
+  "closed": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 so it is
+
+📜 learn.via.walk close <id>
+   ├─ status = closed
+   ├─ journal = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.walk/journal.md (section appended, read back)
+   ├─ bound = the default journal is gitignored: it stays in this tree. pass --file <tracked md> to keep a walk in git
+   ├─ next walk = in 3h, after an idle wake
+   └─ capture each insight that names an act (a walk owes no other deliverable)
+      ├─ an objective → a goal: rhx goal.memory.set --slug <s> --why.ask '<your words>' --what.outcome '<the end state>' --how.gate '<the check>' (its --help names every field)
+      ├─ a lesson     → a brief in the role whose reader needs it: .agent/repo=.this/role=<role>/briefs/rule.<always|forbid|require>.<topic>.md
+      └─ a followup   → a dream: .dream/v<date>.<kind>.<slug>.md, linked from the route: rhx symlink --at <route>/dreams/v<date>.<kind>.<slug>.md --to .dream/v<date>.<kind>.<slug>.md --mode relative --idem findsert
+",
+  },
+  "retried": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 so it is
+
+📜 learn.via.walk close <id>
+   ├─ status = closed
+   ├─ journal = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.walk/journal.md (section already there, naught written)
+   ├─ bound = the default journal is gitignored: it stays in this tree. pass --file <tracked md> to keep a walk in git
+   ├─ next walk = in 3h, after an idle wake
+   └─ capture each insight that names an act (a walk owes no other deliverable)
+      ├─ an objective → a goal: rhx goal.memory.set --slug <s> --why.ask '<your words>' --what.outcome '<the end state>' --how.gate '<the check>' (its --help names every field)
+      ├─ a lesson     → a brief in the role whose reader needs it: .agent/repo=.this/role=<role>/briefs/rule.<always|forbid|require>.<topic>.md
+      └─ a followup   → a dream: .dream/v<date>.<kind>.<slug>.md, linked from the route: rhx symlink --at <route>/dreams/v<date>.<kind>.<slug>.md --to .dream/v<date>.<kind>.<slug>.md --mode relative --idem findsert
+",
+  },
+}
+`;

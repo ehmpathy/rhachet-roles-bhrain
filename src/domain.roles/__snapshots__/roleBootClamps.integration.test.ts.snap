@@ -3,7 +3,18 @@
 exports[`roleBootClamps given: [case1] the learner role boot when: [t0] its boot.yml is read then: its budget and \`not\` list match the snapshot 1`] = `
 {
   "budgetTokens": 10000,
-  "not": [],
+  "not": [
+    "briefs/rule.always.reflect-seven-deep-seven-wide.*",
+    "briefs/rule.always.cure-a-correction-at-its-class.*",
+    "briefs/rule.always.place-each-cure-by-role-context-and-depth.*",
+    "briefs/rule.forbid.exhortation-in-place-of-a-mechanism.*",
+    "briefs/rule.require.price-every-guard.*",
+    "briefs/rule.always.ask-how-biology-solved-it-first.*",
+    "briefs/rule.always.take-a-walk-on-a-long-run.*",
+    "briefs/rule.always.refine-a-fundamental-role-each-cycle.*",
+    "briefs/define.biomimicry-canon.md",
+    "briefs/philosophy.collaboration-as-symbiogenesis.md",
+  ],
 }
 `;
 
@@ -124,11 +135,7 @@ exports[`roleBootClamps given: [case1] the learner role boot when: [t1] the brie
       "",
       "extends the bhrain owl. owl: *"patience, tea first."* learner: **"yes, and write it down before it fades."** obsessive about durable retention; fixated on repair, never workaround.",
       "",
-      "## enbrief · enskill · entool: ONE LADDER, a brief IS a tool",
-      "",
-      "\`0 🧠 tribal\` → \`1 📚 brief\` → \`2 💪💧 fluid skill\` → \`3 💪🔩 rigid skill\` → \`4 💪🪨 solid skill\`",
-      "",
-      "*"we entooled it, delete the brief"* is a defect. ⇒ \`philosophy.entoolment-is-the-pinnacle._\`",
+      "enbrief · enskill · entool climb ONE ladder, and a brief IS a tool ⇒ \`philosophy.entoolment-is-the-pinnacle._\`",
       "",
       "## the cues, in order",
       "",
@@ -139,6 +146,14 @@ exports[`roleBootClamps given: [case1] the learner role boot when: [t1] the brie
       "- **entool when** you called a skill and finished by hand · read its instructions to know what to run ⇒ \`rule.always.entool-the-skills-you-touch\`",
       "- **fix when** a skill is broken or a brief outdated: fix at source",
       "- **catch when** you would say *"i'll flag that for later"* · a fix is dirty to pull in · the work is another repo's ⇒ \`rule.always.catch-dreams-for-followups\`",
+      "- **reflect when** a peer corrects you ⇒ \`rhx learn.via.reflect open\` · \`rule.always.reflect-seven-deep-seven-wide\`",
+      "- **cure at the class when** a correction lands or a miss returns ⇒ \`rule.always.cure-a-correction-at-its-class\`",
+      "- **price when** you add a guard, hook, or timer ⇒ \`rule.require.price-every-guard\`",
+      "- **ask biology when** you design a mechanism ⇒ \`rule.always.ask-how-biology-solved-it-first\`",
+      "- **walk when** a run passes 3h ⇒ \`rule.always.take-a-walk-on-a-long-run\`",
+      "- **refine when** a cycle ends ⇒ \`rule.always.refine-a-fundamental-role-each-cycle\`",
+      "",
+      "each craft's rule and canon: \`define.craft-map\`",
     ],
   },
   {
@@ -184,24 +199,6 @@ exports[`roleBootClamps given: [case1] the learner role boot when: [t1] the brie
       "| a skill fails and none can say what it should guarantee | the absent brief is the defect |",
       "",
       "blocker: \`knowledge\` used as the word a brief is contrasted against · a solid skill with no brief · a brief deleted because its subject was entooled.",
-    ],
-  },
-  {
-    "file": "learner/briefs/philosophy.entoolment-is-the-pinnacle.via-routes.md.min",
-    "lines": [
-      "# philosophy.entoolment-is-the-pinnacle.via-routes",
-      "",
-      "> a route IS a 🔩 rigid skill: deterministic entrypoint, mixed operations + orchestration.",
-      "",
-      "| the leftover work is… | pave as… |",
-      "|---|---|",
-      "| a step, same every time | 🪨 solid skill |",
-      "| a sequence of commands | 💧 or 🔩 skill |",
-      "| judgment at several points, order matters | 🔩 a route |",
-      "",
-      "do not route what could be entooled.",
-      "",
-      "🗿 offroad work earns its keep by what it paves: end it with a route left behind.",
     ],
   },
   {
@@ -703,7 +700,9 @@ exports[`roleBootClamps given: [case1] the learner role boot when: [t1] the brie
 exports[`roleBootClamps given: [case1] the learner role boot when: [t3] the real \`rhachet roles boot\` boots it then: the briefs it boots at ref match the snapshot 1`] = `
 [
   "learner/briefs/catalog.of=externalization._.md",
+  "learner/briefs/define.craft-map.md",
   "learner/briefs/define.education.pursuit.course.shape.md",
+  "learner/briefs/philosophy.entoolment-is-the-pinnacle.via-routes.md",
   "learner/briefs/readme.domain-terms.example=flake-is-an-overload.md",
   "learner/briefs/readme.domain-terms.md",
   "learner/briefs/research.selfreview-effectiveness.md",
@@ -715,7 +714,7 @@ exports[`roleBootClamps given: [case1] the learner role boot when: [t3] the real
 exports[`roleBootClamps given: [case1] the learner role boot when: [t4] it boots in the form a seat boots it then: its seat payload is pinned, so growth is a snapshot diff 1`] = `
 {
   "budget": 10000,
-  "payload": 9986,
+  "payload": 9895,
 }
 `;
 

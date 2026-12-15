@@ -1,0 +1,1206 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`learn.via.reflect given: [case1] a reflection just opened when: [t0] open is called with bad and good args, and help is read then: every render of the case matches the snapshot 1`] = `
+{
+  "argExtra": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: unexpected argument 'extra'
+   └─ fix: rhx learn.via.reflect --help
+",
+    "stdout": "",
+  },
+  "badSlug": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: --slug 'Bad Slug' must be lowercase letters, digits, '.', '_' or '-', and start with a letter or digit
+",
+    "stdout": "",
+  },
+  "help": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 7 deep, 7 wide
+
+📜 learn.via.reflect
+   ├─ what = a 7-deep, 7-wide reflection on a correction, that drives itself
+   ├─ usage
+   │  ├─ rhx learn.via.reflect open --slug <class> --about '<the correction, one line>' [--file <reflection md>]
+   │  ├─ rhx learn.via.reflect set --slug <s> --depth N --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+   │  ├─ rhx learn.via.reflect set --slug <s> --wide K --fix '<fix>' --kind solid|fluid --owner '<seat or repo>'
+   │  ├─ rhx learn.via.reflect get [--slug <s>]
+   │  ├─ rhx learn.via.reflect close --slug <s> [--file <reflection md>]    # the file is owed once: at open or here
+   │  ├─ rhx learn.via.reflect del --slug <s>    # drop one opened by mistake, or abandoned
+   │  └─ rhx learn.via.reflect --when hook.onStop    # the Stop hook, declared by the learner role
+   ├─ the loop
+   │  ├─ each accepted set prints the next question, the prior answer in view; answer it at once
+   │  └─ depth comes from the answers: each depth builds on the last one, never sideways
+   ├─ set refuses (exit 2) when
+   │  ├─ the slug is not open, or already closed
+   │  ├─ a depth or wide is skipped, or already recorded
+   │  ├─ a depth shares no cause word with the last depth's why or skepticized revision (sideways)
+   │  ├─ --why is under 120 chars or 15 words; --skepticized under 80 chars or 10 words
+   │  ├─ an answer or fix repeats an earlier one
+   │  ├─ depth 7 names a file, a pr number, or a date: it must state the class
+   │  ├─ a wide comes before depth 7, or a solid fix reads as a promise held in memory
+   │  └─ the fix leaves fewer than 4 solid of 7 within reach
+   ├─ close = refuses unless 7 deep, 7 wide, 4+ solid; appends the section once, reads it back
+   ├─ the Stop hook = blocks with the next question; after 2 stops with no record it lifts (the last hold says so), and the reflection sleeps until its next set
+   ├─ state = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.reflect/
+   ├─ bound = one seat per tree: state is keyed on the tree, so two seats in one tree share each reflection and its stalls
+   └─ exit = 0 done · 1 malfunction · 2 refused, with its fix
+",
+  },
+  "helpShort": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 7 deep, 7 wide
+
+📜 learn.via.reflect
+   ├─ what = a 7-deep, 7-wide reflection on a correction, that drives itself
+   ├─ usage
+   │  ├─ rhx learn.via.reflect open --slug <class> --about '<the correction, one line>' [--file <reflection md>]
+   │  ├─ rhx learn.via.reflect set --slug <s> --depth N --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+   │  ├─ rhx learn.via.reflect set --slug <s> --wide K --fix '<fix>' --kind solid|fluid --owner '<seat or repo>'
+   │  ├─ rhx learn.via.reflect get [--slug <s>]
+   │  ├─ rhx learn.via.reflect close --slug <s> [--file <reflection md>]    # the file is owed once: at open or here
+   │  ├─ rhx learn.via.reflect del --slug <s>    # drop one opened by mistake, or abandoned
+   │  └─ rhx learn.via.reflect --when hook.onStop    # the Stop hook, declared by the learner role
+   ├─ the loop
+   │  ├─ each accepted set prints the next question, the prior answer in view; answer it at once
+   │  └─ depth comes from the answers: each depth builds on the last one, never sideways
+   ├─ set refuses (exit 2) when
+   │  ├─ the slug is not open, or already closed
+   │  ├─ a depth or wide is skipped, or already recorded
+   │  ├─ a depth shares no cause word with the last depth's why or skepticized revision (sideways)
+   │  ├─ --why is under 120 chars or 15 words; --skepticized under 80 chars or 10 words
+   │  ├─ an answer or fix repeats an earlier one
+   │  ├─ depth 7 names a file, a pr number, or a date: it must state the class
+   │  ├─ a wide comes before depth 7, or a solid fix reads as a promise held in memory
+   │  └─ the fix leaves fewer than 4 solid of 7 within reach
+   ├─ close = refuses unless 7 deep, 7 wide, 4+ solid; appends the section once, reads it back
+   ├─ the Stop hook = blocks with the next question; after 2 stops with no record it lifts (the last hold says so), and the reflection sleeps until its next set
+   ├─ state = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.reflect/
+   ├─ bound = one seat per tree: state is keyed on the tree, so two seats in one tree share each reflection and its stalls
+   └─ exit = 0 done · 1 malfunction · 2 refused, with its fix
+",
+  },
+  "noAbout": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: --about '<the correction, one line>' is required (10+ chars)
+",
+    "stdout": "",
+  },
+  "noOpen": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: no open reflection 'never-opened'. open it first
+   └─ fix: rhx learn.via.reflect open --slug never-opened --about '<the correction>'
+",
+    "stdout": "",
+  },
+  "opened": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 stillness, then depth
+
+📜 learn.via.reflect open read-before-order
+   ├─ about = an order was sent before the pane was read
+   ├─ file = none yet: close owes --file <reflection md>
+   ├─ loop = it drives itself: each set prints the next question; answer it at once, each depth one cause above the one before
+   └─ owed: depth 1
+      ├─ ask: why1, the act: why did you do the act the correction names? name the belief or habit that moved you, not the act itself.
+      └─ run: rhx learn.via.reflect set --slug read-before-order --depth 1 --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+",
+  },
+  "reopened": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 roots run deep
+
+📜 learn.via.reflect open read-before-order
+   ├─ status = already open (findsert)
+   ├─ state = open · deep 0/7 · wide 0/7 · solid 0 (4+ needed)
+   └─ owed: depth 1
+      ├─ ask: why1, the act: why did you do the act the correction names? name the belief or habit that moved you, not the act itself.
+      └─ run: rhx learn.via.reflect set --slug read-before-order --depth 1 --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+",
+  },
+  "slugTwice": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: --slug is given more than once
+   └─ fix: pass --slug once
+",
+    "stdout": "",
+  },
+}
+`;
+
+exports[`learn.via.reflect given: [case1] a reflection just opened when: [t0] open is called with bad and good args, and help is read then: the open renders as a tree 1`] = `
+"🦉 stillness, then depth
+
+📜 learn.via.reflect open read-before-order
+   ├─ about = an order was sent before the pane was read
+   ├─ file = none yet: close owes --file <reflection md>
+   ├─ loop = it drives itself: each set prints the next question; answer it at once, each depth one cause above the one before
+   └─ owed: depth 1
+      ├─ ask: why1, the act: why did you do the act the correction names? name the belief or habit that moved you, not the act itself.
+      └─ run: rhx learn.via.reflect set --slug read-before-order --depth 1 --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+"
+`;
+
+exports[`learn.via.reflect given: [case2] the loop drives itself, and a sideways depth is refused when: [t0] a reflection is opened, answered at depth 1 and 2, and stopped then: every render of the case matches the snapshot 1`] = `
+{
+  "afterRefusal": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.reflect get read-before-order
+   ├─ about = an order was sent before the pane was read
+   ├─ file = none yet: close owes --file <reflection md>
+   ├─ state = open · deep 1/7 · wide 0/7 · solid 0 (4+ needed)
+   ├─ deep
+   │  └─ 1 (turn 0)
+   │     ├─ why: I sent the order before I read the pane because the cycle prompt cast the tick as a sweep to finish, so speed felt like the duty and a read felt like delay on the sweep.
+   │     └─ skepticized: Strongest case against: the prompt may truly have ordered speed, so the cause is the order and not my habit. Revision: the order never forbade a read, so the habit still stands.
+   ├─ wide = none yet
+   └─ owed = depth 2
+",
+  },
+  "d1": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 noted
+
+📜 learn.via.reflect set --depth 1
+   ├─ recorded = depth 1/7
+   └─ owed: depth 2
+      ├─ ask: why2, the habit: why did that belief or habit hold in you? which rule, cue, or reward kept it in place?
+      ├─ depth 1 answered: I sent the order before I read the pane because the cycle prompt cast the tick as a sweep to finish, so speed felt like the duty and a read felt like delay on the sweep.
+      ├─ climb one cause above the depth 1 answer.
+      └─ run: rhx learn.via.reflect set --slug read-before-order --depth 2 --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+",
+  },
+  "d2": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 noted
+
+📜 learn.via.reflect set --depth 2
+   ├─ recorded = depth 2/7
+   └─ owed: depth 3
+      ├─ ask: why3, the formation: why did that habit form? what in your role, your measures, or your tools rewarded it?
+      ├─ depth 2 answered: That cast held because my boot lists acts to run each tick yet carries no refusal that fires when an act lacks evidence, so the cue to look first never competes with the cue to move.
+      ├─ climb one cause above the depth 2 answer.
+      └─ run: rhx learn.via.reflect set --slug read-before-order --depth 3 --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+",
+  },
+  "d2Again": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: depth 2 is already recorded; records are append-only
+   └─ fix: see what is owed: rhx learn.via.reflect get --slug read-before-order
+",
+    "stdout": "",
+  },
+  "d2Sideways": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: depth 2 refused, naught recorded (retry it at once)
+   └─ depth 2 goes sideways: it shares no cause word with depth 1's why or skepticized revision. name the cause of THAT answer, in its own words
+",
+    "stdout": "",
+  },
+  "hook": {
+    "status": 2,
+    "stderr": "learn.via.reflect read-before-order: depth 3 is owed. go deeper on the last answer; each set prints the one after it.
+about: an order was sent before the pane was read
+why3, the formation: why did that habit form? what in your role, your measures, or your tools rewarded it?
+depth 2 answered: That cast held because my boot lists acts to run each tick yet carries no refusal that fires when an act lacks evidence, so the cue to look first never competes with the cue to move.
+climb one cause above the depth 2 answer.
+record it: rhx learn.via.reflect set --slug read-before-order --depth 3 --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+(this block lifts after 2 stops with no record, so a stuck reflection never traps the seat. not yours? rhx learn.via.reflect del --slug read-before-order)
+",
+    "stdout": "",
+  },
+}
+`;
+
+exports[`learn.via.reflect given: [case2] the loop drives itself, and a sideways depth is refused when: [t0] a reflection is opened, answered at depth 1 and 2, and stopped then: the next question and the sideways refusal render as trees 1`] = `
+"🦉 noted
+
+📜 learn.via.reflect set --depth 1
+   ├─ recorded = depth 1/7
+   └─ owed: depth 2
+      ├─ ask: why2, the habit: why did that belief or habit hold in you? which rule, cue, or reward kept it in place?
+      ├─ depth 1 answered: I sent the order before I read the pane because the cycle prompt cast the tick as a sweep to finish, so speed felt like the duty and a read felt like delay on the sweep.
+      ├─ climb one cause above the depth 1 answer.
+      └─ run: rhx learn.via.reflect set --slug read-before-order --depth 2 --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+"
+`;
+
+exports[`learn.via.reflect given: [case2] the loop drives itself, and a sideways depth is refused when: [t0] a reflection is opened, answered at depth 1 and 2, and stopped then: the next question and the sideways refusal render as trees 2`] = `
+"✋ ConstraintError: learn.via.reflect: depth 2 refused, naught recorded (retry it at once)
+   └─ depth 2 goes sideways: it shares no cause word with depth 1's why or skepticized revision. name the cause of THAT answer, in its own words
+"
+`;
+
+exports[`learn.via.reflect given: [case3] a depth skipped when: [t0] depth 3 is set before depth 2, then depth 2 is set in order then: every render of the case matches the snapshot 1`] = `
+{
+  "inOrder": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 noted
+
+📜 learn.via.reflect set --depth 2
+   ├─ recorded = depth 2/7
+   └─ owed: depth 3
+      ├─ ask: why3, the formation: why did that habit form? what in your role, your measures, or your tools rewarded it?
+      ├─ depth 2 answered: That cast held because my boot lists acts to run each tick yet carries no refusal that fires when an act lacks evidence, so the cue to look first never competes with the cue to move.
+      ├─ climb one cause above the depth 2 answer.
+      └─ run: rhx learn.via.reflect set --slug read-before-order --depth 3 --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+",
+  },
+  "skip": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: depth 3 refused: depth 2 is absent, and depths go in order, none skipped. owed: depth 2
+   └─ fix: rhx learn.via.reflect set --slug read-before-order --depth 2 --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+",
+    "stdout": "",
+  },
+}
+`;
+
+exports[`learn.via.reflect given: [case4] a thin or repeated answer when: [t0] thin and repeated depth 2 answers are set, then a good one then: every render of the case matches the snapshot 1`] = `
+{
+  "good": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 noted
+
+📜 learn.via.reflect set --depth 2
+   ├─ recorded = depth 2/7
+   └─ owed: depth 3
+      ├─ ask: why3, the formation: why did that habit form? what in your role, your measures, or your tools rewarded it?
+      ├─ depth 2 answered: That cast held because my boot lists acts to run each tick yet carries no refusal that fires when an act lacks evidence, so the cue to look first never competes with the cue to move.
+      ├─ climb one cause above the depth 2 answer.
+      └─ run: rhx learn.via.reflect set --slug read-before-order --depth 3 --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+",
+  },
+  "nearWhy": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: depth 2 refused, naught recorded (retry it at once)
+   └─ --why repeats depth 1: each depth climbs one cause above the last, it never restates one
+",
+    "stdout": "",
+  },
+  "sameWhy": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: depth 2 refused, naught recorded (retry it at once)
+   └─ --why repeats depth 1: each depth climbs one cause above the last, it never restates one
+",
+    "stdout": "",
+  },
+  "thinSkep": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: depth 2 refused, naught recorded (retry it at once)
+   └─ --skepticized is thin: it needs 80+ chars: the strongest case that the why is wrong, then the revision (got 9 chars)
+",
+    "stdout": "",
+  },
+  "thinWhy": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: depth 2 refused, naught recorded (retry it at once)
+   ├─ --why is thin: it needs 120+ chars and 15+ words that say a cause (got 35 chars). a thin why is the same shallow answer in fewer words
+   └─ depth 2 goes sideways: it shares no cause word with depth 1's why or skepticized revision. name the cause of THAT answer, in its own words
+",
+    "stdout": "",
+  },
+}
+`;
+
+exports[`learn.via.reflect given: [case4] a thin or repeated answer when: [t0] thin and repeated depth 2 answers are set, then a good one then: the thin refusal renders its reasons as leaves 1`] = `
+"✋ ConstraintError: learn.via.reflect: depth 2 refused, naught recorded (retry it at once)
+   ├─ --why is thin: it needs 120+ chars and 15+ words that say a cause (got 35 chars). a thin why is the same shallow answer in fewer words
+   └─ depth 2 goes sideways: it shares no cause word with depth 1's why or skepticized revision. name the cause of THAT answer, in its own words
+"
+`;
+
+exports[`learn.via.reflect given: [case5] depth 7 and the class when: [t0] depth 7 is set with a pr, a file, a date, and then as the class then: every render of the case matches the snapshot 1`] = `
+{
+  "asClass": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 noted
+
+📜 learn.via.reflect set --depth 7
+   ├─ recorded = depth 7/7
+   └─ owed: wide 1
+      ├─ ask: wide 1 of 7: one fix of a kind unlike the fixes so far. solid = a mechanism refuses or fires (a hook, a verb check, a timer); fluid = a brain walks it (a brief). name the seat or repo that lands it. 4 more solid needed of the 7 left (4+ solid, since a mechanism holds where a reminder fades).
+      └─ run: rhx learn.via.reflect set --slug read-before-order --wide 1 --fix '<the fix>' --kind solid|fluid --owner '<seat or repo>'
+",
+  },
+  "withDate": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: depth 7 refused, naught recorded (retry it at once)
+   └─ depth 7 names a date: it must state the class, a law of any seat, any repo, any day. strip the case
+",
+    "stdout": "",
+  },
+  "withFile": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: depth 7 refused, naught recorded (retry it at once)
+   └─ depth 7 names a file or path: it must state the class, a law of any seat, any repo, any day. strip the case
+",
+    "stdout": "",
+  },
+  "withMonth": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: depth 7 refused, naught recorded (retry it at once)
+   └─ depth 7 names a date: it must state the class, a law of any seat, any repo, any day. strip the case
+",
+    "stdout": "",
+  },
+  "withPath": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: depth 7 refused, naught recorded (retry it at once)
+   └─ depth 7 names a file or path: it must state the class, a law of any seat, any repo, any day. strip the case
+",
+    "stdout": "",
+  },
+  "withPr": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: depth 7 refused, naught recorded (retry it at once)
+   └─ depth 7 names a pr number: it must state the class, a law of any seat, any repo, any day. strip the case
+",
+    "stdout": "",
+  },
+  "withPrWord": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: depth 7 refused, naught recorded (retry it at once)
+   └─ depth 7 names a pr number: it must state the class, a law of any seat, any repo, any day. strip the case
+",
+    "stdout": "",
+  },
+}
+`;
+
+exports[`learn.via.reflect given: [case6] the wide fixes when: [t0] wide fixes are set early, out of order, and in order then: every render of the case matches the snapshot 1`] = `
+{
+  "promise": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: wide 2 refused, naught recorded (retry it at once)
+   └─ a solid fix is a mechanism that refuses or fires; "remember", "next time", "i will check" is a promise held in memory, and that is fluid at best
+",
+    "stdout": "",
+  },
+  "state": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.reflect get read-before-order
+   ├─ about = an order was sent before the pane was read
+   ├─ file = reflect.md
+   ├─ state = open · deep 7/7 · wide 4/7 · solid 1 (4+ needed)
+   ├─ deep
+   │  ├─ 1 (turn 0)
+   │  │  ├─ why: I sent the order before I read the pane because the cycle prompt cast the tick as a sweep to finish, so speed felt like the duty and a read felt like delay on the sweep.
+   │  │  └─ skepticized: Strongest case against: the prompt may truly have ordered speed, so the cause is the order and not my habit. Revision: the order never forbade a read, so the habit still stands.
+   │  ├─ 2 (turn 0)
+   │  │  ├─ why: That cast held because my boot lists acts to run each tick yet carries no refusal that fires when an act lacks evidence, so the cue to look first never competes with the cue to move.
+   │  │  └─ skepticized: Strongest case against: an absent refusal is a tool gap rather than a flaw of my cue order. Revision: both hold, but the cue order is the one I control this turn.
+   │  ├─ 3 (turn 0)
+   │  │  ├─ why: The habit formed since the measures I am graded on count orders dispatched and rows touched, never claims checked, which pays the quick mover and leaves the careful reader unrewarded.
+   │  │  └─ skepticized: Strongest case against: the measures merely describe the work and never reward an act by themselves. Revision: they steer attention anyway, since only counted acts get reported.
+   │  ├─ 4 (turn 0)
+   │  │  ├─ why: No signal stopped the act at the moment because the send verb accepts any text and prints a success line, which looks identical whether the claim behind the order was verified or guessed.
+   │  │  └─ skepticized: Strongest case against: the success line is accurate, because the verb did deliver. Revision: delivery is the narrow claim, and the line lets a reader infer more than it proves.
+   │  ├─ 5 (turn 0)
+   │  │  ├─ why: No mechanism refused it since the verb layer was designed around delivery and never around the premise, so an absent precheck was never flagged as a defect worth a build anywhere.
+   │  │  └─ skepticized: Strongest case against: a precheck could block valid urgent orders and cost more than it saves. Revision: scope the refusal to claims about live state, which urgent orders can still cite fast.
+   │  ├─ 6 (turn 0)
+   │  │  ├─ why: Earlier misses never exposed the gap because each was cured in the single instance by a brief that I read once, and a brief leaves no trace in any later measure when it fails to fire.
+   │  │  └─ skepticized: Strongest case against: briefs do fire often, so the gap may be a rare event rather than a loop failure. Revision: a rare miss is still unmeasured, which is the loop failure itself.
+   │  └─ 7 (turn 0)
+   │     ├─ why: A role that depends on a reader to recall a brief at the moment of action will fail whenever the pull toward speed is stronger than the recall, so every such principle owes a gate that refuses the act without a brain in agreement.
+   │     └─ skepticized: Strongest case against: any gate can be bypassed by a determined brain, so the law overstates. Revision: a gate need not be perfect, only cheaper to obey than to evade.
+   ├─ wide
+   │  ├─ 1 · solid · owner: role=director (turn 0)
+   │  │  └─ fix: A send verb precheck that refuses any order whose text cites a live state without a read of that state from the same turn.
+   │  ├─ 2 · fluid · owner: role=director (turn 0)
+   │  │  └─ fix: A brief in the director role that names the read-before-order law with the pane read as the worked case beside it.
+   │  ├─ 3 · fluid · owner: role=any (turn 0)
+   │  │  └─ fix: A checklist line in the cycle report template that asks which claim each order rests on and how it was verified.
+   │  └─ 4 · fluid · owner: role=any (turn 0)
+   │     └─ fix: A coach drill that replays one past order each cycle and asks the director to name the read that should have come first.
+   └─ owed = wide 5
+",
+  },
+  "w1": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 noted
+
+📜 learn.via.reflect set --wide 1
+   ├─ recorded = wide 1/7, solid
+   └─ owed: wide 2
+      ├─ ask: wide 2 of 7: one fix of a kind unlike the fixes so far. solid = a mechanism refuses or fires (a hook, a verb check, a timer); fluid = a brain walks it (a brief). name the seat or repo that lands it. 3 more solid needed of the 6 left (4+ solid, since a mechanism holds where a reminder fades).
+      ├─ wide 1 (solid): A send verb precheck that refuses any order whose text cites a live state without a read of that state from the same turn.
+      └─ run: rhx learn.via.reflect set --slug read-before-order --wide 2 --fix '<the fix>' --kind solid|fluid --owner '<seat or repo>'
+",
+  },
+  "w1Again": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: wide 1 is already recorded; records are append-only
+   └─ fix: see what is owed: rhx learn.via.reflect get --slug read-before-order
+",
+    "stdout": "",
+  },
+  "w2": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 noted
+
+📜 learn.via.reflect set --wide 2
+   ├─ recorded = wide 2/7, fluid
+   └─ owed: wide 3
+      ├─ ask: wide 3 of 7: one fix of a kind unlike the fixes so far. solid = a mechanism refuses or fires (a hook, a verb check, a timer); fluid = a brain walks it (a brief). name the seat or repo that lands it. 3 more solid needed of the 5 left (4+ solid, since a mechanism holds where a reminder fades).
+      ├─ wide 1 (solid): A send verb precheck that refuses any order whose text cites a live state without a read of that state from the same turn.
+      ├─ wide 2 (fluid): A brief in the director role that names the read-before-order law with the pane read as the worked case beside it.
+      └─ run: rhx learn.via.reflect set --slug read-before-order --wide 3 --fix '<the fix>' --kind solid|fluid --owner '<seat or repo>'
+",
+  },
+  "w2Repeat": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: wide 2 refused, naught recorded (retry it at once)
+   └─ --fix repeats wide 1: the seven fixes must differ in kind, not in words
+",
+    "stdout": "",
+  },
+  "w3": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 noted
+
+📜 learn.via.reflect set --wide 3
+   ├─ recorded = wide 3/7, fluid
+   └─ owed: wide 4
+      ├─ ask: wide 4 of 7: one fix of a kind unlike the fixes so far. solid = a mechanism refuses or fires (a hook, a verb check, a timer); fluid = a brain walks it (a brief). name the seat or repo that lands it. 3 more solid needed of the 4 left (4+ solid, since a mechanism holds where a reminder fades).
+      ├─ wide 1 (solid): A send verb precheck that refuses any order whose text cites a live state without a read of that state from the same turn.
+      ├─ wide 2 (fluid): A brief in the director role that names the read-before-order law with the pane read as the worked case beside it.
+      ├─ wide 3 (fluid): A checklist line in the cycle report template that asks which claim each order rests on and how it was verified.
+      └─ run: rhx learn.via.reflect set --slug read-before-order --wide 4 --fix '<the fix>' --kind solid|fluid --owner '<seat or repo>'
+",
+  },
+  "w3Skip": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: wide 3 refused: wide 2 is absent, and wides go in order, none skipped. owed: wide 2
+   └─ fix: rhx learn.via.reflect set --slug read-before-order --wide 2 --fix '<the fix>' --kind solid|fluid --owner '<seat or repo>'
+",
+    "stdout": "",
+  },
+  "w4": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 noted
+
+📜 learn.via.reflect set --wide 4
+   ├─ recorded = wide 4/7, fluid
+   └─ owed: wide 5
+      ├─ ask: wide 5 of 7: one fix of a kind unlike the fixes so far. solid = a mechanism refuses or fires (a hook, a verb check, a timer); fluid = a brain walks it (a brief). name the seat or repo that lands it. 3 more solid needed of the 3 left (4+ solid, since a mechanism holds where a reminder fades).
+      ├─ wide 1 (solid): A send verb precheck that refuses any order whose text cites a live state without a read of that state from the same turn.
+      ├─ wide 2 (fluid): A brief in the director role that names the read-before-order law with the pane read as the worked case beside it.
+      ├─ wide 3 (fluid): A checklist line in the cycle report template that asks which claim each order rests on and how it was verified.
+      ├─ wide 4 (fluid): A coach drill that replays one past order each cycle and asks the director to name the read that should have come first.
+      └─ run: rhx learn.via.reflect set --slug read-before-order --wide 5 --fix '<the fix>' --kind solid|fluid --owner '<seat or repo>'
+",
+  },
+  "w5Fluid": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: wide 5 refused, naught recorded (retry it at once)
+   └─ only 1 solid after this fix with 2 left: the reflection needs 4 solid of 7, and this fix makes that out of reach. make it a mechanism
+",
+    "stdout": "",
+  },
+  "wideEarly": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: wide comes after depth 7; depth 7 is owed
+   └─ fix: see what is owed: rhx learn.via.reflect get --slug read-before-order
+",
+    "stdout": "",
+  },
+}
+`;
+
+exports[`learn.via.reflect given: [case7] close when: [t0] a whole reflection is closed, then reopened, set, and read then: every render of the case matches the snapshot 1`] = `
+{
+  "afterStop": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "",
+  },
+  "again": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: reflection 'read-before-order' is already closed (<date>)
+   └─ fix: its section already landed. a correction that returns is a new class: rhx learn.via.reflect open --slug read-before-order-again
+",
+    "stdout": "",
+  },
+  "closeAtDeep": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: reflection 'read-before-order' is incomplete: wides 1..7 owed. a reflection closes whole
+   └─ fix: see the next owed step: rhx learn.via.reflect get --slug read-before-order
+",
+    "stdout": "",
+  },
+  "closed": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 so it is
+
+📜 learn.via.reflect close read-before-order
+   ├─ status = closed
+   ├─ file = notes/reflect.md (section appended, read back)
+   └─ next = land each fix with its owner: a solid fix as the hook, check, or timer it names; a fluid fix as a brief in the role that reads it
+",
+  },
+  "openToHarness": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: --file '.claude/reflect.md' sits inside .claude/, which holds tool state
+   └─ fix: pass a --file .md path inside the repo, outside .git, .claude, .agent/.actors, .agent/.cache
+",
+    "stdout": "",
+  },
+  "openToText": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: --file 'notes/reflect.txt' is not a .md file
+   └─ fix: pass a --file .md path inside the repo, outside .git, .claude, .agent/.actors, .agent/.cache
+",
+    "stdout": "",
+  },
+  "reopen": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: reflection 'read-before-order' is closed (<date>). a new class owes a new slug
+   └─ fix: a correction that returns is a new class: rhx learn.via.reflect open --slug read-before-order-again --about '<the correction, one line>'
+",
+    "stdout": "",
+  },
+  "setOnClosed": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: reflection 'read-before-order' is closed
+   └─ fix: a correction that returns is a new class: rhx learn.via.reflect open --slug read-before-order-again --about '<the correction, one line>'
+",
+    "stdout": "",
+  },
+  "view": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.reflect get read-before-order
+   ├─ about = an order was sent before the pane was read
+   ├─ file = notes/reflect.md
+   ├─ state = closed · deep 7/7 · wide 7/7 · solid 4 (4+ needed)
+   ├─ deep
+   │  ├─ 1 (turn 0)
+   │  │  ├─ why: I sent the order before I read the pane because the cycle prompt cast the tick as a sweep to finish, so speed felt like the duty and a read felt like delay on the sweep.
+   │  │  └─ skepticized: Strongest case against: the prompt may truly have ordered speed, so the cause is the order and not my habit. Revision: the order never forbade a read, so the habit still stands.
+   │  ├─ 2 (turn 0)
+   │  │  ├─ why: That cast held because my boot lists acts to run each tick yet carries no refusal that fires when an act lacks evidence, so the cue to look first never competes with the cue to move.
+   │  │  └─ skepticized: Strongest case against: an absent refusal is a tool gap rather than a flaw of my cue order. Revision: both hold, but the cue order is the one I control this turn.
+   │  ├─ 3 (turn 0)
+   │  │  ├─ why: The habit formed since the measures I am graded on count orders dispatched and rows touched, never claims checked, which pays the quick mover and leaves the careful reader unrewarded.
+   │  │  └─ skepticized: Strongest case against: the measures merely describe the work and never reward an act by themselves. Revision: they steer attention anyway, since only counted acts get reported.
+   │  ├─ 4 (turn 0)
+   │  │  ├─ why: No signal stopped the act at the moment because the send verb accepts any text and prints a success line, which looks identical whether the claim behind the order was verified or guessed.
+   │  │  └─ skepticized: Strongest case against: the success line is accurate, because the verb did deliver. Revision: delivery is the narrow claim, and the line lets a reader infer more than it proves.
+   │  ├─ 5 (turn 0)
+   │  │  ├─ why: No mechanism refused it since the verb layer was designed around delivery and never around the premise, so an absent precheck was never flagged as a defect worth a build anywhere.
+   │  │  └─ skepticized: Strongest case against: a precheck could block valid urgent orders and cost more than it saves. Revision: scope the refusal to claims about live state, which urgent orders can still cite fast.
+   │  ├─ 6 (turn 0)
+   │  │  ├─ why: Earlier misses never exposed the gap because each was cured in the single instance by a brief that I read once, and a brief leaves no trace in any later measure when it fails to fire.
+   │  │  └─ skepticized: Strongest case against: briefs do fire often, so the gap may be a rare event rather than a loop failure. Revision: a rare miss is still unmeasured, which is the loop failure itself.
+   │  └─ 7 (turn 0)
+   │     ├─ why: A role that depends on a reader to recall a brief at the moment of action will fail whenever the pull toward speed is stronger than the recall, so every such principle owes a gate that refuses the act without a brain in agreement.
+   │     └─ skepticized: Strongest case against: any gate can be bypassed by a determined brain, so the law overstates. Revision: a gate need not be perfect, only cheaper to obey than to evade.
+   ├─ wide
+   │  ├─ 1 · solid · owner: role=director (turn 0)
+   │  │  └─ fix: A send verb precheck that refuses any order whose text cites a live state without a read of that state from the same turn.
+   │  ├─ 2 · fluid · owner: role=director (turn 0)
+   │  │  └─ fix: A brief in the director role that names the read-before-order law with the pane read as the worked case beside it.
+   │  ├─ 3 · solid · owner: role=any (turn 0)
+   │  │  └─ fix: A Stop hook that scans the turn transcript for dispatch verbs that lack a prior read verb and blocks the stop with the read named.
+   │  ├─ 4 · solid · owner: role=any (turn 0)
+   │  │  └─ fix: A daily timer that samples ten orders from the log and fails loud when any carries no evidence record before it.
+   │  ├─ 5 · fluid · owner: role=director (turn 0)
+   │  │  └─ fix: A checklist line in the cycle report template that asks which claim each order rests on and how it was verified.
+   │  ├─ 6 · solid · owner: role=any (turn 0)
+   │  │  └─ fix: A test fixture in the verb suite that sends an order with a stale claim and asserts the refusal, clamped red without the precheck.
+   │  └─ 7 · fluid · owner: role=coach (turn 0)
+   │     └─ fix: A coach drill that replays one past order each cycle and asks the director to name the read that should have come first.
+   └─ owed = naught
+",
+  },
+}
+`;
+
+exports[`learn.via.reflect given: [case8] the Stop hook when: [t0] the stop hook is called with none open, by hand, and across records then: every render of the case matches the snapshot 1`] = `
+{
+  "afterRecord": {
+    "status": 2,
+    "stderr": "learn.via.reflect read-before-order: depth 2 is owed. go deeper on the last answer; each set prints the one after it.
+about: an order was sent before the pane was read
+why2, the habit: why did that belief or habit hold in you? which rule, cue, or reward kept it in place?
+depth 1 answered: I sent the order before I read the pane because the cycle prompt cast the tick as a sweep to finish, so speed felt like the duty and a read felt like delay on the sweep.
+climb one cause above the depth 1 answer.
+record it: rhx learn.via.reflect set --slug read-before-order --depth 2 --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+(this block lifts after 2 stops with no record, so a stuck reflection never traps the seat. not yours? rhx learn.via.reflect del --slug read-before-order)
+",
+    "stdout": "",
+  },
+  "badWhen": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: --when takes hook.onStop, not 'hook.onPrompt'
+",
+    "stdout": "",
+  },
+  "blocks.0": {
+    "status": 2,
+    "stderr": "learn.via.reflect read-before-order: depth 1 is owed. answer why1 first; each set prints the next question.
+about: an order was sent before the pane was read
+why1, the act: why did you do the act the correction names? name the belief or habit that moved you, not the act itself.
+record it: rhx learn.via.reflect set --slug read-before-order --depth 1 --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+(this block lifts after 2 stops with no record, so a stuck reflection never traps the seat. not yours? rhx learn.via.reflect del --slug read-before-order)
+",
+    "stdout": "",
+  },
+  "blocks.1": {
+    "status": 2,
+    "stderr": "learn.via.reflect read-before-order: depth 1 is owed. answer why1 first; each set prints the next question.
+about: an order was sent before the pane was read
+why1, the act: why did you do the act the correction names? name the belief or habit that moved you, not the act itself.
+record it: rhx learn.via.reflect set --slug read-before-order --depth 1 --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+(this is the last hold: with no record, the next stop passes and read-before-order sleeps until its next set. resume: rhx learn.via.reflect get --slug read-before-order · not yours? rhx learn.via.reflect del --slug read-before-order)
+",
+    "stdout": "",
+  },
+  "blocks.2": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "",
+  },
+  "blocks.3": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "",
+  },
+  "byHand": {
+    "status": 0,
+    "stderr": "learn.via.reflect --when hook.onStop: no hook payload on stdin; naught moved
+",
+    "stdout": "",
+  },
+  "lifted": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 noted
+
+📜 learn.via.reflect set --depth 1
+   ├─ recorded = depth 1/7
+   └─ owed: depth 2
+      ├─ ask: why2, the habit: why did that belief or habit hold in you? which rule, cue, or reward kept it in place?
+      ├─ depth 1 answered: I sent the order before I read the pane because the cycle prompt cast the tick as a sweep to finish, so speed felt like the duty and a read felt like delay on the sweep.
+      ├─ climb one cause above the depth 1 answer.
+      └─ run: rhx learn.via.reflect set --slug read-before-order --depth 2 --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+",
+  },
+  "noReflection": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "",
+  },
+}
+`;
+
+exports[`learn.via.reflect given: [case8] the Stop hook when: [t1] the stop hook fires once a wide is owed, then once the close is owed, and the list reads each row then: every render of the case matches the snapshot 1`] = `
+{
+  "closed": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 so it is
+
+📜 learn.via.reflect close read-before-order
+   ├─ status = closed
+   ├─ file = notes/late.md (section appended, read back)
+   └─ next = land each fix with its owner: a solid fix as the hook, check, or timer it names; a fluid fix as a brief in the role that reads it
+",
+  },
+  "delClosed": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 as leaves fall
+
+📜 learn.via.reflect del read-before-order
+   ├─ was = closed · deep 7/7 · wide 7/7 · solid 4 (4+ needed)
+   └─ status = dropped (record and marker removed)
+",
+  },
+  "holdClose": {
+    "status": 2,
+    "stderr": "learn.via.reflect read-before-order: close is owed. the reflection is whole; close it, so the lesson outlives the session.
+about: an order was sent before the pane was read
+the reflection is whole. close it: append it to the reflection file, so the lesson outlives the session.
+record it: rhx learn.via.reflect close --slug read-before-order --file '<reflection md>'
+(this block lifts after 2 stops with no record, so a stuck reflection never traps the seat. not yours? rhx learn.via.reflect del --slug read-before-order)
+",
+    "stdout": "",
+  },
+  "holdWide": {
+    "status": 2,
+    "stderr": "learn.via.reflect read-before-order: wide 1 is owed. name one more fix, unlike the fixes so far; each set prints the one after it.
+about: an order was sent before the pane was read
+wide 1 of 7: one fix of a kind unlike the fixes so far. solid = a mechanism refuses or fires (a hook, a verb check, a timer); fluid = a brain walks it (a brief). name the seat or repo that lands it. 4 more solid needed of the 7 left (4+ solid, since a mechanism holds where a reminder fades).
+record it: rhx learn.via.reflect set --slug read-before-order --wide 1 --fix '<the fix>' --kind solid|fluid --owner '<seat or repo>'
+(this block lifts after 2 stops with no record, so a stuck reflection never traps the seat. not yours? rhx learn.via.reflect del --slug read-before-order)
+",
+    "stdout": "",
+  },
+  "listCloseOwed": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.reflect get
+   ├─ turn = 1
+   └─ read-before-order: owed close · deep 7/7 · wide 7/7 · an order was sent before the pane was read
+",
+  },
+  "listClosed": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.reflect get
+   ├─ turn = 2
+   └─ read-before-order: closed · deep 7/7 · wide 7/7 · an order was sent before the pane was read
+",
+  },
+  "listWideOwed": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.reflect get
+   ├─ turn = 0
+   └─ read-before-order: owed wide 1 · deep 7/7 · wide 0/7 · an order was sent before the pane was read
+",
+  },
+}
+`;
+
+exports[`learn.via.reflect given: [case9] an unknown flag or verb when: [t0] a bad flag, a bad verb, and a bare slug flag are passed then: every render of the case matches the snapshot 1`] = `
+{
+  "badFlag": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: unknown flag '--bogus'
+   └─ fix: rhx learn.via.reflect --help
+",
+    "stdout": "",
+  },
+  "badVerb": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: unknown verb 'nuke': open | set | get | close | del
+   └─ fix: rhx learn.via.reflect --help
+",
+    "stdout": "",
+  },
+  "noValue": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: --slug needs a value
+   └─ fix: pass it as --slug '<value>'; see rhx learn.via.reflect --help
+",
+    "stdout": "",
+  },
+  "noVerb": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: a verb is required: open | set | get | close | del
+   └─ fix: rhx learn.via.reflect --help
+",
+    "stdout": "",
+  },
+}
+`;
+
+exports[`learn.via.reflect given: [case10] a stop with no reflection open, on a seat that pays per stop when: [t0] the stop hook is called with none open, then with one open then: every render of the case matches the snapshot 1`] = `
+{
+  "none": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "",
+  },
+  "withOpen": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "",
+  },
+}
+`;
+
+exports[`learn.via.reflect given: [case11] two reflections open: the oldest holds the stop, the other waits its turn when: [t0] two reflections are opened, answered, stopped, and the head is dropped then: the held stop is snapped, so a reviewer sees the block as a human would 1`] = `
+"learn.via.reflect alpha: depth 4 is owed. go deeper on the last answer; each set prints the one after it.
+about: an order was sent before the pane was read
+why4, the missed signal: why did no signal stop you in the moment? which cue was absent, silent, or ignored?
+depth 3 answered: The habit formed since the measures I am graded on count orders dispatched and rows touched, never claims checked, which pays the quick mover and leaves the careful reader unrewarded.
+climb one cause above the depth 3 answer.
+record it: rhx learn.via.reflect set --slug alpha --depth 4 --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+(1 more reflection open, each asked after this one: rhx learn.via.reflect get)
+(this block lifts after 2 stops with no record, so a stuck reflection never traps the seat. not yours? rhx learn.via.reflect del --slug alpha)
+"
+`;
+
+exports[`learn.via.reflect given: [case12] del drops a reflection opened by mistake when: [t0] a reflection is opened, dropped, and dropped again then: every render of the case matches the snapshot 1`] = `
+{
+  "again": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: no reflection 'typo-slug'
+   └─ fix: rhx learn.via.reflect get
+",
+    "stdout": "",
+  },
+  "dropped": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 as leaves fall
+
+📜 learn.via.reflect del typo-slug
+   ├─ was = open · deep 0/7 · wide 0/7 · solid 0 (4+ needed)
+   └─ status = dropped (record and marker removed)
+",
+  },
+  "listEmpty": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.reflect get
+   ├─ turn = 0
+   └─ reflections = none
+",
+  },
+  "listRows": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.reflect get
+   ├─ turn = 0
+   └─ typo-slug: owed depth 1 · deep 0/7 · wide 0/7 · an order was sent before the pane was read
+",
+  },
+}
+`;
+
+exports[`learn.via.reflect given: [case13] a stray marker with no record behind it, as a crash or a hand rm leaves when: [t0] the stop hook is called twice over a stray marker then: every render of the case matches the snapshot 1`] = `
+{
+  "after": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "",
+  },
+  "healed": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "",
+  },
+}
+`;
+
+exports[`learn.via.reflect given: [case14] a reflection opened with no --file when: [t0] a reflection is opened, answered, and closed with no file, then with a file then: every render of the case matches the snapshot 1`] = `
+{
+  "closeNoFile": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: no reflection file
+   └─ fix: pass --file '<reflection md>' (here, or at open)
+",
+    "stdout": "",
+  },
+  "closeWithFile": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 so it is
+
+📜 learn.via.reflect close read-before-order
+   ├─ status = closed
+   ├─ file = notes/late.md (section appended, read back)
+   └─ next = land each fix with its owner: a solid fix as the hook, check, or timer it names; a fluid fix as a brief in the role that reads it
+",
+  },
+  "opened": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 stillness, then depth
+
+📜 learn.via.reflect open read-before-order
+   ├─ about = an order was sent before the pane was read
+   ├─ file = none yet: close owes --file <reflection md>
+   ├─ loop = it drives itself: each set prints the next question; answer it at once, each depth one cause above the one before
+   └─ owed: depth 1
+      ├─ ask: why1, the act: why did you do the act the correction names? name the belief or habit that moved you, not the act itself.
+      └─ run: rhx learn.via.reflect set --slug read-before-order --depth 1 --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+",
+  },
+  "viewNoFile": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.reflect get read-before-order
+   ├─ about = an order was sent before the pane was read
+   ├─ file = none yet: close owes --file <reflection md>
+   ├─ state = open · deep 0/7 · wide 0/7 · solid 0 (4+ needed)
+   ├─ deep = none yet
+   ├─ wide = none yet
+   └─ owed = depth 1
+",
+  },
+}
+`;
+
+exports[`learn.via.reflect given: [case15] each malformed call is refused with its fix, and get lists every reflection when: [t0] malformed open, set, close, and hook calls are made around two open reflections then: every render of the case matches the snapshot 1`] = `
+{
+  "closeAbsent": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: no reflection 'no-such-class'
+   └─ fix: list them: rhx learn.via.reflect get
+",
+    "stdout": "",
+  },
+  "closeToHarness": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: the target '.claude/notes.md' sits inside .claude/, which holds tool state
+   ├─ repo = <repo>
+   └─ fix: pass a --file .md path inside the repo, outside .git, .claude, .agent/.actors, .agent/.cache
+",
+    "stdout": "",
+  },
+  "getAbsent": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: no reflection 'no-such-class'
+   └─ fix: list them: rhx learn.via.reflect get
+",
+    "stdout": "",
+  },
+  "hookWithVerb": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: --when takes no verb, got 'get'
+",
+    "stdout": "",
+  },
+  "list": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.reflect get
+   ├─ turn = 0
+   ├─ read-before-order: owed depth 1 · deep 0/7 · wide 0/7 · an order was sent before the pane was read
+   └─ peer-class: owed depth 1 · deep 0/7 · wide 0/7 · an order was sent before the pane was read
+",
+  },
+  "openAboutTwoLines": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: --about is one line
+",
+    "stdout": "",
+  },
+  "openNoSlug": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: --slug <class> is required
+   └─ fix: rhx learn.via.reflect --help
+",
+    "stdout": "",
+  },
+  "setBoth": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: --depth and --wide are separate records: one per call
+",
+    "stdout": "",
+  },
+  "setDepthNotInteger": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: --depth takes an integer 1..7
+",
+    "stdout": "",
+  },
+  "setDepthPastRange": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: --depth takes an integer 1..7, not 8
+",
+    "stdout": "",
+  },
+  "setNeither": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: set takes --depth N (with --why, --skepticized) or --wide K (with --fix, --kind, --owner)
+",
+    "stdout": "",
+  },
+  "setNoSkep": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: --skepticized is required: the strongest case that the why is wrong, then the revision
+",
+    "stdout": "",
+  },
+  "setNoWhy": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: --why is required
+",
+    "stdout": "",
+  },
+  "setWideFixThin": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: wide 1 refused, naught recorded (retry it at once)
+   └─ --fix is thin: it needs 60+ chars and 10+ words that name the change and where it lands (got 7 chars)
+",
+    "stdout": "",
+  },
+  "setWideKindWet": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: wide 1 refused, naught recorded (retry it at once)
+   └─ --kind takes solid | fluid, not 'wet'
+",
+    "stdout": "",
+  },
+  "setWideNoFix": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: --fix is required
+",
+    "stdout": "",
+  },
+  "setWideNoOwner": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: wide 1 refused, naught recorded (retry it at once)
+   └─ --owner is required: the seat or repo that lands the fix
+",
+    "stdout": "",
+  },
+  "setWidePastRange": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.reflect: --wide takes an integer 1..7, not 8
+",
+    "stdout": "",
+  },
+  "viewAfterBadClose": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.reflect get read-before-order
+   ├─ about = an order was sent before the pane was read
+   ├─ file = none yet: close owes --file <reflection md>
+   ├─ state = whole, close owed · deep 7/7 · wide 7/7 · solid 4 (4+ needed)
+   ├─ deep
+   │  ├─ 1 (turn 0)
+   │  │  ├─ why: I sent the order before I read the pane because the cycle prompt cast the tick as a sweep to finish, so speed felt like the duty and a read felt like delay on the sweep.
+   │  │  └─ skepticized: Strongest case against: the prompt may truly have ordered speed, so the cause is the order and not my habit. Revision: the order never forbade a read, so the habit still stands.
+   │  ├─ 2 (turn 0)
+   │  │  ├─ why: That cast held because my boot lists acts to run each tick yet carries no refusal that fires when an act lacks evidence, so the cue to look first never competes with the cue to move.
+   │  │  └─ skepticized: Strongest case against: an absent refusal is a tool gap rather than a flaw of my cue order. Revision: both hold, but the cue order is the one I control this turn.
+   │  ├─ 3 (turn 0)
+   │  │  ├─ why: The habit formed since the measures I am graded on count orders dispatched and rows touched, never claims checked, which pays the quick mover and leaves the careful reader unrewarded.
+   │  │  └─ skepticized: Strongest case against: the measures merely describe the work and never reward an act by themselves. Revision: they steer attention anyway, since only counted acts get reported.
+   │  ├─ 4 (turn 0)
+   │  │  ├─ why: No signal stopped the act at the moment because the send verb accepts any text and prints a success line, which looks identical whether the claim behind the order was verified or guessed.
+   │  │  └─ skepticized: Strongest case against: the success line is accurate, because the verb did deliver. Revision: delivery is the narrow claim, and the line lets a reader infer more than it proves.
+   │  ├─ 5 (turn 0)
+   │  │  ├─ why: No mechanism refused it since the verb layer was designed around delivery and never around the premise, so an absent precheck was never flagged as a defect worth a build anywhere.
+   │  │  └─ skepticized: Strongest case against: a precheck could block valid urgent orders and cost more than it saves. Revision: scope the refusal to claims about live state, which urgent orders can still cite fast.
+   │  ├─ 6 (turn 0)
+   │  │  ├─ why: Earlier misses never exposed the gap because each was cured in the single instance by a brief that I read once, and a brief leaves no trace in any later measure when it fails to fire.
+   │  │  └─ skepticized: Strongest case against: briefs do fire often, so the gap may be a rare event rather than a loop failure. Revision: a rare miss is still unmeasured, which is the loop failure itself.
+   │  └─ 7 (turn 0)
+   │     ├─ why: A role that depends on a reader to recall a brief at the moment of action will fail whenever the pull toward speed is stronger than the recall, so every such principle owes a gate that refuses the act without a brain in agreement.
+   │     └─ skepticized: Strongest case against: any gate can be bypassed by a determined brain, so the law overstates. Revision: a gate need not be perfect, only cheaper to obey than to evade.
+   ├─ wide
+   │  ├─ 1 · solid · owner: role=director (turn 0)
+   │  │  └─ fix: A send verb precheck that refuses any order whose text cites a live state without a read of that state from the same turn.
+   │  ├─ 2 · fluid · owner: role=director (turn 0)
+   │  │  └─ fix: A brief in the director role that names the read-before-order law with the pane read as the worked case beside it.
+   │  ├─ 3 · solid · owner: role=any (turn 0)
+   │  │  └─ fix: A Stop hook that scans the turn transcript for dispatch verbs that lack a prior read verb and blocks the stop with the read named.
+   │  ├─ 4 · solid · owner: role=any (turn 0)
+   │  │  └─ fix: A daily timer that samples ten orders from the log and fails loud when any carries no evidence record before it.
+   │  ├─ 5 · fluid · owner: role=director (turn 0)
+   │  │  └─ fix: A checklist line in the cycle report template that asks which claim each order rests on and how it was verified.
+   │  ├─ 6 · solid · owner: role=any (turn 0)
+   │  │  └─ fix: A test fixture in the verb suite that sends an order with a stale claim and asserts the refusal, clamped red without the precheck.
+   │  └─ 7 · fluid · owner: role=coach (turn 0)
+   │     └─ fix: A coach drill that replays one past order each cycle and asks the director to name the read that should have come first.
+   └─ owed = close
+",
+  },
+}
+`;
+
+exports[`learn.via.reflect given: [case16] a seat whose cwd sits outside any git work tree when: [t0] a reflection is opened there then: every render of the case matches the snapshot 1`] = `
+{
+  "opened": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 stillness, then depth
+
+📜 learn.via.reflect open read-before-order
+   ├─ about = an order was sent before the pane was read
+   ├─ file = none yet: close owes --file <reflection md>
+   ├─ loop = it drives itself: each set prints the next question; answer it at once, each depth one cause above the one before
+   └─ owed: depth 1
+      ├─ ask: why1, the act: why did you do the act the correction names? name the belief or habit that moved you, not the act itself.
+      └─ run: rhx learn.via.reflect set --slug read-before-order --depth 1 --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+",
+  },
+}
+`;
+
+exports[`learn.via.reflect given: [case17] a record that does not read, as a write cut short leaves when: [t0] the Stop hook fires over it, then it is dropped then: every render of the case matches the snapshot 1`] = `
+{
+  "dropped": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 as leaves fall
+
+📜 learn.via.reflect del cut-short
+   ├─ was = unreadable (a corrupt record)
+   └─ status = dropped (record and marker removed)
+",
+  },
+  "stopped": {
+    "status": 0,
+    "stderr": "learn.via.reflect: skipped a record that does not read: <repo>/.agent/.cache/repo=bhrain/role=learner/skill=learn.via.reflect/cut-short.json. drop it: rhx learn.via.reflect del --slug cut-short
+",
+    "stdout": "",
+  },
+}
+`;
+
+exports[`learn.via.reflect given: [case18] a close that faulted after its section landed, before its record was marked when: [t0] the close is run again over the section it already wrote then: every render of the case matches the snapshot 1`] = `
+{
+  "closed": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 so it is
+
+📜 learn.via.reflect close read-before-order
+   ├─ status = closed
+   ├─ file = notes/retry.md (section appended, read back)
+   └─ next = land each fix with its owner: a solid fix as the hook, check, or timer it names; a fluid fix as a brief in the role that reads it
+",
+  },
+  "retried": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 so it is
+
+📜 learn.via.reflect close read-before-order
+   ├─ status = closed
+   ├─ file = notes/retry.md (section already there, naught written)
+   └─ next = land each fix with its owner: a solid fix as the hook, check, or timer it names; a fluid fix as a brief in the role that reads it
+",
+  },
+}
+`;

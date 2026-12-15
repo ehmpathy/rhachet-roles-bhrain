@@ -71,13 +71,30 @@ describe('getLearnerRole hook registration (integration)', () => {
         // a declared-but-unregistered hook never fires, and an undeclared-but-still-
         // registered hook fires with no role behind it. so the withdrawal is only
         // real when the declaration AND the settings entry are gone together
+        // the declared onStop set is pinned exactly: the term hook is out, and no hook beyond
+        // the reflect and walk pair can slip in under a filter
         const onStop = ROLE_LEARNER.hooks?.onBrain?.onStop ?? [];
-        expect(onStop).toHaveLength(0);
+        expect(onStop.map((hook) => hook.command)).toEqual([
+          '[ ! -e .agent/repo=bhrain/role=learner ] || bash .agent/repo=bhrain/role=learner/skills/learn.via.reflect.sh --when hook.onStop',
+          '[ ! -e .agent/repo=bhrain/role=learner ] || bash .agent/repo=bhrain/role=learner/skills/learn.via.walk.sh --when hook.onStop',
+        ]);
         expect(
           result.commands.filter((command) =>
             command.includes('learn.domain.terms'),
           ),
         ).toEqual([]);
+      });
+
+      then('🔴 the declared reflect and walk hooks are registered', () => {
+        // a Stop or prompt hook declared but absent from settings never fires, so the
+        // reflection would never be handed its next question and the walk never opens
+        const declared = [
+          ...(ROLE_LEARNER.hooks?.onBrain?.onStop ?? []),
+          ...(ROLE_LEARNER.hooks?.onBrain?.onTalk ?? []),
+        ];
+        expect(declared).toHaveLength(3);
+        for (const hook of declared)
+          expect(result.commands).toContain(hook.command);
       });
 
       then('the declared onTool guard command is registered', () => {

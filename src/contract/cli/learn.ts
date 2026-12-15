@@ -13,6 +13,7 @@
 import { BadRequestError } from 'helpful-errors';
 
 import { getInvocationArgs } from '@src/domain.operations/cli/getInvocationArgs';
+import { asLearnerHeaderLines } from '@src/domain.operations/learn/asLearnerHeaderLines';
 import { genDomainTermsScaffold } from '@src/domain.operations/learn/genDomainTermsScaffold';
 import { getDomainTermsPaths } from '@src/domain.operations/learn/getDomainTermsPaths';
 import { getSweepProgress } from '@src/domain.operations/learn/getSweepProgress';
@@ -30,11 +31,10 @@ import { isSweepStale } from '@src/domain.operations/learn/isSweepStale';
 const emitHeader = (
   emit: (line: string) => void,
   input: { slogan: string; command: string },
-): void => {
-  emit(`🦉 ${input.slogan}`);
-  emit('');
-  emit(`📜 ${input.command}`);
-};
+): void =>
+  asLearnerHeaderLines({ vibe: input.slogan, command: input.command }).forEach(
+    (line) => emit(line),
+  );
 
 /**
  * .what = the flag portion of a token — the part before any `=` (e.g. `--help=x` → `--help`)

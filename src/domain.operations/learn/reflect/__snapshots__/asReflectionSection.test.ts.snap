@@ -1,0 +1,41 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`asReflectionSection an empty record renders the header and two bare headings 1`] = `
+"<!-- learn.via.reflect:demo:563a88cb -->
+## reflection: demo
+
+- about: a correction
+- opened: 2026-11-27 · closed: 2026-11-28
+
+### deep
+
+### wide
+"
+`;
+
+exports[`asReflectionSection depths and wides render in order, dates only 1`] = `
+"<!-- learn.via.reflect:demo:563a88cb -->
+## reflection: demo
+
+- about: a correction
+- opened: 2026-11-27 · closed: 2026-11-28
+
+### deep
+
+#### why1
+- why: why 1
+- skepticized: against 1
+
+#### why2
+- why: why 2
+- skepticized: against 2
+
+### wide
+
+#### fix1 · solid · owner: seat 1
+- fix: fix 1
+
+#### fix2 · fluid · owner: seat 2
+- fix: fix 2
+"
+`;
