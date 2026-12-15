@@ -1,0 +1,17 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`asReflectionStateText a closed whole reflection reads closed 1`] = `"closed · deep 7/7 · wide 7/7 · solid 4 (4+ needed)"`;
+
+exports[`asReflectionStateText a fresh reflection is open with zero counts 1`] = `"open · deep 0/7 · wide 0/7 · solid 0 (4+ needed)"`;
+
+exports[`asReflectionStateText a partial reflection is open with its counts 1`] = `"open · deep 5/7 · wide 3/7 · solid 2 (4+ needed)"`;
+
+exports[`asReflectionStateText a reflection at the stall cap is still open 1`] = `"open · deep 1/7 · wide 0/7 · solid 0 (4+ needed)"`;
+
+exports[`asReflectionStateText a reflection past the stall cap reads dormant 1`] = `"dormant (the hook sleeps; a set revives it) · deep 1/7 · wide 0/7 · solid 0 (4+ needed)"`;
+
+exports[`asReflectionStateText a whole reflection that is not closed has its close owed 1`] = `"whole, close owed · deep 7/7 · wide 7/7 · solid 4 (4+ needed)"`;
+
+exports[`asReflectionStateText closed wins over whole even when the record is short 1`] = `"closed · deep 2/7 · wide 0/7 · solid 0 (4+ needed)"`;
+
+exports[`asReflectionStateText seven of each but three solid is still open 1`] = `"open · deep 7/7 · wide 7/7 · solid 3 (4+ needed)"`;

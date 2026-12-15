@@ -1,0 +1,19 @@
+{
+  "key": "bf2cc906b9378eb6",
+  "kind": "update",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "rhachet-roles-bhrowser"
+  },
+  "exid": "40",
+  "title": "fix(playwright): browser.start looks up playwright from the consumer cwd and dies before its own error",
+  "description": "## .what\n\n`browser.start` fails in a consumer repo that does not itself depend on playwright: it dies at\n`browser.start.sh:194` with a bare MalfunctionError, before its own \"chromium not found\"\nConstraintError at `:200`.\n\n## .repro\n\n- consumer: ehmpathy/rhachet-roles-bhrain, devDependency `rhachet-roles-bhrowser@0.1.0` (pnpm)\n- `npx rhachet roles link --repo bhrowser --role playwright`, then\n  `rhx browser.start --mode HEADFUL --session skeptic`\n- result: `MalfunctionError: command failed · line: 194 · command: CHROMIUM_VERSION=$(get_chromium_version_from_playwright) · exit_code: 1`\n\n## .root cause (read, not guessed)\n\n1. `browser.start.sh:179` runs `npx playwright install chromium --dry-run` from the consumer cwd.\n   pnpm keeps `playwright@1.60.0` in the store as bhrowser's own dependency\n   (`node_modules/.pnpm/playwright@1.60.0`), but links no `node_modules/.bin/playwright` at the\n   consumer root, so npx cannot find the version bhrowser declares. stderr goes to /dev/null, so\n   the cause is hidden.\n2. under `set -euo pipefail`, the empty output makes `grep -oP` exit 1, which kills the skill inside\n   the command substitution at `:194`; the clean ConstraintError and hint at `:200-202` never run.\n\nchromium builds are present in `~/.cache/ms-playwright` (chromium-1155, -1223, -1234); the binary is\nnot the gap.\n\n## .the shape of the fix\n\n- look up playwright from the package's own install, not the cwd: locate `playwright/cli` with the\n  skill's own dir as the root, and call the cli by that path\n- let a lookup miss reach the ConstraintError at `:200` (guard the substitution, then test the empty\n  value) and print what the playwright cli said\n- a clamp: an integration test in a temp consumer with bhrowser installed via pnpm and no root\n  playwright; red before, green after\n\n## .why it matters\n\nany pnpm consumer of bhrowser that does not also pin playwright at its root cannot start a browser.\n\n## .second repro, 2026-11-24 (same consumer, a second seat): two facts that make the fix smaller\n\n- **the bin the skill needs already exists.** pnpm links one inside bhrowser's own install:\n  `node_modules/rhachet-roles-bhrowser/node_modules/.bin/playwright` (the store copy sits at\n  `node_modules/.pnpm/rhachet-roles-bhrowser@0.1.0_…/node_modules/rhachet-roles-bhrowser/node_modules/.bin/playwright`).\n  so the cure needs no module lookup: from `readlink -f` of the skill's own path, walk up to the\n  package root (the dir that holds bhrowser's `package.json`) and call\n  `\"$pkg_root/node_modules/.bin/playwright\" install chromium --dry-run`. equivalently,\n  `npm exec --prefix \"$pkg_root\" -- playwright …`.\n- **the version it would report is already cached.** playwright-core 1.60.0's `browsers.json`\n  pins chromium revision `1223`; `~/.cache/ms-playwright/chromium-1223` is present. so once the\n  lookup is fixed, `find_chromium_binary chromium-1223` succeeds with no install.\n- **the fallback is dead code today.** `find_chromium_binary` already handles an empty version\n  (newest cached chrome), but `set -e` exits inside the substitution before it can run. guard the\n  probe (`|| true`) so a lookup miss falls back to the newest cached build, and name that it did.\n\nthe same consumer also has no display (`DISPLAY` unset), which `HEADFUL` needs; that half is #41 /\n#31 / #27 / #26, not this one.",
+  "status": null,
+  "via": "gh.issues",
+  "auth": "as-human",
+  "idem": "upsert",
+  "heldSeq": 47,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "deliveredExid": "40"
+}

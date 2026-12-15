@@ -1,0 +1,11 @@
+# rule.forbid.exhortation-in-place-of-a-mechanism
+
+> **never answer a repeat miss with a reminder or "please remember". the cause sits in the system; cure the system.**
+
+| ⛔ forbidden | ✅ instead |
+|---|---|
+| "remember to X", "I will check" | a tool that refuses the miss or fires the act |
+| one more brief row for a returned miss | a hook, verb check, timer, or grant |
+
+test: **if the seat did its best and the miss came back, what in the system allowed it?**
+enforcement: a reminder for a returned miss = **blocker**. see: `.md` beside (Deming point 10)

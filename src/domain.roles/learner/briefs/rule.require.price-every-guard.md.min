@@ -1,0 +1,19 @@
+# rule.require.price-every-guard
+
+> **a guard runs on every call, so it has a price, and its change states it.** a new hook, check, or stop rule names its cost in the same change: wall and cpu per run, and how often it fires.
+
+| the act | owes, in the same change |
+|---|---|
+| add a hook, check, or stop rule | wall ms, cpu ms, and output tokens it forces per run, measured, and its rate (per call, stop, prompt, boot) |
+| cure a correction with a new check | its budget line: the declared `timeout` in the role's hook declaration, plus event and filter, before the cure counts as landed |
+| widen a guard, or drop its filter | the new cost, against the same line |
+| a stop guard that can hold a reply | the context each forced reply re-sends (a held reply costs a full call), and the sum with its peer guards against the seat budget per hour |
+| a guard that reads a remote box | its timeout is its worst wall per run: the hook takes a short bound of its own |
+| keep a guard past its line | repair it at its cause (filter, cache, one process), or retire it; a raised line carries its reason and date |
+| a new refusal text | names the fix for the shape it refuses, past a bare bound and a retry |
+
+measure: time the hook command over N runs on a recorded stdin payload (median and max). "cheap" is no cost.
+test: can the reader name what the guard costs a seat per call, and where its line sits, and the fix its own refusal names? no → unpriced, or it holds the refusal and none else.
+
+enforcement: a new guard with no stated cost · a correction cured by a check with no declared `timeout` · a figure over its line, kept with no repair and no reason · a new guard whose refusal names no fix = **blocker**. a cost with no measure = **nitpick**.
+peer: `rule.always.cure-a-correction-at-its-class.md` · case: `….example=one-call-one-stop-2026-11-17.md`

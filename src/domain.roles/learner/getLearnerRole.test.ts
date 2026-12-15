@@ -3,12 +3,10 @@ import { given, then, when } from 'test-fns';
 import { ROLE_LEARNER } from './getLearnerRole';
 
 /**
- * .what = unit cases proving the learner role registers the memory guard hook
- * .why = the integration suite proves the guard command works, but no other test
- *        asserts the role actually wires it as an onTool hook. without this, the
- *        onTool entry could be deleted and every other test would still pass while
- *        the hook silently stops firing in consuming repos (the wish requires the
- *        hook be "registered via the learner role boot/init")
+ * .what = unit cases that prove the learner role declares its memory guard, reflect, and walk hooks
+ * .why = the integration suites prove each command works, but no other test asserts the role
+ *        actually wires them. without this, a hook entry could be deleted or mis-typed and every
+ *        other test would still pass while the hook silently goes dead in a consumer repo
  */
 describe('getLearnerRole', () => {
   given('[case1] the built learner role', () => {
@@ -38,12 +36,42 @@ describe('getLearnerRole', () => {
     when('[t1] its onStop hooks are inspected', () => {
       const onStopHooks = ROLE_LEARNER.hooks?.onBrain?.onStop ?? [];
 
-      then('it registers no onStop hook at all', () => {
+      then('it registers exactly the reflect and walk Stop hooks', () => {
+        expect(onStopHooks.map((hook) => hook.command)).toEqual([
+          '[ ! -e .agent/repo=bhrain/role=learner ] || bash .agent/repo=bhrain/role=learner/skills/learn.via.reflect.sh --when hook.onStop',
+          '[ ! -e .agent/repo=bhrain/role=learner ] || bash .agent/repo=bhrain/role=learner/skills/learn.via.walk.sh --when hook.onStop',
+        ]);
+      });
+
+      then('🔴 no onStop hook is the term hook, which stays opt-in', () => {
         // the term hook is opt-in via `learn.terms.hook`, default off: a staleness
         // nudge that holds the stop charges every session for a distillation most
-        // sessions do not owe, so the role declares none and only a repo that asks pays.
-        expect(onStopHooks).toHaveLength(0);
+        // sessions do not owe, so only a repo that asks pays. the reflect and walk Stop
+        // hooks the role does declare exit in bash, before node, when naught is open.
+        expect(
+          onStopHooks.filter((hook) =>
+            hook.command.includes('learn.domain.terms'),
+          ),
+        ).toEqual([]);
       });
+
+      then('each Stop hook is bounded by a 5s timeout', () => {
+        onStopHooks.forEach((hook) => expect(hook.timeout).toEqual('PT5S'));
+      });
+    });
+
+    when('[t2] its onTalk hooks are inspected', () => {
+      const onTalkHooks = ROLE_LEARNER.hooks?.onBrain?.onTalk ?? [];
+
+      then(
+        'it registers exactly the walk prompt hook, behind the role-link guard',
+        () => {
+          expect(onTalkHooks.map((hook) => hook.command)).toEqual([
+            '[ ! -e .agent/repo=bhrain/role=learner ] || bash .agent/repo=bhrain/role=learner/skills/learn.via.walk.sh --when hook.onTalk',
+          ]);
+          expect(onTalkHooks[0]?.timeout).toEqual('PT5S');
+        },
+      );
     });
   });
 });

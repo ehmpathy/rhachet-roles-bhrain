@@ -57,3 +57,9 @@ Stop*25repo=bhrain/role=driverrhx-skill.agent/repo=bhrain/role=driver/skill
 PreToolUseWrite|Edit|Bash5repo=bhrain/role=learnerrhx-skill.agent/repo=bhrain/role=learner/skills/memory.guard.sh🪨 run solid skill repo=bhrain/role=learner/skill=memory.guard--skillmemory.guard--modehook./node_modules/.bin/rhx memory.guard --mode hookbefore
 # Stop · * · 5s · repo=bhrain/role=telepath · ./node_modules/.bin/rhx elucidate.summary --when hook.onStop
 Stop*5repo=bhrain/role=telepathrhx-skill.agent/repo=bhrain/role=telepath/skills/elucidate.summary.sh🪨 run solid skill repo=bhrain/role=telepath/skill=elucidate.summary--skillelucidate.summary--whenhook.onStop./node_modules/.bin/rhx elucidate.summary --when hook.onStop
+# Stop · * · 5s · repo=bhrain/role=learner · [ ! -e .agent/repo=bhrain/role=learner ] || bash .agent/repo=bhrain/role=learner/skills/learn.via.reflect.sh --when hook.onStop
+Stop*5repo=bhrain/role=learnerforeign[ ! -e .agent/repo=bhrain/role=learner ] || bash .agent/repo=bhrain/role=learner/skills/learn.via.reflect.sh --when hook.onStop
+# Stop · * · 5s · repo=bhrain/role=learner · [ ! -e .agent/repo=bhrain/role=learner ] || bash .agent/repo=bhrain/role=learner/skills/learn.via.walk.sh --when hook.onStop
+Stop*5repo=bhrain/role=learnerforeign[ ! -e .agent/repo=bhrain/role=learner ] || bash .agent/repo=bhrain/role=learner/skills/learn.via.walk.sh --when hook.onStop
+# UserPromptSubmit · * · 5s · repo=bhrain/role=learner · [ ! -e .agent/repo=bhrain/role=learner ] || bash .agent/repo=bhrain/role=learner/skills/learn.via.walk.sh --when hook.onTalk
+UserPromptSubmit*5repo=bhrain/role=learnerforeign[ ! -e .agent/repo=bhrain/role=learner ] || bash .agent/repo=bhrain/role=learner/skills/learn.via.walk.sh --when hook.onTalk

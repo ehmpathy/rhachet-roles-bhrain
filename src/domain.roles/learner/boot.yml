@@ -128,10 +128,6 @@ always:
       # carries the enforcement a reader needs at authorship — `knowledge` is the
       # genus both halves share, so it can name neither
       - briefs/philosophy.entoolment-is-the-pinnacle.concepts-vs-capacity.md
-      # the zoom-in onto rung 3, where a route lives — what to pave when the brain
-      # cost cannot fall to zero. say-level because its cue fires inside enskill's:
-      # the moment the leftover work proves to be judgment at several points
-      - briefs/philosophy.entoolment-is-the-pinnacle.via-routes.md
 
     # the ref tier — surfaced on demand, never inlined at boot.
     # the same policy role=any/boot.yml states for the glossary: `say` holds a fixed,
@@ -150,6 +146,11 @@ always:
       # write to ~/.claude/**/memory and prints this rule's redirect at that instant.
       # a rule the tool already fires needs no unprompted boot; the hook is the cue
       - briefs/rule.forbid.native-memory.md
+      # the zoom-in onto rung 3, where a route lives — what to pave when the brain cost
+      # cannot fall to zero. ref because it is the argument, and its cue is resident twice:
+      # the said enskill rule's row (judgment at several points → pave a route) and the said
+      # parent philosophy's last line (the most general rigid skill is a route)
+      - briefs/philosophy.entoolment-is-the-pinnacle.via-routes.md
       # the glossary dir's own orientation doc. ref because it is read once, on a
       # first visit to domain.terms/ — never on every boot
       - briefs/readme.domain-terms.md
@@ -177,3 +178,23 @@ always:
       # ref because it is read when a pursuit is planned or a stone is questioned, never
       # on every boot; the course stones themselves carry the cue at the moment of use
       - briefs/define.education.pursuit.course.shape.md
+      # the index over the six crafts promoted from nheuron (reflect, cure at the class, price,
+      # ask biology, walk, refine) and the canon behind each. ref because each craft already
+      # fires through its cue row in im_an.obsessive_learner's min; this names the rule each
+      # row points at, so every member below is one Read away by name
+      - briefs/define.craft-map.md
+    # the six crafts' rules, their foundations, and their demos: read on demand, each named in
+    # define.craft-map. listed so the <also> fallback does not re-surface each path on every
+    # boot (rule.always.boot-an-oversized-subdomain-as-its-catalog, librarian). 🟡 `not`
+    # outranks say and ref, so each pattern names only these files
+    not:
+      - briefs/rule.always.reflect-seven-deep-seven-wide.*
+      - briefs/rule.always.cure-a-correction-at-its-class.*
+      - briefs/rule.always.place-each-cure-by-role-context-and-depth.*
+      - briefs/rule.forbid.exhortation-in-place-of-a-mechanism.*
+      - briefs/rule.require.price-every-guard.*
+      - briefs/rule.always.ask-how-biology-solved-it-first.*
+      - briefs/rule.always.take-a-walk-on-a-long-run.*
+      - briefs/rule.always.refine-a-fundamental-role-each-cycle.*
+      - briefs/define.biomimicry-canon.md
+      - briefs/philosophy.collaboration-as-symbiogenesis.md

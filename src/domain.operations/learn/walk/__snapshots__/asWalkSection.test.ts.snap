@@ -1,0 +1,45 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`asWalkSection a captured note adds a captured line after the dates 1`] = `
+"<!-- learn.via.walk:v2026_11_24.1:1ce9ae12 -->
+## walk: v2026_11_24.1
+
+- opened: 2026-11-24 · closed: 2026-11-25
+- captured: one goal set
+
+### daydream
+a world where every lesson lands
+
+### learn
+- protect: the daily review
+"
+`;
+
+exports[`asWalkSection a learn stop renders as tagged items; other stops render raw 1`] = `
+"<!-- learn.via.walk:v2026_11_24.1:1ce9ae12 -->
+## walk: v2026_11_24.1
+
+- opened: 2026-11-24 · closed: 2026-11-25
+
+### daydream
+a world where every lesson lands
+
+### learn
+- prevent: a skipped check
+- protect: the daily review
+"
+`;
+
+exports[`asWalkSection untagged learn text is dropped from the section 1`] = `
+"<!-- learn.via.walk:v2026_11_24.1:1ce9ae12 -->
+## walk: v2026_11_24.1
+
+- opened: 2026-11-24 · closed: 2026-11-25
+
+### daydream
+a world where every lesson lands
+
+### learn
+- protect: the daily review
+"
+`;

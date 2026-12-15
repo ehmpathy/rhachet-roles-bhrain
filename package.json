@@ -33,6 +33,9 @@
     "./cli/education.pursuit": "./dist/contract/cli/education.pursuit.js",
     "./cli/education.pursuit.course": "./dist/contract/cli/education.pursuit.course.js",
     "./cli/education.pedigree": "./dist/contract/cli/education.pedigree.js",
+    "./cli/learn.via.reflect": "./dist/contract/cli/learn.via.reflect.js",
+    "./cli/learn.via.walk": "./dist/contract/cli/learn.via.walk.js",
+    "./cli/learn.via.walk.hook": "./dist/contract/cli/learn.via.walk.hook.js",
     "./cli/librarian": "./dist/contract/cli/librarian.js",
     "./cli/telepath": "./dist/contract/cli/telepath.js",
     "./package.json": "./package.json"

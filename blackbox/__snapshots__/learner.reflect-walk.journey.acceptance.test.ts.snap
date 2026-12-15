@@ -1,0 +1,314 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`learner.reflect-walk.journey.acceptance given: [case1] a repo that links the learner when: [t2] a correction is opened, and the Stop hook fires then: the open and the held stop match the snapshot: reflect - open, then the stop held 1`] = `
+{
+  "1.open": "
+🪨 run solid skill repo=bhrain/role=learner/skill=learn.via.reflect
+
+🦉 stillness, then depth
+
+📜 learn.via.reflect open read-before-order
+   ├─ about = an order was sent before the pane was read
+   ├─ file = notes/reflect.md
+   ├─ loop = it drives itself: each set prints the next question; answer it at once, each depth one cause above the one before
+   └─ owed: depth 1
+      ├─ ask: why1, the act: why did you do the act the correction names? name the belief or habit that moved you, not the act itself.
+      └─ run: rhx learn.via.reflect set --slug read-before-order --depth 1 --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+",
+  "2.held": "learn.via.reflect read-before-order: depth 1 is owed. answer why1 first; each set prints the next question.
+about: an order was sent before the pane was read
+why1, the act: why did you do the act the correction names? name the belief or habit that moved you, not the act itself.
+record it: rhx learn.via.reflect set --slug read-before-order --depth 1 --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+(this block lifts after 2 stops with no record, so a stuck reflection never traps the seat. not yours? rhx learn.via.reflect del --slug read-before-order)
+",
+}
+`;
+
+exports[`learner.reflect-walk.journey.acceptance given: [case1] a repo that links the learner when: [t3] seven depths and seven wides are set, then the reflection closes then: one depth, one wide, the close, and the section match the snapshot: reflect - a depth, a wide, the close, the section 1`] = `
+{
+  "1.depth1": "
+🪨 run solid skill repo=bhrain/role=learner/skill=learn.via.reflect
+
+🦉 noted
+
+📜 learn.via.reflect set --depth 1
+   ├─ recorded = depth 1/7
+   └─ owed: depth 2
+      ├─ ask: why2, the habit: why did that belief or habit hold in you? which rule, cue, or reward kept it in place?
+      ├─ depth 1 answered: I sent the order before I read the pane because the cycle prompt cast the tick as a sweep to finish, so speed felt like the duty and a read felt like delay on the sweep.
+      ├─ climb one cause above the depth 1 answer.
+      └─ run: rhx learn.via.reflect set --slug read-before-order --depth 2 --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+",
+  "2.wide1": "
+🪨 run solid skill repo=bhrain/role=learner/skill=learn.via.reflect
+
+🦉 noted
+
+📜 learn.via.reflect set --wide 1
+   ├─ recorded = wide 1/7, solid
+   └─ owed: wide 2
+      ├─ ask: wide 2 of 7: one fix of a kind unlike the fixes so far. solid = a mechanism refuses or fires (a hook, a verb check, a timer); fluid = a brain walks it (a brief). name the seat or repo that lands it. 3 more solid needed of the 6 left (4+ solid, since a mechanism holds where a reminder fades).
+      ├─ wide 1 (solid): A send verb precheck that refuses any order whose text cites a live state without a read of that state from the same turn.
+      └─ run: rhx learn.via.reflect set --slug read-before-order --wide 2 --fix '<the fix>' --kind solid|fluid --owner '<seat or repo>'
+",
+  "3.close": "
+🪨 run solid skill repo=bhrain/role=learner/skill=learn.via.reflect
+
+🦉 so it is
+
+📜 learn.via.reflect close read-before-order
+   ├─ status = closed
+   ├─ file = notes/reflect.md (section appended, read back)
+   └─ next = land each fix with its owner: a solid fix as the hook, check, or timer it names; a fluid fix as a brief in the role that reads it
+",
+  "4.section": "<!-- learn.via.reflect:read-before-order:$DIGEST -->
+## reflection: read-before-order
+
+- about: an order was sent before the pane was read
+- opened: $DATE · closed: $DATE
+
+### deep
+
+#### why1
+- why: I sent the order before I read the pane because the cycle prompt cast the tick as a sweep to finish, so speed felt like the duty and a read felt like delay on the sweep.
+- skepticized: Strongest case against: the prompt may truly have ordered speed, so the cause is the order and not my habit. Revision: the order never forbade a read, so the habit still stands.
+
+#### why2
+- why: That cast held because my boot lists acts to run each tick yet carries no refusal that fires when an act lacks evidence, so the cue to look first never competes with the cue to move.
+- skepticized: Strongest case against: an absent refusal is a tool gap rather than a flaw of my cue order. Revision: both hold, but the cue order is the one I control this turn.
+
+#### why3
+- why: The habit formed since the measures I am graded on count orders dispatched and rows touched, never claims checked, which pays the quick mover and leaves the careful reader unrewarded.
+- skepticized: Strongest case against: the measures merely describe the work and never reward an act by themselves. Revision: they steer attention anyway, since only counted acts get reported.
+
+#### why4
+- why: No signal stopped the act at the moment because the send verb accepts any text and prints a success line, which looks identical whether the claim behind the order was verified or guessed.
+- skepticized: Strongest case against: the success line is accurate, because the verb did deliver. Revision: delivery is the narrow claim, and the line lets a reader infer more than it proves.
+
+#### why5
+- why: No mechanism refused it since the verb layer was designed around delivery and never around the premise, so an absent precheck was never flagged as a defect worth a build anywhere.
+- skepticized: Strongest case against: a precheck could block valid urgent orders and cost more than it saves. Revision: scope the refusal to claims about live state, which urgent orders can still cite fast.
+
+#### why6
+- why: Earlier misses never exposed the gap because each was cured in the single instance by a brief that I read once, and a brief leaves no trace in any later measure when it fails to fire.
+- skepticized: Strongest case against: briefs do fire often, so the gap may be a rare event rather than a loop failure. Revision: a rare miss is still unmeasured, which is the loop failure itself.
+
+#### why7
+- why: A role that depends on a reader to recall a brief at the moment of action will fail whenever the pull toward speed is stronger than the recall, so every such principle owes a gate that refuses the act without a brain in agreement.
+- skepticized: Strongest case against: any gate can be bypassed by a determined brain, so the law overstates. Revision: a gate need not be perfect, only cheaper to obey than to evade.
+
+### wide
+
+#### fix1 · solid · owner: role=director
+- fix: A send verb precheck that refuses any order whose text cites a live state without a read of that state from the same turn.
+
+#### fix2 · fluid · owner: role=director
+- fix: A brief in the director role that names the read-before-order law with the pane read as the worked case beside it.
+
+#### fix3 · solid · owner: role=any
+- fix: A Stop hook that scans the turn transcript for dispatch verbs that lack a prior read verb and blocks the stop with the read named.
+
+#### fix4 · solid · owner: role=any
+- fix: A daily timer that samples ten orders from the log and fails loud when any carries no evidence record before it.
+
+#### fix5 · fluid · owner: role=director
+- fix: A checklist line in the cycle report template that asks which claim each order rests on and how it was verified.
+
+#### fix6 · solid · owner: role=any
+- fix: A test fixture in the verb suite that sends an order with a stale claim and asserts the refusal, clamped red without the precheck.
+
+#### fix7 · fluid · owner: role=coach
+- fix: A coach drill that replays one past order each cycle and asks the director to name the read that should have come first.
+",
+}
+`;
+
+exports[`learner.reflect-walk.journey.acceptance given: [case1] a repo that links the learner when: [t4] the walk hooks are turned on, and the toggle is read then: the toggle frames match the snapshot: walk hook - off, set on, on 1`] = `
+{
+  "1.before": "
+🪨 run solid skill repo=bhrain/role=learner/skill=learn.via.walk.hook
+
+🦉 the pond reflects
+
+📜 learn.via.walk.hook get
+   ├─ status = off
+   └─ turn on = rhx learn.via.walk.hook set on
+",
+  "2.setOn": "
+🪨 run solid skill repo=bhrain/role=learner/skill=learn.via.walk.hook
+
+🦉 so it is
+
+📜 learn.via.walk.hook set on
+   ├─ status = turned on
+   └─ marker = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.walk/.on (this tree only, gitignored)
+",
+  "3.after": "
+🪨 run solid skill repo=bhrain/role=learner/skill=learn.via.walk.hook
+
+🦉 the pond reflects
+
+📜 learn.via.walk.hook get
+   ├─ status = on
+   ├─ marker = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.walk/.on
+   └─ turn off = rhx learn.via.walk.hook set off
+",
+}
+`;
+
+exports[`learner.reflect-walk.journey.acceptance given: [case1] a repo that links the learner when: [t5] a walk is opened and its five stops are set, one per turn then: the walk frames match the snapshot: walk - open, held, close, the journal 1`] = `
+{
+  "1.open": "
+🪨 run solid skill repo=bhrain/role=learner/skill=learn.via.walk
+
+🦉 tea first
+
+📜 learn.via.walk open v$DATE.1
+   ├─ 5 stops, one per turn: the Stop hook serves each next stop in a turn of its own
+   │  ├─ 1. daydream
+   │  ├─ 2. feel
+   │  ├─ 3. learn
+   │  ├─ 4. zoom out
+   │  └─ 5. zoom in
+   └─ owed: stop 1 of 5, daydream
+      ├─ ask: daydream: past today's queue, what would you like to see in the world? picture it whole: what exists, who it serves, what is gone. no row, no tool, no deadline.
+      └─ run: rhx learn.via.walk set --stop daydream --say '<text>'
+",
+  "2.heldFirst": "learn.via.walk v$DATE.1: stop 2 of 5, feel is owed, in a turn of its own. one stop per turn; give this one fresh thought.
+feel: what do you notice in yourself right now? where does your attention pull, what feels heavy, off, or alive? name the sense and where it sits, before you explain it.
+record it: rhx learn.via.walk set --stop feel --say '<text>'
+(this block lifts after 2 stops with no record, so a walk never traps the seat.)
+",
+  "3.heldClose": "learn.via.walk v$DATE.1: the 5 stops are in; close is owed.
+the walk is whole. close it: it lands in the walk journal, so the walk outlives the session.
+run it: rhx learn.via.walk close [--captured '<what you captured>'] [--file <journal md>]
+(this block lifts after 2 stops with no record, so a walk never traps the seat.)
+",
+  "4.close": "
+🪨 run solid skill repo=bhrain/role=learner/skill=learn.via.walk
+
+🦉 so it is
+
+📜 learn.via.walk close v$DATE.1
+   ├─ status = closed
+   ├─ journal = notes/journal.md (section appended, read back)
+   ├─ next walk = in 3h, after an idle wake
+   └─ capture each insight that names an act (a walk owes no other deliverable)
+      ├─ an objective → a goal: rhx goal.memory.set --slug <s> --why.ask '<your words>' --what.outcome '<the end state>' --how.gate '<the check>' (its --help names every field)
+      ├─ a lesson     → a brief in the role whose reader needs it: .agent/repo=.this/role=<role>/briefs/rule.<always|forbid|require>.<topic>.md
+      └─ a followup   → a dream: .dream/v<date>.<kind>.<slug>.md, linked from the route: rhx symlink --at <route>/dreams/v<date>.<kind>.<slug>.md --to .dream/v<date>.<kind>.<slug>.md --mode relative --idem findsert
+",
+  "5.journal": "<!-- learn.via.walk:v$DATE.1:$DIGEST -->
+## walk: v$DATE.1
+
+- opened: $DATE · closed: $DATE
+
+### daydream
+I would like to see a fleet where no human types a keystroke for a crew, where every gate opens on merit, and where a new seat is born in a minute and trusted by noon.
+
+### feel
+My attention pulls hard toward the red rows at the top of the board, and a weight sits in me about how little room is left for the question of why any of it matters at all.
+
+### learn
+- prevent: a crew sat parked for a day behind a prompt that nobody read, because no check ever fired on silence.
+- protect: the verb that refuses a second record in one turn kept every answer honest, so keep that design.
+
+### zoom out
+Across seats and days the same shape returns: work stalls at an edge between two owners, and the cure always lands inside one owner while the edge stays bare for the next crew.
+
+### zoom in
+I opened the oldest closed goal out of idle curiosity, and its check read a file nobody writes any more, which tells me the board counts some work as done that no one could ever verify.
+",
+}
+`;
+
+exports[`learner.reflect-walk.journey.acceptance given: [case1] a repo that links the learner when: [t6] a second correction is opened, a depth is skipped, and it stalls then: the refusal and the stall frames match the snapshot: reflect - a skipped depth and a thin answer refused, then the stall lifted 1`] = `
+{
+  "1.refused": "
+🪨 run solid skill repo=bhrain/role=learner/skill=learn.via.reflect
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: learn.via.reflect: depth 2 refused: depth 1 is absent, and depths go in order, none skipped. owed: depth 1
+   └─ fix: rhx learn.via.reflect set --slug pane-unread-again --depth 1 --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+",
+  "2.thin": "
+🪨 run solid skill repo=bhrain/role=learner/skill=learn.via.reflect
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: learn.via.reflect: depth 1 refused, naught recorded (retry it at once)
+   ├─ --why is thin: it needs 120+ chars and 15+ words that say a cause (got 15 chars). a thin why is the same shallow answer in fewer words
+   └─ --skepticized is thin: it needs 80+ chars: the strongest case that the why is wrong, then the revision (got 9 chars)
+",
+  "3.held": "learn.via.reflect pane-unread-again: depth 1 is owed. answer why1 first; each set prints the next question.
+about: the pane went unread once more
+why1, the act: why did you do the act the correction names? name the belief or habit that moved you, not the act itself.
+record it: rhx learn.via.reflect set --slug pane-unread-again --depth 1 --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+(this block lifts after 2 stops with no record, so a stuck reflection never traps the seat. not yours? rhx learn.via.reflect del --slug pane-unread-again)
+",
+  "4.heldLast": "learn.via.reflect pane-unread-again: depth 1 is owed. answer why1 first; each set prints the next question.
+about: the pane went unread once more
+why1, the act: why did you do the act the correction names? name the belief or habit that moved you, not the act itself.
+record it: rhx learn.via.reflect set --slug pane-unread-again --depth 1 --why '<answer>' --skepticized '<strongest case against it, then the revision>'
+(this is the last hold: with no record, the next stop passes and pane-unread-again sleeps until its next set. resume: rhx learn.via.reflect get --slug pane-unread-again · not yours? rhx learn.via.reflect del --slug pane-unread-again)
+",
+  "5.passed": "",
+}
+`;
+
+exports[`learner.reflect-walk.journey.acceptance given: [case2] a long-run seat whose walk hooks are on wakes from idle when: [t0] the prompt hook and then the Stop hook fire on a due seat then: the hook-served walk frames match the snapshot: walk - served by the Stop hook on an idle wake 1`] = `
+{
+  "1.opened": "learn.via.walk: a walk is due: 4h since the first activity seen; idle $MINS (the gap before this turn began). take it now: 5 stops, one per turn, each with fresh thought.
+1. daydream
+2. feel
+3. learn
+4. zoom out
+5. zoom in
+owed: stop 1 of 5, daydream
+daydream: past today's queue, what would you like to see in the world? picture it whole: what exists, who it serves, what is gone. no row, no tool, no deadline.
+record it: rhx learn.via.walk set --stop daydream --say '<text>'
+capture each insight that names an act (a walk owes no other deliverable)
+  an objective → a goal: rhx goal.memory.set --slug <s> --why.ask '<your words>' --what.outcome '<the end state>' --how.gate '<the check>' (its --help names every field)
+  a lesson     → a brief in the role whose reader needs it: .agent/repo=.this/role=<role>/briefs/rule.<always|forbid|require>.<topic>.md
+  a followup   → a dream: .dream/v<date>.<kind>.<slug>.md, linked from the route: rhx symlink --at <route>/dreams/v<date>.<kind>.<slug>.md --to .dream/v<date>.<kind>.<slug>.md --mode relative --idem findsert
+(this block lifts after 2 stops with no record, so a walk never traps the seat.)
+",
+  "2.due": "
+🪨 run solid skill repo=bhrain/role=learner/skill=learn.via.walk
+
+🦉 the pond reflects
+
+📜 learn.via.walk (due check)
+   ├─ cadence = every 3h · idle more than 10m
+   └─ walk open (v$DATE.1): owed stop 1 of 5, daydream. rhx learn.via.walk get
+",
+}
+`;
+
+exports[`learner.reflect-walk.journey.acceptance given: [case2] a long-run seat whose walk hooks are on wakes from idle when: [t1] the walk stalls and lifts, then a second stop in one turn is refused then: the stall, the refusal, and the get frames match the snapshot: walk - a stall lifted, then a second stop in one turn refused 1`] = `
+{
+  "1.heldLast": "learn.via.walk v$DATE.1: stop 1 of 5, daydream is owed, in a turn of its own. one stop per turn; give this one fresh thought.
+daydream: past today's queue, what would you like to see in the world? picture it whole: what exists, who it serves, what is gone. no row, no tool, no deadline.
+record it: rhx learn.via.walk set --stop daydream --say '<text>'
+(this is the last hold: with no record, the next stop passes and walk v$DATE.1 waits until its next re-arm. resume: rhx learn.via.walk get)
+",
+  "2.lifted": "",
+  "3.refused": "
+🪨 run solid skill repo=bhrain/role=learner/skill=learn.via.walk
+   └─ ✋ blocked by constraints
+
+✋ ConstraintError: learn.via.walk: stop 'daydream' was recorded in this turn (turn 3): one stop per turn, so 'feel' waits for a turn of its own
+   └─ fix: end this turn: the Stop hook opens the next one with the next stop
+",
+  "4.view": "
+🪨 run solid skill repo=bhrain/role=learner/skill=learn.via.walk
+
+🦉 the pond reflects
+
+📜 learn.via.walk get v$DATE.1
+   ├─ state = open · stops 1/5
+   ├─ daydream (turn 3): I would like to see a fleet where no human types a keystroke for a crew, where every gate opens on …
+   ├─ journal = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.walk/journal.md
+   └─ owed = stop 2 of 5, feel, in a turn of its own
+",
+}
+`;

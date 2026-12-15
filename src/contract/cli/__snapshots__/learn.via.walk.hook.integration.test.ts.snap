@@ -1,0 +1,208 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`learn.via.walk.hook given: [case1] a tree with the walk off, as it ships when: [t0] the toggle is read, set off, set on twice, read, set off and on, and deleted then: every render of the case matches the snapshot 1`] = `
+{
+  "del": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 so it is
+
+📜 learn.via.walk.hook del
+   ├─ status = turned off
+   └─ marker = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.walk/.on (absent)
+",
+  },
+  "delWhileOff": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 so it is
+
+📜 learn.via.walk.hook del
+   ├─ status = already off
+   └─ marker = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.walk/.on (absent)
+",
+  },
+  "getAfter": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk.hook get
+   ├─ status = on
+   ├─ marker = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.walk/.on
+   └─ turn off = rhx learn.via.walk.hook set off
+",
+  },
+  "getBefore": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 the pond reflects
+
+📜 learn.via.walk.hook get
+   ├─ status = off
+   └─ turn on = rhx learn.via.walk.hook set on
+",
+  },
+  "offWhileOff": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 so it is
+
+📜 learn.via.walk.hook set off
+   ├─ status = already off
+   └─ marker = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.walk/.on (absent)
+",
+  },
+  "offWhileOn": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 so it is
+
+📜 learn.via.walk.hook set off
+   ├─ status = turned off
+   └─ marker = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.walk/.on (absent)
+",
+  },
+  "on": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 so it is
+
+📜 learn.via.walk.hook set on
+   ├─ status = turned on
+   └─ marker = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.walk/.on (this tree only, gitignored)
+",
+  },
+  "onAgain": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 so it is
+
+📜 learn.via.walk.hook set on
+   ├─ status = already on
+   └─ marker = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.walk/.on (this tree only, gitignored)
+",
+  },
+  "onOnceMore": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 so it is
+
+📜 learn.via.walk.hook set on
+   ├─ status = turned on
+   └─ marker = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.walk/.on (this tree only, gitignored)
+",
+  },
+}
+`;
+
+exports[`learn.via.walk.hook given: [case1] a tree with the walk off, as it ships when: [t0] the toggle is read, set off, set on twice, read, set off and on, and deleted then: the set on render matches the snapshot 1`] = `
+"🦉 so it is
+
+📜 learn.via.walk.hook set on
+   ├─ status = turned on
+   └─ marker = .agent/.cache/repo=bhrain/role=learner/skill=learn.via.walk/.on (this tree only, gitignored)
+"
+`;
+
+exports[`learn.via.walk.hook given: [case2] an unknown verb or flag, and --help when: [t0] bad verbs and flags are passed, and help is read then: every render of the case matches the snapshot 1`] = `
+{
+  "badFlag": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk.hook: unknown flag '--bogus'
+   └─ fix: rhx learn.via.walk.hook --help
+",
+    "stdout": "",
+  },
+  "badVerb": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk.hook: unknown verb 'set maybe': get | set on | set off | del
+   └─ fix: rhx learn.via.walk.hook --help
+",
+    "stdout": "",
+  },
+  "bareSet": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk.hook: unknown verb 'set': get | set on | set off | del
+   └─ fix: rhx learn.via.walk.hook --help
+",
+    "stdout": "",
+  },
+  "help": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 tend the walk
+
+📜 learn.via.walk.hook
+   ├─ what = turn the learn.via.walk hooks on or off for this tree
+   ├─ usage = rhx learn.via.walk.hook <verb>
+   ├─ verbs
+   │  ├─ get      report whether the walk hooks are on in this tree
+   │  ├─ set on   turn them on
+   │  ├─ set off  turn them off
+   │  └─ del      turn them off (an alias of set off)
+   ├─ default = off; no seat pays for a walk until its tree asks
+   ├─ scope = this tree only: the marker sits in the gitignored learner cache, never committed
+   ├─ effect when on = after 3h, at the first stop once the seat woke from more than 10 minutes idle, the Stop hook serves a walk of 5 stops
+   ├─ price when off = each walk hook exits in bash before node: one file test per stop and per prompt
+   ├─ examples
+   │  ├─ rhx learn.via.walk.hook get       # is it on here?
+   │  └─ rhx learn.via.walk.hook set on    # turn it on for this long-run seat
+   └─ exit = 0 done · 1 malfunction · 2 refused, with its fix
+",
+  },
+  "helpPastBadFlag": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 tend the walk
+
+📜 learn.via.walk.hook
+   ├─ what = turn the learn.via.walk hooks on or off for this tree
+   ├─ usage = rhx learn.via.walk.hook <verb>
+   ├─ verbs
+   │  ├─ get      report whether the walk hooks are on in this tree
+   │  ├─ set on   turn them on
+   │  ├─ set off  turn them off
+   │  └─ del      turn them off (an alias of set off)
+   ├─ default = off; no seat pays for a walk until its tree asks
+   ├─ scope = this tree only: the marker sits in the gitignored learner cache, never committed
+   ├─ effect when on = after 3h, at the first stop once the seat woke from more than 10 minutes idle, the Stop hook serves a walk of 5 stops
+   ├─ price when off = each walk hook exits in bash before node: one file test per stop and per prompt
+   ├─ examples
+   │  ├─ rhx learn.via.walk.hook get       # is it on here?
+   │  └─ rhx learn.via.walk.hook set on    # turn it on for this long-run seat
+   └─ exit = 0 done · 1 malfunction · 2 refused, with its fix
+",
+  },
+  "helpShort": {
+    "status": 0,
+    "stderr": "",
+    "stdout": "🦉 tend the walk
+
+📜 learn.via.walk.hook
+   ├─ what = turn the learn.via.walk hooks on or off for this tree
+   ├─ usage = rhx learn.via.walk.hook <verb>
+   ├─ verbs
+   │  ├─ get      report whether the walk hooks are on in this tree
+   │  ├─ set on   turn them on
+   │  ├─ set off  turn them off
+   │  └─ del      turn them off (an alias of set off)
+   ├─ default = off; no seat pays for a walk until its tree asks
+   ├─ scope = this tree only: the marker sits in the gitignored learner cache, never committed
+   ├─ effect when on = after 3h, at the first stop once the seat woke from more than 10 minutes idle, the Stop hook serves a walk of 5 stops
+   ├─ price when off = each walk hook exits in bash before node: one file test per stop and per prompt
+   ├─ examples
+   │  ├─ rhx learn.via.walk.hook get       # is it on here?
+   │  └─ rhx learn.via.walk.hook set on    # turn it on for this long-run seat
+   └─ exit = 0 done · 1 malfunction · 2 refused, with its fix
+",
+  },
+  "none": {
+    "status": 2,
+    "stderr": "✋ ConstraintError: learn.via.walk.hook: a verb is required: get | set on | set off | del
+   └─ fix: rhx learn.via.walk.hook --help
+",
+    "stdout": "",
+  },
+}
+`;

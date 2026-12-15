@@ -34,6 +34,31 @@ export const ROLE_LEARNER: Role = Role.build({
           },
         },
       ],
+      // onStop: the reflection hook hands the next question of an open reflection; the walk hook
+      // opens a walk when due. both call the linked shim straight, never through rhx, so a stop
+      // with no reflection open (and the walk off) exits in bash before node starts. the role-link
+      // guard makes an entry left behind after the learner is unlinked a no-op, never an error
+      onStop: [
+        {
+          command:
+            '[ ! -e .agent/repo=bhrain/role=learner ] || bash .agent/repo=bhrain/role=learner/skills/learn.via.reflect.sh --when hook.onStop',
+          timeout: 'PT5S',
+        },
+        {
+          command:
+            '[ ! -e .agent/repo=bhrain/role=learner ] || bash .agent/repo=bhrain/role=learner/skills/learn.via.walk.sh --when hook.onStop',
+          timeout: 'PT5S',
+        },
+      ],
+      // onTalk: the walk's prompt hook records the idle gap its due test reads. off by default:
+      // it exits in bash until `rhx learn.via.walk.hook set on` writes its marker
+      onTalk: [
+        {
+          command:
+            '[ ! -e .agent/repo=bhrain/role=learner ] || bash .agent/repo=bhrain/role=learner/skills/learn.via.walk.sh --when hook.onTalk',
+          timeout: 'PT5S',
+        },
+      ],
     },
   },
 });
