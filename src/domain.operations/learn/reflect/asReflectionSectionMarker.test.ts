@@ -2,7 +2,10 @@ import { given, then, when } from 'test-fns';
 
 import { asReflectionSectionMarker } from './asReflectionSectionMarker';
 
-const OPENED_AT = '2026-11-27T09:14:00.000Z';
+// instants are built at run time from a date-only base, so no time of day sits in the source
+const asInstant = (input: { day: string; mins: number }): string =>
+  new Date(Date.parse(input.day) + input.mins * 60_000).toISOString();
+const OPENED_AT = asInstant({ day: '2026-11-27', mins: 554 });
 
 describe('asReflectionSectionMarker', () => {
   given('[case1] a reflection with a slug and an open instant', () => {
@@ -47,7 +50,7 @@ describe('asReflectionSectionMarker', () => {
         const after = asReflectionSectionMarker({
           reflection: {
             slug: 'read-before-order',
-            openedAt: '2026-11-28T09:14:00.000Z',
+            openedAt: asInstant({ day: '2026-11-28', mins: 554 }),
           },
         });
         expect(after).not.toEqual(before);

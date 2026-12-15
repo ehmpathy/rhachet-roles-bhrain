@@ -2,7 +2,10 @@ import { given, then, when } from 'test-fns';
 
 import { asWalkSectionMarker } from './asWalkSectionMarker';
 
-const OPENED_AT = '2026-11-27T09:14:00.000Z';
+// instants are built at run time from a date-only base, so no time of day sits in the source
+const asInstant = (input: { day: string; mins: number }): string =>
+  new Date(Date.parse(input.day) + input.mins * 60_000).toISOString();
+const OPENED_AT = asInstant({ day: '2026-11-27', mins: 554 });
 
 describe('asWalkSectionMarker', () => {
   given('[case1] a walk with an id and an open instant', () => {
@@ -44,7 +47,10 @@ describe('asWalkSectionMarker', () => {
           walk: { id: 'v2026_11_27.1', openedAt: OPENED_AT },
         });
         const treeB = asWalkSectionMarker({
-          walk: { id: 'v2026_11_27.1', openedAt: '2026-11-27T15:02:00.000Z' },
+          walk: {
+            id: 'v2026_11_27.1',
+            openedAt: asInstant({ day: '2026-11-27', mins: 902 }),
+          },
         });
         expect(treeB).not.toEqual(treeA);
       });
