@@ -389,7 +389,7 @@ exports[`achiever.goal.triage.acceptance given: [case3] goal status transitions 
    │  │  └─ reason
    │  │     ├─
    │  │     │  
-   │  │     │    status updated
+   │  │     │    waits on the vendor, held by the commander
    │  │     │  
    │  │     └─
    │  └─ source = peer:human
@@ -998,7 +998,84 @@ exports[`achiever.goal.triage.acceptance given: [case9] partial goal blocks onSt
 "
 `;
 
-exports[`achiever.goal.triage.acceptance given: [case9] partial goal blocks onStop until complete (journey) when: [t3] hook.onStop fires with complete goals then: output is silent (good vibes) 1`] = `
+exports[`achiever.goal.triage.acceptance given: [case9] partial goal blocks onStop until complete (journey) when: [t3] hook.onStop fires with a complete goal still open then: stderr has good vibes 1`] = `
+"🦉 to forget an ask is to break a promise. remember.
+
+💎 goal.triage.infer --when hook.onStop
+   ├─ open goals = 1
+   │  └─ incomplete-blocks-session [enqueued]
+   │     └─ outcome: session can end
+   │
+   └─ halted, open goals owe an act
+      ├─ take the next act on each open goal; start at once each one that waits on no other
+      ├─ or close it with proof: --status fulfilled, declined, deferred, or blocked with its holder
+      │
+      └─ to continue, run
+         └─ rhx goal.triage.infer
+"
+`;
+
+exports[`achiever.goal.triage.acceptance given: [case9] partial goal blocks onStop until complete (journey) when: [t4] the open goal is closed with a stated reason then: stdout has good vibes 1`] = `
+"🦉 to forget an ask is to break a promise. remember.
+
+💎 goal.memory.set --slug incomplete-blocks-session --status declined
+   ├─ goal
+   │  ├─ slug = incomplete-blocks-session
+   │  ├─ why
+   │  │  ├─ ask
+   │  │  │  ├─
+   │  │  │  │
+   │  │  │  │    test onStop halt behavior
+   │  │  │  │
+   │  │  │  └─
+   │  │  ├─ purpose
+   │  │  │  ├─
+   │  │  │  │
+   │  │  │  │    verify onStop unblocks
+   │  │  │  │
+   │  │  │  └─
+   │  │  └─ benefit
+   │  │     ├─
+   │  │     │
+   │  │     │    confidence in hook behavior
+   │  │     │
+   │  │     └─
+   │  ├─ what
+   │  │  └─ outcome
+   │  │     ├─
+   │  │     │
+   │  │     │    session can end
+   │  │     │
+   │  │     └─
+   │  ├─ how
+   │  │  ├─ task
+   │  │  │  ├─
+   │  │  │  │
+   │  │  │  │    complete all fields
+   │  │  │  │
+   │  │  │  └─
+   │  │  └─ gate
+   │  │     ├─
+   │  │     │
+   │  │     │    onStop exits 0
+   │  │     │
+   │  │     └─
+   │  ├─ status
+   │  │  ├─ choice = declined
+   │  │  └─ reason
+   │  │     ├─
+   │  │     │
+   │  │     │    the journey proves the hold, not the work
+   │  │     │
+   │  │     └─
+   │  └─ source = peer:human
+   │
+   ├─ path = .goals/[BRANCH]/[OFFSET].incomplete-blocks-session.goal.yaml
+   └─ persisted
+"
+`;
+
+exports[`achiever.goal.triage.acceptance given: [case9] partial goal blocks onStop until complete (journey) when: [t5] hook.onStop fires with no open goal then: output is silent (good vibes) 1`] = `
 "stdout: 
 stderr: "
 `;

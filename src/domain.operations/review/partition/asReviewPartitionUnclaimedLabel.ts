@@ -1,4 +1,4 @@
-import { asCountHuman } from '@src/domain.operations/review/asCountHuman';
+import { asCountHuman } from '@src/utils/asCountHuman';
 
 import type { ReviewPartitionSplit } from './getAllTargetsByPartition';
 

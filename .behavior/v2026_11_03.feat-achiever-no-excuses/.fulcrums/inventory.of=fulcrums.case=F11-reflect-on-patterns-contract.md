@@ -1,0 +1,21 @@
+# F11 — the reflect.on.patterns contract
+
+- fork: the shape of a general pattern search over transcripts
+  - (a) a bare regex over all text
+  - (b) a pattern = regex + who spoke + how a tool call went + which matches count, read from a template file a role ships
+- taken: (b)
+  - `--patterns <file.yml>` (repeatable): a yaml list of entries `label`, `said-by`, `when`, `counts-if`, `regex`
+  - `--pattern '<regex>'` (repeatable, case-blind) with `--said-by clone|human|tool` · `--when any|error` (tool only) · `--counts-if any|last`, for a one-off
+  - no presets: the skill names no question of its own (S21)
+  - the excuse template ships beside role=achiever: `src/domain.roles/achiever/templates/excuses.of.abdication.yml` (S22, S26); each clone entry is named by its excuse kind: inability, blocker, handoff, defer, stop (S27)
+  - scope: `--from` selectors (`@all` added), `--in <org>/<repo>`, `--tree '<branch glob>'`
+  - a pattern counts once per turn, its last match; each tally names how many of its turns ended right after
+  - printed text is redacted: home paths, the git name, emails, token-shaped secrets
+- why (b): the same phrase means different things from different mouths ("I can't" from a tool is an error message, from the clone an excuse), and an excuse is defined by what came after. a bare regex cannot say either. a file keeps the list with its owner role: a mechanized catch that retires a shape deletes its entry there, and the onStop check reads the same file
+- rework: clean — flags on one cli, and one template file; no caller depends on them yet
+- risk: none — read-only over local files; writes naught
+- confidence: 90%. why short of 93%:
+  - `--in`/`--tree` read a session's tree from its project dir name, which depends on the `~/git/<org>/_worktrees/<repo>.<branch>` layout
+  - the clone excuse entries match honest status reports at real gates; their false-hit rate is not yet cut
+- where: `src/contract/cli/reflect.on.patterns.ts` · `src/domain.operations/reflect/occurrences/` · `src/domain.roles/achiever/templates/excuses.of.abdication.yml`
+- verdict: the flag words and names settled by the wisher (S26, S27); the false-hit cut is open

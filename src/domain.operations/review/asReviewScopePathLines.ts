@@ -1,4 +1,5 @@
-import { asCountHuman } from './asCountHuman';
+import { asCountHuman } from '@src/utils/asCountHuman';
+
 import { asScopeFlagHuman } from './asScopeFlagHuman';
 import { MARK_OF_ABSENT } from './meter/asFigureHuman';
 

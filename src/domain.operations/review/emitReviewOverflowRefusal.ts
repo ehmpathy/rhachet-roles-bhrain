@@ -1,6 +1,5 @@
 import type { PromptComposition } from '@src/domain.objects/Reviewer/PromptComposition';
 import { emitReviewRefusal } from '@src/domain.operations/emitReviewRefusal';
-import { asCountHuman } from '@src/domain.operations/review/asCountHuman';
 import { asPercentHuman } from '@src/domain.operations/review/asPercentHuman';
 import { asReviewOverflowScopeLines } from '@src/domain.operations/review/asReviewOverflowScopeLines';
 import type { TargetInputName } from '@src/domain.operations/review/asTargetContentsByInput';
@@ -9,6 +8,7 @@ import {
   HEADLINE_OF_REVIEW_OVERFLOW,
   ReviewOverflowRefusedError,
 } from '@src/domain.operations/review/ReviewOverflowRefusedError';
+import { asCountHuman } from '@src/utils/asCountHuman';
 
 /**
  * .what = refuses a review whose prompt overran its context window, and prints the

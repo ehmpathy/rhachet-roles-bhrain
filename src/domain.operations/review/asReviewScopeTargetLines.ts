@@ -1,10 +1,10 @@
-import { asCountHuman } from '@src/domain.operations/review/asCountHuman';
 import { asReviewScopePathLines } from '@src/domain.operations/review/asReviewScopePathLines';
 import { asScopeFlagHuman } from '@src/domain.operations/review/asScopeFlagHuman';
 import {
   asFigureHuman,
   MARK_OF_ABSENT,
 } from '@src/domain.operations/review/meter/asFigureHuman';
+import { asCountHuman } from '@src/utils/asCountHuman';
 
 /**
  * .what = renders the `targets` block of a scope refusal — the diffs flag, the path

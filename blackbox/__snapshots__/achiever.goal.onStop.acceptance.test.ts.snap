@@ -1,0 +1,49 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`achiever goal onStop (clamp 1 and the main hold) given: [case1] an ask with no goal, on a branch when: [t0] the stop runs then: it holds the stop and names the uncovered ask 1`] = `
+"🦉 to forget an ask is to break a promise. remember.
+
+💎 goal.triage.infer --when hook.onStop
+   ├─ uncovered asks = 1
+   │
+   └─ halted, triage required
+      ├─ each ask must be covered by a goal, or closed with no goal: --covers <hash> --closed.why "<why>"
+      │
+      └─ to continue, run
+         └─ rhx goal.triage.infer
+"
+`;
+
+exports[`achiever goal onStop (clamp 1 and the main hold) given: [case2] an order that arrives while the clone sits on main when: [t0] the talk hook runs on main then: the ask is held, not thrown away 1`] = `
+"🦉 to forget an ask is to break a promise. remember.
+
+✋ ConstraintError: this order was not recorded — the goal store forbids main
+   ├─ order: "ship the release notes"
+   └─ fix: branch first; the held order moves to the branch's store at the next triage
+      └─ git checkout -b <branch> && rhx goal.triage.infer
+"
+`;
+
+exports[`achiever goal onStop (clamp 1 and the main hold) given: [case2] an order that arrives while the clone sits on main when: [t1] the stop runs on main then: it holds the stop until a branch can hold the ask 1`] = `
+"🦉 to forget an ask is to break a promise. remember.
+
+💎 goal.triage.infer --when hook.onStop
+   ├─ held asks = 1
+   └─ halted, a branch is required
+      └─ git checkout -b <branch> && rhx goal.triage.infer
+"
+`;
+
+exports[`achiever goal onStop (clamp 1 and the main hold) given: [case2] an order that arrives while the clone sits on main when: [t2] the clone branches and the stop runs then: the held ask joins the branch scope, and the stop holds on it 1`] = `
+"🦉 to forget an ask is to break a promise. remember.
+
+💎 goal.triage.infer --when hook.onStop
+   ├─ uncovered asks = 1
+   │
+   └─ halted, triage required
+      ├─ each ask must be covered by a goal, or closed with no goal: --covers <hash> --closed.why "<why>"
+      │
+      └─ to continue, run
+         └─ rhx goal.triage.infer
+"
+`;

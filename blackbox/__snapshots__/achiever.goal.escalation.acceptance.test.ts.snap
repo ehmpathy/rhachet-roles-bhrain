@@ -11,7 +11,6 @@ exports[`achiever.goal.escalation.acceptance given: [case1] repeated onStop call
          └─ status = inflight → ✋ finish this first
 
 ✨ did you know?
-   ├─ to see the goal, run \`rhx goal.memory.get --slug stuck-task\`
-   └─ if blocked, run \`rhx goal.memory.set --slug stuck-task --status.choice blocked --status.reason "..."\`
+   └─ to see the goal, run \`rhx goal.memory.get --slug stuck-task\`
 "
 `;

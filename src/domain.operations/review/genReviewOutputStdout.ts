@@ -1,6 +1,6 @@
-import { asCountHuman } from '@src/domain.operations/review/asCountHuman';
 import { MARK_OF_ABSENT } from '@src/domain.operations/review/meter/asFigureHuman';
 import { asCountedNoun } from '@src/utils/asCountedNoun';
+import { asCountHuman } from '@src/utils/asCountHuman';
 
 import { asReviewOutcome } from './asReviewOutcome';
 

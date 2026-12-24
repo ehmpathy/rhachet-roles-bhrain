@@ -1,11 +1,11 @@
 import type { ReviewTokens } from '@src/domain.objects/Reviewer/ReviewTokens';
-import { asCountHuman } from '@src/domain.operations/review/asCountHuman';
 import { asRateHuman } from '@src/domain.operations/review/asRateHuman';
 import { getOnePromptTokens } from '@src/domain.operations/review/getOnePromptTokens';
 import { getOneLeverCacheMovePoints } from '@src/domain.operations/review/meter/getOneLeverCacheMovePoints';
 import { getOneLeverInputMovePercent } from '@src/domain.operations/review/meter/getOneLeverInputMovePercent';
 import { getOneLeverSeriesBounds } from '@src/domain.operations/review/meter/getOneLeverSeriesBounds';
 import { asCountedNoun } from '@src/utils/asCountedNoun';
+import { asCountHuman } from '@src/utils/asCountHuman';
 
 /**
  * .what = the minimum a bucket must carry to be read as a lever sample

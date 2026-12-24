@@ -1,6 +1,6 @@
-import { asCountHuman } from '@src/domain.operations/review/asCountHuman';
 import { asFigureHuman } from '@src/domain.operations/review/meter/asFigureHuman';
 import { asCountedNoun } from '@src/utils/asCountedNoun';
+import { asCountHuman } from '@src/utils/asCountHuman';
 
 import { asReviewPartitionUnclaimedLabel } from './asReviewPartitionUnclaimedLabel';
 import { asReviewPartitionUnmatchedLines } from './asReviewPartitionUnmatchedLines';

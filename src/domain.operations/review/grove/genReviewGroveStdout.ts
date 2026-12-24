@@ -1,7 +1,6 @@
 import type { IsoPriceWords } from 'iso-price';
 
 import type { ReviewTokens } from '@src/domain.objects/Reviewer/ReviewTokens';
-import { asCountHuman } from '@src/domain.operations/review/asCountHuman';
 import { asLeafLinesOfRow } from '@src/domain.operations/review/asLeafLinesOfRow';
 import { asPromptInputsCensusLines } from '@src/domain.operations/review/asPromptInputsCensusLines';
 import { asRateHuman } from '@src/domain.operations/review/asRateHuman';
@@ -23,6 +22,7 @@ import { asPrefixVerdictLeafOfBrain } from '@src/domain.operations/review/meter/
 import { asPrefixVerdictRollupHuman } from '@src/domain.operations/review/meter/asPrefixVerdictRollupHuman';
 import { getOneCostLeverFigures } from '@src/domain.operations/review/meter/getOneCostLeverFigures';
 import { asCountedNoun } from '@src/utils/asCountedNoun';
+import { asCountHuman } from '@src/utils/asCountHuman';
 
 /**
  * .what = renders a token count summed over a census, or `absent` when not one run

@@ -1,12 +1,12 @@
 import { given, then, when } from 'test-fns';
 
-import { asCountHuman } from '@src/domain.operations/review/asCountHuman';
 import {
   asFigureHuman,
   MARK_OF_ABSENT,
   WORD_OF_ABSENT,
 } from '@src/domain.operations/review/meter/asFigureHuman';
 import { asTargetLocusLines } from '@src/domain.operations/review/meter/asTargetLocusLines';
+import { asCountHuman } from '@src/utils/asCountHuman';
 
 describe('asTargetLocusLines', () => {
   given('[case1] a locus whose targets carry chars', () => {

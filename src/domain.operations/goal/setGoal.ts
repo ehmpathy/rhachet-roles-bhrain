@@ -1,21 +1,33 @@
 import * as fs from 'fs/promises';
+import { BadRequestError, ConstraintError } from 'helpful-errors';
 import * as path from 'path';
+
+import { asGoalSlug } from './asGoalSlug';
+import { asSlugOfGoalFile } from './asSlugOfGoalFile';
+import { getGoalGateVerdict } from './getGoalGateVerdict';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const yaml = require('js-yaml');
 
-import { Coverage } from '@src/domain.objects/Achiever/Coverage';
+import { AchieverCoverage } from '@src/domain.objects/Achiever/AchieverCoverage';
 import {
+  type AchieverGoal,
+  type AchieverGoalHow,
+  type AchieverGoalMeta,
+  type AchieverGoalStatus,
+  type AchieverGoalStatusChoice,
+  type AchieverGoalWhat,
+  type AchieverGoalWhen,
+  type AchieverGoalWhy,
   computeGoalCompleteness,
-  type Goal,
-  type GoalHow,
-  type GoalMeta,
-  type GoalStatus,
-  type GoalStatusChoice,
-  type GoalWhat,
-  type GoalWhen,
-  type GoalWhy,
-} from '@src/domain.objects/Achiever/Goal';
+  GOAL_STATUS_REASON_OWED,
+} from '@src/domain.objects/Achiever/AchieverGoal';
+
+const STATUS_OF_PROVEN_CLOSE: AchieverGoalStatusChoice[] = [
+  'fulfilled',
+  'declined',
+  'deferred',
+];
 
 /**
  * .what = persists a goal to the goals directory
@@ -23,10 +35,23 @@ import {
  * .note = supports partial goals for quick capture — meta tracks completeness
  */
 export const setGoal = async (input: {
-  goal: Goal;
+  goal: AchieverGoal;
   covers?: string[];
   scopeDir: string;
-}): Promise<{ path: string; covered: string[]; meta: GoalMeta }> => {
+}): Promise<{ path: string; covered: string[]; meta: AchieverGoalMeta }> => {
+  asGoalSlug({ value: input.goal.slug });
+
+  // a goal is created open: a terminal owes a stated reason and a passed done check, which only a
+  // status update runs, so a terminal at creation would skip both
+  if (STATUS_OF_PROVEN_CLOSE.includes(input.goal.status.choice))
+    throw new ConstraintError(
+      `a goal is created open, not '${input.goal.status.choice}'`,
+      {
+        slug: input.goal.slug,
+        hint: 'create it as incomplete, enqueued, or inflight, then set the terminal by a status update',
+      },
+    );
+
   // ensure goals directory found or created
   await fs.mkdir(input.scopeDir, { recursive: true });
 
@@ -103,11 +128,19 @@ export const setGoal = async (input: {
     const how: Record<string, string> = {};
     if (input.goal.how.task) how.task = input.goal.how.task;
     if (input.goal.how.gate) how.gate = input.goal.how.gate;
+    if (input.goal.how.gateSelfAttestedWhy)
+      how.gateSelfAttestedWhy = input.goal.how.gateSelfAttestedWhy;
     if (Object.keys(how).length > 0) goalForYaml.how = how;
   }
 
   // add when if present
   if (input.goal.when) goalForYaml.when = input.goal.when;
+
+  // add the goal tree links if present
+  if (input.goal.under) goalForYaml.under = input.goal.under;
+  if (input.goal.blends?.length) goalForYaml.blends = input.goal.blends;
+  if (input.goal.blockedBy?.length)
+    goalForYaml.blockedBy = input.goal.blockedBy;
 
   const yamlContent = yaml.dump(goalForYaml, {
     lineWidth: -1,
@@ -127,7 +160,7 @@ export const setGoal = async (input: {
     const coveredAt = new Date().toISOString().split('T')[0] ?? '';
     const coverageEntries = input.covers.map(
       (hash) =>
-        new Coverage({
+        new AchieverCoverage({
           hash,
           goalSlug: input.goal.slug,
           coveredAt,
@@ -152,26 +185,36 @@ export const setGoal = async (input: {
 export const setGoalStatus = async (input: {
   slug: string;
   status?: {
-    choice: GoalStatusChoice;
+    choice: AchieverGoalStatusChoice;
     reason: string;
+
+    /**
+     * whether the caller stated the reason, not a default the cli filled in
+     */
+    reasonStated?: boolean;
   };
   /** additional fields to merge into partial goal */
   fields?: {
-    why?: Partial<GoalWhy>;
-    what?: Partial<GoalWhat>;
-    how?: Partial<GoalHow>;
+    why?: Partial<AchieverGoalWhy>;
+    what?: Partial<AchieverGoalWhat>;
+    how?: Partial<AchieverGoalHow>;
   };
+  /** the goal tree links to set; absent links keep the extant ones */
+  tree?: { under?: string; blends?: string[]; blockedBy?: string[] };
   covers?: string[];
   scopeDir: string;
-}): Promise<{ path: string; covered: string[]; meta: GoalMeta }> => {
-  // find extant goal file
+}): Promise<{ path: string; covered: string[]; meta: AchieverGoalMeta }> => {
+  // find extant goal file, by the whole slug it names
+  asGoalSlug({ value: input.slug });
   const files = await fs.readdir(input.scopeDir);
   const goalFile = files.find(
-    (f) => f.includes(`.${input.slug}.goal.yaml`) && f.endsWith('.goal.yaml'),
+    (f) => asSlugOfGoalFile({ file: f, kind: 'goal' }) === input.slug,
   );
 
   if (!goalFile) {
-    throw new Error(`goal not found: ${input.slug}`);
+    throw new BadRequestError(`goal not found: ${input.slug}`, {
+      slug: input.slug,
+    });
   }
 
   // read extant goal
@@ -180,11 +223,11 @@ export const setGoalStatus = async (input: {
   const parsed = yaml.load(content) as Record<string, unknown>;
 
   // extract extant fields (may be partial)
-  const parsedWhy = parsed.why as Partial<GoalWhy> | undefined;
-  const parsedWhat = parsed.what as Partial<GoalWhat> | undefined;
-  const parsedHow = parsed.how as Partial<GoalHow> | undefined;
-  const parsedWhen = parsed.when as GoalWhen | undefined;
-  const parsedStatus = parsed.status as GoalStatus;
+  const parsedWhy = parsed.why as Partial<AchieverGoalWhy> | undefined;
+  const parsedWhat = parsed.what as Partial<AchieverGoalWhat> | undefined;
+  const parsedHow = parsed.how as Partial<AchieverGoalHow> | undefined;
+  const parsedWhen = parsed.when as AchieverGoalWhen | undefined;
+  const parsedStatus = parsed.status as AchieverGoalStatus;
 
   // merge new fields with extant fields
   const mergedWhy = {
@@ -216,15 +259,52 @@ export const setGoalStatus = async (input: {
     statusReason = 'goal completed, ready for work';
   }
 
-  // fail-fast: cannot change status away from 'incomplete' if goal is still incomplete
+  // a terminal that sets a goal aside owes a stated reason: why refused, or when it resumes
+  const reasonOwed = input.status
+    ? GOAL_STATUS_REASON_OWED[input.status.choice]
+    : undefined;
+  if (reasonOwed && !input.status?.reasonStated)
+    throw new ConstraintError(
+      `status '${input.status?.choice}' owes a reason`,
+      {
+        slug: input.slug,
+        owed: reasonOwed,
+        hint:
+          input.status?.choice === 'deferred'
+            ? `rhx goal.memory.set --slug ${input.slug} --status.choice deferred --status.when "after the release ships"`
+            : `rhx goal.memory.set --slug ${input.slug} --status.choice ${input.status?.choice} --status.reason "waits on the vendor, held by the commander"`,
+      },
+    );
+
+  // fail-fast: cannot change status away from 'incomplete' if goal is still incomplete;
+  // checked before the gate, so a refused goal never runs its command
   if (
     !meta.complete &&
     input.status?.choice &&
     input.status.choice !== 'incomplete'
   ) {
-    throw new Error(
+    throw new BadRequestError(
       `cannot set status to '${input.status.choice}' on incomplete goal '${input.slug}'. complete the goal first: ${meta.absent.join(', ')}`,
+      { slug: input.slug, absent: meta.absent },
     );
+  }
+
+  // a close is proven: the gate runs as a command, unless the goal declares why it is prose
+  if (input.status?.choice === 'fulfilled') {
+    const gate = mergedHow.gate;
+    const selfAttestedWhy = mergedHow.gateSelfAttestedWhy;
+    if (!selfAttestedWhy && gate) {
+      const verdict = getGoalGateVerdict({ gate, cwd: process.cwd() });
+      if (verdict.outcome !== 'passed')
+        throw new ConstraintError(
+          `goal '${input.slug}' is not proven done: its gate ${verdict.outcome === 'timeout' ? 'timed out, so it reads as not yet done' : `exited ${verdict.code}`}`,
+          {
+            gate,
+            tail: verdict.tail,
+            hint: 'make the gate pass, or, where the gate is prose, set --how.gate.self-attested-why <why>',
+          },
+        );
+    }
   }
 
   // extract offset from extant filename
@@ -232,7 +312,7 @@ export const setGoalStatus = async (input: {
 
   // remove old status flag
   const oldStatusFiles = files.filter(
-    (f) => f.includes(`.${input.slug}.status=`) && f.endsWith('.flag'),
+    (f) => asSlugOfGoalFile({ file: f, kind: 'flag' }) === input.slug,
   );
   for (const oldFlag of oldStatusFiles) {
     await fs.unlink(path.join(input.scopeDir, oldFlag));
@@ -281,11 +361,22 @@ export const setGoalStatus = async (input: {
     const how: Record<string, string> = {};
     if (mergedHow.task) how.task = mergedHow.task;
     if (mergedHow.gate) how.gate = mergedHow.gate;
+    if (mergedHow.gateSelfAttestedWhy)
+      how.gateSelfAttestedWhy = mergedHow.gateSelfAttestedWhy;
     if (Object.keys(how).length > 0) goalForYaml.how = how;
   }
 
   // add when if present
   if (parsedWhen) goalForYaml.when = parsedWhen;
+
+  // carry the goal tree links; a link the caller sets replaces the extant one
+  const under = input.tree?.under ?? (parsed.under as string | undefined);
+  const blends = input.tree?.blends ?? (parsed.blends as string[] | undefined);
+  const blockedBy =
+    input.tree?.blockedBy ?? (parsed.blockedBy as string[] | undefined);
+  if (under) goalForYaml.under = under;
+  if (blends?.length) goalForYaml.blends = blends;
+  if (blockedBy?.length) goalForYaml.blockedBy = blockedBy;
 
   const yamlContent = yaml.dump(goalForYaml, {
     lineWidth: -1,
@@ -304,7 +395,7 @@ export const setGoalStatus = async (input: {
     const coveredAt = new Date().toISOString().split('T')[0] ?? '';
     const coverageEntries = input.covers.map(
       (hash) =>
-        new Coverage({
+        new AchieverCoverage({
           hash,
           goalSlug: input.slug,
           coveredAt,

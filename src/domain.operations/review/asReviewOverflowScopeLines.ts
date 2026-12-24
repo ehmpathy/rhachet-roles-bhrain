@@ -3,7 +3,6 @@ import {
   ORDER_OF_SECTIONS,
   type PromptSectionChars,
 } from '@src/domain.objects/Reviewer/PromptSectionChars';
-import { asCountHuman } from '@src/domain.operations/review/asCountHuman';
 import { asRateHuman } from '@src/domain.operations/review/asRateHuman';
 import { asReviewOverflowLeverLines } from '@src/domain.operations/review/asReviewOverflowLeverLines';
 import { asReviewScopeTargetLines } from '@src/domain.operations/review/asReviewScopeTargetLines';
@@ -17,6 +16,7 @@ import {
 } from '@src/domain.operations/review/meter/asFigureHuman';
 import { asTargetLocusLinesByInput } from '@src/domain.operations/review/meter/asTargetLocusLinesByInput';
 import { getOnePromptSectionCharsFromCompiled } from '@src/domain.operations/review/meter/getOnePromptSectionCharsFromCompiled';
+import { asCountHuman } from '@src/utils/asCountHuman';
 
 /**
  * .what = the scope dump an overflow refusal prints beneath its frame — each flag,
