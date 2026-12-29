@@ -5,6 +5,7 @@ import { given, then, useThen, when } from 'test-fns';
 
 import { DEFAULT_TEST_BRAIN_VIA_CLI } from '@src/.test/genTestBrainContext';
 import { BRAIN_CALL_TEST_TIMEOUT_MS } from '@src/.test/infra/brainCallTestTimeout';
+import { RUN_BRAIN_TEST } from '@src/.test/utils/RUN_BRAIN_TEST';
 
 import {
   genReviewByFixture,
@@ -166,236 +167,255 @@ describe('review.by.learner.acceptance', () => {
   // the ergonomic form — `rhx review.by --role learner` resolves the learner's OWN wrapper
   // ─────────────────────────────────────────────────────────────────────────
 
-  given('[case-wrapper] the clean `rhx review.by --role learner` form', () => {
-    when.repeatably(REPEATABLE_CONFIG)(
-      '[t0] rhx resolves the learner-owned review.by wrapper',
-      () => {
-        const res = useThen(
-          'the wrapper runs and delegates to the base',
-          async () => {
-            const cwd = await genReviewByFixture({
-              slug: 'review-by-learner-wrapper',
-              clone: ASSETS_DIR,
-              linkRoles: ['learner'],
-            });
-            const cli = await invokeReviewByRoleViaRhx({
-              role: 'learner',
-              paths: PATHS_OF_CLEAN,
-              brain: DEFAULT_TEST_BRAIN_VIA_CLI,
-              cwd,
-            });
-            return { cli, cwd };
-          },
-        );
+  // a live brain: runs only on BRAIN_LIVE=true (bulletin live-brain-tests-three-tiers)
+  given.runIf(RUN_BRAIN_TEST)(
+    '[case-wrapper] the clean `rhx review.by --role learner` form',
+    () => {
+      when.repeatably(REPEATABLE_CONFIG)(
+        '[t0] rhx resolves the learner-owned review.by wrapper',
+        () => {
+          const res = useThen(
+            'the wrapper runs and delegates to the base',
+            async () => {
+              const cwd = await genReviewByFixture({
+                slug: 'review-by-learner-wrapper',
+                clone: ASSETS_DIR,
+                linkRoles: ['learner'],
+              });
+              const cli = await invokeReviewByRoleViaRhx({
+                role: 'learner',
+                paths: PATHS_OF_CLEAN,
+                brain: DEFAULT_TEST_BRAIN_VIA_CLI,
+                cwd,
+              });
+              return { cli, cwd };
+            },
+          );
 
-        then('exit 0 — the wrapper resolved, no "no skill found" error', () => {
-          // this is the crux of the wrapper pattern: `rhx review.by --role learner` MUST find the
-          // learner's OWN review.by skill (its wrapper). if the learner shipped no wrapper, rhachet
-          // would fail with `no skill "review.by" found with --role learner` and a nonzero exit.
-          assureCliExitedClean({ cli: res.cli, cwd: res.cwd });
-          expect(res.cli.stderr).not.toContain('no skill');
-        });
+          then(
+            'exit 0 — the wrapper resolved, no "no skill found" error',
+            () => {
+              // this is the crux of the wrapper pattern: `rhx review.by --role learner` MUST find the
+              // learner's OWN review.by skill (its wrapper). if the learner shipped no wrapper, rhachet
+              // would fail with `no skill "review.by" found with --role learner` and a nonzero exit.
+              assureCliExitedClean({ cli: res.cli, cwd: res.cwd });
+              expect(res.cli.stderr).not.toContain('no skill');
+            },
+          );
 
-        then('both learner rubrics ran via the delegated base', () => {
-          // the mark is read PER RUBRIC: a bare `✓` anywhere would also match the
-          // `0 nitpicks ✓` row a REJECTED rubric streams, so it proves naught about both
-          expect(res.cli.stdout).toContain('r1 term-application ✓');
-          expect(res.cli.stdout).toContain('r2 term-aggregation ✓');
-        });
+          then('both learner rubrics ran via the delegated base', () => {
+            // the mark is read PER RUBRIC: a bare `✓` anywhere would also match the
+            // `0 nitpicks ✓` row a REJECTED rubric streams, so it proves naught about both
+            expect(res.cli.stdout).toContain('r1 term-application ✓');
+            expect(res.cli.stdout).toContain('r2 term-aggregation ✓');
+          });
 
-        then('the settled tree matches snapshot', () => {
-          // the verdict is a brain's, and each attempt keys its own snapshot, so the clean
-          // marks assert FIRST: a rejected attempt fails here, loud, before it ever reaches
-          // toMatchSnapshot — else a `--resnap` would pin the rejected tree as truth
-          expect(res.cli.stdout).toContain('r1 term-application ✓');
-          expect(res.cli.stdout).toContain('r2 term-aggregation ✓');
-          expect(
-            sanitizeReviewByOutputForSnapshot(res.cli.stdout),
-          ).toMatchSnapshot();
-        });
-      },
-    );
-  });
+          then('the settled tree matches snapshot', () => {
+            // the verdict is a brain's, and each attempt keys its own snapshot, so the clean
+            // marks assert FIRST: a rejected attempt fails here, loud, before it ever reaches
+            // toMatchSnapshot — else a `--resnap` would pin the rejected tree as truth
+            expect(res.cli.stdout).toContain('r1 term-application ✓');
+            expect(res.cli.stdout).toContain('r2 term-aggregation ✓');
+            expect(
+              sanitizeReviewByOutputForSnapshot(res.cli.stdout),
+            ).toMatchSnapshot();
+          });
+        },
+      );
+    },
+  );
 
   // ─────────────────────────────────────────────────────────────────────────
   // all rubrics at once — the full learner review set
   // ─────────────────────────────────────────────────────────────────────────
 
-  given('[case-all] the learner review set on clean code', () => {
-    when.repeatably(REPEATABLE_CONFIG)(
-      '[t0] review.by --role learner (no --for) runs both rubrics',
-      () => {
-        // the label says what the body proves, and no more: it ran to completion. whether
-        // both rubrics passed is what the `then`s below decide (rule.forbid.failhide).
-        const res = useThen('the cli runs to completion', async () => {
-          const cwd = await genReviewByFixture({
-            slug: 'review-by-learner-all',
-            clone: ASSETS_DIR,
-            linkRoles: ['learner'],
+  // a live brain: runs only on BRAIN_LIVE=true (bulletin live-brain-tests-three-tiers)
+  given.runIf(RUN_BRAIN_TEST)(
+    '[case-all] the learner review set on clean code',
+    () => {
+      when.repeatably(REPEATABLE_CONFIG)(
+        '[t0] review.by --role learner (no --for) runs both rubrics',
+        () => {
+          // the label says what the body proves, and no more: it ran to completion. whether
+          // both rubrics passed is what the `then`s below decide (rule.forbid.failhide).
+          const res = useThen('the cli runs to completion', async () => {
+            const cwd = await genReviewByFixture({
+              slug: 'review-by-learner-all',
+              clone: ASSETS_DIR,
+              linkRoles: ['learner'],
+            });
+            const cli = await invokeReviewBySkill({
+              role: 'learner',
+              paths: PATHS_OF_CLEAN,
+              brain: DEFAULT_TEST_BRAIN_VIA_CLI,
+              cwd,
+            });
+            return { cli, cwd };
           });
-          const cli = await invokeReviewBySkill({
-            role: 'learner',
-            paths: PATHS_OF_CLEAN,
-            brain: DEFAULT_TEST_BRAIN_VIA_CLI,
-            cwd,
+
+          then('exit 0', () => {
+            assureCliExitedClean({ cli: res.cli, cwd: res.cwd });
           });
-          return { cli, cwd };
-        });
 
-        then('exit 0', () => {
-          assureCliExitedClean({ cli: res.cli, cwd: res.cwd });
-        });
+          then('BOTH rubrics appear in the tree, EACH with a pass mark', () => {
+            // proves review.by enumerated the two-rubric set AND that the 3-rule term-application
+            // rubric loaded all its rules (the multi-rule comma-join path) — never a malfunction.
+            expect(res.cli.stdout).toContain('term-application');
+            expect(res.cli.stdout).toContain('term-aggregation');
+            expect(res.cli.stdout).not.toContain('malfunctioned');
 
-        then('BOTH rubrics appear in the tree, EACH with a pass mark', () => {
-          // proves review.by enumerated the two-rubric set AND that the 3-rule term-application
-          // rubric loaded all its rules (the multi-rule comma-join path) — never a malfunction.
-          expect(res.cli.stdout).toContain('term-application');
-          expect(res.cli.stdout).toContain('term-aggregation');
-          expect(res.cli.stdout).not.toContain('malfunctioned');
+            // a bare `toContain('✓')` cannot tell an approval from a rejection:
+            // `genReviewByStdout` renders a passed rubric `r1 <slug> ✓` and a rejected one
+            // `r1 <slug> ✗` + `N blockers`, but the peer-style row above it carries `0
+            // nitpicks ✓` even on a rejected rubric. so the mark is checked per rubric
+            // (rule.forbid.failhide).
+            expect(res.cli.stdout).toContain('r1 term-application ✓');
+            expect(res.cli.stdout).toContain('r2 term-aggregation ✓');
+          });
 
-          // a bare `toContain('✓')` cannot tell an approval from a rejection:
-          // `genReviewByStdout` renders a passed rubric `r1 <slug> ✓` and a rejected one
-          // `r1 <slug> ✗` + `N blockers`, but the peer-style row above it carries `0
-          // nitpicks ✓` even on a rejected rubric. so the mark is checked per rubric
-          // (rule.forbid.failhide).
-          expect(res.cli.stdout).toContain('r1 term-application ✓');
-          expect(res.cli.stdout).toContain('r2 term-aggregation ✓');
-        });
+          then(
+            'stdout STREAMS each rubric as an incremental peer-style row — no silent wait',
+            () => {
+              // the cli streams each rubric to stdout as the same incremental peer-style row
+              // route.stone.set renders (formatGuardReviewerTree): a `r{n}: {slug}` header + a
+              // `given:` line per rubric, so a human never sits at a silent terminal
+              // (rule.require.status-feedback). assert both rubrics stream that way, so both the
+              // feedback and its peer-review conformance stay covered.
+              expect(res.cli.stdout).toContain('r1: term-application');
+              expect(res.cli.stdout).toContain('r2: term-aggregation');
+              // the peer-style `given:` line — proof it went through formatGuardReviewerTree, not a
+              // bespoke progress line
+              expect(res.cli.stdout).toContain(
+                'given: .reviews/by=learner/rubric=term-application.md',
+              );
+            },
+          );
 
-        then(
-          'stdout STREAMS each rubric as an incremental peer-style row — no silent wait',
-          () => {
-            // the cli streams each rubric to stdout as the same incremental peer-style row
-            // route.stone.set renders (formatGuardReviewerTree): a `r{n}: {slug}` header + a
-            // `given:` line per rubric, so a human never sits at a silent terminal
-            // (rule.require.status-feedback). assert both rubrics stream that way, so both the
-            // feedback and its peer-review conformance stay covered.
-            expect(res.cli.stdout).toContain('r1: term-application');
-            expect(res.cli.stdout).toContain('r2: term-aggregation');
-            // the peer-style `given:` line — proof it went through formatGuardReviewerTree, not a
-            // bespoke progress line
-            expect(res.cli.stdout).toContain(
-              'given: .reviews/by=learner/rubric=term-application.md',
-            );
-          },
-        );
-
-        then('the settled tree matches snapshot', () => {
-          // the clean marks lead, for the reason [case-wrapper] states: a rejected
-          // attempt must never be the tree a `--resnap` pins
-          expect(res.cli.stdout).toContain('r1 term-application ✓');
-          expect(res.cli.stdout).toContain('r2 term-aggregation ✓');
-          expect(
-            sanitizeReviewByOutputForSnapshot(res.cli.stdout),
-          ).toMatchSnapshot();
-        });
-      },
-    );
-  });
+          then('the settled tree matches snapshot', () => {
+            // the clean marks lead, for the reason [case-wrapper] states: a rejected
+            // attempt must never be the tree a `--resnap` pins
+            expect(res.cli.stdout).toContain('r1 term-application ✓');
+            expect(res.cli.stdout).toContain('r2 term-aggregation ✓');
+            expect(
+              sanitizeReviewByOutputForSnapshot(res.cli.stdout),
+            ).toMatchSnapshot();
+          });
+        },
+      );
+    },
+  );
 
   // ─────────────────────────────────────────────────────────────────────────
   // per-rubric via --for — the application rubric alone
   // ─────────────────────────────────────────────────────────────────────────
 
-  given('[case-app] --for term-application on clean code', () => {
-    when.repeatably(REPEATABLE_CONFIG)(
-      '[t0] only the application rubric runs',
-      () => {
-        const res = useThen(
-          'the application rubric runs alone and passes',
-          async () => {
-            const cwd = await genReviewByFixture({
-              slug: 'review-by-learner-app',
-              clone: ASSETS_DIR,
-              linkRoles: ['learner'],
-            });
-            const cli = await invokeReviewBySkill({
-              role: 'learner',
-              for: 'term-application',
-              paths: PATHS_OF_CLEAN,
-              brain: DEFAULT_TEST_BRAIN_VIA_CLI,
-              cwd,
-            });
-            return { cli, cwd };
-          },
-        );
+  // a live brain: runs only on BRAIN_LIVE=true (bulletin live-brain-tests-three-tiers)
+  given.runIf(RUN_BRAIN_TEST)(
+    '[case-app] --for term-application on clean code',
+    () => {
+      when.repeatably(REPEATABLE_CONFIG)(
+        '[t0] only the application rubric runs',
+        () => {
+          const res = useThen(
+            'the application rubric runs alone and passes',
+            async () => {
+              const cwd = await genReviewByFixture({
+                slug: 'review-by-learner-app',
+                clone: ASSETS_DIR,
+                linkRoles: ['learner'],
+              });
+              const cli = await invokeReviewBySkill({
+                role: 'learner',
+                for: 'term-application',
+                paths: PATHS_OF_CLEAN,
+                brain: DEFAULT_TEST_BRAIN_VIA_CLI,
+                cwd,
+              });
+              return { cli, cwd };
+            },
+          );
 
-        then('exit 0', () => {
-          assureCliExitedClean({ cli: res.cli, cwd: res.cwd });
-        });
+          then('exit 0', () => {
+            assureCliExitedClean({ cli: res.cli, cwd: res.cwd });
+          });
 
-        then(
-          'disintermediates to the RAW review; only term-application, aggregation isolated out',
-          () => {
-            // `--for` disintermediates to the base review's stdout (no review.by tree), so a route
-            // guard peer slot wraps a normal review. rule.require.review-by-disintermediates.
-            expect(res.cli.stdout).not.toContain('review.by --role'); // no review.by chrome
-            expect(res.cli.stdout).toContain('term-application'); // via the base review's `review:` path
-            expect(res.cli.stdout).not.toContain('term-aggregation'); // the other rubric never ran
-          },
-        );
+          then(
+            'disintermediates to the RAW review; only term-application, aggregation isolated out',
+            () => {
+              // `--for` disintermediates to the base review's stdout (no review.by tree), so a route
+              // guard peer slot wraps a normal review. rule.require.review-by-disintermediates.
+              expect(res.cli.stdout).not.toContain('review.by --role'); // no review.by chrome
+              expect(res.cli.stdout).toContain('term-application'); // via the base review's `review:` path
+              expect(res.cli.stdout).not.toContain('term-aggregation'); // the other rubric never ran
+            },
+          );
 
-        then('the raw review chrome matches snapshot', () => {
-          // a clean exit asserts FIRST: a timed-out or rejected run fails here, loud, before it
-          // reaches toMatchSnapshot — else a `--resnap` pins a truncated tree as truth
-          assureCliExitedClean({ cli: res.cli, cwd: res.cwd });
-          expect(asPassChrome({ stdout: res.cli.stdout })).toMatchSnapshot();
-        });
-      },
-    );
-  });
+          then('the raw review chrome matches snapshot', () => {
+            // a clean exit asserts FIRST: a timed-out or rejected run fails here, loud, before it
+            // reaches toMatchSnapshot — else a `--resnap` pins a truncated tree as truth
+            assureCliExitedClean({ cli: res.cli, cwd: res.cwd });
+            expect(asPassChrome({ stdout: res.cli.stdout })).toMatchSnapshot();
+          });
+        },
+      );
+    },
+  );
 
   // ─────────────────────────────────────────────────────────────────────────
   // per-rubric via --for — the aggregation rubric alone
   // ─────────────────────────────────────────────────────────────────────────
 
-  given('[case-agg] --for term-aggregation on clean code', () => {
-    when.repeatably(REPEATABLE_CONFIG)(
-      '[t0] only the aggregation rubric runs',
-      () => {
-        const res = useThen(
-          'the aggregation rubric runs alone and passes',
-          async () => {
-            const cwd = await genReviewByFixture({
-              slug: 'review-by-learner-agg',
-              clone: ASSETS_DIR,
-              linkRoles: ['learner'],
-            });
-            const cli = await invokeReviewBySkill({
-              role: 'learner',
-              for: 'term-aggregation',
-              paths: PATHS_OF_CLEAN,
-              brain: DEFAULT_TEST_BRAIN_VIA_CLI,
-              cwd,
-            });
-            return { cli, cwd };
-          },
-        );
+  // a live brain: runs only on BRAIN_LIVE=true (bulletin live-brain-tests-three-tiers)
+  given.runIf(RUN_BRAIN_TEST)(
+    '[case-agg] --for term-aggregation on clean code',
+    () => {
+      when.repeatably(REPEATABLE_CONFIG)(
+        '[t0] only the aggregation rubric runs',
+        () => {
+          const res = useThen(
+            'the aggregation rubric runs alone and passes',
+            async () => {
+              const cwd = await genReviewByFixture({
+                slug: 'review-by-learner-agg',
+                clone: ASSETS_DIR,
+                linkRoles: ['learner'],
+              });
+              const cli = await invokeReviewBySkill({
+                role: 'learner',
+                for: 'term-aggregation',
+                paths: PATHS_OF_CLEAN,
+                brain: DEFAULT_TEST_BRAIN_VIA_CLI,
+                cwd,
+              });
+              return { cli, cwd };
+            },
+          );
 
-        then('exit 0', () => {
-          assureCliExitedClean({ cli: res.cli, cwd: res.cwd });
-        });
+          then('exit 0', () => {
+            assureCliExitedClean({ cli: res.cli, cwd: res.cwd });
+          });
 
-        then(
-          'disintermediates to the RAW review; only term-aggregation, application isolated out',
-          () => {
-            // `--for` disintermediates to the base review's stdout (no review.by tree), so a route
-            // guard peer slot wraps a normal review. rule.require.review-by-disintermediates.
-            expect(res.cli.stdout).not.toContain('review.by --role'); // no review.by chrome
-            expect(res.cli.stdout).toContain('term-aggregation'); // via the base review's `review:` path
-            expect(res.cli.stdout).not.toContain('term-application'); // the other rubric never ran
-          },
-        );
+          then(
+            'disintermediates to the RAW review; only term-aggregation, application isolated out',
+            () => {
+              // `--for` disintermediates to the base review's stdout (no review.by tree), so a route
+              // guard peer slot wraps a normal review. rule.require.review-by-disintermediates.
+              expect(res.cli.stdout).not.toContain('review.by --role'); // no review.by chrome
+              expect(res.cli.stdout).toContain('term-aggregation'); // via the base review's `review:` path
+              expect(res.cli.stdout).not.toContain('term-application'); // the other rubric never ran
+            },
+          );
 
-        then('the raw review chrome matches snapshot', () => {
-          // a clean exit asserts FIRST: a timed-out or rejected run fails here, loud, before it
-          // reaches toMatchSnapshot — else a `--resnap` pins a truncated tree as truth
-          assureCliExitedClean({ cli: res.cli, cwd: res.cwd });
-          expect(asPassChrome({ stdout: res.cli.stdout })).toMatchSnapshot();
-        });
-      },
-    );
-  });
+          then('the raw review chrome matches snapshot', () => {
+            // a clean exit asserts FIRST: a timed-out or rejected run fails here, loud, before it
+            // reaches toMatchSnapshot — else a `--resnap` pins a truncated tree as truth
+            assureCliExitedClean({ cli: res.cli, cwd: res.cwd });
+            expect(asPassChrome({ stdout: res.cli.stdout })).toMatchSnapshot();
+          });
+        },
+      );
+    },
+  );
 
   // ─────────────────────────────────────────────────────────────────────────
   // detection — the application rubric BITES on a term-dirty file
@@ -409,59 +429,63 @@ describe('review.by.learner.acceptance', () => {
   // calls itself deliberate invites the reviewer to excuse it. and with no docs at all, the
   // test brain cannot tie the three words to one concept, and answers `no issues found`.
 
-  given('[case-detect] --for term-application on a term-dirty file', () => {
-    when.repeatably(REPEATABLE_CONFIG)(
-      '[t0] the application rubric detects a term violation',
-      () => {
-        const res = useThen(
-          'it finds a blocker on the dirty terms',
-          async () => {
-            const cwd = await genReviewByFixture({
-              slug: 'review-by-learner-detect',
-              clone: ASSETS_DIR,
-              linkRoles: ['learner'],
-            });
-            const cli = await invokeReviewBySkill({
-              role: 'learner',
-              for: 'term-application',
-              paths: 'src/dirty.terms.ts',
-              brain: DEFAULT_TEST_BRAIN_VIA_CLI,
-              cwd,
-            });
-            return { cli, cwd };
-          },
-        );
+  // a live brain: runs only on BRAIN_LIVE=true (bulletin live-brain-tests-three-tiers)
+  given.runIf(RUN_BRAIN_TEST)(
+    '[case-detect] --for term-application on a term-dirty file',
+    () => {
+      when.repeatably(REPEATABLE_CONFIG)(
+        '[t0] the application rubric detects a term violation',
+        () => {
+          const res = useThen(
+            'it finds a blocker on the dirty terms',
+            async () => {
+              const cwd = await genReviewByFixture({
+                slug: 'review-by-learner-detect',
+                clone: ASSETS_DIR,
+                linkRoles: ['learner'],
+              });
+              const cli = await invokeReviewBySkill({
+                role: 'learner',
+                for: 'term-application',
+                paths: 'src/dirty.terms.ts',
+                brain: DEFAULT_TEST_BRAIN_VIA_CLI,
+                cwd,
+              });
+              return { cli, cwd };
+            },
+          );
 
-        then('exit 2 — the rubric bites, it does not rubber-stamp', () => {
-          // dirty.terms.ts names one concept (reserved lesson slot) with three words and overloads
-          // 'session' for two concepts. the rubric must find at least one blocker, as proof it truly
-          // reviews rather than a pass of all input. (a real detection, not a fake-0/0.)
-          assureCliExitedAs({ cli: res.cli, cwd: res.cwd, code: 2 });
-        });
+          then('exit 2 — the rubric bites, it does not rubber-stamp', () => {
+            // dirty.terms.ts names one concept (reserved lesson slot) with three words and overloads
+            // 'session' for two concepts. the rubric must find at least one blocker, as proof it truly
+            // reviews rather than a pass of all input. (a real detection, not a fake-0/0.)
+            assureCliExitedAs({ cli: res.cli, cwd: res.cwd, code: 2 });
+          });
 
-        then(
-          'the header shows the blocker-tier owl vibe + a parseable summary',
-          () => {
-            expect(res.cli.stdout).toContain('needs your talons');
-            expect(res.cli.stdout).toMatch(/\d+\s*blockers?/i);
-            expect(res.cli.stdout).toMatch(/\d+\s*nitpicks?/i);
-            // the snapshot below masks the count, so the floor it owes is stated here: NONZERO,
-            // since `\d+` alone would match `0 blockers`, which is a pass, not a detection
-            expect(res.cli.stdout).toMatch(/\b[1-9]\d*\s*blockers?/i);
-          },
-        );
+          then(
+            'the header shows the blocker-tier owl vibe + a parseable summary',
+            () => {
+              expect(res.cli.stdout).toContain('needs your talons');
+              expect(res.cli.stdout).toMatch(/\d+\s*blockers?/i);
+              expect(res.cli.stdout).toMatch(/\d+\s*nitpicks?/i);
+              // the snapshot below masks the count, so the floor it owes is stated here: NONZERO,
+              // since `\d+` alone would match `0 blockers`, which is a pass, not a detection
+              expect(res.cli.stdout).toMatch(/\b[1-9]\d*\s*blockers?/i);
+            },
+          );
 
-        then('the blocker-tier raw review is stable (full snapshot)', () => {
-          // the exit asserts FIRST, so a `--resnap` cannot pin a rubber-stamp as truth. the
-          // counts are a brain's, so they are masked; the tree shape around them is real.
-          // the mask is the one `review.by.guard-peer` uses — `[N] <noun> [GLYPH]`,
-          // glyph masked too, since it keys on whether the count is zero
-          expect(res.cli.code).toBe(2);
-          expect(
-            maskVerdictCounts(sanitizeRawReviewForSnapshot(res.cli.stdout)),
-          ).toMatchSnapshot();
-        });
-      },
-    );
-  });
+          then('the blocker-tier raw review is stable (full snapshot)', () => {
+            // the exit asserts FIRST, so a `--resnap` cannot pin a rubber-stamp as truth. the
+            // counts are a brain's, so they are masked; the tree shape around them is real.
+            // the mask is the one `review.by.guard-peer` uses — `[N] <noun> [GLYPH]`,
+            // glyph masked too, since it keys on whether the count is zero
+            expect(res.cli.code).toBe(2);
+            expect(
+              maskVerdictCounts(sanitizeRawReviewForSnapshot(res.cli.stdout)),
+            ).toMatchSnapshot();
+          });
+        },
+      );
+    },
+  );
 });

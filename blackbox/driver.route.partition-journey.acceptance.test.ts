@@ -3,6 +3,8 @@ import { UnexpectedCodePathError } from 'helpful-errors';
 import * as path from 'path';
 import { given, then, useBeforeAll, useThen, useWhen, when } from 'test-fns';
 
+import { RUN_BRAIN_TEST } from '@src/.test/utils/RUN_BRAIN_TEST';
+
 import {
   getRouteGuardReviewPeerPathTaken,
   isRouteGuardReviewPeerGivenPath,
@@ -277,276 +279,55 @@ const asRepairCommandFromStdout = (input: { stdout: string }): string => {
  *         of that step re-arrives on the same branch and asserts structure, never verdict
  */
 describe('driver.route.partition-journey.acceptance', () => {
-  given('[case1] a guarded stone whose lane overflows (arc A)', () => {
-    const scene = useBeforeAll(async () => {
-      const tempDir = await genRepoOnBranch({
-        slug: 'route-partition-journey',
-      });
-      return { tempDir };
-    });
-
-    when('[t0] the driver adds two heavy domains', () => {
-      const result = useThen('the mass is written', async () => {
-        setDomainMass({ tempDir: scene.tempDir, domain: 'alpha' });
-        setDomainMass({ tempDir: scene.tempDir, domain: 'beta' });
-        const status = await execAsync(
-          'git status --porcelain --untracked-files=all',
-          {
-            cwd: scene.tempDir,
-          },
-        );
-        return { status: status.stdout };
+  // a live brain (the [t6] split lane): runs only on BRAIN_LIVE=true (bulletin live-brain-tests-three-tiers)
+  given.runIf(RUN_BRAIN_TEST)(
+    '[case1] a guarded stone whose lane overflows (arc A)',
+    () => {
+      const scene = useBeforeAll(async () => {
+        const tempDir = await genRepoOnBranch({
+          slug: 'route-partition-journey',
+        });
+        return { tempDir };
       });
 
-      then('both domains read as added on the branch', () => {
-        expect(result.status).toContain('src/alpha/alphaPart0.ts');
-        expect(result.status).toContain('src/beta/betaPart0.ts');
-      });
+      when('[t0] the driver adds two heavy domains', () => {
+        const result = useThen('the mass is written', async () => {
+          setDomainMass({ tempDir: scene.tempDir, domain: 'alpha' });
+          setDomainMass({ tempDir: scene.tempDir, domain: 'beta' });
+          const status = await execAsync(
+            'git status --porcelain --untracked-files=all',
+            {
+              cwd: scene.tempDir,
+            },
+          );
+          return { status: status.stdout };
+        });
 
-      then('no partition set is declared yet', () => {
-        expect(
-          fs.existsSync(
-            path.join(scene.tempDir, ROUTE, '.route', 'partitions.json'),
-          ),
-        ).toEqual(false);
-      });
+        then('both domains read as added on the branch', () => {
+          expect(result.status).toContain('src/alpha/alphaPart0.ts');
+          expect(result.status).toContain('src/beta/betaPart0.ts');
+        });
 
-      then('the branch status matches snapshot', () => {
-        expect(result.status).toMatchSnapshot();
-      });
-    });
-
-    when('[t1] the driver arrives; the lane overflows', () => {
-      const result = useThen(
-        'the guard runs the lane, which refuses',
-        async () => {
-          const invoked = await setStoneArrived({ tempDir: scene.tempDir });
-          const given = getOneLatestGiven({ tempDir: scene.tempDir });
-          return { invoked, given };
-        },
-      );
-
-      then('the stone does not pass (exit 2)', () => {
-        expect(result.invoked.code).toEqual(2);
-      });
-
-      then('the lane is shown as a constraint under its slug', () => {
-        // an overflow is a refusal the driver can lift (the review exits 2), never a crash
-        expect(result.invoked.stdout).toContain(`r1: ${SLUG} (l1, 0/9)`);
-        expect(result.invoked.stdout).toContain('constraint ✋');
-        expect(result.invoked.stdout).toContain('reason = reviewer constraint');
-      });
-
-      then(
-        'the halt points the driver at the given that names the lever',
-        () => {
-          expect(result.invoked.stdout).toMatch(
-            new RegExp(
-              `given: ${ROUTE.replace(/\./g, '\\.')}/\\.reviews/peer/\\S+\\.given\\.by_peer\\.${SLUG}\\.md`,
+        then('no partition set is declared yet', () => {
+          expect(
+            fs.existsSync(
+              path.join(scene.tempDir, ROUTE, '.route', 'partitions.json'),
             ),
-          );
-        },
-      );
+          ).toEqual(false);
+        });
 
-      then('the lane names the overflow', () => {
-        expect(result.given).toContain('prompt exceeds 75% of context window');
-      });
-
-      then(
-        'the lane names the partition lever, since the mass is added',
-        () => {
-          expect(result.given).toContain('partition what the rubric grades');
-          // 🔴 the overlap is expected, and cheap — graded once, read from cache
-          expect(result.given).toContain(
-            'list the shared context in every partition that reads it too — route yields, briefs, shared types',
-          );
-          expect(result.given).toContain('the overlap is graded once');
-          expect(result.given).toContain('every partition reads it from cache');
-          expect(result.given).toContain(
-            `--partition 'alpha=src/alpha/**,${ROUTE}/**'`,
-          );
-          expect(result.given).toContain(
-            `--partition 'beta=src/beta/**,${ROUTE}/**'`,
-          );
-          expect(result.given).toContain(
-            'rhx route.guard.partition --for review --peer @all',
-          );
-        },
-      );
-
-      then(
-        'the lane names the bind lever too, for mass the rubric does not grade',
-        () => {
-          // the two levers answer one question — does the rubric grade this mass? — so both are
-          // named, whatever kind of mass leads
-          expect(result.given).toContain("--paths-wout '<subtree>/**'");
-          expect(result.given).toContain(
-            'or cut a subtree the rubric does not grade',
-          );
-        },
-      );
-
-      then('stdout matches snapshot', () => {
-        expect(asNormalized(result.invoked.stdout)).toMatchSnapshot('stdout');
-      });
-
-      then('the given matches snapshot', () => {
-        expect(asNormalized(result.given)).toMatchSnapshot('given');
-      });
-    });
-
-    when('[t2] the driver declares the set the lever named', () => {
-      const result = useThen('the write succeeds', async () =>
-        invokeRouteSkill({
-          skill: 'route.guard.partition',
-          args: {
-            route: ROUTE,
-            for: 'review',
-            peer: '@all',
-            partition: [
-              `alpha={src/alpha/**,${ROUTE}/**}`,
-              `beta={src/beta/**,${ROUTE}/**}`,
-            ],
-            mode: 'apply',
-          },
-          cwd: scene.tempDir,
-        }),
-      );
-
-      then('exit code is 0', () => {
-        expect({ code: result.code, stderr: result.stderr }).toEqual({
-          code: 0,
-          stderr: '',
+        then('the branch status matches snapshot', () => {
+          expect(result.status).toMatchSnapshot();
         });
       });
 
-      then(
-        'the set claims every changed file — the review logs of t1 are not owed a partition',
-        () => {
-          expect(result.stdout).toContain('🦉 partitions declared');
-          expect(result.stdout).toContain('unclaimed: 0');
-          expect(result.stdout).toContain('alpha: 4 narrow targets');
-          expect(result.stdout).toContain('beta: 4 narrow targets');
-        },
-      );
-
-      then('the declaration holds the set under @all', () => {
-        const json = JSON.parse(
-          fs.readFileSync(
-            path.join(scene.tempDir, ROUTE, '.route', 'partitions.json'),
-            'utf-8',
-          ),
-        );
-        expect(json).toEqual({
-          all: [
-            `alpha={src/alpha/**,${ROUTE}/**}`,
-            `beta={src/beta/**,${ROUTE}/**}`,
-          ],
-          byPeer: {},
-        });
-      });
-
-      then('stdout matches snapshot', () => {
-        expect(asNormalized(result.stdout)).toMatchSnapshot();
-      });
-    });
-
-    when('[t2.1] the driver answers the overflowed lane', () => {
-      const result = useThen('the answer is recorded', async () => {
-        // the refused lane's given gates the next round, exactly as any given does
-        // (rule.always.diagnose-reviewer-malfunctions), so the driver writes its .taken
-        const given = getAllPeerFileNames({ tempDir: scene.tempDir }).find(
-          (name) =>
-            name.endsWith(`._.given.by_peer.${SLUG}.md`) &&
-            isRouteGuardReviewPeerGivenPath({ pathGiven: name }),
-        );
-        if (!given)
-          throw new UnexpectedCodePathError(`no given by ${SLUG} to answer`, {
-            hint: 'the overflowed lane must write its given before the driver answers; check the [t2] arrive stdout',
-          });
-        const taken = getRouteGuardReviewPeerPathTaken({ pathGiven: given });
-        fs.writeFileSync(
-          path.join(scene.tempDir, ROUTE, '.reviews', 'peer', taken),
-          '[REPAIR] the lane overflowed; the set its lever named is now declared\n',
-        );
-        await concedeEveryPeerConcern({
-          cwd: scene.tempDir,
-          stone: STONE,
-          route: path.join(scene.tempDir, ROUTE),
-        });
-        const absorbed = await invokeRouteSkill({
-          skill: 'route.stone.set',
-          args: { stone: STONE, route: ROUTE, as: 'absorbed', that: SLUG },
-          cwd: scene.tempDir,
-        });
-        return { taken, absorbed };
-      });
-
-      then('the absorption is accepted', () => {
-        expect(result.absorbed.code).toEqual(0);
-      });
-
-      then('the ack names the lane it absorbed', () => {
-        expect(result.absorbed.stdout).toContain(SLUG);
-      });
-
-      then('the ack matches snapshot', () => {
-        // every journey step is pinned (rule.require.snapshot-every-journey-step)
-        expect(asNormalized(result.absorbed.stdout)).toMatchSnapshot(
-          'absorbed',
-        );
-      });
-
-      then('the .taken sits beside the given', () => {
-        expect(getAllPeerFileNames({ tempDir: scene.tempDir })).toContain(
-          result.taken,
-        );
-      });
-    });
-
-    when('[t3] the driver adds a file in a dir the set does not list', () => {
-      const result = useThen('the file is written', async () => {
-        const absolute = path.join(
-          scene.tempDir,
-          'src',
-          'gamma',
-          'getGamma.ts',
-        );
-        fs.mkdirSync(path.dirname(absolute), { recursive: true });
-        fs.writeFileSync(absolute, 'export const getGamma = () => 3;\n');
-        const status = await execAsync(
-          'git status --porcelain --untracked-files=all',
-          {
-            cwd: scene.tempDir,
-          },
-        );
-        return { status: status.stdout };
-      });
-
-      then('the file reads as added on the branch', () => {
-        expect(result.status).toContain('src/gamma/getGamma.ts');
-      });
-
-      then('the branch status matches snapshot', () => {
-        // mask only the per-run log dir, so each log file's own name stays pinned
-        expect(sanitizeTimeForSnapshot(result.status)).toMatchSnapshot();
-      });
-    });
-
-    const refusal = useWhen(
-      '[t4] the driver arrives; the entrance refuses the set',
-      () => {
+      when('[t1] the driver arrives; the lane overflows', () => {
         const result = useThen(
-          'the stone refuses before any lane',
+          'the guard runs the lane, which refuses',
           async () => {
-            const peerBefore = getAllPeerFileNames({ tempDir: scene.tempDir });
             const invoked = await setStoneArrived({ tempDir: scene.tempDir });
-            const peerAfter = getAllPeerFileNames({ tempDir: scene.tempDir });
-            const passage = fs.readFileSync(
-              path.join(scene.tempDir, ROUTE, '.route', 'passage.jsonl'),
-              'utf-8',
-            );
-            return { invoked, peerBefore, peerAfter, passage };
+            const given = getOneLatestGiven({ tempDir: scene.tempDir });
+            return { invoked, given };
           },
         );
 
@@ -554,305 +335,557 @@ describe('driver.route.partition-journey.acceptance', () => {
           expect(result.invoked.code).toEqual(2);
         });
 
-        then('the refusal says no lane runs until the partitions cover', () => {
+        then('the lane is shown as a constraint under its slug', () => {
+          // an overflow is a refusal the driver can lift (the review exits 2), never a crash
+          expect(result.invoked.stdout).toContain(`r1: ${SLUG} (l1, 0/9)`);
+          expect(result.invoked.stdout).toContain('constraint ✋');
           expect(result.invoked.stdout).toContain(
-            '🦉 the partitions would leave changed files unreviewed — no lane runs until they cover them',
-          );
-          expect(result.invoked.stdout).toContain(
-            `🗿 route.guard.partition, on stone ${STONE}`,
+            'reason = reviewer constraint',
           );
         });
 
         then(
-          'the refusal names the unclaimed file and where the repair puts it',
+          'the halt points the driver at the given that names the lever',
           () => {
-            expect(result.invoked.stdout).toContain(
-              '1 changed file sits in no partition',
-            );
             expect(result.invoked.stdout).toMatch(
-              /src\/gamma\/getGamma\.ts → \S+ \(\+ src\/gamma\/\*\*\)/,
+              new RegExp(
+                `given: ${ROUTE.replace(/\./g, '\\.')}/\\.reviews/peer/\\S+\\.given\\.by_peer\\.${SLUG}\\.md`,
+              ),
             );
           },
         );
 
-        then('the refusal prints the repair command', () => {
-          expect(result.invoked.stdout).toContain(
-            'repair — run this, then re-arrive',
-          );
-          expect(result.invoked.stdout).toContain(
-            `rhx route.guard.partition --route ${ROUTE} --for review --peer @all`,
-          );
-          expect(result.invoked.stdout).toContain('--mode apply');
-        });
-
-        then('the blocker recorded is review.peer.malpartitioned', () => {
-          const rows = result.passage
-            .trim()
-            .split('\n')
-            .map(
-              (line) =>
-                JSON.parse(line) as { status: string; blocker?: string },
-            );
-          const latest = rows[rows.length - 1];
-          expect(latest?.status).toEqual('blocked');
-          expect(latest?.blocker).toEqual('review.peer.malpartitioned');
-        });
-
-        then('no lane ran — the peer dir is unchanged', () => {
-          expect(result.peerAfter).toEqual(result.peerBefore);
-        });
-
-        then('stdout matches snapshot', () => {
-          expect(asNormalized(result.invoked.stdout)).toMatchSnapshot();
-        });
-
-        return result;
-      },
-    );
-
-    when('[t5] the driver runs the printed command verbatim', () => {
-      const result = useThen('the repair is written', async () => {
-        const command = asRepairCommandFromStdout({
-          stdout: refusal.invoked.stdout,
-        });
-        const ran = await execAsync(command, {
-          cwd: scene.tempDir,
-          env: {
-            ...process.env,
-            PATH: `${path.join(scene.tempDir, 'node_modules', '.bin')}${path.delimiter}${process.env.PATH ?? ''}`,
-          },
-        });
-        const json = JSON.parse(
-          fs.readFileSync(
-            path.join(scene.tempDir, ROUTE, '.route', 'partitions.json'),
-            'utf-8',
-          ),
-        ) as { all: string[] | null; byPeer: Record<string, string[]> };
-        return { command, ran, json };
-      });
-
-      then(
-        'the command lifted from stdout is the one route.guard.partition apply',
-        () => {
-          expect(
-            result.command.startsWith('rhx route.guard.partition'),
-          ).toEqual(true);
-          expect(result.command).toContain('--mode apply');
-          expect(result.command).not.toContain('\\');
-        },
-      );
-
-      then(
-        'the declaration now claims the new dir, beside the two prior',
-        () => {
-          expect(result.json.all).toContain(`alpha=src/alpha/**,${ROUTE}/**`);
-          expect(result.json.all).toContain(`beta=src/beta/**,${ROUTE}/**`);
-          expect(result.json.all).toContain(`gamma=src/gamma/**,${ROUTE}/**`);
-          expect(
-            result.json.all?.every((value) => value.includes(`${ROUTE}/**`)),
-          ).toEqual(true);
-        },
-      );
-
-      then('the command and its stdout match snapshot', () => {
-        expect({
-          command: result.command,
-          stdout: asNormalized(result.ran.stdout),
-        }).toMatchSnapshot();
-      });
-    });
-
-    when.repeatably(REPEATABLE_CONFIG)(
-      '[t6] the driver arrives; the lane splits and the guard reads one tally',
-      () => {
-        const result = useThen('the guard runs the split lane', async () => {
-          const invoked = await setStoneArrived({ tempDir: scene.tempDir });
-          const given = getOneLatestGiven({ tempDir: scene.tempDir });
-          const report = getOneLatestReport({ tempDir: scene.tempDir });
-          const peer = getAllPeerFileNames({ tempDir: scene.tempDir });
-          return { invoked, given, report, peer };
-        });
-
-        then('the entrance no longer refuses', () => {
-          expect(result.invoked.stdout).not.toContain(
-            'the partitions would leave changed files unreviewed',
-          );
-        });
-
-        then('the lane is not a malfunction', () => {
-          expect(result.invoked.stdout.toLowerCase()).not.toContain(
-            'malfunction',
-          );
-          expect(result.given).not.toContain(
+        then('the lane names the overflow', () => {
+          expect(result.given).toContain(
             'prompt exceeds 75% of context window',
           );
         });
 
         then(
-          'the lane split into the declared partitions — the two prior and the repair',
+          'the lane names the partition lever, since the mass is added',
           () => {
-            expect(result.report).toContain('## partition: alpha');
-            expect(result.report).toContain('## partition: beta');
-            expect(result.report).toContain('## partition: gamma');
+            expect(result.given).toContain('partition what the rubric grades');
+            // 🔴 the overlap is expected, and cheap — graded once, read from cache
+            expect(result.given).toContain(
+              'list the shared context in every partition that reads it too — route yields, briefs, shared types',
+            );
+            expect(result.given).toContain('the overlap is graded once');
+            expect(result.given).toContain(
+              'every partition reads it from cache',
+            );
+            expect(result.given).toContain(
+              `--partition 'alpha=src/alpha/**,${ROUTE}/**'`,
+            );
+            expect(result.given).toContain(
+              `--partition 'beta=src/beta/**,${ROUTE}/**'`,
+            );
+            expect(result.given).toContain(
+              'rhx route.guard.partition --for review --peer @all',
+            );
           },
         );
 
-        then('every partition returned a verdict — none failed', () => {
-          expect(result.report).not.toContain('this partition did not review');
+        then(
+          'the lane names the bind lever too, for mass the rubric does not grade',
+          () => {
+            // the two levers answer one question — does the rubric grade this mass? — so both are
+            // named, whatever kind of mass leads
+            expect(result.given).toContain("--paths-wout '<subtree>/**'");
+            expect(result.given).toContain(
+              'or cut a subtree the rubric does not grade',
+            );
+          },
+        );
+
+        // .note = unnamed snapshots: under the BRAIN_LIVE gate a skipped case orphans any named
+        //         snapshot key (`…: stdout 1`), so a keyless run reports it obsolete
+        then('stdout matches snapshot', () => {
+          expect(asNormalized(result.invoked.stdout)).toMatchSnapshot();
+        });
+
+        then('the given matches snapshot', () => {
+          expect(asNormalized(result.given)).toMatchSnapshot();
+        });
+      });
+
+      when('[t2] the driver declares the set the lever named', () => {
+        const result = useThen('the write succeeds', async () =>
+          invokeRouteSkill({
+            skill: 'route.guard.partition',
+            args: {
+              route: ROUTE,
+              for: 'review',
+              peer: '@all',
+              partition: [
+                `alpha={src/alpha/**,${ROUTE}/**}`,
+                `beta={src/beta/**,${ROUTE}/**}`,
+              ],
+              mode: 'apply',
+            },
+            cwd: scene.tempDir,
+          }),
+        );
+
+        then('exit code is 0', () => {
+          expect({ code: result.code, stderr: result.stderr }).toEqual({
+            code: 0,
+            stderr: '',
+          });
         });
 
         then(
-          'every given is under the lane slug — no partition minted its own',
+          'the set claims every changed file — the review logs of t1 are not owed a partition',
           () => {
-            const givens = result.peer.filter(
-              (name) =>
-                name.includes('_.given.by_peer.') &&
-                !name.endsWith('.report.md'),
+            expect(result.stdout).toContain('🦉 partitions declared');
+            expect(result.stdout).toContain('unclaimed: 0');
+            expect(result.stdout).toContain('alpha: 4 narrow targets');
+            expect(result.stdout).toContain('beta: 4 narrow targets');
+          },
+        );
+
+        then('the declaration holds the set under @all', () => {
+          const json = JSON.parse(
+            fs.readFileSync(
+              path.join(scene.tempDir, ROUTE, '.route', 'partitions.json'),
+              'utf-8',
+            ),
+          );
+          expect(json).toEqual({
+            all: [
+              `alpha={src/alpha/**,${ROUTE}/**}`,
+              `beta={src/beta/**,${ROUTE}/**}`,
+            ],
+            byPeer: {},
+          });
+        });
+
+        then('stdout matches snapshot', () => {
+          expect(asNormalized(result.stdout)).toMatchSnapshot();
+        });
+      });
+
+      when('[t2.1] the driver answers the overflowed lane', () => {
+        const result = useThen('the answer is recorded', async () => {
+          // the refused lane's given gates the next round, exactly as any given does
+          // (rule.always.diagnose-reviewer-malfunctions), so the driver writes its .taken
+          const given = getAllPeerFileNames({ tempDir: scene.tempDir }).find(
+            (name) =>
+              name.endsWith(`._.given.by_peer.${SLUG}.md`) &&
+              isRouteGuardReviewPeerGivenPath({ pathGiven: name }),
+          );
+          if (!given)
+            throw new UnexpectedCodePathError(`no given by ${SLUG} to answer`, {
+              hint: 'the overflowed lane must write its given before the driver answers; check the [t2] arrive stdout',
+            });
+          const taken = getRouteGuardReviewPeerPathTaken({ pathGiven: given });
+          fs.writeFileSync(
+            path.join(scene.tempDir, ROUTE, '.reviews', 'peer', taken),
+            '[REPAIR] the lane overflowed; the set its lever named is now declared\n',
+          );
+          await concedeEveryPeerConcern({
+            cwd: scene.tempDir,
+            stone: STONE,
+            route: path.join(scene.tempDir, ROUTE),
+          });
+          const absorbed = await invokeRouteSkill({
+            skill: 'route.stone.set',
+            args: { stone: STONE, route: ROUTE, as: 'absorbed', that: SLUG },
+            cwd: scene.tempDir,
+          });
+          return { taken, absorbed };
+        });
+
+        then('the absorption is accepted', () => {
+          expect(result.absorbed.code).toEqual(0);
+        });
+
+        then('the ack names the lane it absorbed', () => {
+          expect(result.absorbed.stdout).toContain(SLUG);
+        });
+
+        then('the ack matches snapshot', () => {
+          // every journey step is pinned (rule.require.snapshot-every-journey-step)
+          expect(asNormalized(result.absorbed.stdout)).toMatchSnapshot();
+        });
+
+        then('the .taken sits beside the given', () => {
+          expect(getAllPeerFileNames({ tempDir: scene.tempDir })).toContain(
+            result.taken,
+          );
+        });
+      });
+
+      when('[t3] the driver adds a file in a dir the set does not list', () => {
+        const result = useThen('the file is written', async () => {
+          const absolute = path.join(
+            scene.tempDir,
+            'src',
+            'gamma',
+            'getGamma.ts',
+          );
+          fs.mkdirSync(path.dirname(absolute), { recursive: true });
+          fs.writeFileSync(absolute, 'export const getGamma = () => 3;\n');
+          const status = await execAsync(
+            'git status --porcelain --untracked-files=all',
+            {
+              cwd: scene.tempDir,
+            },
+          );
+          return { status: status.stdout };
+        });
+
+        then('the file reads as added on the branch', () => {
+          expect(result.status).toContain('src/gamma/getGamma.ts');
+        });
+
+        then('the branch status matches snapshot', () => {
+          // mask only the per-run log dir, so each log file's own name stays pinned
+          expect(sanitizeTimeForSnapshot(result.status)).toMatchSnapshot();
+        });
+      });
+
+      const refusal = useWhen(
+        '[t4] the driver arrives; the entrance refuses the set',
+        () => {
+          const result = useThen(
+            'the stone refuses before any lane',
+            async () => {
+              const peerBefore = getAllPeerFileNames({
+                tempDir: scene.tempDir,
+              });
+              const invoked = await setStoneArrived({ tempDir: scene.tempDir });
+              const peerAfter = getAllPeerFileNames({ tempDir: scene.tempDir });
+              const passage = fs.readFileSync(
+                path.join(scene.tempDir, ROUTE, '.route', 'passage.jsonl'),
+                'utf-8',
+              );
+              return { invoked, peerBefore, peerAfter, passage };
+            },
+          );
+
+          then('the stone does not pass (exit 2)', () => {
+            expect(result.invoked.code).toEqual(2);
+          });
+
+          then(
+            'the refusal says no lane runs until the partitions cover',
+            () => {
+              expect(result.invoked.stdout).toContain(
+                '🦉 the partitions would leave changed files unreviewed — no lane runs until they cover them',
+              );
+              expect(result.invoked.stdout).toContain(
+                `🗿 route.guard.partition, on stone ${STONE}`,
+              );
+            },
+          );
+
+          then(
+            'the refusal names the unclaimed file and where the repair puts it',
+            () => {
+              expect(result.invoked.stdout).toContain(
+                '1 changed file sits in no partition',
+              );
+              expect(result.invoked.stdout).toMatch(
+                /src\/gamma\/getGamma\.ts → \S+ \(\+ src\/gamma\/\*\*\)/,
+              );
+            },
+          );
+
+          then('the refusal prints the repair command', () => {
+            expect(result.invoked.stdout).toContain(
+              'repair — run this, then re-arrive',
             );
-            expect(givens.length).toBeGreaterThan(0);
+            expect(result.invoked.stdout).toContain(
+              `rhx route.guard.partition --route ${ROUTE} --for review --peer @all`,
+            );
+            expect(result.invoked.stdout).toContain('--mode apply');
+          });
+
+          then('the blocker recorded is review.peer.malpartitioned', () => {
+            const rows = result.passage
+              .trim()
+              .split('\n')
+              .map(
+                (line) =>
+                  JSON.parse(line) as { status: string; blocker?: string },
+              );
+            const latest = rows[rows.length - 1];
+            expect(latest?.status).toEqual('blocked');
+            expect(latest?.blocker).toEqual('review.peer.malpartitioned');
+          });
+
+          then('no lane ran — the peer dir is unchanged', () => {
+            expect(result.peerAfter).toEqual(result.peerBefore);
+          });
+
+          then('stdout matches snapshot', () => {
+            expect(asNormalized(result.invoked.stdout)).toMatchSnapshot();
+          });
+
+          return result;
+        },
+      );
+
+      when('[t5] the driver runs the printed command verbatim', () => {
+        const result = useThen('the repair is written', async () => {
+          const command = asRepairCommandFromStdout({
+            stdout: refusal.invoked.stdout,
+          });
+          const ran = await execAsync(command, {
+            cwd: scene.tempDir,
+            env: {
+              ...process.env,
+              PATH: `${path.join(scene.tempDir, 'node_modules', '.bin')}${path.delimiter}${process.env.PATH ?? ''}`,
+            },
+          });
+          const json = JSON.parse(
+            fs.readFileSync(
+              path.join(scene.tempDir, ROUTE, '.route', 'partitions.json'),
+              'utf-8',
+            ),
+          ) as { all: string[] | null; byPeer: Record<string, string[]> };
+          return { command, ran, json };
+        });
+
+        then(
+          'the command lifted from stdout is the one route.guard.partition apply',
+          () => {
             expect(
-              givens.every((name) =>
-                name.endsWith(`_.given.by_peer.${SLUG}.md`),
-              ),
+              result.command.startsWith('rhx route.guard.partition'),
+            ).toEqual(true);
+            expect(result.command).toContain('--mode apply');
+            expect(result.command).not.toContain('\\');
+          },
+        );
+
+        then(
+          'the declaration now claims the new dir, beside the two prior',
+          () => {
+            expect(result.json.all).toContain(`alpha=src/alpha/**,${ROUTE}/**`);
+            expect(result.json.all).toContain(`beta=src/beta/**,${ROUTE}/**`);
+            expect(result.json.all).toContain(`gamma=src/gamma/**,${ROUTE}/**`);
+            expect(
+              result.json.all?.every((value) => value.includes(`${ROUTE}/**`)),
             ).toEqual(true);
           },
         );
 
-        then('the merged tally carries both numeric counts', () => {
-          expect(result.given).toMatch(/\d+ blockers?/);
-          expect(result.given).toMatch(/\d+ nitpicks?/);
-        });
-
-        then('the report skeleton matches snapshot', () => {
-          // the verdict a brain returns varies run to run; the split's shape does not. so the
-          // snapshot holds each partition's header and its target line, never the verdict
-          const skeleton = result.report
-            .split('\n')
-            .filter(
-              (line) =>
-                line.startsWith('## partition:') ||
-                line.startsWith('- targets:'),
-            )
-            .join('\n');
-          expect(skeleton).toMatchSnapshot();
-        });
-      },
-    );
-  });
-
-  given('[case2] a guarded stone whose lane fits (arc B)', () => {
-    when.repeatably(REPEATABLE_CONFIG)(
-      '[t0] the same small change is arrived at twice — once bare, once with a declared set',
-      () => {
-        const result = useThen('both runs complete', async () => {
-          const runOnce = async (input: { slug: string; declare: boolean }) => {
-            const tempDir = await genRepoOnBranch({ slug: input.slug });
-            const absolute = path.join(tempDir, 'src', 'alpha', 'getAlpha.ts');
-            fs.mkdirSync(path.dirname(absolute), { recursive: true });
-            fs.writeFileSync(absolute, 'export const getAlpha = () => 1;\n');
-            const declared = input.declare
-              ? await invokeRouteSkill({
-                  skill: 'route.guard.partition',
-                  args: {
-                    route: ROUTE,
-                    for: 'review',
-                    peer: '@all',
-                    partition: [
-                      `alpha={src/alpha/**,${ROUTE}/**}`,
-                      `beta={src/beta/**,${ROUTE}/**}`,
-                    ],
-                    mode: 'apply',
-                  },
-                  cwd: tempDir,
-                })
-              : null;
-            const invoked = await setStoneArrived({ tempDir });
-            if (
-              !getAllPeerFileNames({ tempDir }).some((name) =>
-                name.endsWith('.report.md'),
-              )
-            )
-              throw new UnexpectedCodePathError(
-                `the ${input.slug} run wrote no report`,
-                {
-                  stdout: invoked.stdout,
-                  stderr: invoked.stderr,
-                  hint: 'the small change must fit the lane whole; read the guard stdout for a refusal or a malfunction',
-                },
-              );
-            return {
-              declared,
-              invoked,
-              report: getOneLatestReport({ tempDir }),
-              logs: getAllLogArtifacts({ tempDir }),
-            };
-          };
-          const bare = await runOnce({
-            slug: 'route-partition-fit-bare',
-            declare: false,
-          });
-          const declared = await runOnce({
-            slug: 'route-partition-fit-declared',
-            declare: true,
-          });
-          return { bare, declared };
-        });
-
-        then('the declaration was written in the declared run', () => {
-          expect(result.declared.declared?.code).toEqual(0);
-        });
-
-        then('both runs exit alike', () => {
-          expect(result.declared.invoked.code).toEqual(
-            result.bare.invoked.code,
-          );
-        });
-
-        then('the declared run never split', () => {
-          expect(result.declared.report).not.toMatch(
-            /split into \d+ partitions/,
-          );
-        });
-
-        then('guard stdout is identical, verdict counts aside', () => {
-          expect(
-            asVerdictMasked(asNormalized(result.declared.invoked.stdout)),
-          ).toEqual(asVerdictMasked(asNormalized(result.bare.invoked.stdout)));
-        });
-
-        then(
-          'the review report head is identical, verdict counts aside',
-          () => {
-            // the body under the head is brain prose, which varies run to run whether or not
-            // a set is declared; the head is what the tool composes
-            expect(
-              asVerdictMasked(
-                asNormalized(asReportHead(result.declared.report)),
-              ),
-            ).toEqual(
-              asVerdictMasked(asNormalized(asReportHead(result.bare.report))),
-            );
-          },
-        );
-
-        then('neither report carries a partition section', () => {
-          expect(result.bare.report).not.toContain('## partition:');
-          expect(result.declared.report).not.toContain('## partition:');
-        });
-
-        then('the set of log artifacts is identical', () => {
-          expect(result.declared.logs).toEqual(result.bare.logs);
-        });
-
-        then('the bare run matches snapshot', () => {
+        then('the command and its stdout match snapshot', () => {
           expect({
-            stdout: asVerdictMasked(asNormalized(result.bare.invoked.stdout)),
-            logs: result.bare.logs,
+            command: result.command,
+            stdout: asNormalized(result.ran.stdout),
           }).toMatchSnapshot();
         });
-      },
-    );
-  });
+      });
+
+      when.repeatably(REPEATABLE_CONFIG)(
+        '[t6] the driver arrives; the lane splits and the guard reads one tally',
+        () => {
+          const result = useThen('the guard runs the split lane', async () => {
+            const invoked = await setStoneArrived({ tempDir: scene.tempDir });
+            const given = getOneLatestGiven({ tempDir: scene.tempDir });
+            const report = getOneLatestReport({ tempDir: scene.tempDir });
+            const peer = getAllPeerFileNames({ tempDir: scene.tempDir });
+            return { invoked, given, report, peer };
+          });
+
+          then('the entrance no longer refuses', () => {
+            expect(result.invoked.stdout).not.toContain(
+              'the partitions would leave changed files unreviewed',
+            );
+          });
+
+          then('the lane is not a malfunction', () => {
+            expect(result.invoked.stdout.toLowerCase()).not.toContain(
+              'malfunction',
+            );
+            expect(result.given).not.toContain(
+              'prompt exceeds 75% of context window',
+            );
+          });
+
+          then(
+            'the lane split into the declared partitions — the two prior and the repair',
+            () => {
+              expect(result.report).toContain('## partition: alpha');
+              expect(result.report).toContain('## partition: beta');
+              expect(result.report).toContain('## partition: gamma');
+            },
+          );
+
+          then('every partition returned a verdict — none failed', () => {
+            expect(result.report).not.toContain(
+              'this partition did not review',
+            );
+          });
+
+          then(
+            'every given is under the lane slug — no partition minted its own',
+            () => {
+              const givens = result.peer.filter(
+                (name) =>
+                  name.includes('_.given.by_peer.') &&
+                  !name.endsWith('.report.md'),
+              );
+              expect(givens.length).toBeGreaterThan(0);
+              expect(
+                givens.every((name) =>
+                  name.endsWith(`_.given.by_peer.${SLUG}.md`),
+                ),
+              ).toEqual(true);
+            },
+          );
+
+          then('the merged tally carries both numeric counts', () => {
+            expect(result.given).toMatch(/\d+ blockers?/);
+            expect(result.given).toMatch(/\d+ nitpicks?/);
+          });
+
+          then('the report skeleton matches snapshot', () => {
+            // the verdict a brain returns varies run to run; the split's shape does not. so the
+            // snapshot holds each partition's header and its target line, never the verdict
+            const skeleton = result.report
+              .split('\n')
+              .filter(
+                (line) =>
+                  line.startsWith('## partition:') ||
+                  line.startsWith('- targets:'),
+              )
+              .join('\n');
+            expect(skeleton).toMatchSnapshot();
+          });
+        },
+      );
+    },
+  );
+
+  // a live brain: runs only on BRAIN_LIVE=true (bulletin live-brain-tests-three-tiers)
+  given.runIf(RUN_BRAIN_TEST)(
+    '[case2] a guarded stone whose lane fits (arc B)',
+    () => {
+      when.repeatably(REPEATABLE_CONFIG)(
+        '[t0] the same small change is arrived at twice — once bare, once with a declared set',
+        () => {
+          const result = useThen('both runs complete', async () => {
+            const runOnce = async (input: {
+              slug: string;
+              declare: boolean;
+            }) => {
+              const tempDir = await genRepoOnBranch({ slug: input.slug });
+              const absolute = path.join(
+                tempDir,
+                'src',
+                'alpha',
+                'getAlpha.ts',
+              );
+              fs.mkdirSync(path.dirname(absolute), { recursive: true });
+              fs.writeFileSync(absolute, 'export const getAlpha = () => 1;\n');
+              const declared = input.declare
+                ? await invokeRouteSkill({
+                    skill: 'route.guard.partition',
+                    args: {
+                      route: ROUTE,
+                      for: 'review',
+                      peer: '@all',
+                      partition: [
+                        `alpha={src/alpha/**,${ROUTE}/**}`,
+                        `beta={src/beta/**,${ROUTE}/**}`,
+                      ],
+                      mode: 'apply',
+                    },
+                    cwd: tempDir,
+                  })
+                : null;
+              const invoked = await setStoneArrived({ tempDir });
+              if (
+                !getAllPeerFileNames({ tempDir }).some((name) =>
+                  name.endsWith('.report.md'),
+                )
+              )
+                throw new UnexpectedCodePathError(
+                  `the ${input.slug} run wrote no report`,
+                  {
+                    stdout: invoked.stdout,
+                    stderr: invoked.stderr,
+                    hint: 'the small change must fit the lane whole; read the guard stdout for a refusal or a malfunction',
+                  },
+                );
+              return {
+                declared,
+                invoked,
+                report: getOneLatestReport({ tempDir }),
+                logs: getAllLogArtifacts({ tempDir }),
+              };
+            };
+            const bare = await runOnce({
+              slug: 'route-partition-fit-bare',
+              declare: false,
+            });
+            const declared = await runOnce({
+              slug: 'route-partition-fit-declared',
+              declare: true,
+            });
+            return { bare, declared };
+          });
+
+          then('the declaration was written in the declared run', () => {
+            expect(result.declared.declared?.code).toEqual(0);
+          });
+
+          then('both runs exit alike', () => {
+            expect(result.declared.invoked.code).toEqual(
+              result.bare.invoked.code,
+            );
+          });
+
+          then('the declared run never split', () => {
+            expect(result.declared.report).not.toMatch(
+              /split into \d+ partitions/,
+            );
+          });
+
+          then('guard stdout is identical, verdict counts aside', () => {
+            expect(
+              asVerdictMasked(asNormalized(result.declared.invoked.stdout)),
+            ).toEqual(
+              asVerdictMasked(asNormalized(result.bare.invoked.stdout)),
+            );
+          });
+
+          then(
+            'the review report head is identical, verdict counts aside',
+            () => {
+              // the body under the head is brain prose, which varies run to run whether or not
+              // a set is declared; the head is what the tool composes
+              expect(
+                asVerdictMasked(
+                  asNormalized(asReportHead(result.declared.report)),
+                ),
+              ).toEqual(
+                asVerdictMasked(asNormalized(asReportHead(result.bare.report))),
+              );
+            },
+          );
+
+          then('neither report carries a partition section', () => {
+            expect(result.bare.report).not.toContain('## partition:');
+            expect(result.declared.report).not.toContain('## partition:');
+          });
+
+          then('the set of log artifacts is identical', () => {
+            expect(result.declared.logs).toEqual(result.bare.logs);
+          });
+
+          then('the bare run matches snapshot', () => {
+            expect({
+              stdout: asVerdictMasked(asNormalized(result.bare.invoked.stdout)),
+              logs: result.bare.logs,
+            }).toMatchSnapshot();
+          });
+        },
+      );
+    },
+  );
 
   /**
    * .what = an overflow whose mass is EDITED — the heavy files are settled on main, and the

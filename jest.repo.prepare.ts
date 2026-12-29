@@ -6,6 +6,7 @@ import { JEST_REPO_GLOBALS_KEY } from './jest.repo';
 import { DEFAULT_TEST_BRAIN } from './src/.test/genTestBrainContext';
 import { sdkBrainTierPick } from './src/.test/sdkBrainTierPick';
 import { setBrainTierPickQualified } from './src/.test/setBrainTierPickQualified';
+import { RUN_BRAIN_TEST } from './src/.test/utils/RUN_BRAIN_TEST';
 
 /**
  * .what = the practice prepare each live suite owes, by suite
@@ -38,6 +39,9 @@ export default async (
     suite: keyof typeof PREPARE_OF_SUITE;
   };
   await PREPARE_OF_SUITE[suite](globalConfig);
+
+  // a keyless run drives no live brain, so it needs no tier pick (bulletin live-brain-tests-three-tiers)
+  if (!RUN_BRAIN_TEST) return;
 
   // hold a tier pick whose hosts keep the test promises
   const result = await setBrainTierPickQualified(

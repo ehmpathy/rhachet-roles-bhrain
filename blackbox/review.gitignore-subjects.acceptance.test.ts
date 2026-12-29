@@ -4,6 +4,7 @@ import * as path from 'path';
 import { given, then, useThen, when } from 'test-fns';
 
 import { DEFAULT_TEST_BRAIN_VIA_CLI } from '@src/.test/genTestBrainContext';
+import { RUN_BRAIN_TEST } from '@src/.test/utils/RUN_BRAIN_TEST';
 
 import { asReviewMetricsExpectedBlock } from './.test/invokeReviewBySkill';
 import {
@@ -52,7 +53,8 @@ describe('review.gitignore-subjects.acceptance', () => {
       await fs.chmod(restrictedDir, 0o755).catch(() => undefined);
   });
 
-  given(
+  // a live brain: runs only on BRAIN_LIVE=true (bulletin live-brain-tests-three-tiers)
+  given.runIf(RUN_BRAIN_TEST)(
     '[case1] a gitignored restricted directory inside the scan scope',
     () => {
       when.repeatably(REPEATABLE_CONFIG)(

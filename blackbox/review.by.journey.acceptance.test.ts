@@ -3,6 +3,7 @@ import * as path from 'path';
 import { given, then, useThen, when } from 'test-fns';
 
 import { DEFAULT_TEST_BRAIN_VIA_CLI } from '@src/.test/genTestBrainContext';
+import { RUN_BRAIN_TEST } from '@src/.test/utils/RUN_BRAIN_TEST';
 
 import {
   DEMO_ROLE,
@@ -30,68 +31,72 @@ const REPEATABLE_CONFIG = {
  *        boundary/error cases in review.by.acceptance.test.ts.
  */
 describe('review.by.journey.acceptance', () => {
-  given('[case17] journey: violation to fix to clean', () => {
-    when.repeatably(REPEATABLE_CONFIG)('[t0] dirty then fixed', () => {
-      const journey = useThen('review.by reflects the fix', async () => {
-        const cwd = await genReviewByFixture({
-          slug: 'review-by-case17',
-          clone: ASSETS_DIR,
+  // a live brain: runs only on BRAIN_LIVE=true (bulletin live-brain-tests-three-tiers)
+  given.runIf(RUN_BRAIN_TEST)(
+    '[case17] journey: violation to fix to clean',
+    () => {
+      when.repeatably(REPEATABLE_CONFIG)('[t0] dirty then fixed', () => {
+        const journey = useThen('review.by reflects the fix', async () => {
+          const cwd = await genReviewByFixture({
+            slug: 'review-by-case17',
+            clone: ASSETS_DIR,
+          });
+
+          // [t1] violations present → blockers, exit 2
+          const dirty = await invokeReviewBySkill({
+            role: DEMO_ROLE,
+            paths: 'src/dirty.ts',
+            brain: DEFAULT_TEST_BRAIN_VIA_CLI,
+            cwd,
+          });
+
+          // [t2] fixture updated to clean (arrows only)
+          await fs.writeFile(
+            path.join(cwd, 'src/dirty.ts'),
+            'export const calc = (input: { items: number[] }) => input.items.reduce((s, x) => s + x, 0);\n',
+          );
+
+          // [t3] clean → all pass, exit 0
+          const clean = await invokeReviewBySkill({
+            role: DEMO_ROLE,
+            paths: 'src/dirty.ts',
+            brain: DEFAULT_TEST_BRAIN_VIA_CLI,
+            cwd,
+          });
+
+          return { dirty, clean };
         });
 
-        // [t1] violations present → blockers, exit 2
-        const dirty = await invokeReviewBySkill({
-          role: DEMO_ROLE,
-          paths: 'src/dirty.ts',
-          brain: DEFAULT_TEST_BRAIN_VIA_CLI,
-          cwd,
+        then('[t1] the violation run exits 2', () => {
+          expect(journey.dirty.code).toBe(2);
         });
 
-        // [t2] fixture updated to clean (arrows only)
-        await fs.writeFile(
-          path.join(cwd, 'src/dirty.ts'),
-          'export const calc = (input: { items: number[] }) => input.items.reduce((s, x) => s + x, 0);\n',
-        );
-
-        // [t3] clean → all pass, exit 0
-        const clean = await invokeReviewBySkill({
-          role: DEMO_ROLE,
-          paths: 'src/dirty.ts',
-          brain: DEFAULT_TEST_BRAIN_VIA_CLI,
-          cwd,
+        // every journey step carries a snapshot so a reviewer can follow the whole
+        // dirty→clean arc from the snapshots alone (rule.require.snapshot-every-journey-step).
+        // the single-violation fixture pins the dirty verdict deterministically (1 blocker /
+        // 0 nitpicks), so the snapshot shows REAL counts and pins the whole tree — the owl
+        // blocker-tier header, the ✗ rubric subtree, the summary block.
+        then('[t1] the violation run stdout is stable (snapshot)', () => {
+          expect(
+            sanitizeReviewByOutputForSnapshot(journey.dirty.stdout),
+          ).toMatchSnapshot();
         });
 
-        return { dirty, clean };
-      });
+        then('[t3] the fixed run exits 0', () => {
+          expect(journey.clean.code).toBe(0);
+        });
 
-      then('[t1] the violation run exits 2', () => {
-        expect(journey.dirty.code).toBe(2);
-      });
+        then('[t3] the fixed run shows the all-clear owl vibe', () => {
+          expect(journey.clean.stdout).toContain('not even a vole');
+        });
 
-      // every journey step carries a snapshot so a reviewer can follow the whole
-      // dirty→clean arc from the snapshots alone (rule.require.snapshot-every-journey-step).
-      // the single-violation fixture pins the dirty verdict deterministically (1 blocker /
-      // 0 nitpicks), so the snapshot shows REAL counts and pins the whole tree — the owl
-      // blocker-tier header, the ✗ rubric subtree, the summary block.
-      then('[t1] the violation run stdout is stable (snapshot)', () => {
-        expect(
-          sanitizeReviewByOutputForSnapshot(journey.dirty.stdout),
-        ).toMatchSnapshot();
+        // the fixed step's all-pass stdout is deterministic (no counts) — snapshot it whole
+        then('[t3] the fixed run stdout is stable (snapshot)', () => {
+          expect(
+            sanitizeReviewByOutputForSnapshot(journey.clean.stdout),
+          ).toMatchSnapshot();
+        });
       });
-
-      then('[t3] the fixed run exits 0', () => {
-        expect(journey.clean.code).toBe(0);
-      });
-
-      then('[t3] the fixed run shows the all-clear owl vibe', () => {
-        expect(journey.clean.stdout).toContain('not even a vole');
-      });
-
-      // the fixed step's all-pass stdout is deterministic (no counts) — snapshot it whole
-      then('[t3] the fixed run stdout is stable (snapshot)', () => {
-        expect(
-          sanitizeReviewByOutputForSnapshot(journey.clean.stdout),
-        ).toMatchSnapshot();
-      });
-    });
-  });
+    },
+  );
 });

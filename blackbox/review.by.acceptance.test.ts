@@ -3,6 +3,7 @@ import * as path from 'path';
 import { given, then, useThen, when } from 'test-fns';
 
 import { DEFAULT_TEST_BRAIN_VIA_CLI } from '@src/.test/genTestBrainContext';
+import { RUN_BRAIN_TEST } from '@src/.test/utils/RUN_BRAIN_TEST';
 
 import {
   asStderrMessageLine,
@@ -81,102 +82,109 @@ describe('review.by.acceptance', () => {
   // and each one says so via `when.repeatably`
   // ─────────────────────────────────────────────────────────────────────────
 
-  given('[case1] valid role, no --for, code satisfies every rubric', () => {
-    when.repeatably(REPEATABLE_CONFIG)(
-      '[t0] review.by against clean code',
-      () => {
-        const res = useThen('it runs all rubrics and passes', async () => {
-          const cwd = await genReviewByFixture({
-            slug: 'review-by-case1',
-            clone: ASSETS_DIR,
+  // a live brain: runs only on BRAIN_LIVE=true (bulletin live-brain-tests-three-tiers)
+  given.runIf(RUN_BRAIN_TEST)(
+    '[case1] valid role, no --for, code satisfies every rubric',
+    () => {
+      when.repeatably(REPEATABLE_CONFIG)(
+        '[t0] review.by against clean code',
+        () => {
+          const res = useThen('it runs all rubrics and passes', async () => {
+            const cwd = await genReviewByFixture({
+              slug: 'review-by-case1',
+              clone: ASSETS_DIR,
+            });
+            const cli = await invokeReviewBySkill({
+              role: DEMO_ROLE,
+              paths: 'src/clean.ts',
+              brain: DEFAULT_TEST_BRAIN_VIA_CLI,
+              cwd,
+            });
+            return { cli };
           });
-          const cli = await invokeReviewBySkill({
-            role: DEMO_ROLE,
-            paths: 'src/clean.ts',
-            brain: DEFAULT_TEST_BRAIN_VIA_CLI,
-            cwd,
+
+          then('exit 0', () => {
+            expect(res.cli.code).toBe(0);
           });
-          return { cli };
-        });
 
-        then('exit 0', () => {
-          expect(res.cli.code).toBe(0);
-        });
-
-        then('the header shows the all-clear owl vibe', () => {
-          expect(res.cli.stdout).toContain('not even a vole');
-        });
-
-        then('the rubric shows a pass mark', () => {
-          // checked on the rubric row: a bare `✓` is satisfied by the `0 nitpicks ✓` a rejected
-          // rubric also prints (rule.forbid.failhide)
-          expect(res.cli.stdout).toContain('r1 demo-arrow-only ✓');
-        });
-
-        then('default vibe: owl mascot + magnifier artifact', () => {
-          expect(res.cli.stdout).toContain('🦉');
-          expect(res.cli.stdout).toContain('🔍');
-        });
-
-        then('the positive-path contract stdout is stable (snapshot)', () => {
-          // when every rubric passes, stdout is deterministic — header + rubric tree with ✓
-          // marks, no review body echoed. guards the success structure against regression
-          // (rule.require.contract-snapshot-exhaustiveness). sanitized so ephemeral
-          // live-progress lines are stripped; asserted explicitly in the learner suite.
-          expect(
-            sanitizeReviewByOutputForSnapshot(res.cli.stdout),
-          ).toMatchSnapshot();
-        });
-      },
-    );
-  });
-
-  given('[case2] valid role, code violates a rubric', () => {
-    when.repeatably(REPEATABLE_CONFIG)(
-      '[t0] review.by against dirty code',
-      () => {
-        const res = useThen('it runs and finds blockers', async () => {
-          const cwd = await genReviewByFixture({
-            slug: 'review-by-case2',
-            clone: ASSETS_DIR,
+          then('the header shows the all-clear owl vibe', () => {
+            expect(res.cli.stdout).toContain('not even a vole');
           });
-          const cli = await invokeReviewBySkill({
-            role: DEMO_ROLE,
-            paths: 'src/dirty.ts',
-            brain: DEFAULT_TEST_BRAIN_VIA_CLI,
-            cwd,
+
+          then('the rubric shows a pass mark', () => {
+            // checked on the rubric row: a bare `✓` is satisfied by the `0 nitpicks ✓` a rejected
+            // rubric also prints (rule.forbid.failhide)
+            expect(res.cli.stdout).toContain('r1 demo-arrow-only ✓');
           });
-          return { cli };
-        });
 
-        then('exit 2 (blockers present)', () => {
-          expect(res.cli.code).toBe(2);
-        });
+          then('default vibe: owl mascot + magnifier artifact', () => {
+            expect(res.cli.stdout).toContain('🦉');
+            expect(res.cli.stdout).toContain('🔍');
+          });
 
-        then('the header shows the blocker-tier owl vibe', () => {
-          expect(res.cli.stdout).toContain('needs your talons');
-        });
+          then('the positive-path contract stdout is stable (snapshot)', () => {
+            // when every rubric passes, stdout is deterministic — header + rubric tree with ✓
+            // marks, no review body echoed. guards the success structure against regression
+            // (rule.require.contract-snapshot-exhaustiveness). sanitized so ephemeral
+            // live-progress lines are stripped; asserted explicitly in the learner suite.
+            expect(
+              sanitizeReviewByOutputForSnapshot(res.cli.stdout),
+            ).toMatchSnapshot();
+          });
+        },
+      );
+    },
+  );
 
-        then('a summary block carries a parseable blockers line', () => {
-          expect(res.cli.stdout).toContain('summary');
-          expect(res.cli.stdout).toMatch(/\d+\s*blockers?/i);
-          expect(res.cli.stdout).toMatch(/\d+\s*nitpicks?/i);
-        });
+  given.runIf(RUN_BRAIN_TEST)(
+    '[case2] valid role, code violates a rubric',
+    () => {
+      when.repeatably(REPEATABLE_CONFIG)(
+        '[t0] review.by against dirty code',
+        () => {
+          const res = useThen('it runs and finds blockers', async () => {
+            const cwd = await genReviewByFixture({
+              slug: 'review-by-case2',
+              clone: ASSETS_DIR,
+            });
+            const cli = await invokeReviewBySkill({
+              role: DEMO_ROLE,
+              paths: 'src/dirty.ts',
+              brain: DEFAULT_TEST_BRAIN_VIA_CLI,
+              cwd,
+            });
+            return { cli };
+          });
 
-        then('the negative-path contract stdout is stable (snapshot)', () => {
-          // the findings variant is the other key contract output beside the all-pass path
-          // (case1). the single-violation fixture pins the verdict (1 blocker / 0 nitpicks), so
-          // the snapshot shows real counts and guards the whole tree against regression
-          // (rule.require.contract-snapshot-exhaustiveness, rule.require.acceptance-journey-coverage)
-          expect(
-            sanitizeReviewByOutputForSnapshot(res.cli.stdout),
-          ).toMatchSnapshot();
-        });
-      },
-    );
-  });
+          then('exit 2 (blockers present)', () => {
+            expect(res.cli.code).toBe(2);
+          });
 
-  given(
+          then('the header shows the blocker-tier owl vibe', () => {
+            expect(res.cli.stdout).toContain('needs your talons');
+          });
+
+          then('a summary block carries a parseable blockers line', () => {
+            expect(res.cli.stdout).toContain('summary');
+            expect(res.cli.stdout).toMatch(/\d+\s*blockers?/i);
+            expect(res.cli.stdout).toMatch(/\d+\s*nitpicks?/i);
+          });
+
+          then('the negative-path contract stdout is stable (snapshot)', () => {
+            // the findings variant is the other key contract output beside the all-pass path
+            // (case1). the single-violation fixture pins the verdict (1 blocker / 0 nitpicks), so
+            // the snapshot shows real counts and guards the whole tree against regression
+            // (rule.require.contract-snapshot-exhaustiveness, rule.require.acceptance-journey-coverage)
+            expect(
+              sanitizeReviewByOutputForSnapshot(res.cli.stdout),
+            ).toMatchSnapshot();
+          });
+        },
+      );
+    },
+  );
+
+  given.runIf(RUN_BRAIN_TEST)(
     '[case3] --for a single valid slug, code is clean → DISINTERMEDIATE',
     () => {
       when.repeatably(REPEATABLE_CONFIG)('[t0] review.by --for runs', () => {
@@ -224,7 +232,7 @@ describe('review.by.acceptance', () => {
     },
   );
 
-  given(
+  given.runIf(RUN_BRAIN_TEST)(
     '[case3neg] --for a single valid slug, code violates it → DISINTERMEDIATE',
     () => {
       when.repeatably(REPEATABLE_CONFIG)(
@@ -291,109 +299,118 @@ describe('review.by.acceptance', () => {
     },
   );
 
-  given('[case4] --for one slug on a multi-rubric role', () => {
-    when.repeatably(REPEATABLE_CONFIG)(
-      '[t0] only the named rubric runs',
-      () => {
-        const res = useThen('it isolates the one rubric', async () => {
-          const cwd = await genReviewByFixture({
-            slug: 'review-by-case4',
-            clone: ASSETS_DIR,
-          });
-          // a two-rubric role; --for selects only the first
-          await setDemoRoleRubrics({
-            cwd,
-            ruleFiles: { [ARROW_RULE_PATH]: ARROW_RULE_BODY },
-            rubricsYml: `rubrics:
+  given.runIf(RUN_BRAIN_TEST)(
+    '[case4] --for one slug on a multi-rubric role',
+    () => {
+      when.repeatably(REPEATABLE_CONFIG)(
+        '[t0] only the named rubric runs',
+        () => {
+          const res = useThen('it isolates the one rubric', async () => {
+            const cwd = await genReviewByFixture({
+              slug: 'review-by-case4',
+              clone: ASSETS_DIR,
+            });
+            // a two-rubric role; --for selects only the first
+            await setDemoRoleRubrics({
+              cwd,
+              ruleFiles: { [ARROW_RULE_PATH]: ARROW_RULE_BODY },
+              rubricsYml: `rubrics:
   - slug: r-one
     rules: [${ARROW_RULE_PATH}]
   - slug: r-two
     rules: [${ARROW_RULE_PATH}]
 `,
+            });
+            const cli = await invokeReviewBySkill({
+              role: DEMO_ROLE,
+              for: 'r-one',
+              paths: 'src/clean.ts',
+              brain: DEFAULT_TEST_BRAIN_VIA_CLI,
+              cwd,
+            });
+            const outOne = await readRubricOutput({
+              cwd,
+              role: DEMO_ROLE,
+              slug: 'r-one',
+            });
+            const outTwo = await readRubricOutput({
+              cwd,
+              role: DEMO_ROLE,
+              slug: 'r-two',
+            });
+            return { cli, outOne, outTwo };
           });
-          const cli = await invokeReviewBySkill({
-            role: DEMO_ROLE,
-            for: 'r-one',
-            paths: 'src/clean.ts',
-            brain: DEFAULT_TEST_BRAIN_VIA_CLI,
-            cwd,
-          });
-          const outOne = await readRubricOutput({
-            cwd,
-            role: DEMO_ROLE,
-            slug: 'r-one',
-          });
-          const outTwo = await readRubricOutput({
-            cwd,
-            role: DEMO_ROLE,
-            slug: 'r-two',
-          });
-          return { cli, outOne, outTwo };
-        });
 
-        then('only r-one appears in stdout, r-two is isolated out', () => {
-          // --for disintermediates to the base review, whose `review:` line names the r-one
-          // output path, so r-one shows and r-two never does
-          expect(res.cli.stdout).toContain('r-one');
-          expect(res.cli.stdout).not.toContain('r-two');
-        });
-
-        then('only r-one produced an output file', () => {
-          expect(res.outOne).not.toBeNull();
-          expect(res.outTwo).toBeNull();
-        });
-
-        then('the isolated raw review is stable (full snapshot)', () => {
-          // --for disintermediates to the base review, so the raw sanitizer applies. the
-          // isolation asserts FIRST, so a `--resnap` cannot pin a render that leaked r-two
-          expect(res.cli.stdout).not.toContain('r-two');
-          expect(
-            sanitizeRawReviewForSnapshot(res.cli.stdout),
-          ).toMatchSnapshot();
-        });
-      },
-    );
-  });
-
-  given('[case5] --paths + --brain forward to the review engine', () => {
-    when.repeatably(REPEATABLE_CONFIG)('[t0] review.by forwards scope', () => {
-      const res = useThen(
-        'it runs review against the given paths',
-        async () => {
-          const cwd = await genReviewByFixture({
-            slug: 'review-by-case5',
-            clone: ASSETS_DIR,
+          then('only r-one appears in stdout, r-two is isolated out', () => {
+            // --for disintermediates to the base review, whose `review:` line names the r-one
+            // output path, so r-one shows and r-two never does
+            expect(res.cli.stdout).toContain('r-one');
+            expect(res.cli.stdout).not.toContain('r-two');
           });
-          const cli = await invokeReviewBySkill({
-            role: DEMO_ROLE,
-            paths: 'src/clean.ts',
-            brain: DEFAULT_TEST_BRAIN_VIA_CLI,
-            cwd,
+
+          then('only r-one produced an output file', () => {
+            expect(res.outOne).not.toBeNull();
+            expect(res.outTwo).toBeNull();
           });
-          const out = await readRubricOutput({
-            cwd,
-            role: DEMO_ROLE,
-            slug: 'demo-arrow-only',
+
+          then('the isolated raw review is stable (full snapshot)', () => {
+            // --for disintermediates to the base review, so the raw sanitizer applies. the
+            // isolation asserts FIRST, so a `--resnap` cannot pin a render that leaked r-two
+            expect(res.cli.stdout).not.toContain('r-two');
+            expect(
+              sanitizeRawReviewForSnapshot(res.cli.stdout),
+            ).toMatchSnapshot();
           });
-          return { cli, out };
         },
       );
+    },
+  );
 
-      then('the review ran and wrote its output file', () => {
-        expect(res.out).not.toBeNull();
-        expect((res.out ?? '').length).toBeGreaterThan(0);
-      });
+  given.runIf(RUN_BRAIN_TEST)(
+    '[case5] --paths + --brain forward to the review engine',
+    () => {
+      when.repeatably(REPEATABLE_CONFIG)(
+        '[t0] review.by forwards scope',
+        () => {
+          const res = useThen(
+            'it runs review against the given paths',
+            async () => {
+              const cwd = await genReviewByFixture({
+                slug: 'review-by-case5',
+                clone: ASSETS_DIR,
+              });
+              const cli = await invokeReviewBySkill({
+                role: DEMO_ROLE,
+                paths: 'src/clean.ts',
+                brain: DEFAULT_TEST_BRAIN_VIA_CLI,
+                cwd,
+              });
+              const out = await readRubricOutput({
+                cwd,
+                role: DEMO_ROLE,
+                slug: 'demo-arrow-only',
+              });
+              return { cli, out };
+            },
+          );
 
-      then('the forwarded-scope tree is stable (full snapshot)', () => {
-        // the clean mark asserts FIRST, on the rubric row, so a `--resnap` cannot pin a
-        // rejected tree as truth (see the learner suite's [case-all])
-        expect(res.cli.stdout).toContain('r1 demo-arrow-only ✓');
-        expect(
-          sanitizeReviewByOutputForSnapshot(res.cli.stdout),
-        ).toMatchSnapshot();
-      });
-    });
-  });
+          then('the review ran and wrote its output file', () => {
+            expect(res.out).not.toBeNull();
+            expect((res.out ?? '').length).toBeGreaterThan(0);
+          });
+
+          then('the forwarded-scope tree is stable (full snapshot)', () => {
+            // the clean mark asserts FIRST, on the rubric row, so a `--resnap` cannot pin a
+            // rejected tree as truth (see the learner suite's [case-all])
+            expect(res.cli.stdout).toContain('r1 demo-arrow-only ✓');
+            expect(
+              sanitizeReviewByOutputForSnapshot(res.cli.stdout),
+            ).toMatchSnapshot();
+          });
+        },
+      );
+    },
+  );
 
   given('[case6] a role slug with no role dir', () => {
     when('[t0] review.by --role ghost runs', () => {
@@ -595,17 +612,19 @@ describe('review.by.acceptance', () => {
     });
   });
 
-  given('[case13] rubrics.yml declares a vibe override', () => {
-    when.repeatably(REPEATABLE_CONFIG)('[t0] review.by runs', () => {
-      const res = useThen('stdout carries the overridden vibe', async () => {
-        const cwd = await genReviewByFixture({
-          slug: 'review-by-case13',
-          clone: ASSETS_DIR,
-        });
-        await setDemoRoleRubrics({
-          cwd,
-          ruleFiles: { [ARROW_RULE_PATH]: ARROW_RULE_BODY },
-          rubricsYml: `vibe:
+  given.runIf(RUN_BRAIN_TEST)(
+    '[case13] rubrics.yml declares a vibe override',
+    () => {
+      when.repeatably(REPEATABLE_CONFIG)('[t0] review.by runs', () => {
+        const res = useThen('stdout carries the overridden vibe', async () => {
+          const cwd = await genReviewByFixture({
+            slug: 'review-by-case13',
+            clone: ASSETS_DIR,
+          });
+          await setDemoRoleRubrics({
+            cwd,
+            ruleFiles: { [ARROW_RULE_PATH]: ARROW_RULE_BODY },
+            rubricsYml: `vibe:
   mascot: 🐢
   artifact: 🐚
 
@@ -613,171 +632,184 @@ rubrics:
   - slug: demo-arrow-only
     rules: [${ARROW_RULE_PATH}]
 `,
-        });
-        const cli = await invokeReviewBySkill({
-          role: DEMO_ROLE,
-          paths: 'src/clean.ts',
-          brain: DEFAULT_TEST_BRAIN_VIA_CLI,
-          cwd,
-        });
-        return { cli };
-      });
-
-      then('mascot is the turtle', () => {
-        expect(res.cli.stdout).toContain('🐢');
-      });
-
-      then('artifact is the shell', () => {
-        expect(res.cli.stdout).toContain('🐚');
-      });
-
-      then('the vibe-override contract stdout is stable (snapshot)', () => {
-        // clean code gives an all-pass, deterministic run snapped whole — locks the full tree
-        // around the swapped glyphs, not just their presence, so an indent/structure regression
-        // around the override is caught
-        expect(
-          sanitizeReviewByOutputForSnapshot(res.cli.stdout),
-        ).toMatchSnapshot();
-      });
-    });
-  });
-
-  given('[case14] a prefer-severity rubric never forces a blocker exit', () => {
-    // a `prefer` rubric can only yield nitpicks, never blockers, so the exit must stay 0
-    // regardless of the reviewer's score. the exit code holds whether or not the LLM emits a
-    // nitpick at all; the stdout is snapped with the brain-decided bytes masked.
-    when.repeatably(REPEATABLE_CONFIG)('[t0] a prefer rubric runs', () => {
-      const res = useThen('it never exits with the blocker code', async () => {
-        const cwd = await genReviewByFixture({
-          slug: 'review-by-case14',
-          clone: ASSETS_DIR,
-        });
-        const preferRulePath =
-          '.agent/repo=demo/role=demo/briefs/rules/rule.prefer.lowercase.md';
-        await setDemoRoleRubrics({
-          cwd,
-          ruleFiles: {
-            [preferRulePath]:
-              '### prefer lowercase comments\n\nprefer lowercase in comments.\n\nviolation = nitpick (never a blocker)\n',
-          },
-          rubricsYml: `rubrics:
-  - slug: demo-lowercase
-    purpose: prefer lowercase comments
-    rules: [${preferRulePath}]
-`,
-        });
-        const cli = await invokeReviewBySkill({
-          role: DEMO_ROLE,
-          paths: 'src/clean.ts',
-          brain: DEFAULT_TEST_BRAIN_VIA_CLI,
-          cwd,
-        });
-        return { cli };
-      });
-
-      then('exit 0 — a nitpick never escalates to the blocker exit (2)', () => {
-        expect(res.cli.code).toBe(0);
-      });
-
-      then(
-        'the prefer-rubric contract stdout is stable (masked snapshot)',
-        () => {
-          // the exit asserts FIRST, so a `--resnap` cannot pin a blocker exit as truth.
-          // what the brain decides is masked, never carved out
-          // (rule.require.contract-snapshot-exhaustiveness): the header vibe and the row
-          // mark key on whether it found a nitpick, and the rows beneath r1 exist only
-          // when it did. the structure around them — the role, the rubrics rail, and the
-          // r1 row — is real, and stays under the snapshot
-          // .note = the RAIL is brain-decided too: when a nitpick section follows, the
-          //         rubrics branch draws `├─` and the r1 row rides a `│`; when none does,
-          //         `└─` and a blank. measured: attempt 2 of one run drew `├─` while 1 and
-          //         3 drew `└─`, so the rail is masked like the mark
-          expect(res.cli.code).toBe(0);
-          const sanitized = sanitizeReviewByOutputForSnapshot(res.cli.stdout);
-          expect(sanitized).toContain('r1 demo-lowercase');
-          const lines = sanitized.split('\n');
-          const atRow = lines.findIndex((line) =>
-            line.includes('r1 demo-lowercase'),
-          );
-          const masked = [
-            '[VIBE]',
-            ...lines
-              .slice(1, atRow)
-              .map((line) =>
-                line.replace(/^( *)[├└]─ rubrics$/, '$1[RAIL]─ rubrics'),
-              ),
-            lines[atRow]!.replace(
-              /^( {3})[│ ]( {2}└─ r1 )/,
-              '$1[RAIL]$2',
-            ).replace(/ [✓✗]$/, ' [MARK]'),
-          ].join('\n');
-          expect(masked).toMatchSnapshot();
-        },
-      );
-    });
-  });
-
-  given('[case15] --for one slug, code violates it (the guard shape)', () => {
-    when.repeatably(REPEATABLE_CONFIG)(
-      '[t0] single rubric with findings',
-      () => {
-        const res = useThen('it emits a parseable summary', async () => {
-          const cwd = await genReviewByFixture({
-            slug: 'review-by-case15',
-            clone: ASSETS_DIR,
           });
           const cli = await invokeReviewBySkill({
             role: DEMO_ROLE,
-            for: 'demo-arrow-only',
-            paths: 'src/dirty.ts',
+            paths: 'src/clean.ts',
             brain: DEFAULT_TEST_BRAIN_VIA_CLI,
             cwd,
           });
           return { cli };
         });
 
-        then('exit 2', () => {
-          expect(res.cli.code).toBe(2);
+        then('mascot is the turtle', () => {
+          expect(res.cli.stdout).toContain('🐢');
         });
 
-        then('even a single-rubric run emits a summary block', () => {
-          expect(res.cli.stdout).toContain('summary');
+        then('artifact is the shell', () => {
+          expect(res.cli.stdout).toContain('🐚');
         });
 
-        then('the summary carries guard-parseable count lines', () => {
-          expect(res.cli.stdout).toMatch(/\d+\s*blockers?/i);
-          expect(res.cli.stdout).toMatch(/\d+\s*nitpicks?/i);
+        then('the vibe-override contract stdout is stable (snapshot)', () => {
+          // clean code gives an all-pass, deterministic run snapped whole — locks the full tree
+          // around the swapped glyphs, not just their presence, so an indent/structure regression
+          // around the override is caught
+          expect(
+            sanitizeReviewByOutputForSnapshot(res.cli.stdout),
+          ).toMatchSnapshot();
         });
+      });
+    },
+  );
 
-        then(
-          'stdout is the RAW base review, NOT the review.by tree (guard drop-in)',
-          () => {
-            // the guard-invocation shape: a guard runs `review.by --role X --for $rubric`, captures
-            // this stdout, and tallies off it. disintermediation makes it a plain review, so the
-            // guard wraps a normal review, not review.by chrome
-            // (rule.require.review-by-disintermediates).
-            expectDisintermediatedRawReview({
-              stdout: res.cli.stdout,
-              slug: 'demo-arrow-only',
+  given.runIf(RUN_BRAIN_TEST)(
+    '[case14] a prefer-severity rubric never forces a blocker exit',
+    () => {
+      // a `prefer` rubric can only yield nitpicks, never blockers, so the exit must stay 0
+      // regardless of the reviewer's score. the exit code holds whether or not the LLM emits a
+      // nitpick at all; the stdout is snapped with the brain-decided bytes masked.
+      when.repeatably(REPEATABLE_CONFIG)('[t0] a prefer rubric runs', () => {
+        const res = useThen(
+          'it never exits with the blocker code',
+          async () => {
+            const cwd = await genReviewByFixture({
+              slug: 'review-by-case14',
+              clone: ASSETS_DIR,
             });
+            const preferRulePath =
+              '.agent/repo=demo/role=demo/briefs/rules/rule.prefer.lowercase.md';
+            await setDemoRoleRubrics({
+              cwd,
+              ruleFiles: {
+                [preferRulePath]:
+                  '### prefer lowercase comments\n\nprefer lowercase in comments.\n\nviolation = nitpick (never a blocker)\n',
+              },
+              rubricsYml: `rubrics:
+  - slug: demo-lowercase
+    purpose: prefer lowercase comments
+    rules: [${preferRulePath}]
+`,
+            });
+            const cli = await invokeReviewBySkill({
+              role: DEMO_ROLE,
+              paths: 'src/clean.ts',
+              brain: DEFAULT_TEST_BRAIN_VIA_CLI,
+              cwd,
+            });
+            return { cli };
           },
         );
 
         then(
-          'the guard-shape captured stdout is stable (full snapshot)',
+          'exit 0 — a nitpick never escalates to the blocker exit (2)',
           () => {
-            // the exact stdout a route guard captures when it dispatches `review.by --for` as a
-            // peer. the sanitized snapshot proves what the guard tallies: a plain review with a
-            // parseable summary, never a review.by tree. proven live end to end in
-            // review.by.guard-peer.acceptance.test.ts.
-            expect(
-              sanitizeRawReviewForSnapshot(res.cli.stdout),
-            ).toMatchSnapshot();
+            expect(res.cli.code).toBe(0);
           },
         );
-      },
-    );
-  });
+
+        then(
+          'the prefer-rubric contract stdout is stable (masked snapshot)',
+          () => {
+            // the exit asserts FIRST, so a `--resnap` cannot pin a blocker exit as truth.
+            // what the brain decides is masked, never carved out
+            // (rule.require.contract-snapshot-exhaustiveness): the header vibe and the row
+            // mark key on whether it found a nitpick, and the rows beneath r1 exist only
+            // when it did. the structure around them — the role, the rubrics rail, and the
+            // r1 row — is real, and stays under the snapshot
+            // .note = the RAIL is brain-decided too: when a nitpick section follows, the
+            //         rubrics branch draws `├─` and the r1 row rides a `│`; when none does,
+            //         `└─` and a blank. measured: attempt 2 of one run drew `├─` while 1 and
+            //         3 drew `└─`, so the rail is masked like the mark
+            expect(res.cli.code).toBe(0);
+            const sanitized = sanitizeReviewByOutputForSnapshot(res.cli.stdout);
+            expect(sanitized).toContain('r1 demo-lowercase');
+            const lines = sanitized.split('\n');
+            const atRow = lines.findIndex((line) =>
+              line.includes('r1 demo-lowercase'),
+            );
+            const masked = [
+              '[VIBE]',
+              ...lines
+                .slice(1, atRow)
+                .map((line) =>
+                  line.replace(/^( *)[├└]─ rubrics$/, '$1[RAIL]─ rubrics'),
+                ),
+              lines[atRow]!.replace(
+                /^( {3})[│ ]( {2}└─ r1 )/,
+                '$1[RAIL]$2',
+              ).replace(/ [✓✗]$/, ' [MARK]'),
+            ].join('\n');
+            expect(masked).toMatchSnapshot();
+          },
+        );
+      });
+    },
+  );
+
+  given.runIf(RUN_BRAIN_TEST)(
+    '[case15] --for one slug, code violates it (the guard shape)',
+    () => {
+      when.repeatably(REPEATABLE_CONFIG)(
+        '[t0] single rubric with findings',
+        () => {
+          const res = useThen('it emits a parseable summary', async () => {
+            const cwd = await genReviewByFixture({
+              slug: 'review-by-case15',
+              clone: ASSETS_DIR,
+            });
+            const cli = await invokeReviewBySkill({
+              role: DEMO_ROLE,
+              for: 'demo-arrow-only',
+              paths: 'src/dirty.ts',
+              brain: DEFAULT_TEST_BRAIN_VIA_CLI,
+              cwd,
+            });
+            return { cli };
+          });
+
+          then('exit 2', () => {
+            expect(res.cli.code).toBe(2);
+          });
+
+          then('even a single-rubric run emits a summary block', () => {
+            expect(res.cli.stdout).toContain('summary');
+          });
+
+          then('the summary carries guard-parseable count lines', () => {
+            expect(res.cli.stdout).toMatch(/\d+\s*blockers?/i);
+            expect(res.cli.stdout).toMatch(/\d+\s*nitpicks?/i);
+          });
+
+          then(
+            'stdout is the RAW base review, NOT the review.by tree (guard drop-in)',
+            () => {
+              // the guard-invocation shape: a guard runs `review.by --role X --for $rubric`, captures
+              // this stdout, and tallies off it. disintermediation makes it a plain review, so the
+              // guard wraps a normal review, not review.by chrome
+              // (rule.require.review-by-disintermediates).
+              expectDisintermediatedRawReview({
+                stdout: res.cli.stdout,
+                slug: 'demo-arrow-only',
+              });
+            },
+          );
+
+          then(
+            'the guard-shape captured stdout is stable (full snapshot)',
+            () => {
+              // the exact stdout a route guard captures when it dispatches `review.by --for` as a
+              // peer. the sanitized snapshot proves what the guard tallies: a plain review with a
+              // parseable summary, never a review.by tree. proven live end to end in
+              // review.by.guard-peer.acceptance.test.ts.
+              expect(
+                sanitizeRawReviewForSnapshot(res.cli.stdout),
+              ).toMatchSnapshot();
+            },
+          );
+        },
+      );
+    },
+  );
 
   given('[case16] a rubric whose review subprocess malfunctions', () => {
     when('[t0] review.by runs with an unresolvable brain', () => {
@@ -929,7 +961,7 @@ rubrics:
     });
   });
 
-  given(
+  given.runIf(RUN_BRAIN_TEST)(
     '[case21] a mechanic role whose rubrics.yml declares the turtle vibe',
     () => {
       when.repeatably(REPEATABLE_CONFIG)(
@@ -993,7 +1025,7 @@ rubrics:
     },
   );
 
-  given(
+  given.runIf(RUN_BRAIN_TEST)(
     '[case22] a behaver role whose rubrics.yml declares the beaver vibe',
     () => {
       when.repeatably(REPEATABLE_CONFIG)(
@@ -1189,70 +1221,73 @@ rubrics:
     });
   });
 
-  given('[case-multirule] a single rubric that bundles TWO rule files', () => {
-    // regression guard: genReviewRubricCmd once joined a rubric's rules into one
-    // comma-separated --rules value, but review's glob does not split on commas, so a two-rule
-    // rubric matched no files and malfunctioned. this bundles two rule files into one rubric and
-    // asserts the review loads both (a clean pass, never a malfunction).
-    when.repeatably(REPEATABLE_CONFIG)(
-      '[t0] review.by runs the two-rule rubric on clean code',
-      () => {
-        const res = useThen(
-          'both rules load and the rubric passes',
-          async () => {
-            const cwd = await genReviewByFixture({
-              slug: 'review-by-case-multirule',
-              clone: ASSETS_DIR,
-            });
-            const secondRulePath =
-              '.agent/repo=demo/role=demo/briefs/rules/rule.forbid.var-keyword.md';
-            await setDemoRoleRubrics({
-              cwd,
-              ruleFiles: {
-                [ARROW_RULE_PATH]: ARROW_RULE_BODY,
-                [secondRulePath]:
-                  '### no-var\n\nnever use the `var` keyword; use const or let.\n\nviolation = blocker\n',
-              },
-              rubricsYml: `rubrics:
+  given.runIf(RUN_BRAIN_TEST)(
+    '[case-multirule] a single rubric that bundles TWO rule files',
+    () => {
+      // regression guard: genReviewRubricCmd once joined a rubric's rules into one
+      // comma-separated --rules value, but review's glob does not split on commas, so a two-rule
+      // rubric matched no files and malfunctioned. this bundles two rule files into one rubric and
+      // asserts the review loads both (a clean pass, never a malfunction).
+      when.repeatably(REPEATABLE_CONFIG)(
+        '[t0] review.by runs the two-rule rubric on clean code',
+        () => {
+          const res = useThen(
+            'both rules load and the rubric passes',
+            async () => {
+              const cwd = await genReviewByFixture({
+                slug: 'review-by-case-multirule',
+                clone: ASSETS_DIR,
+              });
+              const secondRulePath =
+                '.agent/repo=demo/role=demo/briefs/rules/rule.forbid.var-keyword.md';
+              await setDemoRoleRubrics({
+                cwd,
+                ruleFiles: {
+                  [ARROW_RULE_PATH]: ARROW_RULE_BODY,
+                  [secondRulePath]:
+                    '### no-var\n\nnever use the `var` keyword; use const or let.\n\nviolation = blocker\n',
+                },
+                rubricsYml: `rubrics:
   - slug: demo-two-rules
     rules:
       - ${ARROW_RULE_PATH}
       - ${secondRulePath}
 `,
-            });
-            const cli = await invokeReviewBySkill({
-              role: DEMO_ROLE,
-              paths: 'src/clean.ts',
-              brain: DEFAULT_TEST_BRAIN_VIA_CLI,
-              cwd,
-            });
-            return { cli };
-          },
-        );
+              });
+              const cli = await invokeReviewBySkill({
+                role: DEMO_ROLE,
+                paths: 'src/clean.ts',
+                brain: DEFAULT_TEST_BRAIN_VIA_CLI,
+                cwd,
+              });
+              return { cli };
+            },
+          );
 
-        then(
-          'exit 0 — both rules loaded, no glob-found-nada malfunction',
-          () => {
-            expect(res.cli.code).toBe(0);
-          },
-        );
+          then(
+            'exit 0 — both rules loaded, no glob-found-nada malfunction',
+            () => {
+              expect(res.cli.code).toBe(0);
+            },
+          );
 
-        then('the rubric shows a pass mark, never a malfunction row', () => {
-          // the mark is checked ON the rubric row, never a bare `✓` (see [case1])
-          expect(res.cli.stdout).toContain('r1 demo-two-rules ✓');
-          expect(res.cli.stdout).not.toContain('malfunctioned');
-        });
+          then('the rubric shows a pass mark, never a malfunction row', () => {
+            // the mark is checked ON the rubric row, never a bare `✓` (see [case1])
+            expect(res.cli.stdout).toContain('r1 demo-two-rules ✓');
+            expect(res.cli.stdout).not.toContain('malfunctioned');
+          });
 
-        then('the two-rule pass tree is stable (full snapshot)', () => {
-          // the pass mark asserts FIRST, so a `--resnap` cannot pin a malfunction tree
-          expect(res.cli.stdout).toContain('r1 demo-two-rules ✓');
-          expect(
-            sanitizeReviewByOutputForSnapshot(res.cli.stdout),
-          ).toMatchSnapshot();
-        });
-      },
-    );
-  });
+          then('the two-rule pass tree is stable (full snapshot)', () => {
+            // the pass mark asserts FIRST, so a `--resnap` cannot pin a malfunction tree
+            expect(res.cli.stdout).toContain('r1 demo-two-rules ✓');
+            expect(
+              sanitizeReviewByOutputForSnapshot(res.cli.stdout),
+            ).toMatchSnapshot();
+          });
+        },
+      );
+    },
+  );
 
   // the end-to-end journey (violation → fix → clean) lives in its own dedicated file,
   // review.by.journey.acceptance.test.ts, per the repo's `.journey.acceptance.test.ts`
