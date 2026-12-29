@@ -13,7 +13,7 @@
   "auth": null,
   "idem": "findsert",
   "heldSeq": 49,
-  "recordStatus": "QUEUED",
-  "reason": "upstream:auth",
-  "deliveredExid": null
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "deliveredExid": "1099"
 }
