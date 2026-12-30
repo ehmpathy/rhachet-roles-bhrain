@@ -10,6 +10,18 @@ import {
   type CascadeKind,
 } from './asCascadePathOfText';
 
+/** the mark each kind of cascade is filed under, and why an answer owes that one */
+const CASCADE_OWED = {
+  later: {
+    mark: 'CL',
+    why: 'a repair put off is ours, so its cascade is a CL',
+  },
+  reseed: {
+    mark: 'CR',
+    why: "what a dispute leaves is another's, so its cascade is a CR",
+  },
+} as const satisfies Record<CascadeKind, { mark: string; why: string }>;
+
 /**
  * .what = finds the cascade an answer names, or says why it cannot stand: none is named, one of
  *         the other kind is, or no file is at its path
@@ -55,27 +67,19 @@ export const getOneCascadeNamed = async (input: {
     };
 
   // one of the other kind is named
-  if (named.kind !== input.kind) {
-    const [wants, isFor] =
-      input.kind === 'later'
-        ? ['a CL', 'a repair put off is ours, so its cascade is a CL']
-        : [
-            'a CR',
-            "what a dispute leaves is another's, so its cascade is a CR",
-          ];
+  if (named.kind !== input.kind)
     return {
       cascade: null,
       refusal: asRefusalTree({
-        headline: `${input.about} names a cascade that is not ${wants}`,
+        headline: `${input.about} names a cascade that is not a ${CASCADE_OWED[input.kind].mark}`,
         leaves: [
           from,
           asRefusalFact({ key: input.line.key, value: named.path }),
-          isFor,
+          CASCADE_OWED[input.kind].why,
           `write it at ${CASCADE_PATH_OWED[input.kind]}, and name it there, then run this again`,
         ],
       }),
     };
-  }
 
   // one is named, and no file is there
   const doc = await getOneRouteDoc({

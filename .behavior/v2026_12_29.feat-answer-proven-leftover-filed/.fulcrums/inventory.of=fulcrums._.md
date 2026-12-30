@@ -10,3 +10,5 @@
 | [F06](./inventory.of=fulcrums.case=F06-one-no-settles-the-three.md) | in a dispute, one `no` settles the first three | clean | two-way | best-guessed | 88% |
 | [F07](./inventory.of=fulcrums.case=F07-a-head-is-read-by-line.md) | a doc's head is read by line, never by a yaml parser | clean | two-way | best-guessed | 85% |
 | [F08](./inventory.of=fulcrums.case=F08-a-yes-owes-its-why.md) | an answer with no why is refused | clean | two-way | best-guessed | 88% |
+| [F09](./inventory.of=fulcrums.case=F09-a-named-transformer-keeps-its-regex.md) | a dispute: a named transformer keeps its own regex | clean | two-way | best-guessed | 95% |
+| [F10](./inventory.of=fulcrums.case=F10-a-named-call-needs-no-decode.md) | a dispute: a named call in an orchestrator needs no decode | clean | two-way | best-guessed | 92% |

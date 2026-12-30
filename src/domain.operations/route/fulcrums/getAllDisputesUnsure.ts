@@ -1,11 +1,11 @@
 import { readFile } from 'fs/promises';
-import { basename } from 'path';
 
 import { compareStrings } from '@src/utils/compareStrings';
 import { enumFilesFromGlob } from '@src/utils/enumFilesFromGlob';
 
 import { asDocWithHead } from '../asDocWithHead';
 import { asFulcrumConfidence, CONFIDENCE_OF_SURE } from './asFulcrumConfidence';
+import { asFulcrumName } from './asFulcrumName';
 
 /**
  * .what = each dispute of a route that is under 90% sure and has no verdict yet
@@ -31,7 +31,7 @@ export const getAllDisputesUnsure = async (input: {
     const percent = asFulcrumConfidence({ raw: head.confidence });
     if (percent !== null && percent >= CONFIDENCE_OF_SURE) continue;
     unsure.push({
-      name: basename(path, '.md').replace(/^.*\.case=/, ''),
+      name: asFulcrumName({ path }),
       confidence: percent === null ? '?' : `${percent}%`,
       disputes: head.disputes,
     });

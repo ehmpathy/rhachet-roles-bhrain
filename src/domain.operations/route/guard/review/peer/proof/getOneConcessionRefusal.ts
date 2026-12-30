@@ -56,18 +56,7 @@ export const getOneConcessionRefusal = async (input: {
         `looked at: ${docPath}`,
         {
           line: 'write it, with a section for this concern, then run this again',
-          children: [
-            `## ${about}`,
-            input.repair === 'later'
-              ? `[REPAIR] <what is owed, and why it can wait>`
-              : `[REPAIR] <what you changed, quoted from the file as it is now>`,
-            `- reachable: yes. <the steps from a real start, each with a cite>`,
-            `- rational: yes. <a count, a rate, or a past case>`,
-            `- relevant: yes. <the line of the promise it breaks, quoted>`,
-            ...(input.repair === 'later'
-              ? [`- later: ${CASCADE_PATH_OWED.later}`]
-              : []),
-          ],
+          children: asConcernSectionOwed({ about, repair: input.repair }),
         },
       ],
     });
@@ -173,4 +162,31 @@ export const getOneConcessionRefusal = async (input: {
       ],
     },
   });
+};
+
+/**
+ * .what = the section of a `.taken` a concession owes, line by line, for a driver to fill in
+ * .why = a driver with no `.taken` yet has no example at hand, so the refusal is the example
+ */
+const asConcernSectionOwed = (input: {
+  about: string;
+  repair: 'now' | 'later';
+}): string[] => {
+  const proofs = [
+    `- reachable: yes. <the steps from a real start, each with a cite>`,
+    `- rational: yes. <a count, a rate, or a past case>`,
+    `- relevant: yes. <the line of the promise it breaks, quoted>`,
+  ];
+  if (input.repair === 'later')
+    return [
+      `## ${input.about}`,
+      `[REPAIR] <what is owed, and why it can wait>`,
+      ...proofs,
+      `- later: ${CASCADE_PATH_OWED.later}`,
+    ];
+  return [
+    `## ${input.about}`,
+    `[REPAIR] <what you changed, quoted from the file as it is now>`,
+    ...proofs,
+  ];
 };

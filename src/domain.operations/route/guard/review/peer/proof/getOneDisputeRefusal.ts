@@ -74,10 +74,7 @@ export const getOneDisputeRefusal = async (input: {
 
   // the head names what it disputes, and how sure it is
   const confidence = asFulcrumConfidence({ raw: head.confidence });
-  const absent = [
-    ...(head.disputes ? [] : ['disputes']),
-    ...(head.confidence ? [] : ['confidence']),
-  ];
+  const absent = ['disputes', 'confidence'].filter((key) => !head[key]);
   if (absent.length > 0 || confidence === null)
     return asRefusalTree({
       headline:
