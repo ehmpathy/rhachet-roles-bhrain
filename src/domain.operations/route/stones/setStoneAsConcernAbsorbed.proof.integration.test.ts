@@ -84,7 +84,9 @@ const REFUSED_UNANSWERED = [
   'answer architect before you absorb it',
   'with no .taken.by_self.architect',
   '## blocker.1',
-  '- reachable: …',
+  '- reachable: <yes or no, and why>',
+  '- rational: <yes or no, and why>',
+  '- relevant: <yes or no, and why>',
 ];
 
 const HEAD_TWO_WAY = [
