@@ -19,5 +19,5 @@
 | [F15](./inventory.of=fulcrums.case=F15-an-answer-is-proven-each-time-it-is-run.md) | a dispute: an answer is proven each time it is run | clean | two-way | upheld by the shepherd (S06) | 85% |
 | [F16](./inventory.of=fulcrums.case=F16-each-refusal-is-recorded-by-integration.md) | a dispute: each refusal is recorded by an integration snapshot | clean | two-way | upheld by the shepherd (S06) | 92% |
 | [F17](./inventory.of=fulcrums.case=F17-a-concern-that-names-no-defect.md) | a dispute: a concern that names no defect is disputed, never repaired | clean | two-way | upheld by the shepherd (S07) | 97% |
-| [F18](./inventory.of=fulcrums.case=F18-the-head-decides-what-can-be-taken-back.md) | a dispute: the head alone decides what can be taken back | clean | two-way | best-guessed | 92% |
-| [F19](./inventory.of=fulcrums.case=F19-a-cascade-is-its-file.md) | a dispute: a cascade and a fulcrum have no domain object yet | clean | two-way | best-guessed | 85% |
+| [F18](./inventory.of=fulcrums.case=F18-the-head-decides-what-can-be-taken-back.md) | a dispute: the head alone decides what can be taken back | clean | two-way | upheld by the shepherd (S08) | 92% |
+| [F19](./inventory.of=fulcrums.case=F19-a-cascade-is-its-file.md) | a dispute: a cascade and a fulcrum have no domain object yet | clean | two-way | upheld by the shepherd (S08) | 85% |

@@ -3,7 +3,7 @@ rework: clean
 revoke: two-way
 disputes: enroll-impl-behavior-intent/i004/nitpick.7
 confidence: 92%
-verdict: null
+verdict: upheld by the shepherd, S08
 ---
 # F18 — where the head says `revoke: two-way`, a `reckless: yes` in the body is not read
 
