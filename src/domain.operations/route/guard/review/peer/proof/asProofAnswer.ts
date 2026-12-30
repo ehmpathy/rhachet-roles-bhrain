@@ -71,6 +71,7 @@ export const asProofAnswer = (input: {
 
 /**
  * .what = the why in a stretch of text, once the marks ahead of it are gone; null where none is
+ * .why = `yes.` and `yes. <why>` each leave some text, and neither says why
  * .note = a quote or a backtick that opens the why is part of it: only one that shuts the word
  *         ahead is a mark
  */

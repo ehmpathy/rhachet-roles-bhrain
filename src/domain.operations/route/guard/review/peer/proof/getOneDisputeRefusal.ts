@@ -209,6 +209,7 @@ export const getOneDisputeRefusal = async (input: {
 /**
  * .what = whether the call can be taken back, as a fulcrum's head declares it; null where it does
  *         not say, or says a word that is neither
+ * .why = a word that is neither must not read as two-way: null asks `reckless` in the body instead
  */
 const asRevokeDeclared = (input: {
   raw: string | null | undefined;
@@ -219,6 +220,7 @@ const asRevokeDeclared = (input: {
 
 /**
  * .what = decides whether a line says there is naught to file, and why: `none, <why>`
+ * .why = a bare `none` is the reflex the check is here to catch, so it lets naught through alone
  */
 const isNoneWithWhy = (input: { why: string | null }): boolean => {
   const matched = input.why?.match(/^[`*_"']*none\b([\s\S]*)$/i);

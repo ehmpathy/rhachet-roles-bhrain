@@ -375,6 +375,11 @@ describe('getOneRouteDriveBlockerMessage', () => {
             ),
             '.cascades/CR001-notify-resend.md': asCascade('null'),
             '.cascades/CR002-sent.md': asCascade('ehmpathy/svc-audit#12'),
+            // no percent at all: unknown is not sure
+            '.fulcrums/inventory.of=fulcrums.case=F05-word.md': asDispute({
+              percent: 'high',
+              verdict: 'null',
+            }),
             // one percent under sure, beside F08 at exactly sure
             '.fulcrums/inventory.of=fulcrums.case=F06-near.md': asDispute({
               percent: '89%',
@@ -406,6 +411,9 @@ describe('getOneRouteDriveBlockerMessage', () => {
       then('each dispute under 90% with no verdict is listed', () => {
         expect(halt.stdout).toContain('F06-near    89%');
         expect(halt.stdout).toContain('F07-email   70%');
+      });
+      then('one whose confidence cannot be read is listed as unknown', () => {
+        expect(halt.stdout).toContain('F05-word    ?');
       });
       then('what is dropped, sent, sure, or ruled is left out', () => {
         for (const name of ['CL002', 'CR002', 'F08', 'F09', 'F10'])

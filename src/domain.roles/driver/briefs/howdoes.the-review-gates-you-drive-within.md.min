@@ -8,7 +8,7 @@ reviewers ─▶ 1. ABSORB (per concern) ─▶ 2. .taken (per reviewer) ─▶ 
 
 `PASS ⟺ every guard terminal ∧ every counted concern absorbed ∧ residual tally under allowance`.
 
-- **ABSORB**: `--as disputed|conceded` on EACH concern of a rejected reviewer, THEN the `.taken` (refused until then). a fix is not an absorption.
+- **ABSORB**: for EACH concern of a rejected reviewer: its section in the `.taken`, then `--as disputed|conceded`. last, `--as absorbed`. a fix is not an absorption.
 - **PASSAGE**: a `rejected` lane is not terminal. passage is your explicit `--as passed`. work every reviewer to terminal before a human is pulled.
 - **DISPUTABLE**: any concern that counts toward the tally is yours to dispute, approved lane or not. forced to absorb only a rejected lane's.
 - **EXHAUSTED**: unlocks the LEVEL, not the DEBT. answer an exhausted reviewer's blocker. levers: `.taken`, budget top-up, human.

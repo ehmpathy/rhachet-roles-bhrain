@@ -37,7 +37,14 @@ feedback is the `.taken` — and it is **refused until each concern within it is
 is composed of its parts; you cannot answer the reviewer as a whole while a concern within it stands
 un-absorbed.
 
-⇒ what is required of you: one `--as disputed` or `--as conceded` per concern, THEN the `.taken`.
+⇒ what is required of you, in order:
+
+1. write the `.taken`, with a `## blocker.N` section per concern. a concession is read from its
+   section, and a dispute from its fulcrum, so each is written before it is declared
+   (`rule.always.prove-each-disposition`)
+2. one `--as disputed` or `--as conceded` per concern
+3. `--as absorbed --that <reviewer>`, refused until each concern has its own
+
 a fix is not an absorption — the debt keys to the concern, so declare on it.
 
 ## 2. the PASSAGE law — only `passed` is passage, and only when every gate is terminal

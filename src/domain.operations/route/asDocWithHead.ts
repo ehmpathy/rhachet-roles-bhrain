@@ -35,6 +35,7 @@ export const asDocWithHead = (input: {
 
 /**
  * .what = one head value: its comment and its quotes gone; null where it is blank, `~`, or `null`
+ * .why = the templates a driver copies carry a comment beside each value, and it is not the value
  */
 const asHeadValue = (input: { raw: string }): string | null => {
   const value = input.raw

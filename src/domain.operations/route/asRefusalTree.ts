@@ -16,6 +16,7 @@ export const asRefusalTree = (input: {
 
 /**
  * .what = one fact read from a doc, as a leaf: its key, its value, and what is said of it
+ * .why = the values of a refusal line up in one column, so the eye finds the `?` or the `no`
  */
 export const asRefusalFact = (input: {
   key: string;

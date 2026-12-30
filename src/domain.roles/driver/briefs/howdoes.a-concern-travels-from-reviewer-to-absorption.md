@@ -116,9 +116,9 @@ which passes. a third lane at 5 would leave 10, and the dispute would change nau
 2. **the `.taken`** — so the reviewer learns your argument. a dispute the reviewer never reads is one
    it will re-raise
 
-🟡 **no gate reads the fulcrum's content** (`S04` — *"a reason is a nudge to reconsider"*). the
-beneficiary is the author: a gate cannot improve a mechanism whose action completes before any reader
-arrives. ⇒ **write it for the council, not for the guard.**
+🟡 **the command reads that each question has an answer, never whether it is true**
+(`rule.always.prove-each-disposition`). the reviewer and the council judge that. ⇒ **write it for the
+council, not for the guard.**
 
 ## .see also
 

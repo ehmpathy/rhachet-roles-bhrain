@@ -225,12 +225,25 @@ const CASES: { given: string; cases: ProofCase[] }[] = [
         },
       },
       {
+        // the head says whether it can be taken back, so what the body says of it is not read
+        when: '[t1.1] its head says revoke: two-way, and its body reckless: yes',
+        answer: 'dispute',
+        docs: {
+          [FULCRUM]: asFulcrum({
+            head: HEAD_TWO_WAY,
+            body: [...BODY_PROVEN, '- reckless: yes. a lost board is lost'],
+          }),
+          [CASCADE_RESEED]: CASCADE_THAT_WAITS,
+        },
+      },
+      {
+        // the same the other way: a `reckless: no` in the body does not lift it
         when: '[t2] its fulcrum says revoke: one-way',
         answer: 'dispute',
         docs: {
           [FULCRUM]: asFulcrum({
             head: [...HEAD_NO_REVOKE, 'revoke: one-way'],
-            body: BODY_PROVEN,
+            body: [...BODY_PROVEN, '- reckless: no. a resend cures it'],
           }),
           [CASCADE_RESEED]: CASCADE_THAT_WAITS,
         },

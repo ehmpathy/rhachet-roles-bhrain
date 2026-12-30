@@ -13,6 +13,7 @@ export const CASCADE_PATH_OWED = {
 
 /**
  * .what = the kind of a cascade, told by its filename alone
+ * .why = the name is the one place its kind is written, so no head can say another
  * .note = null for a file that is neither a `CL…` nor a `CR…`
  */
 export const asCascadeKind = (input: { path: string }): CascadeKind | null => {

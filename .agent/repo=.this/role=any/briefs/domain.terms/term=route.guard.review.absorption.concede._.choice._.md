@@ -22,9 +22,9 @@ rhx route.stone.set --stone <stone> --as conceded --with <reviewer> --about nitp
 concern, a concession keeps it. the stone stays held until the repair lands and the lane re-runs on
 the new hash.
 
-🔴 **concede is the DEFAULT, and the repair is owed THIS round.** a concession that is not repaired
-this round is a lazy deferral, not a concession — there is no *"later, it's minor"* door. the fix
-lands now, or the concern earns a dispute (WRONG, or MASSIVELY DIRTY), never a *"meh, not now."*
+🔴 **neither absorption is the default, and a concession's repair is owed THIS round unless it is put
+off with its file.** `--repair now` is assumed; `--repair later` passes only where the `.taken` names a
+`CL` cascade that says it can wait. there is no *"later, it's minor"* door
 (`rule.forbid.lazy-review-deferrals`).
 
 ⇒ so a concession is **not** a way past the gate. it is the declaration that the driver read the
@@ -43,7 +43,8 @@ three jobs, and no other artifact does them:
 ## .the invariants
 
 1. it targets **exactly one** concern
-2. it requires **no** `--why` — an agreement needs no argument
+2. it requires **no** `--why` — its proof is in the `.taken`, under `## <concern>`
+   (`term=route.guard.review.absorption.proof`)
 3. it removes **naught** from the tally
 4. it claims **only** the concern it names — 🔴 a lane-grain concession would commit the driver to
    concerns they never read, which is this defect's mirror

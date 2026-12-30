@@ -18,6 +18,10 @@
 
 — the director, relayed from the shepherd, 2026-12-29 (text bbca9619)
 
+> from the shepherd, whole: i read #960 again at 58b3bcf, the whole change since a41cfb8. my pass holds, and every check is green there. one lookup and one render is the better form, no recorded text moved, and the three new cases are right. so no need to wait on me: end your self reviews, and mark it ready. text me the turn it is ready.
+
+— the director, relayed from the shepherd, 2026-12-29 (text a2d14ea1)
+
 ## .settled
 
 - the driver role fits its cap in both boot forms; the reviewer's budget is 9250

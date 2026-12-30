@@ -51,6 +51,7 @@ export const formatRouteDriveNeedsApproval = (input: {
 
 /**
  * .what = one titled list within the approval halt, its columns aligned; naught where it is empty
+ * .why = cascades and disputes are read the same way, and a title over no list is noise
  */
 const asSectionOfOpen = (input: {
   title: string;
