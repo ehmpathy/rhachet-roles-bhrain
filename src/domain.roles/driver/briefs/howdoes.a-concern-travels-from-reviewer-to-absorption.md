@@ -29,7 +29,7 @@ readers**:
 | **audience** | the **reviewer**, next round | the **judge**, this round |
 | **what it moves** | whether the reviewer re-raises it | whether the concern counts in the tally |
 | **shape** | prose — `[REPAIR]` with a current-file quote, or `[REFUTE]` with cited evidence | a declaration — `--as disputed` or `--as conceded` |
-| **gate it clears** | the absorb gate at the entrance (the `.taken`, gated on each concern) | the threshold gate at passage |
+| **gate it clears** | the answer-first gate: a concession is read from it, and the next round is refused without it | the threshold gate at passage |
 
 ⇒ **a driver may owe BOTH on one concern**, and neither stands in for the other. an argument written
 only as a `.taken` never reaches the arithmetic; a dispute declared with no `.taken` never reaches

@@ -1,3 +1,4 @@
+import { readFileSync } from 'fs';
 import * as fs from 'fs/promises';
 import { ConstraintError } from 'helpful-errors';
 import * as path from 'path';
@@ -52,6 +53,28 @@ const CASCADE_THAT_WAITS = asCascade([
   'bothersome: no',
 ]);
 
+/**
+ * .what = the cascade template a brief ships, as a driver copies it
+ * .why = read from the brief itself, so a template that answers its own questions goes red here
+ */
+const getOneCascadeTemplate = (input: { brief: string }): string => {
+  const briefPath = path.join(
+    __dirname,
+    '../../../domain.roles/driver/briefs',
+    input.brief,
+  );
+  const template = readFileSync(briefPath, 'utf-8').match(
+    /```md\n([\s\S]*?)```/,
+  )?.[1];
+  if (!template)
+    throw new ConstraintError('the brief ships no template', { briefPath });
+  return template;
+};
+
+// a route kept within a repo, as a real one is, and a cascade there named from the repo root
+const ROUTE_WITHIN = '.behavior/v1.surf';
+const LATER_FROM_ROOT = `- later: ${ROUTE_WITHIN}/${CASCADE_LATER}`;
+
 // what a lane that rejected says where no `.taken` is there at all
 const REFUSED_UNANSWERED = [
   'answer architect before you absorb it',
@@ -82,6 +105,10 @@ interface ProofCase {
   taken?: string | null;
   /** each other doc on disk, by its path from the route */
   docs?: Record<string, string>;
+  /** the fulcrum a dispute names; absent where it is the usual one */
+  why?: string;
+  /** where the route sits within its repo; absent where it is the repo itself */
+  within?: string;
   /** default: a concede, repaired now */
   answer?: 'concede later' | 'dispute';
   /** the words a refusal must say; absent where the answer is let through */
@@ -125,6 +152,25 @@ const CASES: { given: string; cases: ProofCase[] }[] = [
         ]),
       },
       {
+        // to ask again for the line just written would send a driver in a circle
+        when: '[t5.1] the same, and reckless says yes with no why',
+        taken: asTaken([...RELEVANT_NO, '- reckless: yes']),
+        refused: ['says reckless: yes, with no why'],
+      },
+      {
+        when: '[t5.2] the same, with the line left as the refusal printed it',
+        taken: asTaken([
+          ...RELEVANT_NO,
+          '- reckless: yes. <why a dispute would harm>',
+        ]),
+        refused: ['says reckless: yes, with no why'],
+      },
+      {
+        // a repair quotes the file as it is, and a shell comment in it reads as a title
+        when: '[t5.3] its repair quotes a file whose line begins with a mark',
+        taken: asTaken(['# free the board first', ...YES_THREE]),
+      },
+      {
         when: '[t6] an answer says yes, with no why',
         taken: asTaken(['- reachable: yes', ...YES_THREE.slice(1)]),
         refused: ['says reachable: yes, with no why'],
@@ -164,6 +210,31 @@ const CASES: { given: string; cases: ProofCase[] }[] = [
         taken: asTaken([...YES_THREE, `- later: ${CASCADE_RESEED}`]),
         docs: { [CASCADE_RESEED]: CASCADE_THAT_WAITS },
         refused: ['names a cascade that is not a CL', CASCADE_RESEED],
+      },
+      {
+        // the shipgate reads this route's own alone, so one kept elsewhere is never sent
+        when: '[t2.2] the cascade it names is there, yet kept outside of this route',
+        answer: 'concede later',
+        taken: asTaken([...YES_THREE, `- later: other/${CASCADE_LATER}`]),
+        docs: { [`other/${CASCADE_LATER}`]: CASCADE_THAT_WAITS },
+        refused: ['names a cascade that is not there', CASCADE_LATER],
+      },
+      {
+        when: '[t2.3] the route sits within a repo, and the cascade is not there',
+        within: ROUTE_WITHIN,
+        answer: 'concede later',
+        taken: asTaken([...YES_THREE, LATER]),
+        refused: [
+          'names a cascade that is not there',
+          `${ROUTE_WITHIN}/${CASCADE_LATER}`,
+        ],
+      },
+      {
+        when: '[t2.4] the route sits within a repo, and the cascade is named from its root',
+        within: ROUTE_WITHIN,
+        answer: 'concede later',
+        taken: asTaken([...YES_THREE, LATER_FROM_ROOT]),
+        docs: { [CASCADE_LATER]: CASCADE_THAT_WAITS },
       },
       {
         when: '[t3] the cascade says bothersome: yes',
@@ -210,6 +281,41 @@ const CASES: { given: string; cases: ProofCase[] }[] = [
           [CASCADE_LATER]: asCascade(['hazardous: no', 'pointless: ?']),
         },
         refused: ['CL001-audit-field-name', 'pointless', 'bothersome'],
+      },
+      {
+        when: '[t8.1] one of its three is blank, but for its comment',
+        answer: 'concede later',
+        taken: asTaken([...YES_THREE, LATER]),
+        docs: {
+          [CASCADE_LATER]: asCascade([
+            'hazardous: no',
+            'pointless: no',
+            'bothersome:           # yes or no',
+          ]),
+        },
+        refused: ['has not been considered in full', 'bothersome   ?'],
+      },
+      {
+        when: '[t8.2] the cascade is the template of the brief, as shipped',
+        answer: 'concede later',
+        taken: asTaken([...YES_THREE, LATER]),
+        docs: {
+          [CASCADE_LATER]: getOneCascadeTemplate({
+            brief: 'rule.always.itemize-the-cascades.md',
+          }),
+        },
+        refused: ['hazardous    ?', 'pointless    ?', 'bothersome   ?'],
+      },
+      {
+        when: '[t8.3] the cascade is the template of its short form, as shipped',
+        answer: 'concede later',
+        taken: asTaken([...YES_THREE, LATER]),
+        docs: {
+          [CASCADE_LATER]: getOneCascadeTemplate({
+            brief: 'rule.always.itemize-the-cascades.md.min',
+          }),
+        },
+        refused: ['hazardous    ?', 'pointless    ?', 'bothersome   ?'],
       },
     ],
   },
@@ -448,6 +554,31 @@ const CASES: { given: string; cases: ProofCase[] }[] = [
         },
         refused: ['it is orphaned', `- orphaned: no. ${CASCADE_RESEED}`],
       },
+      {
+        // the halt lists the doubts of this route's own fulcrums alone
+        when: '[t16] its fulcrum is whole, yet kept outside of this route',
+        within: ROUTE_WITHIN,
+        answer: 'dispute',
+        why: `other/${FULCRUM}`,
+        docs: {
+          [`other/${FULCRUM}`]: asFulcrum({
+            head: HEAD_TWO_WAY,
+            body: BODY_PROVEN,
+          }),
+          [CASCADE_RESEED]: CASCADE_THAT_WAITS,
+        },
+        refused: ['kept outside of this route', `${ROUTE_WITHIN}/.fulcrums/`],
+      },
+      {
+        when: '[t17] the route sits within a repo, and the fulcrum is named from its root',
+        within: ROUTE_WITHIN,
+        answer: 'dispute',
+        why: `${ROUTE_WITHIN}/${FULCRUM}`,
+        docs: {
+          [FULCRUM]: asFulcrum({ head: HEAD_TWO_WAY, body: BODY_PROVEN }),
+          [CASCADE_RESEED]: CASCADE_THAT_WAITS,
+        },
+      },
     ],
   },
 ];
@@ -464,10 +595,12 @@ describe('setStoneAsConcernAbsorbed.proof.integration', () => {
                   ? TAKEN_OF_DISPUTE
                   : thisCase.taken,
               docs: thisCase.docs ?? {},
+              within: thisCase.within,
             });
             const outcome = await declare({
               route,
               answer: thisCase.answer ?? 'concede now',
+              why: thisCase.why,
             });
             return { route, ...outcome };
           });
@@ -640,13 +773,18 @@ describe('setStoneAsConcernAbsorbed.proof.integration', () => {
         allowNitpicks: 3,
       });
       const before = await declare({ route, about: 'nitpick.1' });
+      const beforeLater = await declare({
+        route,
+        about: 'nitpick.1',
+        answer: 'concede later',
+      });
       const stancesBefore = await getAllStances({ route });
       await fs.writeFile(
         pathTaken,
         ['## nitpick.1', '[REPAIR] renamed', ...YES_THREE, ''].join('\n'),
       );
       const after = await declare({ route, about: 'nitpick.1' });
-      return { route, before, stancesBefore, after };
+      return { route, before, beforeLater, stancesBefore, after };
     });
 
     when('[t1] it is conceded with no .taken', () => {
@@ -654,6 +792,23 @@ describe('setStoneAsConcernAbsorbed.proof.integration', () => {
         expect(scene.before.message).toContain('no .taken is there to read');
         expect(scene.before.message).toContain('## nitpick.1');
         expect(scene.stancesBefore).toEqual([]);
+      });
+      then('the section to write is printed, line by line', () => {
+        expect(
+          asStableGuardEmit({
+            emit: scene.before.message ?? '',
+            route: scene.route,
+          }),
+        ).toMatchSnapshot();
+      });
+      then('one put off is printed with its cascade too', () => {
+        expect(scene.beforeLater.message).toContain('- later: .cascades/CL');
+        expect(
+          asStableGuardEmit({
+            emit: scene.beforeLater.message ?? '',
+            route: scene.route,
+          }),
+        ).toMatchSnapshot();
       });
     });
     when('[t2] the section is written, and the same command run', () => {
@@ -675,8 +830,11 @@ const genScene = async (input: {
   docs: Record<string, string>;
   givenText?: string;
   allowNitpicks?: number;
+  within?: string;
 }): Promise<{ route: string; pathTaken: string }> => {
-  const route = genTempDir({ slug: 'concern-proof', git: true });
+  const repo = genTempDir({ slug: 'concern-proof', git: true });
+  const route = path.join(repo, input.within ?? '');
+  await fs.mkdir(route, { recursive: true });
   await fs.writeFile(path.join(route, '1.vision.yield.md'), '# vision\n');
   await fs.writeFile(path.join(route, '1.vision.stone'), 'do the task\n');
   await fs.writeFile(
@@ -723,6 +881,7 @@ const declare = async (input: {
   route: string;
   answer?: 'concede now' | 'concede later' | 'dispute';
   about?: string;
+  why?: string;
 }): Promise<{ message: string | null }> => {
   const subject = {
     stone: '1.vision',
@@ -732,7 +891,11 @@ const declare = async (input: {
   };
   const act =
     input.answer === 'dispute'
-      ? setStoneAsConcernAbsorbed({ ...subject, as: 'disputed', why: FULCRUM })
+      ? setStoneAsConcernAbsorbed({
+          ...subject,
+          as: 'disputed',
+          why: input.why ?? FULCRUM,
+        })
       : setStoneAsConcernAbsorbed({
           ...subject,
           as: 'conceded',

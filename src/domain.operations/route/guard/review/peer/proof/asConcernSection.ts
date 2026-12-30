@@ -5,26 +5,39 @@
  *
  * .note = null where no title names the concern. a title may say more after it
  *         (`## blocker.1 — the cut`), and `## blocker.10` never answers for `blocker.1`
- * .note = a title of any depth is read, since a driver writes `# blocker.1` as readily. the
- *         section runs to the next title at that depth or above
+ * .note = a title of any depth is read, since a driver writes `# blocker.1` as readily
+ * .note = the section runs to the next title that names a concern, at that depth or above. a
+ *         `[REPAIR]` quotes the file as it is now, and a `# comment` in what it quotes reads as a
+ *         title: were any title the end, it would cut off the answers below the quote
  */
 export const asConcernSection = (input: {
   text: string;
   about: string;
 }): string | null => {
   const lines = input.text.split('\n');
-  const title = new RegExp(
-    `^(#{1,6})\\s+[\`*]*${input.about.replace('.', '\\.')}(?![\\w])`,
-    'i',
+  const start = lines.findIndex(
+    (line) => asConcernTitle({ line })?.about === input.about,
   );
-  const start = lines.findIndex((line) => title.test(line));
   if (start === -1) return null;
 
-  const depth = lines[start]!.match(title)![1]!.length;
+  const depth = asConcernTitle({ line: lines[start]! })!.depth;
   const after = lines.slice(start + 1);
   const end = after.findIndex((line) => {
-    const marks = line.match(/^(#{1,6})\s/)?.[1];
-    return marks !== undefined && marks.length <= depth;
+    const title = asConcernTitle({ line });
+    return title !== null && title.depth <= depth;
   });
   return (end === -1 ? after : after.slice(0, end)).join('\n');
+};
+
+/**
+ * .what = the concern a title names, and how deep the title is; null where the line is no such title
+ */
+const asConcernTitle = (input: {
+  line: string;
+}): { about: string; depth: number } | null => {
+  const matched = input.line.match(
+    /^(#{1,6})\s+[`*]*((?:blocker|nitpick)\.\d+)(?!\w)/i,
+  );
+  if (!matched?.[1] || !matched[2]) return null;
+  return { about: matched[2].toLowerCase(), depth: matched[1].length };
 };

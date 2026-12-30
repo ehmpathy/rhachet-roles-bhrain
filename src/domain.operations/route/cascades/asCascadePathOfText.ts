@@ -14,12 +14,15 @@ export const CASCADE_PATH_OWED = {
 /**
  * .what = the kind of a cascade, told by its filename alone
  * .why = the name is the one place its kind is written, so no head can say another
- * .note = null for a file that is neither a `CL…` nor a `CR…`
+ * .note = told by its whole form: `CL` or `CR`, digits, a dash. null for any other file, so a
+ *         word that merely begins so (`CLEAN-notes.md`) bars no arrival for want of its answers
+ * .note = this is the one place the form is said. the list, the check of a name, and the arrival
+ *         each ask here
  */
 export const asCascadeKind = (input: { path: string }): CascadeKind | null => {
-  const name = path.basename(input.path);
-  if (name.startsWith('CL')) return 'later';
-  if (name.startsWith('CR')) return 'reseed';
+  const mark = path.basename(input.path).match(/^(CL|CR)\d+-/)?.[1];
+  if (mark === 'CL') return 'later';
+  if (mark === 'CR') return 'reseed';
   return null;
 };
 

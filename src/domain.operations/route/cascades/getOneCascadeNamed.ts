@@ -1,14 +1,16 @@
-import { relative } from 'path';
+import { basename, join, relative } from 'path';
 
-import { getOneRouteDoc } from '@src/domain.operations/route/getOneRouteDoc';
 import type { TreeLeaf } from '@src/infra/cli/asTreeLeaves';
 
 import { asRefusalFact, asRefusalTree } from '../asRefusalTree';
+import { asRouteDocPaths } from '../asRouteDocPaths';
+import { asRoutePathAbs } from '../asRoutePathAbs';
 import {
   asCascadePathOfText,
   CASCADE_PATH_OWED,
   type CascadeKind,
 } from './asCascadePathOfText';
+import { getAllCascades } from './getAllCascades';
 
 /** the mark each kind of cascade is filed under, and why an answer owes that one */
 const CASCADE_OWED = {
@@ -24,9 +26,9 @@ const CASCADE_OWED = {
 
 /**
  * .what = finds the cascade an answer names, or says why it cannot stand: none is named, one of
- *         the other kind is, or no file is at its path
+ *         the other kind is, or this route has no file there
  * .why = work left behind with no file is lost with the round, so an answer that leaves some
- *        behind passes only where its file is on disk
+ *        behind passes only where its file is among the route's own
  */
 export const getOneCascadeNamed = async (input: {
   /** the concern the answer is on: `blocker.2` */
@@ -81,13 +83,22 @@ export const getOneCascadeNamed = async (input: {
       }),
     };
 
-  // one is named, and no file is there
-  const doc = await getOneRouteDoc({
+  // one is named, and this route has none there. it is looked for in the same list the arrival and
+  // the halt read, since a cascade kept elsewhere would pass here and be seen by neither
+  const places = asRouteDocPaths({
     path: named.path,
     route: input.route,
     repoRoot: input.repoRoot,
   });
-  if (!doc.found)
+  const routeAbs = asRoutePathAbs({
+    path: input.route,
+    repoRoot: input.repoRoot,
+  });
+  const cascades = await getAllCascades({ route: input.route });
+  const cascade = cascades.find((one) =>
+    places.includes(join(routeAbs, one.path)),
+  );
+  if (!cascade)
     return {
       cascade: null,
       refusal: asRefusalTree({
@@ -95,16 +106,17 @@ export const getOneCascadeNamed = async (input: {
         leaves: [
           from,
           asRefusalFact({ key: input.line.key, value: named.path }),
-          ...doc.looked.map((path) =>
-            asRefusalFact({
-              key: 'looked at',
-              value: relative(input.repoRoot, path),
-            }),
-          ),
+          asRefusalFact({
+            key: 'looked at',
+            value: relative(
+              input.repoRoot,
+              join(routeAbs, '.cascades', basename(named.path)),
+            ),
+          }),
           `write it there, from ${template}, then run this again`,
         ],
       }),
     };
 
-  return { cascade: { path: named.path, text: doc.found.text }, refusal: null };
+  return { cascade: { path: named.path, text: cascade.text }, refusal: null };
 };

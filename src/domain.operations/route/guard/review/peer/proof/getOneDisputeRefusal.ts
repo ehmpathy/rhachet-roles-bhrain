@@ -1,26 +1,29 @@
 import { MalfunctionError } from 'helpful-errors';
+import { basename, join, relative } from 'path';
 
 import { asDocWithHead } from '@src/domain.operations/route/asDocWithHead';
 import {
   asRefusalFact,
   asRefusalTree,
 } from '@src/domain.operations/route/asRefusalTree';
+import { asRoutePathAbs } from '@src/domain.operations/route/asRoutePathAbs';
 import { CASCADE_PATH_OWED } from '@src/domain.operations/route/cascades/asCascadePathOfText';
 import { getOneCascadeNamed } from '@src/domain.operations/route/cascades/getOneCascadeNamed';
 import { asFulcrumConfidence } from '@src/domain.operations/route/fulcrums/asFulcrumConfidence';
+import { asFulcrumRevoke } from '@src/domain.operations/route/fulcrums/asFulcrumRevoke';
 import { getOneRouteDoc } from '@src/domain.operations/route/getOneRouteDoc';
-import type { TreeLeaf } from '@src/infra/cli/asTreeLeaves';
-
-import { asRouteStoneStanceCommand } from '../asRouteStoneStanceCommand';
-import { asLineValue } from './asLineValue';
 import {
   asProofAnswer,
   asWhyWritten,
   PROOF_KEYS_OF_CONCERN,
   type ProofAnswer,
   type ProofKey,
-} from './asProofAnswer';
-import { asProofGapRefusal } from './asProofGapRefusal';
+} from '@src/domain.operations/route/proof/asProofAnswer';
+import { asProofGapRefusal } from '@src/domain.operations/route/proof/asProofGapRefusal';
+import type { TreeLeaf } from '@src/infra/cli/asTreeLeaves';
+
+import { asRouteStoneStanceCommand } from '../asRouteStoneStanceCommand';
+import { asLineValue } from './asLineValue';
 
 /**
  * .what = the refusal a dispute earns from what its fulcrum says; null where one of the first
@@ -49,6 +52,19 @@ export const getOneDisputeRefusal = async (input: {
     });
   const { head, body } = asDocWithHead({ text: fulcrum.found.text });
   const from = `in: ${docPath}`;
+
+  // the halt lists the doubts of this route's own fulcrums alone, so one kept elsewhere would be
+  // a dispute no human is shown
+  const dirOwned = join(asRoutePathAbs({ path: route, repoRoot }), '.fulcrums');
+  const { path: found } = fulcrum.found;
+  if (relative(dirOwned, found) !== basename(found))
+    return asRefusalTree({
+      headline: `${about} is disputed by a fulcrum kept outside of this route`,
+      leaves: [
+        from,
+        `move it into ${relative(repoRoot, dirOwned)}/, name it there, then run this again`,
+      ],
+    });
   const concede = asRouteStoneStanceCommand({
     stone: input.stone,
     as: 'conceded',
@@ -61,7 +77,7 @@ export const getOneDisputeRefusal = async (input: {
   };
 
   // a call that cannot be taken back is never the driver's to dispute
-  const revoke = asRevokeDeclared({ raw: head.revoke });
+  const revoke = asFulcrumRevoke({ raw: head.revoke });
   if (revoke === 'one-way')
     return asRefusalTree({
       headline: `${about} cannot be disputed: its fulcrum says the call cannot be taken back`,
@@ -201,18 +217,6 @@ export const getOneDisputeRefusal = async (input: {
       ],
     });
   return null;
-};
-
-/**
- * .what = whether the call can be taken back, as a fulcrum's head declares it; null where it does
- *         not say, or says a word that is neither
- * .why = a word that is neither must not read as two-way: null asks `reckless` in the body instead
- */
-const asRevokeDeclared = (input: {
-  raw: string | null | undefined;
-}): 'one-way' | 'two-way' | null => {
-  const word = input.raw?.toLowerCase().match(/^(one|two)-way\b/)?.[0];
-  return word === 'one-way' || word === 'two-way' ? word : null;
 };
 
 /**

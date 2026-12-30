@@ -49,6 +49,30 @@ describe('asConcernSection', () => {
       expect: 'one\n## proof\nmore',
     },
     {
+      description: 'a comment in code quoted within a fence cuts naught',
+      given: {
+        text: '## blocker.1\n```sh\n# free the board\n```\n- reachable: yes\n## blocker.2\ntwo',
+        about: 'blocker.1',
+      },
+      expect: '```sh\n# free the board\n```\n- reachable: yes',
+    },
+    {
+      description: 'a comment in code quoted with no fence cuts naught',
+      given: {
+        text: '## blocker.1\n[REPAIR] now it says\n# free the board\n- reachable: yes\n## blocker.2\ntwo',
+        about: 'blocker.1',
+      },
+      expect: '[REPAIR] now it says\n# free the board\n- reachable: yes',
+    },
+    {
+      description: 'a nitpick ends a blocker as a blocker does',
+      given: {
+        text: '## blocker.1\none\n## nitpick.1\ntwo',
+        about: 'blocker.1',
+      },
+      expect: 'one',
+    },
+    {
       description: 'a concern never titled has none',
       given: { text: '[REPAIR] blocker.1 is repaired', about: 'blocker.1' },
       expect: null,

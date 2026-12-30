@@ -67,7 +67,7 @@ const asReviewerMeterLine = (input: {
 };
 
 /**
- * .what = the two stance commands for one concern — concede (the default) first, then dispute
+ * .what = the two stance commands for one concern — concede first, then dispute
  * .why = each taught command carries its REQUIRED flag (--severity on a concede, --why on a
  *        dispute), so a driver who copies one is never refused at the boundary (r9 b1)
  */

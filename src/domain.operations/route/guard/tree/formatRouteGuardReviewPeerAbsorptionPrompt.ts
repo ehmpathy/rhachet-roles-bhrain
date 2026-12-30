@@ -12,10 +12,10 @@ import { asReviewPeerLaneHeadLines } from './asReviewPeerLaneHeadLines';
  *        two words, so a driver meets them here rather than in a rule they never read
  *        (rule.require.discoverability).
  *
- * 🔴 CONCEDE LEADS, and that order is the design (S11). a concede is the default answer to
- *    a critique — fix it, then re-arrive — and a dispute is an escalation that spends a
- *    human's attention at the close. to print the dispute first would teach the escalation
- *    as the norm, whatever the prose beneath it says.
+ * 🔴 CONCEDE LEADS, and that order is the design (S11): a dispute spends a human's attention at
+ *    the close, so to print it first would teach the escalation as the norm. yet NEITHER is the
+ *    default: each head says when it fits, since its proof picks it
+ *    (rule.always.prove-each-disposition).
  *
  * 🔴 it names NEITHER a budget top-up NOR a human approval. the stance precedes the budget:
  *    a top-up bought before the stance buys rounds to re-argue rather than to settle, and a
@@ -88,18 +88,18 @@ export const formatRouteGuardReviewPeerAbsorptionPrompt = (input: {
   );
   lines.push(`   │`);
 
-  // 🔴 concede first, and one line — the default is the cheap one to read
-  lines.push(`   ├─ what to do — concede, by default`);
+  // 🔴 concede first, and one line: it is the cheap one to read
+  lines.push(`   ├─ what to do — concede, where it is real, and ours`);
   lines.push(
     ...asBranchBodyLines({
       indent: `   │  `,
       body: [
-        `the reviewer is right and you will fix it. that is the ordinary`,
-        `answer, and the sequence is: ${ABSORPTION_CONCEDE_SEQUENCE}.`,
+        `the reviewer is right and you will fix it. its section in the .taken`,
+        `proves it, and the sequence is: ${ABSORPTION_CONCEDE_SEQUENCE}.`,
         ``,
         // --severity is MANDATORY on a concede (setStoneAsConcernAbsorbed refuses without it), so the
-        // taught command carries it. this is the most-read command in the flow — concede is the
-        // default — and a taught command that is refused at the boundary is the friction hazard
+        // taught command carries it. this is the most-read command in the flow, and a taught
+        // command that is refused at the boundary is the friction hazard
         // `rule.forbid.friction-hazards` names (r9 b1)
         `${concede.head} \\`,
         `  ${concede.stance} \\`,
@@ -110,15 +110,15 @@ export const formatRouteGuardReviewPeerAbsorptionPrompt = (input: {
   lines.push(`   │`);
 
   // the dispute second, and it costs more to read because it costs more to take
-  lines.push(`   └─ what to do — dispute, to escalate`);
+  lines.push(`   └─ what to do — dispute, where it is not`);
   lines.push(
     ...asBranchBodyLines({
       indent: `      `,
       body: [
         `this ONE concern is fine to continue, and you want a human council`,
         `to rule on it at the close. it costs a fulcrum entry you author and`,
-        `a human's attention, so reach for it where the concern is severe or`,
-        `recurs — never as the default.`,
+        `a human's attention, so its fulcrum proves the concern is not`,
+        `reachable, or not rational, or not relevant.`,
         ``,
         `${dispute.head} \\`,
         `  ${dispute.stance} \\`,

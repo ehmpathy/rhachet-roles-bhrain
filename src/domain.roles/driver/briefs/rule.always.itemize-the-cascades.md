@@ -18,9 +18,9 @@ what goes out.
 from: self            # or <reviewer>/<round>/<concern>
 repo: <org>/<repo>    # who owes the repair
 task: null            # its task, once sent: <org>/<repo>#NNN
-hazardous: no         # these three in a CL alone
-pointless: no
-bothersome: no
+hazardous:            # yes or no. this and the two below, in a CL alone
+pointless:            # yes or no
+bothersome:           # yes or no
 ---
 # what is owed
 

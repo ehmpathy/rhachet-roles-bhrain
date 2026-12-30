@@ -35,6 +35,21 @@ describe('asCascadePathOfText', () => {
       expect: { path: '.cascades/notes.md', kind: null },
     },
     {
+      description: 'a word that begins as a later one does',
+      given: '.cascades/CLEAN-notes.md',
+      expect: { path: '.cascades/CLEAN-notes.md', kind: null },
+    },
+    {
+      description: 'a word that begins as a reseed does',
+      given: '.cascades/CRASH.md',
+      expect: { path: '.cascades/CRASH.md', kind: null },
+    },
+    {
+      description: 'a mark with no number is no form of either',
+      given: '.cascades/CL-reader.md',
+      expect: { path: '.cascades/CL-reader.md', kind: null },
+    },
+    {
       description: 'words that name none',
       given: 'no. none, it is ours to keep',
       expect: null,

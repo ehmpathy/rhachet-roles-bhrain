@@ -25,13 +25,21 @@ describe('formatRouteGuardReviewPeerAbsorptionPrompt', () => {
         ],
       });
 
-      // 🔴 S11 — concede LEADS, and the order is the design. the default answer to a critique
-      //    is to fix it; to print the dispute first would teach the escalation as the norm
+      // 🔴 S11 — concede LEADS, and the order is the design: to print the dispute first would
+      //    teach the escalation as the norm
       then('concede is named before dispute', () => {
         const atConcede = stdout.indexOf('what to do — concede');
         const atDispute = stdout.indexOf('what to do — dispute');
         expect(atConcede).toBeGreaterThan(-1);
         expect(atDispute).toBeGreaterThan(atConcede);
+      });
+
+      // 🔴 the proof picks the answer, so a halt that called one the default would teach the
+      //    reflex the proof is there to stop
+      then('neither is called the default', () => {
+        expect(stdout).not.toContain('default');
+        expect(stdout).toContain('where it is real, and ours');
+        expect(stdout).toContain('where it is not');
       });
 
       then('the undeclared concerns are listed under the lane', () => {

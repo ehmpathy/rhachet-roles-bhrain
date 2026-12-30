@@ -4,7 +4,7 @@
 
 a body of peer feedback is **absorbed** only when every **concern** it enumerates is absorbed —
 each disputed or conceded. to absorb one concern is to render its disposition with its argument; to
-absorb the feedback is the `.taken` (the reviewer-grain act), and it is **accepted only once every
+absorb the feedback is `--as absorbed` (the reviewer-grain act), and it is **accepted only once every
 concern within it is absorbed**. absorb-the-feedback is COMPOSED of absorb-each-concern — the coarse
 act builds on the fine ones and is gated on them.
 
@@ -16,7 +16,7 @@ act builds on the fine ones and is gated on them.
   taken up exactly when each part is. so *"feedback absorbed, a concern within it un-absorbed"* names
   no coherent state — it is feedback ignored under cover of a response. no design decision changes
   this; it is what *absorb the feedback* MEANS.
-- the nurture choice: given that fact, the engine gates the `.taken` — and passage — on it. the whole
+- the nurture choice: given that fact, the engine gates `--as absorbed` — and passage — on it. the whole
   is enforced through its parts: an added precondition refuses the feedback-grain act while any
   concern within it stands un-absorbed, rather than trust a coarse per-reviewer acknowledgement to
   have covered each one.
@@ -28,7 +28,7 @@ feedbackAbsorbed(given)  ⟺  ∀ concern ∈ given : absorbed(concern)
 ```
 
 where `absorbed(concern)` = the driver declared `disputed` or `conceded` on it, against the given it
-was numbered within. **to absorb the feedback is a real act — the `.taken` — but it is only ACCEPTED
+was numbered within. **to absorb the feedback is a real act — `--as absorbed` — but it is only ACCEPTED
 once every concern within it is absorbed.** the whole is composed of its parts; the act that records
 the whole is gated on each part.
 
@@ -38,23 +38,22 @@ the design runs **two** acts, at two grains, and the coarse one is gated on the 
 
 | the act | grain | what it is | gated on |
 |---|---|---|---|
-| absorb a concern | one concern | a disposition (dispute\|concede) + its argument | — |
-| absorb the feedback | the reviewer's given | the `.taken` | **every concern within it absorbed first** |
+| absorb a concern | one concern | a disposition (dispute\|concede) + its argument | the `.taken`, written first |
+| absorb the feedback | the reviewer's given | `--as absorbed` | **every concern within it absorbed first** |
 
-each act carries its own record, and neither stands in for the other:
+each argument has its own place, and neither stands in for the other:
 
 - a **disputed** concern carries its argument in the fulcrum the `--why` names.
-- the **`.taken`** records the driver's engagement with the reviewer as a whole.
+- a **conceded** one carries it in its `## blocker.N` section of the `.taken`.
 
-⇒ **absorb-the-feedback is COMPOSED of absorb-each-concern.** the `.taken` cannot be accepted while
-any concern within it stands un-absorbed — the per-concern disposition is the precondition that makes
-the composition hold.
+⇒ **absorb-the-feedback is COMPOSED of absorb-each-concern.** `--as absorbed` is refused while any
+concern stands un-absorbed.
 
 ## .scope
 
-- governs **acceptance of the `.taken`** (feedback absorption): it is refused while any concern of
-  that given stands un-absorbed. this is the added gate — a precondition, ahead of the extant
-  answer-first gate, not a replacement for it.
+- governs **acceptance of `--as absorbed`** (feedback absorption): it is refused while any concern of
+  that given stands un-absorbed. this is the added gate, beside the answer-first gate, not a
+  replacement for it.
 - governs **passage**: the stone cannot pass while any concern of a given that counts is un-absorbed.
 - does NOT reach a concern that carries no hold — a forgiven level (excluded from the tally), a lane
   that never spoke (no concern), an unreadable given (a malfunction, answered by a re-run, not an
@@ -69,7 +68,7 @@ at all, it is a receipt.
 
 on scope, the verdict took **both** halves. the rename reaches every surface, and the added gate
 ships with it; the vision is reframed and the implementation fixed to match. ⇒ it is a rename plus a
-gate, never a teardown — the extant answer-first gate stays, and this one precedes it.
+gate, never a teardown — the extant answer-first gate stays, and this one follows it.
 
 ## .the counter-argument, stated fairly
 
@@ -94,9 +93,8 @@ enforced by construction rather than left to the driver's diligence.
 
 - a passage that clears while any concern of a given that counts is un-absorbed = **blocker** (the
   whole was called absorbed with a part un-absorbed).
-- a `.taken` (feedback absorption) accepted while a concern of that given stands un-absorbed =
-  **blocker** — the added gate is the composition's precondition, and it must fire ahead of the
-  answer-first gate.
+- an `--as absorbed` (feedback absorption) accepted while a concern of that given stands un-absorbed =
+  **blocker** — the added gate is the composition's precondition.
 - a driver declaration that discharges the feedback as a whole with no disposition on each concern =
   **blocker** — the whole is composed of its parts, never declared over them.
 

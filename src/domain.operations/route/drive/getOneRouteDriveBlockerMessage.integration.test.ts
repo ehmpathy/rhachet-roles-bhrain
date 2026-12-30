@@ -375,6 +375,8 @@ describe('getOneRouteDriveBlockerMessage', () => {
             ),
             '.cascades/CR001-notify-resend.md': asCascade('null'),
             '.cascades/CR002-sent.md': asCascade('ehmpathy/svc-audit#12'),
+            // a word that begins as a cascade's mark does is no cascade
+            '.cascades/CLEAN-notes.md': '# notes\n',
             // no percent at all: unknown is not sure
             '.fulcrums/inventory.of=fulcrums.case=F05-word.md': asDispute({
               percent: 'high',
@@ -416,7 +418,7 @@ describe('getOneRouteDriveBlockerMessage', () => {
         expect(halt.stdout).toContain('F05-word    ?');
       });
       then('what is dropped, sent, sure, or ruled is left out', () => {
-        for (const name of ['CL002', 'CR002', 'F08', 'F09', 'F10'])
+        for (const name of ['CL002', 'CR002', 'CLEAN', 'F08', 'F09', 'F10'])
           expect(halt.stdout).not.toContain(name);
       });
       then('it bars no approval: the command is printed, stop allowed', () => {

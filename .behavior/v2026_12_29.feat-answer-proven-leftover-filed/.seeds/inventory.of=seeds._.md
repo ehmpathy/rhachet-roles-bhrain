@@ -6,3 +6,4 @@
 | [S02](./inventory.of=seeds.case=S02-the-part-is-m2-3-1b.md) | M2.2.1B is retired; both issues are M2.3.1B | 1.vision.yield.md |
 | [S03](./inventory.of=seeds.case=S03-the-shepherd-rules-the-vision.md) | the shepherd's four changes; F05 yes, F03 a percent | 1.vision.yield.md, cases 1, 3, 4, .fulcrums/ |
 | [S04](./inventory.of=seeds.case=S04-the-shepherd-reads-each-push.md) | the budgets; `calls to check`; the order of the refusals stays; ready once green | the roles, the proof suite, the journey |
+| [S05](./inventory.of=seeds.case=S05-a-cascade-is-told-by-its-whole-form.md) | a cascade by its whole form, in this route alone; the briefs say `--as absorbed`; the CL template ships blank | cascades/, proof/, the proof suite, the driver briefs |

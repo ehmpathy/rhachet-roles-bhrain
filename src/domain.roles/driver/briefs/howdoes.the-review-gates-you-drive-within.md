@@ -15,8 +15,8 @@ a guarded stone runs its reviewers, then holds a sequence of gates. you pass a s
 them in order:
 
 ```
-run reviewers ─▶ 1. ABSORB gate ─▶ 2. .taken (feedback) gate ─▶ 3. threshold gate ─▶ PASS
-                    (per concern)      (per reviewer)              (stone-wide tally)
+run reviewers ─▶ 1. ABSORB gate ─▶ 2. --as absorbed gate ─▶ 3. threshold gate ─▶ PASS
+                    (per concern)      (per reviewer)          (stone-wide tally)
 ```
 
 ⇒ all three gates are conditions of ONE root law, `passage`: `PASS ⟺ every guard terminal ∧ every
@@ -25,7 +25,7 @@ counted concern absorbed ∧ residual tally under allowance`. each gate below is
 | # | the gate | what it demands of you | the law (a `passage` condition) |
 |---|---|---|---|
 | 1 | **absorb** | a disposition — `disputed` or `conceded` — on EACH concern a rejected reviewer raised | `absorb` (condition b) |
-| 2 | **the `.taken`** | your argument to the reviewer, per reviewer — accepted only once #1 is done | `absorb` — the added gate (condition b) |
+| 2 | **`--as absorbed`** | your word that a reviewer is answered whole — refused until #1 is done | `absorb` — the added gate (condition b) |
 | 3 | **threshold** | the stone-wide tally of residual concerns falls under its allowance | `budget.urgent-earns-budget` (condition c) |
 
 ## 1. the ABSORB law — you absorb the feedback by a disposition on each concern
@@ -33,9 +33,8 @@ counted concern absorbed ∧ residual tally under allowance`. each gate below is
 > **`feedbackAbsorbed(given) ⟺ every concern within it absorbed`**
 
 to **absorb** a concern is to render its disposition with its argument. to absorb a reviewer's
-feedback is the `.taken` — and it is **refused until each concern within it is absorbed**. the whole
-is composed of its parts; you cannot answer the reviewer as a whole while a concern within it stands
-un-absorbed.
+feedback is `--as absorbed` — and it is **refused until each concern within it is absorbed**, since
+the whole is composed of its parts.
 
 ⇒ what is required of you, in order:
 

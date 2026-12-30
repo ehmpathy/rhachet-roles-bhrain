@@ -2,8 +2,8 @@ import { asDocWithHead } from '@src/domain.operations/route/asDocWithHead';
 import {
   asProofAnswer,
   PROOF_KEYS_OF_DEFERRAL,
-} from '@src/domain.operations/route/guard/review/peer/proof/asProofAnswer';
-import { asProofGapRefusal } from '@src/domain.operations/route/guard/review/peer/proof/asProofGapRefusal';
+} from '@src/domain.operations/route/proof/asProofAnswer';
+import { asProofGapRefusal } from '@src/domain.operations/route/proof/asProofGapRefusal';
 import type { TreeLeaf } from '@src/infra/cli/asTreeLeaves';
 
 import { asRefusalFact, asRefusalTree } from '../asRefusalTree';

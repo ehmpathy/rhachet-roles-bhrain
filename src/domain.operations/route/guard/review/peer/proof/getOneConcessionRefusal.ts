@@ -1,22 +1,26 @@
-import { isAbsolute, join, relative } from 'path';
+import { relative } from 'path';
 
 import {
   asRefusalFact,
   asRefusalTree,
 } from '@src/domain.operations/route/asRefusalTree';
+import { asRoutePathAbs } from '@src/domain.operations/route/asRoutePathAbs';
 import { asCascadeLaterRefusal } from '@src/domain.operations/route/cascades/asCascadeLaterRefusal';
 import {
   asCascadePathOfText,
   CASCADE_PATH_OWED,
 } from '@src/domain.operations/route/cascades/asCascadePathOfText';
 import { getOneCascadeNamed } from '@src/domain.operations/route/cascades/getOneCascadeNamed';
+import {
+  asProofAnswer,
+  PROOF_KEYS_OF_CONCERN,
+} from '@src/domain.operations/route/proof/asProofAnswer';
+import { asProofGapRefusal } from '@src/domain.operations/route/proof/asProofGapRefusal';
 import { getOneFileTextOrNull } from '@src/utils/fs/getOneFileTextOrNull';
 
 import { asRouteStoneStanceCommand } from '../asRouteStoneStanceCommand';
 import { asConcernSection } from './asConcernSection';
 import { asLineValue } from './asLineValue';
-import { asProofAnswer, PROOF_KEYS_OF_CONCERN } from './asProofAnswer';
-import { asProofGapRefusal } from './asProofGapRefusal';
 
 /**
  * .what = the refusal a concession earns from what its `.taken` says of the concern; null where
@@ -40,11 +44,8 @@ export const getOneConcessionRefusal = async (input: {
   repoRoot: string;
 }): Promise<string | null> => {
   const { stone, about, route, repoRoot } = input;
-  const routeAbs = isAbsolute(route) ? route : join(repoRoot, route);
-  const takenAbs = isAbsolute(input.pathTaken)
-    ? input.pathTaken
-    : join(repoRoot, input.pathTaken);
-  const docPath = relative(routeAbs, takenAbs);
+  const takenAbs = asRoutePathAbs({ path: input.pathTaken, repoRoot });
+  const docPath = relative(asRoutePathAbs({ path: route, repoRoot }), takenAbs);
   const from = `in: ${docPath}`;
 
   // no doc to read: the section to write is printed whole
@@ -81,8 +82,20 @@ export const getOneConcessionRefusal = async (input: {
     key: 'reckless',
     value: asLineValue({ text: section, key: 'reckless' }),
   });
-  const isExcused = reckless.answer === 'yes' && reckless.why !== null;
-  if (fails.length > 0 && !isExcused)
+  const isExcuseBegun = reckless.value !== null && reckless.answer !== 'no';
+  if (fails.length > 0 && isExcuseBegun) {
+    // begun, and not in full: its own gap is named, or the refusal below would ask for the very
+    // line the driver has just written
+    const gapOfExcuse = asProofGapRefusal({
+      subject: about,
+      path: docPath,
+      answers: [reckless],
+      where: `under \`## ${about}\``,
+      form: 'body',
+    });
+    if (gapOfExcuse) return gapOfExcuse;
+  }
+  if (fails.length > 0 && !isExcuseBegun)
     return asRefusalTree({
       headline: `${about} cannot be conceded: it is not ${fails.map((one) => one.key).join(', nor ')}`,
       leaves: [
