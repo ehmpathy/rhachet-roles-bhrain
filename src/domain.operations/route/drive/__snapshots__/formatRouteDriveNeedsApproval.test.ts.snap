@@ -14,7 +14,7 @@ exports[`formatRouteDriveNeedsApproval given: [case1] a route at its approval ha
       │  └─ CR001-notify-resend      reseed   ehmpathy/svc-notify
       │
       ├─ disputes under 90%
-      │  └─ F07-email-not-in-promise   70%   rules-lane/i3/blocker.3
+      │  └─ F007-email-not-in-promise   70%   rules-lane/i3/blocker.3
       │
       ├─ please ask a human to
       │  └─ rhx route.stone.set --stone 5.1.execution --as approved
@@ -68,7 +68,7 @@ exports[`formatRouteDriveNeedsApproval given: [case1] a route at its approval ha
    │
    └─ halted, human approval required
       ├─ disputes under 90%
-      │  └─ F07-email-not-in-promise   70%   rules-lane/i3/blocker.3
+      │  └─ F007-email-not-in-promise   70%   rules-lane/i3/blocker.3
       │
       ├─ please ask a human to
       │  └─ rhx route.stone.set --stone 5.1.execution --as approved

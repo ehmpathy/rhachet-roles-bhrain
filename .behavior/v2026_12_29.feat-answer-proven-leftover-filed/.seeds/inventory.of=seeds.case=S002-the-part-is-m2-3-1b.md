@@ -1,4 +1,4 @@
-# S02 — the part is M2.3.1B
+# S002 — the part is M2.3.1B
 
 ## .said
 

@@ -66,7 +66,7 @@ rhx route.stone.set --stone 1.vision --as conceded --with experience-coverage --
 rhx route.stone.set --stone 1.vision --as conceded --with experience-coverage --about nitpick.2 --severity better
 rhx route.stone.set --stone 1.vision --as conceded --with experience-coverage --about nitpick.3 --severity better
 rhx route.stone.set --stone 1.vision --as disputed --with experience-coverage --about nitpick.4 \
-     --why .fulcrums/inventory.of=fulcrums.case=F0NN-<slug>.md
+     --why .fulcrums/inventory.of=fulcrums.case=F00N-<slug>.md
 ```
 
 🟡 **there is no ungraded concede.** `--severity` is a mandatory invariant, so a concede without

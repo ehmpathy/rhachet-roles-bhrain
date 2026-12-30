@@ -3,8 +3,8 @@
 when the wisher says a word that **changes the work**, catch it verbatim before you distill it.
 
 ```
-$route/.seeds/inventory.of=seeds._.md                # the SUMMARY
-$route/.seeds/inventory.of=seeds.case=S$n-$slug.md   # one ENTRY per utterance (.said · .settled · .landed)
+$route/.seeds/inventory.of=seeds._.md                 # the SUMMARY
+$route/.seeds/inventory.of=seeds.case=S00N-$slug.md   # one ENTRY per utterance (.said · .settled · .landed)
 ```
 
 both owed, every time.

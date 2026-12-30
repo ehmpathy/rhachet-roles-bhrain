@@ -121,14 +121,14 @@ first line and stopped reading.
 
 ### 🟡 .an INDEX is computed; an ID is read — and only the first is a defect
 
-the two render alike, so a sweep that cuts *"row 2"* will also cut *"case=F11"*, which is the shape
+the two render alike, so a sweep that cuts *"row 2"* will also cut *"case=F011"*, which is the shape
 a peer rule **prescribes**.
 
 | the reference | what the reader does | verdict |
 |---|---|---|
 | *"row 2 is the expensive instance"*, over an unnumbered table | counts to 2 | 🔴 an index |
 | *"the metaphor is the expensive instance"* | reads | ✅ a name |
-| *"`case=F11` overturned it"*, over a table whose id column prints `F11` | reads | ✅ an id |
+| *"`case=F011` overturned it"*, over a table whose id column prints `F011` | reads | ✅ an id |
 
 ⇒ **an id is a name that happens to be short.** it is printed beside its row, so no arithmetic
 stands between the reference and its referent.
@@ -154,7 +154,7 @@ nitpick: a pronoun whose subject is more than one sentence back · a condition t
 consequence by more than a clause.
 false positive: a declared domain term in its declared sense · a dense sentence whose terms the
 reader holds · a deliberate double negative that names a logical shape · a verbatim quote · **a
-reference by a printed id** (`case=F11`, `S39`) · **a reference into a binary just named** (*"the
+reference by a printed id** (`case=F011`, `S039`) · **a reference into a binary just named** (*"the
 first is X; the second is Y"* — no count is owed).
 
 ⇒ see also: `rule.forbid.riddles` (the second species, and the one an author will not cut) ·

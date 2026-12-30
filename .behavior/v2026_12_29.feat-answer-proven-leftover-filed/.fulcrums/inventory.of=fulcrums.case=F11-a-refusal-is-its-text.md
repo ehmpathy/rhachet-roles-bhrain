@@ -3,7 +3,7 @@ rework: clean
 revoke: two-way
 disputes: enroll-impl-arch-defects/i002/blocker.3
 confidence: 85%
-verdict: upheld by the shepherd, S06
+verdict: upheld by the shepherd, S006
 ---
 # F11 — a refusal is its text
 

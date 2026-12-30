@@ -2,7 +2,7 @@
 rework: clean
 revoke: two-way
 confidence: 82%
-verdict: upheld by the shepherd, S09
+verdict: upheld by the shepherd, S009
 ---
 # F20 — the thinker flake is filed, not repaired here
 

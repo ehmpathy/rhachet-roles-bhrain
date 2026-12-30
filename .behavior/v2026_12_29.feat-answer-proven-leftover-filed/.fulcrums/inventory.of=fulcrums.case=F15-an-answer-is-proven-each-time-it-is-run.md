@@ -3,7 +3,7 @@ rework: clean
 revoke: two-way
 disputes: enroll-impl-behavior-intent/i002/nitpick.2; enroll-impl-arch-defects/i003/nitpick.1
 confidence: 85%
-verdict: upheld by the shepherd, S06
+verdict: upheld by the shepherd, S006
 ---
 # F15 — an answer is proven each time it is run
 

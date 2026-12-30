@@ -6,9 +6,11 @@ when you best-guess a design fork mid-drive, **itemize it into the route's fulcr
 that moment** — never at the end, never only in yield prose.
 
 ```
-$route/.fulcrums/inventory.of=fulcrums._.md                # the SUMMARY — axes, counts, gaps
-$route/.fulcrums/inventory.of=fulcrums.case=F$n-$slug.md   # one ENTRY per fulcrum
+$route/.fulcrums/inventory.of=fulcrums._.md                 # the SUMMARY — axes, counts, gaps
+$route/.fulcrums/inventory.of=fulcrums.case=F00N-$slug.md   # one ENTRY per fulcrum
 ```
+
+the ordinal has three digits, `F002` or `F019`, so a plain sort lists them in order.
 
 **both are owed, every time.** the summary is where a council scans; the entry is where a reviewer
 cites. neither substitutes for the other.
@@ -20,7 +22,7 @@ applied to `case`, and every piece of the form is owned elsewhere:
 |---|---|
 | `._.` for the summary | `rule.require.summary-at-the-cluster-root` (librarian) |
 | `of=fulcrums` + `case=$id` for each entry | `rule.forbid.itemization-without-coordinates` (librarian) |
-| the ordinal-plus-slug shape of `F14-entoolment-ladder-is-fluid-rigid-solid` | the same rule, `.the case dimension` |
+| the ordinal-plus-slug shape of `F014-entoolment-ladder-is-fluid-rigid-solid` | the same rule, `.the case dimension` |
 | the claim that an occurrence axis is inventoriable at all | `rule.require.inventory-for-enumerable-concepts` (librarian) |
 
 ⇒ read those for the WHY of the form. this rule says only **which** occurrences a driver owes, and
@@ -193,6 +195,8 @@ the record, and the human reads both.
 - an entry with no `revoke` in its head = **blocker** — unread, a permanent call looks like a rename
 - an open `one-way` fulcrum at its release = **blocker** — past it, no human can rule
 - a fulcrum record under a prose name (`fulcrums.md`, `register.md`, `catalog.md`) = **blocker**
+- a new fulcrum whose ordinal has fewer than three digits = **blocker**. one already on record stays
+  as it is until its route touches it
 - a `wisher-ruled` row whose verdict is not recorded = **blocker** — a settled fork that reads as
   open will be re-litigated
 - a call made **under 93% confidence** and never itemized = **blocker** — the floor is a trigger in

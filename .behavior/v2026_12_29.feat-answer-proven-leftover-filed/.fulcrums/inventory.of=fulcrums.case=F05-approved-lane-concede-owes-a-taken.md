@@ -10,4 +10,4 @@ revoke: two-way
 - **revoke, and why**: two-way. to relax it later frees drivers and breaks no doc; nobody leans on the refusal
 - **confidence, and why it is low**: 85%. it adds a write where none was owed, on the cheapest path a driver has today. the issue's text implies it and never says it. settles it: the sponsor's read, or the first route on the release, where a count of approved-lane concessions shows the cost
 - **where**: 1.vision.yield.md, `.what this builds`
-- **verdict**: ruled yes by the shepherd, 2026-12-29 (S03): each concession owes its `.taken`, on an approved lane too
+- **verdict**: ruled yes by the shepherd, 2026-12-29 (S003): each concession owes its `.taken`, on an approved lane too

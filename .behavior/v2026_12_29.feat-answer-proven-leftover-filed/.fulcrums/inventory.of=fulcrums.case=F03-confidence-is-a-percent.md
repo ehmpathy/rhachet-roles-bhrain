@@ -10,4 +10,4 @@ revoke: two-way
 - **revoke, and why**: two-way. the narrow form was taken, and to widen it later breaks no fulcrum written before. the wide form would have been the one-way call: to narrow it later would refuse what it once let through
 - **confidence, and why it is low**: 80%. strict refusal may cost drivers a retry. the refusal prints the form
 - **where**: 1.vision.yield.md, `.open questions`
-- **verdict**: ruled by the shepherd, 2026-12-29 (S03): a percent, by J2
+- **verdict**: ruled by the shepherd, 2026-12-29 (S003): a percent, by J2

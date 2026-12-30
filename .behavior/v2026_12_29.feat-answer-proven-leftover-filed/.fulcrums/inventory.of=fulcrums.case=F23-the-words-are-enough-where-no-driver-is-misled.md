@@ -3,7 +3,7 @@ rework: clean
 revoke: two-way
 disputes: enroll-verif-snapshot-blemishes/i002/blocker.1, .2, nitpick.1, .2, .3, .4, .5, .6
 confidence: 91%
-verdict: null
+verdict: upheld by the shepherd, S010
 ---
 # F23 — a dispute: the words are enough where no driver is misled by them
 

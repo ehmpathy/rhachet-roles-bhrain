@@ -3,7 +3,7 @@ rework: clean
 revoke: two-way
 disputes: ergo-friction-hazards/i003/blocker.1
 confidence: 97%
-verdict: upheld by the shepherd, S07
+verdict: upheld by the shepherd, S007
 ---
 # F17 — a concern that names no defect is disputed, never repaired
 

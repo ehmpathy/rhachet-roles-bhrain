@@ -3,7 +3,7 @@ rework: clean
 revoke: two-way
 disputes: enroll-impl-arch-defects/i004/nitpick.3
 confidence: 85%
-verdict: upheld by the shepherd, S08
+verdict: upheld by the shepherd, S008
 ---
 # F19 — a cascade and a fulcrum are files a human writes, with no domain object yet
 

@@ -1,4 +1,4 @@
-# S03 — the shepherd rules the vision
+# S003 — the shepherd rules the vision
 
 ## .said
 
@@ -17,10 +17,10 @@
 
 ## .settled
 
-- S03.1: `- reckless: yes. <why>` in a `.taken` section lets a concession through a `no`; the one-way dispute refusal prints it; one line in `prove-each-disposition`
-- S03.2: `verdict: null` in a dispute's head, declared, never checked
-- S03.3: the halt lists only open cascades and unruled disputes under 90%; the arrival skips a dropped `CL`
-- S03.4: #956's revoke column, one-way read first at the council, an open one-way call at release is a blocker
+- S003.1: `- reckless: yes. <why>` in a `.taken` section lets a concession through a `no`; the one-way dispute refusal prints it; one line in `prove-each-disposition`
+- S003.2: `verdict: null` in a dispute's head, declared, never checked
+- S003.3: the halt lists only open cascades and unruled disputes under 90%; the arrival skips a dropped `CL`
+- S003.4: #956's revoke column, one-way read first at the council, an open one-way call at release is a blocker
 - F05 yes; F03 a percent
 
 ## .landed

@@ -16,8 +16,8 @@ made.**
 it takes the itemization form every occurrence set takes:
 
 ```
-$route/.fulcrums/inventory.of=fulcrums._.md                # the SUMMARY — axes, counts, gaps
-$route/.fulcrums/inventory.of=fulcrums.case=F$n-$slug.md   # one ENTRY per fulcrum
+$route/.fulcrums/inventory.of=fulcrums._.md                 # the SUMMARY — axes, counts, gaps
+$route/.fulcrums/inventory.of=fulcrums.case=F00N-$slug.md   # one ENTRY per fulcrum
 ```
 
 ⇒ `case` is an **occurrence axis** — a drive's calls cannot be listed before the drive, so the

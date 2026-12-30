@@ -29,7 +29,7 @@ const RELEVANT_NO = [
   '- relevant: no. the promise is "the lesson is off, and its board is free"',
 ];
 const LATER = '- later: .cascades/CL001-audit-field-name.md';
-const FULCRUM = '.fulcrums/inventory.of=fulcrums.case=F07-email.md';
+const FULCRUM = '.fulcrums/inventory.of=fulcrums.case=F007-email.md';
 const CASCADE_LATER = '.cascades/CL001-audit-field-name.md';
 const CASCADE_RESEED = '.cascades/CR001-notify-resend.md';
 

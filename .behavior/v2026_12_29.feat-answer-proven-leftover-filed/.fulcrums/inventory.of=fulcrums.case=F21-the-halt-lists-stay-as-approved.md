@@ -2,7 +2,7 @@
 rework: clean
 revoke: two-way
 confidence: 85%
-verdict: upheld by the shepherd, S09
+verdict: upheld by the shepherd, S009
 ---
 # F21 — the lists at the approval halt stay as the vision drew them
 

@@ -3,7 +3,7 @@ rework: clean
 revoke: two-way
 disputes: enroll-impl-arch-defects/i002/nitpick.2; enroll-impl-behavior-intent/i002/nitpick.6; enroll-impl-arch-defects/i003/nitpick.2; enroll-impl-arch-defects/i004/nitpick.5; enroll-impl-behavior-intent/i004/nitpick.5; enroll-impl-behavior-intent/i004/nitpick.6
 confidence: 88%
-verdict: upheld by the shepherd, S06
+verdict: upheld by the shepherd, S006
 ---
 # F14 — the check reads that an answer is there, never that it is true
 

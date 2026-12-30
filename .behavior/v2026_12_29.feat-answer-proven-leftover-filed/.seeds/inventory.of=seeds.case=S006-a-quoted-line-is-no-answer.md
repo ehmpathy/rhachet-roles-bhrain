@@ -1,4 +1,4 @@
-# S06 — a quoted line is no answer
+# S006 — a quoted line is no answer
 
 ## .said
 

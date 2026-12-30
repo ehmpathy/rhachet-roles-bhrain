@@ -11,6 +11,7 @@
 .claude/*.lock
 .claude/scheduled_tasks.lock
 .env
+.goals/
 .review
 .rhachet
 .route/.bouncer.cache.json

@@ -3,8 +3,8 @@
 when you best-guess a fork mid-drive, itemize it **at that moment**; never at the end, never only in yield prose.
 
 ```
-$route/.fulcrums/inventory.of=fulcrums._.md               # SUMMARY
-$route/.fulcrums/inventory.of=fulcrums.case=F$n-$slug.md  # one ENTRY per fulcrum
+$route/.fulcrums/inventory.of=fulcrums._.md                # SUMMARY
+$route/.fulcrums/inventory.of=fulcrums.case=F00N-$slug.md  # one ENTRY each
 ```
 
 both owed. append at the moment, never in a sweep. a call under 93% confidence is a trigger too, even with no alternative weighed (n=1 generalization, unfetched premise, invented taxonomy, an act against a stated bound, "i think this is right").
@@ -20,4 +20,4 @@ revoke: two-way | one-way
 ---
 ```
 
-blocker: a fulcrum never itemized · row with no entry or entry with no row · record swept at the end · absent `rework` column · no `revoke` in the head · an open `one-way` fulcrum at its release · prose filename · unrecorded verdict · sub-93% call with no row · percentage with no reason.
+blocker: a fulcrum never itemized · row with no entry or entry with no row · record swept at the end · absent `rework` column · no `revoke` in the head · an open `one-way` fulcrum at its release · prose filename · a new `case` under three digits · unrecorded verdict · sub-93% call with no row · percentage with no reason.

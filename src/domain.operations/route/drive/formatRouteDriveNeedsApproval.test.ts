@@ -21,7 +21,7 @@ const CR_OPEN = {
   status: 'waits' as const,
 };
 const DISPUTE_UNSURE = {
-  name: 'F07-email-not-in-promise',
+  name: 'F007-email-not-in-promise',
   confidence: '70%',
   disputes: 'rules-lane/i3/blocker.3',
 };
@@ -45,7 +45,7 @@ describe('formatRouteDriveNeedsApproval', () => {
           'CR001-notify-resend      reseed   ehmpathy/svc-notify',
         );
         expect(stdout).toContain(
-          'F07-email-not-in-promise   70%   rules-lane/i3/blocker.3',
+          'F007-email-not-in-promise   70%   rules-lane/i3/blocker.3',
         );
       });
       then('the halt matches the snapshot', () => {

@@ -223,14 +223,14 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t2.1] its fulcrum has a revoke that is neither word then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: the fulcrum of blocker.1 has a revoke that is neither one-way nor two-way
-   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
    ├─ revoke       oneway   once released, can the call be taken back? unsure → one-way
    └─ write one of the two at the head, then run this again"
 `;
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t2] its fulcrum says revoke: one-way then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: blocker.1 cannot be disputed: its fulcrum says the call cannot be taken back
-   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
    ├─ revoke       one-way   so to dispute it would be reckless
    ├─ write these lines under \`## blocker.1\` in the .taken
    │  ├─ - reachable: <yes or no, and why>
@@ -243,7 +243,7 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t3] no revoke is declared, and it is reckless then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: blocker.1 cannot be disputed: it is reckless
-   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
    ├─ reckless     yes   a lost board is lost
    ├─ write these lines under \`## blocker.1\` in the .taken
    │  ├─ - reachable: <yes or no, and why>
@@ -256,7 +256,7 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t4.1] its head lacks disputes then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: the fulcrum of blocker.1 lacks disputes
-   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
    ├─ disputes     ?   which concern? <reviewer>/<round>/<concern>
    ├─ confidence   70%
    └─ write it at the head, between its \`---\` lines, then run this again"
@@ -264,7 +264,7 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t4.2] its confidence is no percent then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: the fulcrum of blocker.1 has a confidence that is no percent
-   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
    ├─ disputes     architect/i1/blocker.1
    ├─ confidence   high   how sure are you, as a percent? e.g. confidence: 70%
    └─ write it at the head, between its \`---\` lines, then run this again"
@@ -272,7 +272,7 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t4.3] its fulcrum is empty then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: the fulcrum of blocker.1 lacks disputes and confidence
-   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
    ├─ disputes     ?   which concern? <reviewer>/<round>/<concern>
    ├─ confidence   ?   how sure are you, as a percent? e.g. confidence: 70%
    ├─ write it at the head, between its \`---\` lines
@@ -286,14 +286,14 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t4.4] its body is the lines the refusal printed, left as they were then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: blocker.1 says relevant: no, with no why
-   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
    ├─ relevant     no   ?
    └─ say why, on the same line: \`- relevant: no. <why>\`"
 `;
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t4] its head lacks confidence then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: the fulcrum of blocker.1 lacks confidence
-   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
    ├─ disputes     architect/i1/blocker.1
    ├─ confidence   ?   how sure are you, as a percent? e.g. confidence: 70%
    └─ write it at the head, between its \`---\` lines, then run this again"
@@ -301,7 +301,7 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t5] orphaned names no cascade, and does not say none then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: blocker.1 leaves work behind, and names no cascade
-   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
    ├─ orphaned     no. it is fine
    ├─ write it at .cascades/CR00N-<slug>.md, from the template in rule.always.itemize-the-cascades
    └─ then name it in the fulcrum, and run this again. or, if it leaves naught, say none, and why
@@ -311,7 +311,7 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t6] each of the first three says yes then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: blocker.1 cannot be disputed: reachable, rational, and relevant each say yes
-   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
    ├─ write these lines under \`## blocker.1\` in the .taken
    │  ├─ - reachable: yes. a deploy ends the process between two writes (cancel.ts:12)
    │  ├─ - rational: yes. three deploys a day
@@ -322,7 +322,7 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t10] no revoke is declared, and reckless is not asked then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: blocker.1 has not been considered in full
-   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
    ├─ relevant     no
    ├─ baseless     no
    ├─ reckless     ?   if you are wrong, is the harm one that cannot be undone?
@@ -334,7 +334,7 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t11] not one of the first three says no then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: blocker.1 has not been considered in full
-   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
    ├─ reachable    yes
    ├─ rational     ?   is its chance well above zero?
    ├─ relevant     ?   is it inside the scope, or exposed by it?
@@ -347,7 +347,7 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t12.1] the cascade it names is a CL then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: blocker.1 names a cascade that is not a CR
-   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
    ├─ orphaned     .cascades/CL001-audit-field-name.md
    ├─ what a dispute leaves is another's, so its cascade is a CR
    └─ write it at .cascades/CR00N-<slug>.md, and name it there, then run this again"
@@ -355,7 +355,7 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t12.2] the CR it names was dropped then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: blocker.1 names a cascade that was dropped, so it is never sent
-   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
    ├─ orphaned     .cascades/CR001-notify-resend.md
    ├─ task         dropped. repaired in audit.ts:9
    ├─ write a new one at .cascades/CR00N-<slug>.md, from the template in rule.always.itemize-the-cascades
@@ -366,7 +366,7 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t12] the CR it names is not there then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: blocker.1 names a cascade that is not there
-   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
    ├─ orphaned     .cascades/CR001-notify-resend.md
    ├─ looked at    .cascades/CR001-notify-resend.md
    └─ write it there, from the template in rule.always.itemize-the-cascades, then run this again"
@@ -374,7 +374,7 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t13] an answer says fail then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: blocker.1 says fail, which reads both ways
-   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
    ├─ relevant     fail
    └─ write yes or no, and why, then run this again
       └─ - relevant: <yes or no, and why>"
@@ -382,7 +382,7 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t14] it is baseless then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: blocker.1 cannot be disputed yet: it is baseless
-   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
    ├─ baseless     yes   it is how i recall it
    └─ check it in the code or the docs, cite what you read, then run this again
       └─ - baseless: no. <what you read, and where>"
@@ -390,7 +390,7 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t15.1] it says orphaned, yet its CR is there then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: blocker.1 cannot be disputed yet: it is orphaned
-   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
    ├─ orphaned     yes   it owes .cascades/CR001-notify-resend.md
    └─ its cascade is there, so say so, then run this again
       └─ - orphaned: no. .cascades/CR001-notify-resend.md"
@@ -398,7 +398,7 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t15] it is orphaned then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: blocker.1 leaves work behind, and names no cascade
-   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
    ├─ orphaned     yes. the notifier owes a resend
    ├─ write it at .cascades/CR00N-<slug>.md, from the template in rule.always.itemize-the-cascades
    └─ then name it in the fulcrum, and run this again. or, if it leaves naught, say none, and why
@@ -408,7 +408,7 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t16] its fulcrum is whole, yet kept outside of this route then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: blocker.1 is disputed by a fulcrum kept outside of this route
-   ├─ in: other/.fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ in: other/.fulcrums/inventory.of=fulcrums.case=F007-email.md
    └─ move it into .behavior/v1.surf/.fulcrums/, name it there, then run this again"
 `;
 

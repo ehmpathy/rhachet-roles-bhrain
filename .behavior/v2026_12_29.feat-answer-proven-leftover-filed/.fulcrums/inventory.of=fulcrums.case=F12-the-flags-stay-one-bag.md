@@ -3,7 +3,7 @@ rework: clean
 revoke: two-way
 disputes: enroll-impl-arch-defects/i002/blocker.5
 confidence: 92%
-verdict: upheld by the shepherd, S06
+verdict: upheld by the shepherd, S006
 ---
 # F12 — the flags of an answer stay one bag here
 

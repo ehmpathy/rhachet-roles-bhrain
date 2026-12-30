@@ -22,13 +22,13 @@ const LATER = '.cascades/CL001-audit-field-name.md';
 const LATER_BY_EYE = '.cascades/CL002-retry-backoff.md';
 const RESEED = '.cascades/CR001-notify-resend.md';
 const FULCRUM_UNSURE =
-  '.fulcrums/inventory.of=fulcrums.case=F07-email-not-in-promise.md';
+  '.fulcrums/inventory.of=fulcrums.case=F007-email-not-in-promise.md';
 const FULCRUM_SURE =
-  '.fulcrums/inventory.of=fulcrums.case=F08-board-never-shared.md';
+  '.fulcrums/inventory.of=fulcrums.case=F008-board-never-shared.md';
 const FULCRUM_ONE_WAY =
-  '.fulcrums/inventory.of=fulcrums.case=F09-old-table-dropped.md';
+  '.fulcrums/inventory.of=fulcrums.case=F009-old-table-dropped.md';
 const FULCRUM_NO_REVOKE =
-  '.fulcrums/inventory.of=fulcrums.case=F06-old-table-dropped.md';
+  '.fulcrums/inventory.of=fulcrums.case=F006-old-table-dropped.md';
 
 /**
  * .what = one round, every answer, through the real cli: five blockers, each answered its own way,
@@ -491,11 +491,11 @@ describe('driver.route.answer-proven.journey.acceptance', () => {
       });
       then('the unsure dispute is listed, with its percent', () => {
         expect(halt.stdout).toMatch(
-          /F07-email-not-in-promise\s+89%\s+rules-lane\/i1\/blocker\.3/,
+          /F007-email-not-in-promise\s+89%\s+rules-lane\/i1\/blocker\.3/,
         );
       });
       then('what is dropped, sure, or conceded is left out', () => {
-        for (const name of ['CL002', 'F08', 'F09'])
+        for (const name of ['CL002', 'F008', 'F009'])
           expect(halt.stdout).not.toContain(name);
       });
       then('the halt matches the snapshot', () => {
