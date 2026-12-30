@@ -48,6 +48,17 @@ entry (*"the fork"* — option A vs option B, stated fairly), never a second wor
 
 ⇒ the floor is the broader trigger. the threshold is the wisher's, set 2026-08-30.
 
+## .the two axes
+
+each entry declares both in its head. they are independent, so neither is read from the other:
+
+| axis | the question | positions |
+|---|---|---|
+| `rework` | what churn does a change cost? | `clean` · `dirty` |
+| `revoke` | once released, can the call be taken back? | `two-way` · `one-way` |
+
+⇒ `rework` picks whether the drive halts; `revoke` picks whether the release does.
+
 ## .refs
 where the term composes declared contracts:
 - src/domain.roles/driver/briefs/rule.always.itemize-the-fulcrums-you-best-guess.md   # the rule

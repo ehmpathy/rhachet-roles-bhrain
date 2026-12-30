@@ -38,7 +38,19 @@ teardown — a rename, a swapped default, a re-scoped boundary that does not rip
 most fulcrums are like this. your best guess plus a clean-rework offer keeps the road
 moving and costs the human no attention until the end.
 
-### 3. halt with a blocker only when the rework is dirty
+### 3. ask both questions of it
+
+- **rework**: what churn does a change cost? `clean` or `dirty`
+- **revoke**: once released, can the call be taken back? `two-way` or `one-way`
+
+neither answers the other. a public name is a clean rename on the branch, and one-way once others
+use it. unsure of the second → `one-way`. write both in the head of the entry
+(`rule.always.itemize-the-fulcrums-you-best-guess`).
+
+a `one-way` call does not stop you here. best-guess it and drive on; a human rules it before the
+release it rides in.
+
+### 4. halt with a blocker only when the rework is dirty
 
 sometimes the choice is **dirty** to reverse — the wrong guess would force a teardown, or
 poison work built on top. only then may you halt with `--as blocked`. and even then:
@@ -47,7 +59,7 @@ poison work built on top. only then may you halt with `--as blocked`. and even t
 - name the conflict, the options, and why no best-guess is defensible
 - a hard block is the **rare exception**, not a normal exit
 
-### 4. budget comes after approval
+### 5. budget comes after approval
 
 you never halt for lack of budget. review rounds, rework passes — all can be added
 **after** the rest is approved. run the road to its end first; the human tops up budget
@@ -64,6 +76,9 @@ reach for the highest rung the choice allows:
 | converge | the reviewer or wish implies a right answer | take it; no fulcrum at all |
 | best-guess + offer rework | the rework is **clean** | choose, note why, flag for the end |
 | block (rare) | no defensible guess AND the rework is **dirty** | halt last, name the conflict |
+
+a dispute of a reviewer's concern never takes the block rung, dirty or not
+(`rule.always.defer-fulcrums-to-last`).
 
 almost every fulcrum sits on the middle rung. the block is the exception you earn only when
 the top two are truly closed.

@@ -9,6 +9,15 @@ $route/.fulcrums/inventory.of=fulcrums.case=F$n-$slug.md  # one ENTRY per fulcru
 
 both owed. append at the moment, never in a sweep. a call under 93% confidence is a trigger too, even with no alternative weighed (n=1 generalization, unfetched premise, invented taxonomy, an act against a stated bound, "i think this is right").
 
-summary columns: `case` · `title` · `rework` (clean/dirty) · `status` · `confidence` (a percentage). entry adds: the fork stated fairly · taken, why · rework, why · confidence, why low · where · verdict once ruled.
+summary columns: `case` · `title` · `rework` (clean/dirty) · `revoke` (two-way/one-way) · `status` · `confidence` (a percentage). the council reads each open `one-way` first, then each `dirty`.
 
-blocker: a fulcrum never itemized · row with no entry or entry with no row · record swept at the end · absent `rework` column · prose filename · unrecorded verdict · sub-93% call with no row · percentage with no reason.
+entry: a head, then the fork stated fairly · taken, why · rework, why · revoke, why · confidence, why low · where · verdict once ruled.
+
+```md
+---
+rework: clean | dirty
+revoke: two-way | one-way
+---
+```
+
+blocker: a fulcrum never itemized · row with no entry or entry with no row · record swept at the end · absent `rework` column · no `revoke` in the head · an open `one-way` fulcrum at its release · prose filename · unrecorded verdict · sub-93% call with no row · percentage with no reason.

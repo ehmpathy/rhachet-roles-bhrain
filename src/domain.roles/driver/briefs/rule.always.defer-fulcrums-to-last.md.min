@@ -2,14 +2,21 @@
 
 a design fulcrum surfaces mid-drive: best-guess it, flag it, drive on. fulcrum review is one council at the end.
 
-| the fulcrum is | you |
-|---|---|
-| impliedly answered by the wish or a reviewer | take that answer |
-| open, rework **clean** | best-guess, note why, flag for the end |
-| open, rework **dirty** | `--as blocked`, last and named |
+impliedly answered by the wish or a reviewer → take that answer. else two axes, in the head of its entry:
+
+| rework | revoke | you |
+|---|---|---|
+| clean | two-way | best-guess, note why, flag for the end |
+| dirty | two-way | `--as blocked`, last and named |
+| clean | one-way | best-guess, drive on; a human rules it before the release |
+| dirty | one-way | `--as blocked`, last and named; a human rules it before the release |
 
 clean = rename, swapped default, re-scoped boundary, no ripple. dirty = callers hardened against it or later work built on it (reversal is a teardown).
 
-unsure → treat as clean and flag. a block needs all three: no defensible guess · dirty rework · every other question addressed.
+revoke = once released, can the call be taken back? one-way: a notice sent, a public term others use, a prod record deleted, a private fact in a public repo. it halts the release, never the drive.
+
+unsure → clean, and `one-way`. a block needs all three: no defensible guess · dirty rework · every other question addressed.
+
+🟡 a dispute never halts, dirty or not: decide, record, drive on. its `revoke` is `one-way` → concede.
 
 record: `rule.always.itemize-the-fulcrums-you-best-guess`.
