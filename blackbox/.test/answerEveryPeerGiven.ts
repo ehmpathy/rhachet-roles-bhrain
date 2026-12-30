@@ -21,8 +21,8 @@ import { invokeRouteSkill } from './invokeRouteSkill';
  *        refuses a new round while an articulation is owed. the SECOND is the stance
  *        gate — it refuses a new round while any concern stands undeclared. it
  *        concedes, since that keeps the concern in the tally, so the lane re-runs and
- *        the round flows as it did before either gate existed. a journey that drives more than one round must clear BOTH gates
- *        between them, which is why this helper answers AND concedes in one call —
+ *        the round flows as it did before either gate existed. a journey that drives
+ *        more than one round must clear BOTH gates between them, which is why this helper answers AND concedes in one call —
  *        the same cadence the two acts keep for a real driver.
  *
  * .note = 🔴 the concede is the salient NEW half. the name keeps its established

@@ -26,6 +26,30 @@ describe('asProofGapRefusal', () => {
     expect(asGap({ values: ['yes', 'no', 'yes'], form: 'head' })).toEqual(null);
   });
 
+  test('the line to write is drawn, and pasted as it is, it answers naught', () => {
+    const open: (string | null)[] = [null, null, null];
+    const drawn = '<yes or no, and why>';
+    expect(asGap({ values: open, form: 'body' })).toContain(
+      `└─ - reachable: ${drawn}`,
+    );
+    expect(asGap({ values: open, form: 'head' })).toContain(
+      '└─ reachable: <yes or no>',
+    );
+    expect(asGap({ values: [drawn, drawn, drawn], form: 'body' })).toEqual(
+      asGap({ values: open, form: 'body' }),
+    );
+  });
+
+  test('where a word reads both ways, the line drawn answers for no one', () => {
+    const unclear = ['yes', 'pass', 'yes'];
+    expect(asGap({ values: unclear, form: 'head' })).toContain(
+      '└─ rational: <yes or no>',
+    );
+    expect(asGap({ values: unclear, form: 'body' })).toContain(
+      '└─ - rational: <yes or no, and why>',
+    );
+  });
+
   const REFUSED: {
     description: string;
     values: (string | null)[];

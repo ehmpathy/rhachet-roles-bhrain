@@ -29,6 +29,7 @@ exports[`driver.route.answer-proven.journey.acceptance given: [case1] a round wi
    ├─ rational     ?   is its chance well above zero?
    ├─ relevant     ?   is it inside the scope, or exposed by it?
    └─ answer each under \`## blocker.1\`, with a yes or a no and why, then run this again
+      └─ - reachable: <yes or no, and why>
 "
 `;
 

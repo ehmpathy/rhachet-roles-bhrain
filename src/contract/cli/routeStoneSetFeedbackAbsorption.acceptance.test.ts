@@ -468,7 +468,8 @@ describe('routeStoneSetFeedbackAbsorption.acceptance', () => {
 
       when('[t3b] the driver concedes the blocker, then re-runs', () => {
         const out = useBeforeAll(async () => {
-          // here the reviewer is right, and the driver will fix it, so it concedes. that keeps the concern in the tally and keeps the hold, so once
+          // here the reviewer is right, and the driver will fix it, so it concedes. that
+          //    keeps the concern in the tally, so once
           //    it is declared the lane re-runs and the round flows exactly as it did
           //    before the stance gate existed. the declaration is SETUP here — the
           //    subject under test remains the spawned `--as passed` — and it goes through

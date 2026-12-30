@@ -26,10 +26,11 @@ export const asProofGapRefusal = (input: {
   form: 'head' | 'body';
 }): string | null => {
   const from = `in: ${input.path}`;
-  const asExample = (example: { key: string; answer: string }): string =>
+  // the line to write, drawn with no answer in it: one that said `no` would answer for the driver
+  const asLineOwed = (owed: { key: string }): string =>
     input.form === 'head'
-      ? `\`${example.key}: ${example.answer}\``
-      : `\`- ${example.key}: ${example.answer}. <why>\``;
+      ? `${owed.key}: <yes or no>`
+      : `- ${owed.key}: <yes or no, and why>`;
 
   // a word that is neither a yes nor a no
   const unclear = input.answers.find((one) => one.answer === 'unclear');
@@ -39,12 +40,17 @@ export const asProofGapRefusal = (input: {
       leaves: [
         from,
         asRefusalFact({ key: unclear.key, value: unclear.word ?? '?' }),
-        `write yes or no${input.form === 'body' ? ', then why' : ''}: ${asExample({ key: unclear.key, answer: 'no' })}`,
+        {
+          line: `write yes or no${input.form === 'body' ? ', and why' : ''}, then run this again`,
+          children: [asLineOwed({ key: unclear.key })],
+        },
       ],
     });
 
-  // a question with no answer: each is listed, so one pass answers them all
-  if (input.answers.some((one) => one.answer === 'open'))
+  // a question with no answer: each is listed, so one pass answers them all, and the line to write
+  // is drawn: `reachable yes` and `rational - yes` are answers a driver wrote and no key finds
+  const open = input.answers.find((one) => one.answer === 'open');
+  if (open)
     return asRefusalTree({
       headline: `${input.subject} has not been considered in full`,
       leaves: [
@@ -56,7 +62,10 @@ export const asProofGapRefusal = (input: {
               : { key: one.key, value: one.answer },
           ),
         ),
-        `answer each ${input.where}, with a yes or a no${input.form === 'body' ? ' and why' : ''}, then run this again`,
+        {
+          line: `answer each ${input.where}, with a yes or a no${input.form === 'body' ? ' and why' : ''}, then run this again`,
+          children: [asLineOwed({ key: open.key })],
+        },
       ],
     });
 
@@ -68,7 +77,7 @@ export const asProofGapRefusal = (input: {
       leaves: [
         from,
         asRefusalFact({ key: bare.key, value: bare.answer, why: '?' }),
-        `say why, on the same line: ${asExample({ key: bare.key, answer: bare.answer })}`,
+        `say why, on the same line: \`- ${bare.key}: ${bare.answer}. <why>\``,
       ],
     });
 

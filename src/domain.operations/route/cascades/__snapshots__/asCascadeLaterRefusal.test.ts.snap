@@ -4,7 +4,8 @@ exports[`asCascadeLaterRefusal a \`pass\` reads both ways 1`] = `
 "CL001-reader says pass, which reads both ways
    ├─ in: .cascades/CL001-reader.md
    ├─ hazardous    pass
-   └─ write yes or no: \`hazardous: no\`"
+   └─ write yes or no, then run this again
+      └─ hazardous: <yes or no>"
 `;
 
 exports[`asCascadeLaterRefusal a line never written is asked for 1`] = `
@@ -13,7 +14,8 @@ exports[`asCascadeLaterRefusal a line never written is asked for 1`] = `
    ├─ hazardous    no
    ├─ pointless    no
    ├─ bothersome   ?   does it make instant rework of what is still greenfield?
-   └─ answer each at its head, with a yes or a no, then run this again"
+   └─ answer each at its head, with a yes or a no, then run this again
+      └─ bothersome: <yes or no>"
 `;
 
 exports[`asCascadeLaterRefusal one \`yes\` cannot wait, and is named with its why 1`] = `

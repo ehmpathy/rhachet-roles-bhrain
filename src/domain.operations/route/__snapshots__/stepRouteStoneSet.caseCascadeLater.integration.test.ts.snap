@@ -6,7 +6,8 @@ exports[`stepRouteStoneSet.caseCascadeLater given: [case1] a driver arrives when
    ├─ hazardous    no
    ├─ pointless    no
    ├─ bothersome   ?   does it make instant rework of what is still greenfield?
-   └─ answer each at its head, with a yes or a no, then run this again"
+   └─ answer each at its head, with a yes or a no, then run this again
+      └─ bothersome: <yes or no>"
 `;
 
 exports[`stepRouteStoneSet.caseCascadeLater given: [case1] a driver arrives when: [t4] a CL filed by own eye says pointless: yes then: the refusal matches the snapshot 1`] = `

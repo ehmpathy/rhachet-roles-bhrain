@@ -113,12 +113,13 @@ const asFlagOwnership = (input: {
     hint: ABSORPTION_HINT,
   },
   // --repair is in the family for the same reason --severity is: a dispute that carries one is
-  // refused one layer down, in words that name where its leftover goes
+  // refused one layer down, in words that name where its leftover goes. what is said here names
+  // the one verb that takes it
   {
     flag: '--repair',
     value: input.flags.repair,
     allowedFor: ['disputed', 'conceded'],
-    refusal: `--repair is only accepted for --as disputed | conceded`,
+    refusal: `--repair is only accepted for --as conceded`,
     takesNone: `you passed --as ${input.as}, which takes no absorption flags.`,
     hint: ABSORPTION_HINT,
   },

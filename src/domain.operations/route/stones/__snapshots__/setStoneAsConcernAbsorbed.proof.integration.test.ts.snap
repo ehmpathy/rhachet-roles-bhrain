@@ -6,7 +6,8 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case1] a concession
    ├─ reachable    yes
    ├─ rational     ?   is its chance well above zero?
    ├─ relevant     ?   is it inside the scope, or exposed by it?
-   └─ answer each under \`## blocker.1\`, with a yes or a no and why, then run this again"
+   └─ answer each under \`## blocker.1\`, with a yes or a no and why, then run this again
+      └─ - rational: <yes or no, and why>"
 `;
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case1] a concession, repaired now when: [t3] relevant says no then: the refusal matches the snapshot 1`] = `
@@ -23,7 +24,8 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case1] a concession
 "✋ ConstraintError: blocker.1 says pass, which reads both ways
    ├─ in: .reviews/peer/1.vision._.review.i001.<hash>.r001._.taken.by_self.architect.md
    ├─ reachable    pass
-   └─ write yes or no, then why: \`- reachable: no. <why>\`"
+   └─ write yes or no, and why, then run this again
+      └─ - reachable: <yes or no, and why>"
 `;
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case1] a concession, repaired now when: [t5.1] the same, and reckless says yes with no why then: the refusal matches the snapshot 1`] = `
@@ -140,7 +142,8 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession
    ├─ reachable    yes
    ├─ rational     yes
    ├─ relevant     ?   is it inside the scope, or exposed by it?
-   └─ answer each under \`## blocker.1\`, with a yes or a no and why, then run this again"
+   └─ answer each under \`## blocker.1\`, with a yes or a no and why, then run this again
+      └─ - relevant: <yes or no, and why>"
 `;
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession, put off when: [t7] no .taken is there then: the refusal matches the snapshot 1`] = `
@@ -166,7 +169,8 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession
    ├─ hazardous    no
    ├─ pointless    no
    ├─ bothersome   ?   does it make instant rework of what is still greenfield?
-   └─ answer each at its head, with a yes or a no, then run this again"
+   └─ answer each at its head, with a yes or a no, then run this again
+      └─ bothersome: <yes or no>"
 `;
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession, put off when: [t8.2] the cascade is the template of the brief, as shipped then: the refusal matches the snapshot 1`] = `
@@ -175,7 +179,8 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession
    ├─ hazardous    ?   does the deferral expose a behavioral issue?
    ├─ pointless    ?   is it more work to explain and run later than to do now?
    ├─ bothersome   ?   does it make instant rework of what is still greenfield?
-   └─ answer each at its head, with a yes or a no, then run this again"
+   └─ answer each at its head, with a yes or a no, then run this again
+      └─ hazardous: <yes or no>"
 `;
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession, put off when: [t8.3] the cascade is the template of its short form, as shipped then: the refusal matches the snapshot 1`] = `
@@ -184,7 +189,8 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession
    ├─ hazardous    ?   does the deferral expose a behavioral issue?
    ├─ pointless    ?   is it more work to explain and run later than to do now?
    ├─ bothersome   ?   does it make instant rework of what is still greenfield?
-   └─ answer each at its head, with a yes or a no, then run this again"
+   └─ answer each at its head, with a yes or a no, then run this again
+      └─ hazardous: <yes or no>"
 `;
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession, put off when: [t8] the cascade leaves one of its three open then: the refusal matches the snapshot 1`] = `
@@ -193,7 +199,8 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession
    ├─ hazardous    no
    ├─ pointless    ?   is it more work to explain and run later than to do now?
    ├─ bothersome   ?   does it make instant rework of what is still greenfield?
-   └─ answer each at its head, with a yes or a no, then run this again"
+   └─ answer each at its head, with a yes or a no, then run this again
+      └─ pointless: <yes or no>"
 `;
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t2.1] its fulcrum has a revoke that is neither word then: the refusal matches the snapshot 1`] = `
@@ -299,7 +306,8 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
    ├─ baseless     no
    ├─ reckless     ?   if you are wrong, is the harm one that cannot be undone?
    ├─ orphaned     no
-   └─ answer each below its head (or, for reckless, say at its head whether the call can be taken back: \`revoke: two-way | one-way\`), with a yes or a no and why, then run this again"
+   └─ answer each below its head (or, for reckless, say at its head whether the call can be taken back: \`revoke: two-way | one-way\`), with a yes or a no and why, then run this again
+      └─ - reckless: <yes or no, and why>"
 `;
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t11] not one of the first three says no then: the refusal matches the snapshot 1`] = `
@@ -310,7 +318,8 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
    ├─ relevant     ?   is it inside the scope, or exposed by it?
    ├─ baseless     no
    ├─ orphaned     no
-   └─ answer each below its head, with a yes or a no and why, then run this again"
+   └─ answer each below its head, with a yes or a no and why, then run this again
+      └─ - rational: <yes or no, and why>"
 `;
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t12.1] the cascade it names is a CL then: the refusal matches the snapshot 1`] = `
@@ -344,7 +353,8 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 "✋ ConstraintError: blocker.1 says fail, which reads both ways
    ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
    ├─ relevant     fail
-   └─ write yes or no, then why: \`- relevant: no. <why>\`"
+   └─ write yes or no, and why, then run this again
+      └─ - relevant: <yes or no, and why>"
 `;
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t14] it is baseless then: the refusal matches the snapshot 1`] = `

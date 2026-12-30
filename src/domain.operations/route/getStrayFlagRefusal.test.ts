@@ -133,6 +133,8 @@ describe('getStrayFlagRefusal', () => {
           flags: { that: 'arch', repair: 'later' },
         });
         expect(refusal?.flag).toEqual('--repair');
+        // a dispute repairs naught, so to name it here would send a driver into a second refusal
+        expect(refusal?.message).toContain('only accepted for --as conceded\n');
         expect(refusal?.message).toMatchSnapshot();
       });
     });

@@ -4,7 +4,8 @@ exports[`asProofGapRefusal a word that reads both ways is named ahead of an open
 "blocker.1 says pass, which reads both ways
    ├─ in: .reviews/peer/taken.md
    ├─ reachable    pass
-   └─ write yes or no, then why: \`- reachable: no. <why>\`"
+   └─ write yes or no, and why, then run this again
+      └─ - reachable: <yes or no, and why>"
 `;
 
 exports[`asProofGapRefusal an answer with no why is a box ticked 1`] = `
@@ -18,7 +19,8 @@ exports[`asProofGapRefusal at a head, the way out asks for the word alone 1`] = 
 "blocker.1 says fail, which reads both ways
    ├─ in: .reviews/peer/taken.md
    ├─ reachable    fail
-   └─ write yes or no: \`reachable: no\`"
+   └─ write yes or no, then run this again
+      └─ reachable: <yes or no>"
 `;
 
 exports[`asProofGapRefusal each open question is listed at once, with what it asks 1`] = `
@@ -27,5 +29,6 @@ exports[`asProofGapRefusal each open question is listed at once, with what it as
    ├─ reachable    yes
    ├─ rational     ?   is its chance well above zero?
    ├─ relevant     ?   is it inside the scope, or exposed by it?
-   └─ answer each under \`## blocker.1\`, with a yes or a no and why, then run this again"
+   └─ answer each under \`## blocker.1\`, with a yes or a no and why, then run this again
+      └─ - rational: <yes or no, and why>"
 `;
