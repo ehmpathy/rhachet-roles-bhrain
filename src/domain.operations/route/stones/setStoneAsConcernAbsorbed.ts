@@ -131,6 +131,18 @@ export const setStoneAsConcernAbsorbed = async (input: {
       ].join('\n'),
     );
 
+  // an urgent concern ships a harm, so its repair cannot wait
+  if (input.severity === 'urgent' && input.repair === 'later')
+    throw new ConstraintError(
+      [
+        `--repair later is not accepted for --severity urgent`,
+        ``,
+        `an urgent concern ships a harm, so its repair cannot wait. either`,
+        `  repair it now, and run this again with no --repair later`,
+        `  or, if no harm ships while it waits, grade it --severity better`,
+      ].join('\n'),
+    );
+
   // the graded severity — the driver's explicit grade on a concede (required above); a dispute
   // concedes naught, so it grades naught
   const severity: 'better' | 'urgent' | undefined =

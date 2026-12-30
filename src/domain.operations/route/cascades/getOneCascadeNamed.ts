@@ -26,9 +26,9 @@ const CASCADE_OWED = {
 
 /**
  * .what = finds the cascade an answer names, or says why it cannot stand: none is named, one of
- *         the other kind is, or this route has no file there
+ *         the other kind is, this route has no file there, or the one there was dropped
  * .why = work left behind with no file is lost with the round, so an answer that leaves some
- *        behind passes only where its file is among the route's own
+ *        behind passes only where its file is among the route's own, and still owed
  */
 export const getOneCascadeNamed = async (input: {
   /** the concern the answer is on: `blocker.2` */
@@ -114,6 +114,23 @@ export const getOneCascadeNamed = async (input: {
             ),
           }),
           `write it there, from ${template}, then run this again`,
+        ],
+      }),
+    };
+
+  // it is there, and is no longer owed. neither the arrival nor the shipgate reads a dropped one,
+  // so work filed in it would be lost. one already sent has its task, so it passes
+  if (cascade.status === 'dropped')
+    return {
+      cascade: null,
+      refusal: asRefusalTree({
+        headline: `${input.about} names a cascade that was dropped, so it is never sent`,
+        leaves: [
+          from,
+          asRefusalFact({ key: input.line.key, value: named.path }),
+          asRefusalFact({ key: 'task', value: cascade.task ?? '?' }),
+          `write a new one at ${CASCADE_PATH_OWED[input.kind]}, from ${template}`,
+          input.wayToName,
         ],
       }),
     };

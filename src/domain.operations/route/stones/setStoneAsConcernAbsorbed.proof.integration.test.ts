@@ -52,6 +52,10 @@ const CASCADE_THAT_WAITS = asCascade([
   'pointless: no',
   'bothersome: no',
 ]);
+const CASCADE_DROPPED = CASCADE_THAT_WAITS.replace(
+  'task: null',
+  'task: dropped. repaired in audit.ts:9',
+);
 
 /**
  * .what = the cascade template a brief ships, as a driver copies it
@@ -171,6 +175,21 @@ const CASES: { given: string; cases: ProofCase[] }[] = [
         taken: asTaken(['# free the board first', ...YES_THREE]),
       },
       {
+        // a repair to a doc like this one quotes lines that read as answers
+        when: '[t5.4] its repair quotes, in a fence, lines with the keys',
+        taken: asTaken([
+          '```md',
+          '- relevant: no. quoted',
+          LATER,
+          '```',
+          ...YES_THREE,
+        ]),
+      },
+      {
+        when: '[t5.5] its repair quotes a line with a key, in no fence',
+        taken: asTaken(['- relevant: no. quoted', ...YES_THREE]),
+      },
+      {
         when: '[t6] an answer says yes, with no why',
         taken: asTaken(['- reachable: yes', ...YES_THREE.slice(1)]),
         refused: ['says reachable: yes, with no why'],
@@ -235,6 +254,29 @@ const CASES: { given: string; cases: ProofCase[] }[] = [
         answer: 'concede later',
         taken: asTaken([...YES_THREE, LATER_FROM_ROOT]),
         docs: { [CASCADE_LATER]: CASCADE_THAT_WAITS },
+      },
+      {
+        // neither the arrival nor the shipgate reads a dropped one, so work filed there is lost
+        when: '[t2.5] the cascade it names was dropped',
+        answer: 'concede later',
+        taken: asTaken([...YES_THREE, LATER]),
+        docs: { [CASCADE_LATER]: CASCADE_DROPPED },
+        refused: [
+          'names a cascade that was dropped, so it is never sent',
+          'write a new one at .cascades/CL00N-<slug>.md',
+          '- later: .cascades/CL00N-<slug>.md',
+        ],
+      },
+      {
+        when: '[t2.6] the cascade it names was sent, so it has its task',
+        answer: 'concede later',
+        taken: asTaken([...YES_THREE, LATER]),
+        docs: {
+          [CASCADE_LATER]: CASCADE_THAT_WAITS.replace(
+            'task: null',
+            'task: ehmpathy/svc-audit#12',
+          ),
+        },
       },
       {
         when: '[t3] the cascade says bothersome: yes',
@@ -316,6 +358,16 @@ const CASES: { given: string; cases: ProofCase[] }[] = [
           }),
         },
         refused: ['hazardous    ?', 'pointless    ?', 'bothersome   ?'],
+      },
+      {
+        when: '[t8.4] the cascade is that template, with its three answered no',
+        answer: 'concede later',
+        taken: asTaken([...YES_THREE, LATER]),
+        docs: {
+          [CASCADE_LATER]: getOneCascadeTemplate({
+            brief: 'rule.always.itemize-the-cascades.md',
+          }).replace(/^(hazardous|pointless|bothersome):.*$/gm, '$1: no'),
+        },
       },
     ],
   },
@@ -496,6 +548,18 @@ const CASES: { given: string; cases: ProofCase[] }[] = [
           [CASCADE_LATER]: CASCADE_THAT_WAITS,
         },
         refused: ['names a cascade that is not a CR', CASCADE_LATER],
+      },
+      {
+        when: '[t12.2] the CR it names was dropped',
+        answer: 'dispute',
+        docs: {
+          [FULCRUM]: asFulcrum({ head: HEAD_TWO_WAY, body: BODY_PROVEN }),
+          [CASCADE_RESEED]: CASCADE_DROPPED,
+        },
+        refused: [
+          'names a cascade that was dropped, so it is never sent',
+          'write a new one at .cascades/CR00N-<slug>.md',
+        ],
       },
       {
         when: '[t13] an answer says fail',
@@ -820,7 +884,65 @@ describe('setStoneAsConcernAbsorbed.proof.integration', () => {
       });
     });
   });
+
+  // a driver who meant to dispute has a `[REFUTE]` alone in the .taken, so the refusal of that
+  // dispute must print every line the concession is asked for. each is typed here as printed
+  given('[case7] a refute alone, whose dispute is refused', () => {
+    const FULCRUMS_REFUSED = [
+      {
+        when: '[t0] its fulcrum is one-way',
+        fulcrum: asFulcrum({
+          head: [...HEAD_NO_REVOKE, 'revoke: one-way'],
+          body: BODY_PROVEN,
+        }),
+      },
+      {
+        when: '[t1] each of the first three says yes',
+        fulcrum: asFulcrum({
+          head: HEAD_TWO_WAY,
+          body: [...YES_THREE, ...BODY_PROVEN.slice(1)],
+        }),
+      },
+    ];
+    for (const thisCase of FULCRUMS_REFUSED)
+      when(thisCase.when, () => {
+        const scene = useBeforeAll(async () => {
+          const { route, pathTaken } = await genScene({
+            taken: TAKEN_OF_DISPUTE,
+            docs: {
+              [FULCRUM]: thisCase.fulcrum,
+              [CASCADE_RESEED]: CASCADE_THAT_WAITS,
+            },
+          });
+          const dispute = await declare({ route, answer: 'dispute' });
+          const lines = getAllLinesToWrite({ refusal: dispute.message ?? '' });
+          await fs.appendFile(pathTaken, `${lines.join('\n')}\n`);
+          const concede = await declare({ route, answer: 'concede now' });
+          return { route, lines, concede };
+        });
+        then('the three lines of a concession are among those printed', () => {
+          for (const key of ['reachable', 'rational', 'relevant'])
+            expect(scene.lines.join('\n')).toContain(`- ${key}: `);
+        });
+        then('with each line written, the concede is recorded', async () => {
+          expect(scene.concede.message).toEqual(null);
+          expect(await getAllStances({ route: scene.route })).toEqual([
+            { status: 'conceded', about: 'blocker.1' },
+          ]);
+        });
+      });
+  });
 });
+
+/**
+ * .what = each `- key: …` line a refusal prints, with its blanks filled as a driver would
+ */
+const getAllLinesToWrite = (input: { refusal: string }): string[] =>
+  [...input.refusal.matchAll(/─ (- \w+: .*)$/gm)].map((found) =>
+    found[1]!
+      .replace('<yes or no, and why>', 'no. the old table is gone')
+      .replace('<why a dispute would harm>', 'the old table is gone'),
+  );
 
 /**
  * .what = a route whose one lane has spoken, with the docs a case writes

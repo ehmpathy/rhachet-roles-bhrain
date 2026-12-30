@@ -3,7 +3,7 @@ rework: clean
 revoke: two-way
 disputes: mech-decode-friction/i001/blocker.16, .17, .18, .19
 confidence: 92%
-verdict: null
+verdict: upheld by the shepherd, S06
 ---
 # F10 — a named call in an orchestrator needs no decode
 

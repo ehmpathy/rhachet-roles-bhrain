@@ -14,7 +14,7 @@ export const getOneCascadeLaterRefusal = async (input: {
 }): Promise<string | null> => {
   for (const cascade of await getAllCascades({ route: input.route })) {
     if (cascade.kind !== 'later') continue;
-    if (/^dropped\b/i.test(cascade.task ?? '')) continue;
+    if (cascade.status === 'dropped') continue;
 
     const refusal = asCascadeLaterRefusal({
       text: cascade.text,

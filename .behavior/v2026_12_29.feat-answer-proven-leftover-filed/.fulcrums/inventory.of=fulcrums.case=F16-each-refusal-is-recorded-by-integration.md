@@ -3,7 +3,7 @@ rework: clean
 revoke: two-way
 disputes: enroll-impl-behavior-intent/i002/nitpick.4
 confidence: 92%
-verdict: null
+verdict: upheld by the shepherd, S06
 ---
 # F16 — each refusal is recorded by an integration snapshot
 

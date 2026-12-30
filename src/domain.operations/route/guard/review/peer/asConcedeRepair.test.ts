@@ -18,5 +18,6 @@ describe('asConcedeRepair', () => {
     expect(error.message).toContain(
       'invalid --repair: "latr". expected one of: now, later',
     );
+    expect(error.message).toMatchSnapshot();
   });
 });

@@ -78,7 +78,7 @@ const TAKEN = [
 const DOCS: Record<string, string> = {
   [LATER]: [
     '---',
-    'kind: later',
+    'from: rules-lane/i1/blocker.2',
     'repo: ehmpathy/svc-audit',
     'hazardous: no',
     'pointless: no',
@@ -91,7 +91,7 @@ const DOCS: Record<string, string> = {
   ].join('\n'),
   [RESEED]: [
     '---',
-    'kind: reseed',
+    'from: rules-lane/i1/blocker.3',
     'repo: ehmpathy/svc-notify',
     'task: null',
     '---',
@@ -173,6 +173,24 @@ describe('driver.route.answer-proven.journey.acceptance', () => {
       });
       then('the refusal matches the snapshot', () => {
         expect(result.stderr.replace(/\b[0-9a-f]{18}\b/g, '[HASH]')).toMatchSnapshot();
+      });
+    });
+
+    when('[t0.1] the driver misspells when it will repair', () => {
+      const result = useThen('the concede is run', async () =>
+        asCommand({
+          as: 'conceded',
+          with: 'rules-lane',
+          about: 'blocker.1',
+          severity: 'better',
+          repair: 'latr',
+        }),
+      );
+      then('it is refused as a constraint, and names the two words', () => {
+        expect(result.code).toEqual(2);
+        expect(result.stderr).toContain(
+          'invalid --repair: "latr". expected one of: now, later',
+        );
       });
     });
 

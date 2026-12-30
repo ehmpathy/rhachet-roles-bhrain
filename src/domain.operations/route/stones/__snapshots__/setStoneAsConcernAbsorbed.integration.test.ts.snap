@@ -30,6 +30,14 @@ a dispute repairs naught. what it leaves behind goes in a cascade its fulcrum na
   - orphaned: no. .cascades/CR00N-<slug>.md"
 `;
 
+exports[`setStoneAsConcernAbsorbed.integration given: [case2] the flag-shape refusals — each fails before any i/o when: [t2.2] an urgent concede WITH --repair later then: the error says that an urgent repair cannot wait 1`] = `
+"✋ ConstraintError: --repair later is not accepted for --severity urgent
+
+an urgent concern ships a harm, so its repair cannot wait. either
+  repair it now, and run this again with no --repair later
+  or, if no harm ships while it waits, grade it --severity better"
+`;
+
 exports[`setStoneAsConcernAbsorbed.integration given: [case2] the flag-shape refusals — each fails before any i/o when: [t2] a dispute WITH a --severity then: the error names --severity as unaccepted for a dispute 1`] = `
 "✋ ConstraintError: --severity is not accepted for --as disputed
 

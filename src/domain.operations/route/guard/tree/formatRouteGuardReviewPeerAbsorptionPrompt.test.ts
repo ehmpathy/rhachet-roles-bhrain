@@ -60,6 +60,17 @@ describe('formatRouteGuardReviewPeerAbsorptionPrompt', () => {
         expect(stdout).toContain('--why');
       });
 
+      // 🔴 the choice is made here, so a repair that may wait is named here, with its cascade
+      then('a repair put off is taught, with the cascade it owes', () => {
+        expect(stdout).toContain('--repair later');
+        expect(stdout).toContain('- later: .cascades/CL00N-<slug>.md');
+      });
+
+      then('a dispute is never said to ask for a human now', () => {
+        expect(stdout).toContain('no human is asked now');
+        expect(stdout).not.toContain('you want a human');
+      });
+
       then('the bytes a driver reads are pinned', () => {
         expect(stdout).toMatchSnapshot();
       });

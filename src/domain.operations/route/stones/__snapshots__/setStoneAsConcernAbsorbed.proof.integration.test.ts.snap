@@ -106,6 +106,16 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession
    └─ write it there, from the template in rule.always.itemize-the-cascades, then run this again"
 `;
 
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession, put off when: [t2.5] the cascade it names was dropped then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 names a cascade that was dropped, so it is never sent
+   ├─ in: .reviews/peer/1.vision._.review.i001.<hash>.r001._.taken.by_self.architect.md
+   ├─ later        .cascades/CL001-audit-field-name.md
+   ├─ task         dropped. repaired in audit.ts:9
+   ├─ write a new one at .cascades/CL00N-<slug>.md, from the template in rule.always.itemize-the-cascades
+   └─ then name it under \`## blocker.1\`, and run this again
+      └─ - later: .cascades/CL00N-<slug>.md"
+`;
+
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession, put off when: [t2] the cascade it names is not there then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: blocker.1 names a cascade that is not there
    ├─ in: .reviews/peer/1.vision._.review.i001.<hash>.r001._.taken.by_self.architect.md
@@ -190,7 +200,10 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 "✋ ConstraintError: blocker.1 cannot be disputed: its fulcrum says the call cannot be taken back
    ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
    ├─ revoke       one-way → reckless: yes
-   └─ concede it, with this line under \`## blocker.1\` in the .taken
+   └─ concede it, with these lines under \`## blocker.1\` in the .taken
+      ├─ - reachable: <yes or no, and why>
+      ├─ - rational: <yes or no, and why>
+      ├─ - relevant: <yes or no, and why>
       ├─ - reckless: yes. <why a dispute would harm>
       └─ rhx route.stone.set --stone 1.vision --as conceded --with architect --about blocker.1 --severity better|urgent"
 `;
@@ -199,7 +212,10 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 "✋ ConstraintError: blocker.1 cannot be disputed: it is reckless
    ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
    ├─ reckless     yes   a lost board is lost
-   └─ concede it, with this line under \`## blocker.1\` in the .taken
+   └─ concede it, with these lines under \`## blocker.1\` in the .taken
+      ├─ - reachable: <yes or no, and why>
+      ├─ - rational: <yes or no, and why>
+      ├─ - relevant: <yes or no, and why>
       ├─ - reckless: yes. <why a dispute would harm>
       └─ rhx route.stone.set --stone 1.vision --as conceded --with architect --about blocker.1 --severity better|urgent"
 `;
@@ -241,10 +257,10 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t6] each of the first three says yes then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: blocker.1 cannot be disputed: reachable, rational, and relevant each say yes
    ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
-   ├─ reachable    yes   a deploy ends the process between two writes (cancel.ts:12)
-   ├─ rational     yes   three deploys a day
-   ├─ relevant     yes   "its board is free"
-   └─ concede it
+   └─ concede it, with these lines under \`## blocker.1\` in the .taken
+      ├─ - reachable: yes. a deploy ends the process between two writes (cancel.ts:12)
+      ├─ - rational: yes. three deploys a day
+      ├─ - relevant: yes. "its board is free"
       └─ rhx route.stone.set --stone 1.vision --as conceded --with architect --about blocker.1 --severity better|urgent"
 `;
 
@@ -275,6 +291,17 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
    ├─ orphaned     .cascades/CL001-audit-field-name.md
    ├─ what a dispute leaves is another's, so its cascade is a CR
    └─ write it at .cascades/CR00N-<slug>.md, and name it there, then run this again"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t12.2] the CR it names was dropped then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 names a cascade that was dropped, so it is never sent
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ orphaned     .cascades/CR001-notify-resend.md
+   ├─ task         dropped. repaired in audit.ts:9
+   ├─ write a new one at .cascades/CR00N-<slug>.md, from the template in rule.always.itemize-the-cascades
+   └─ then name it in the fulcrum, and run this again. or, if it leaves naught, say none, and why
+      ├─ - orphaned: no. .cascades/CR00N-<slug>.md
+      └─ - orphaned: no. none, <why>"
 `;
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t12] the CR it names is not there then: the refusal matches the snapshot 1`] = `

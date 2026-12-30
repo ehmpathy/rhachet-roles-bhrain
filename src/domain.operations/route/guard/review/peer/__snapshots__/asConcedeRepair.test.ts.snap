@@ -1,0 +1,3 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`asConcedeRepair a typo is refused, and the two words are named 1`] = `"BadRequestError: invalid --repair: "latr". expected one of: now, later"`;

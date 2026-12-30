@@ -3,7 +3,7 @@ rework: clean
 revoke: two-way
 disputes: enroll-impl-arch-defects/i002/nitpick.1
 confidence: 95%
-verdict: null
+verdict: upheld by the shepherd, S06
 ---
 # F13 — the snapshot skill and the timestamp hook ride along
 

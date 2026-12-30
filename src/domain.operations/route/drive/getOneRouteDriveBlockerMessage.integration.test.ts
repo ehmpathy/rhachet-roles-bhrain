@@ -4,6 +4,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { genTempDir, given, then, useBeforeAll, when } from 'test-fns';
 
+import { PassageReport } from '@src/domain.objects/Driver/PassageReport';
 import { RouteStone } from '@src/domain.objects/Driver/RouteStone';
 import { RouteStoneGuard } from '@src/domain.objects/Driver/RouteStoneGuard';
 import { RouteStoneGuardBlockerReport } from '@src/domain.objects/Driver/RouteStoneGuardBlockerReport';
@@ -11,6 +12,7 @@ import { RouteStoneGuardBlockerReport } from '@src/domain.objects/Driver/RouteSt
 import { asStableGuardEmit } from '../__test_assets__/asStableGuardEmit';
 import { setRouteGuardPartitions } from '../guard/partition/setRouteGuardPartitions';
 import { computeStoneReviewInputHash } from '../guard/review/computeStoneReviewInputHash';
+import { setPassageReport } from '../passage/setPassageReport';
 import { getOneRouteDriveBlockerMessage } from './getOneRouteDriveBlockerMessage';
 
 /**
@@ -328,8 +330,22 @@ describe('getOneRouteDriveBlockerMessage', () => {
   given('[case7] a route at its approval halt', () => {
     const asHalt = async (input: {
       docs: Record<string, string>;
+      /** each fulcrum a dispute was let through on, as its `--why` named it */
+      disputed?: string[];
     }): Promise<{ stdout: string; blocksStop: boolean }> => {
       const { route, stone } = await genRouteScene({ givens: [], takens: [] });
+      for (const fulcrum of input.disputed ?? [])
+        await setPassageReport({
+          report: new PassageReport({
+            stone: '1.vision',
+            status: 'disputed',
+            reviewer: 'rules-lane',
+            about: 'blocker.3',
+            given: 'given.md',
+            fulcrum,
+          }),
+          route,
+        });
       for (const [docPath, text] of Object.entries(input.docs)) {
         await fs.mkdir(path.dirname(path.join(route, docPath)), {
           recursive: true,
@@ -402,7 +418,20 @@ describe('getOneRouteDriveBlockerMessage', () => {
             // a fulcrum that disputes naught is no dispute
             '.fulcrums/inventory.of=fulcrums.case=F10-plain.md':
               '---\nrework: clean\nrevoke: two-way\n---\n',
+            // its dispute was refused, and its concern was then conceded
+            '.fulcrums/inventory.of=fulcrums.case=F11-conceded.md': asDispute({
+              percent: '60%',
+              verdict: 'null',
+            }),
           },
+          disputed: [
+            '.fulcrums/inventory.of=fulcrums.case=F05-word.md',
+            '.fulcrums/inventory.of=fulcrums.case=F06-near.md',
+            // named from the root of its repo, as a driver may
+            '.behavior/v1.surf/.fulcrums/inventory.of=fulcrums.case=F07-email.md',
+            '.fulcrums/inventory.of=fulcrums.case=F08-sure.md',
+            '.fulcrums/inventory.of=fulcrums.case=F09-ruled.md',
+          ],
         }),
       );
       then('each cascade that waits is listed, by its kind and repo', () => {
@@ -420,6 +449,9 @@ describe('getOneRouteDriveBlockerMessage', () => {
       then('what is dropped, sent, sure, or ruled is left out', () => {
         for (const name of ['CL002', 'CR002', 'CLEAN', 'F08', 'F09', 'F10'])
           expect(halt.stdout).not.toContain(name);
+      });
+      then('a fulcrum whose concern was conceded is no dispute', () => {
+        expect(halt.stdout).not.toContain('F11');
       });
       then('it bars no approval: the command is printed, stop allowed', () => {
         expect(halt.stdout).toContain('--as approved');

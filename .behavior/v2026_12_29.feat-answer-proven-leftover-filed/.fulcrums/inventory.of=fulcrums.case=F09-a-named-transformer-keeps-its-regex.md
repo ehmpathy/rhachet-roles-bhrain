@@ -3,7 +3,7 @@ rework: clean
 revoke: two-way
 disputes: mech-decode-friction/i001/blocker.1, .3, .5, .6, .7, .9, .11, .12, .13, .14, .15
 confidence: 95%
-verdict: null
+verdict: upheld by the shepherd, S06
 ---
 # F09 — a named transformer keeps its own regex
 

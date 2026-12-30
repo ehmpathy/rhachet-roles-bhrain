@@ -12,13 +12,13 @@ const CL_OPEN = {
   name: 'CL001-audit-field-name',
   kind: 'later' as const,
   repo: 'ehmpathy/svc-audit',
-  task: null,
+  status: 'waits' as const,
 };
 const CR_OPEN = {
   name: 'CR001-notify-resend',
   kind: 'reseed' as const,
   repo: 'ehmpathy/svc-notify',
-  task: null,
+  status: 'waits' as const,
 };
 const DISPUTE_UNSURE = {
   name: 'F07-email-not-in-promise',
@@ -72,8 +72,8 @@ describe('formatRouteDriveNeedsApproval', () => {
       const stdout = formatRouteDriveNeedsApproval({
         ...HALT,
         cascades: [
-          { ...CL_OPEN, task: 'dropped. repaired in this pull' },
-          { ...CR_OPEN, task: 'ehmpathy/svc-notify#12' },
+          { ...CL_OPEN, status: 'dropped' },
+          { ...CR_OPEN, status: 'sent' },
         ],
         disputes: [],
       });

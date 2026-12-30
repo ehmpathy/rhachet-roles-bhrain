@@ -1,9 +1,9 @@
 ---
 rework: clean
 revoke: two-way
-disputes: enroll-impl-arch-defects/i002/nitpick.2; enroll-impl-behavior-intent/i002/nitpick.6
+disputes: enroll-impl-arch-defects/i002/nitpick.2; enroll-impl-behavior-intent/i002/nitpick.6; enroll-impl-arch-defects/i003/nitpick.2
 confidence: 88%
-verdict: null
+verdict: upheld by the shepherd, S06
 ---
 # F14 — the check reads that an answer is there, never that it is true
 
@@ -17,7 +17,7 @@ verdict: null
 |---|---|
 | `from:` is not compared | one cascade may answer two concerns that share a cause; to refuse it would ask for a twin file |
 | `disputes:` is not compared | one fulcrum may back many disputes, and its author names them as they are found |
-| the ledger has no repair mode | the `.taken` says it, under the concern: `- later: .cascades/CL001-….md`, or no such line |
+| the ledger has no repair mode | the `.taken` says it, under the concern: `- later: .cascades/CL001-….md`, or no such line. a severity is in the ledger because the tally counts by it; no count reads the repair |
 | the proof is read once | a doc edited after is in git, beside its answer |
 | a section never titled reads as one left open | the refusal names the title to write: "answer each under `## blocker.3`" |
 | the older refusal asks for the three lines under every concern | it cannot know which will be disputed; a dispute that has them in the `.taken` too loses naught |

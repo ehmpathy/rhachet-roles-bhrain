@@ -7,6 +7,7 @@ import { enumFilesFromGlob } from '@src/utils/enumFilesFromGlob';
 import { asDocWithHead } from '../asDocWithHead';
 import { asCascadeName } from './asCascadeName';
 import { asCascadeKind, type CascadeKind } from './asCascadePathOfText';
+import { asCascadeStatus, type CascadeStatus } from './asCascadeStatus';
 
 /**
  * .what = a cascade as its file declares it
@@ -20,6 +21,7 @@ export interface Cascade {
   repo: string | null;
   /** its task once sent, or `dropped. <why>`; null while it waits */
   task: string | null;
+  status: CascadeStatus;
   text: string;
 }
 
@@ -44,12 +46,14 @@ export const getAllCascades = async (input: {
     if (!kind) continue;
     const text = await readFile(path, 'utf-8');
     const { head } = asDocWithHead({ text });
+    const task = head.task ?? null;
     cascades.push({
       name: asCascadeName({ path }),
       kind,
       path: relative(input.route, path),
       repo: head.repo ?? null,
-      task: head.task ?? null,
+      task,
+      status: asCascadeStatus({ task }),
       text,
     });
   }

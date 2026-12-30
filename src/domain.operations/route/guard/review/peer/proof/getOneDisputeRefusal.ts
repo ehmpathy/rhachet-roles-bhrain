@@ -71,10 +71,16 @@ export const getOneDisputeRefusal = async (input: {
     with: input.with,
     about,
   }).command;
-  const wayToConcede: TreeLeaf = {
-    line: `concede it, with this line under \`## ${about}\` in the .taken`,
-    children: ['- reckless: yes. <why a dispute would harm>', concede],
-  };
+  // every line the concession is asked for is printed: a driver who meant to dispute has a
+  // `[REFUTE]` alone in the .taken, so one line of the four would earn a second refusal
+  const asWayToConcede = (lines: string[]): TreeLeaf => ({
+    line: `concede it, with these lines under \`## ${about}\` in the .taken`,
+    children: [...lines, concede],
+  });
+  const wayToConcede = asWayToConcede([
+    ...PROOF_KEYS_OF_CONCERN.map((key) => `- ${key}: <yes or no, and why>`),
+    '- reckless: yes. <why a dispute would harm>',
+  ]);
 
   // a call that cannot be taken back is never the driver's to dispute
   const revoke = asFulcrumRevoke({ raw: head.revoke });
@@ -130,10 +136,7 @@ export const getOneDisputeRefusal = async (input: {
       headline: `${about} cannot be disputed: reachable, rational, and relevant each say yes`,
       leaves: [
         from,
-        ...three.map((one) =>
-          asRefusalFact({ key: one.key, value: 'yes', why: one.why }),
-        ),
-        { line: 'concede it', children: [concede] },
+        asWayToConcede(three.map((one) => `- ${one.key}: ${one.value}`)),
       ],
     });
 

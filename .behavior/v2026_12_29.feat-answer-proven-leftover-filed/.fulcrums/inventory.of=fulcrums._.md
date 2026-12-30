@@ -10,11 +10,12 @@
 | [F06](./inventory.of=fulcrums.case=F06-one-no-settles-the-three.md) | in a dispute, one `no` settles the first three | clean | two-way | best-guessed | 88% |
 | [F07](./inventory.of=fulcrums.case=F07-a-head-is-read-by-line.md) | a doc's head is read by line, never by a yaml parser | clean | two-way | best-guessed | 85% |
 | [F08](./inventory.of=fulcrums.case=F08-a-yes-owes-its-why.md) | an answer with no why is refused | clean | two-way | best-guessed | 88% |
-| [F09](./inventory.of=fulcrums.case=F09-a-named-transformer-keeps-its-regex.md) | a dispute: a named transformer keeps its own regex | clean | two-way | best-guessed | 95% |
-| [F10](./inventory.of=fulcrums.case=F10-a-named-call-needs-no-decode.md) | a dispute: a named call in an orchestrator needs no decode | clean | two-way | best-guessed | 92% |
-| [F11](./inventory.of=fulcrums.case=F11-a-refusal-is-its-text.md) | a dispute: a refusal is its text, never a typed verdict | clean | two-way | best-guessed | 85% |
-| [F12](./inventory.of=fulcrums.case=F12-the-flags-stay-one-bag.md) | a dispute: the flags of an answer stay one bag here | clean | two-way | best-guessed | 92% |
-| [F13](./inventory.of=fulcrums.case=F13-the-skill-and-the-hook-ride-along.md) | a dispute: the snapshot skill and the timestamp hook ride along | clean | two-way | best-guessed | 95% |
-| [F14](./inventory.of=fulcrums.case=F14-the-check-reads-form-never-truth.md) | a dispute: the check reads that an answer is there, never that it is true | clean | two-way | best-guessed | 88% |
-| [F15](./inventory.of=fulcrums.case=F15-an-answer-is-proven-each-time-it-is-run.md) | a dispute: an answer is proven each time it is run | clean | two-way | best-guessed | 85% |
-| [F16](./inventory.of=fulcrums.case=F16-each-refusal-is-recorded-by-integration.md) | a dispute: each refusal is recorded by an integration snapshot | clean | two-way | best-guessed | 92% |
+| [F09](./inventory.of=fulcrums.case=F09-a-named-transformer-keeps-its-regex.md) | a dispute: a named transformer keeps its own regex | clean | two-way | upheld by the shepherd (S06) | 95% |
+| [F10](./inventory.of=fulcrums.case=F10-a-named-call-needs-no-decode.md) | a dispute: a named call in an orchestrator needs no decode | clean | two-way | upheld by the shepherd (S06) | 92% |
+| [F11](./inventory.of=fulcrums.case=F11-a-refusal-is-its-text.md) | a dispute: a refusal is its text, never a typed verdict | clean | two-way | upheld by the shepherd (S06) | 85% |
+| [F12](./inventory.of=fulcrums.case=F12-the-flags-stay-one-bag.md) | a dispute: the flags of an answer stay one bag here | clean | two-way | upheld by the shepherd (S06) | 92% |
+| [F13](./inventory.of=fulcrums.case=F13-the-skill-and-the-hook-ride-along.md) | a dispute: the snapshot skill and the timestamp hook ride along | clean | two-way | upheld by the shepherd (S06) | 95% |
+| [F14](./inventory.of=fulcrums.case=F14-the-check-reads-form-never-truth.md) | a dispute: the check reads that an answer is there, never that it is true | clean | two-way | upheld by the shepherd (S06) | 88% |
+| [F15](./inventory.of=fulcrums.case=F15-an-answer-is-proven-each-time-it-is-run.md) | a dispute: an answer is proven each time it is run | clean | two-way | upheld by the shepherd (S06) | 85% |
+| [F16](./inventory.of=fulcrums.case=F16-each-refusal-is-recorded-by-integration.md) | a dispute: each refusal is recorded by an integration snapshot | clean | two-way | upheld by the shepherd (S06) | 92% |
+| [F17](./inventory.of=fulcrums.case=F17-a-concern-that-names-no-defect.md) | a dispute: a concern that names no defect is disputed, never repaired | clean | two-way | best-guessed | 97% |

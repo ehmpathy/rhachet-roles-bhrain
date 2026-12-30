@@ -1,3 +1,4 @@
+import { CASCADE_PATH_OWED } from '../../cascades/asCascadePathOfText';
 import { ABSORPTION_CONCEDE_SEQUENCE } from '../review/peer/absorptionConcedeSequence';
 import { asRouteStoneStanceCommand } from '../review/peer/asRouteStoneStanceCommand';
 import { computeTotalUndeclaredConcerns } from '../review/peer/computeTotalUndeclaredConcerns';
@@ -12,10 +13,12 @@ import { asReviewPeerLaneHeadLines } from './asReviewPeerLaneHeadLines';
  *        two words, so a driver meets them here rather than in a rule they never read
  *        (rule.require.discoverability).
  *
- * 🔴 CONCEDE LEADS, and that order is the design (S11): a dispute spends a human's attention at
- *    the close, so to print it first would teach the escalation as the norm. yet NEITHER is the
- *    default: each head says when it fits, since its proof picks it
- *    (rule.always.prove-each-disposition).
+ * 🔴 CONCEDE LEADS, and that order is the design (S11): a dispute is the one way out of a repair,
+ *    so to print it first would teach the way out as the norm. yet NEITHER is the default: each
+ *    head says when it fits, since its proof picks it (rule.always.prove-each-disposition).
+ *
+ * 🔴 `--repair later` is taught here too: a driver who does not know a repair may wait, with its
+ *    cascade, conceals the wait or disputes what is real.
  *
  * 🔴 it names NEITHER a budget top-up NOR a human approval. the stance precedes the budget:
  *    a top-up bought before the stance buys rounds to re-argue rather than to settle, and a
@@ -104,6 +107,9 @@ export const formatRouteGuardReviewPeerAbsorptionPrompt = (input: {
         `${concede.head} \\`,
         `  ${concede.stance} \\`,
         `  ${concede.tail}`,
+        ``,
+        `a \`better\` one may wait: add --repair later, and name its cascade`,
+        `in that section: - later: ${CASCADE_PATH_OWED.later}`,
       ],
     }),
   );
@@ -115,10 +121,9 @@ export const formatRouteGuardReviewPeerAbsorptionPrompt = (input: {
     ...asBranchBodyLines({
       indent: `      `,
       body: [
-        `this ONE concern is fine to continue, and you want a human council`,
-        `to rule on it at the close. it costs a fulcrum entry you author and`,
-        `a human's attention, so its fulcrum proves the concern is not`,
-        `reachable, or not rational, or not relevant.`,
+        `this ONE concern is fine to continue, and a fulcrum you author proves`,
+        `it: the concern is not reachable, or not rational, or not relevant.`,
+        `no human is asked now. a council may read the fulcrum at the close.`,
         ``,
         `${dispute.head} \\`,
         `  ${dispute.stance} \\`,

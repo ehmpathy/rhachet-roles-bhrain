@@ -18,7 +18,7 @@ export const formatRouteDriveNeedsApproval = (input: {
   stone: string;
   brain: string | null;
   effort: string | null;
-  cascades: Pick<Cascade, 'name' | 'kind' | 'repo' | 'task'>[];
+  cascades: Pick<Cascade, 'name' | 'kind' | 'repo' | 'status'>[];
   disputes: { name: string; confidence: string; disputes: string }[];
 }): string => {
   const head = asRouteStoneSetCommandHead({ stone: input.stone });
@@ -30,7 +30,7 @@ export const formatRouteDriveNeedsApproval = (input: {
     ...asSectionOfOpen({
       title: 'cascades, to send at the shipgate',
       items: input.cascades
-        .filter((cascade) => cascade.task === null)
+        .filter((cascade) => cascade.status === 'waits')
         .map((cascade) => [cascade.name, cascade.kind, cascade.repo ?? '?']),
     }),
     ...asSectionOfOpen({

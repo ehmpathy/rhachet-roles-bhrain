@@ -579,6 +579,24 @@ describe('setStoneAsConcernAbsorbed.integration', () => {
       });
     });
 
+    when('[t2.2] an urgent concede WITH --repair later', () => {
+      then('the error says that an urgent repair cannot wait', async () => {
+        const error = await getError(
+          setStoneAsConcernAbsorbed({
+            stone: '1.test',
+            route: tempDir,
+            as: 'conceded',
+            with: 'limited',
+            about: 'blocker.1',
+            severity: 'urgent',
+            repair: 'later',
+          }),
+        );
+        expect(error.message).toContain('--repair later is not accepted');
+        expect(error.message).toMatchSnapshot();
+      });
+    });
+
     when(
       '[t3] a dispute whose --why points at a file that does not exist',
       () => {
