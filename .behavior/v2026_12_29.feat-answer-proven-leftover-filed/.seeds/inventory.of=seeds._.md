@@ -10,3 +10,4 @@
 | [S06](./inventory.of=seeds.case=S06-a-quoted-line-is-no-answer.md) | F09 to F16 stand; a quoted line is no answer; round 3's result is owed before the pull goes on | proof/asLineValue.ts, .fulcrums/, the description |
 | [S07](./inventory.of=seeds.case=S07-the-ledger-is-the-test-of-a-dispute.md) | F17 stands; the ledger is the test of a dispute; the pull goes on once the last push is green and the gate has passed | fulcrums/getAllDisputesUnsure.ts, .fulcrums/ |
 | [S08](./inventory.of=seeds.case=S08-a-tree-sits-below-its-headline.md) | F18 and F19 stand; a tree refusal is printed as drawn, its metadata below it | src/contract/cli/asConstraintErrorHeader.ts, .fulcrums/, the description |
+| [S09](./inventory.of=seeds.case=S09-both-cascades-go-by-hand.md) | both cascades are sent by hand; F20 and F21 stand; more words where no driver is misled are disputed or filed | .cascades/, .fulcrums/, the description |
