@@ -979,6 +979,27 @@ describe('setStoneAsConcernAbsorbed.proof.integration', () => {
         });
       });
   });
+
+  // the shipgate may send a cascade to a public repo, so whoever writes one is told as they write
+  given('[case8] the template a driver copies a cascade from', () => {
+    for (const brief of [
+      'rule.always.itemize-the-cascades.md',
+      'rule.always.itemize-the-cascades.md.min',
+    ])
+      when(`[t0] it is read from ${brief}`, () => {
+        const template = getOneCascadeTemplate({ brief });
+        then(
+          'it says its text will be public, and cannot be taken back',
+          () => {
+            expect(template).toContain('this text will be public');
+            expect(template).toContain('cannot be taken back');
+          },
+        );
+        then('it has no task yet, since naught here sends it', () => {
+          expect(template).toMatch(/^task: null\b/m);
+        });
+      });
+  });
 });
 
 /**

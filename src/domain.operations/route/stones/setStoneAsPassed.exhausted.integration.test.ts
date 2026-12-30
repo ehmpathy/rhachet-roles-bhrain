@@ -109,7 +109,7 @@ describe('setStoneAsPassed.exhausted', () => {
           //         refuses a new round while a given that holds blockers is unanswered,
           //         so an edit alone can no longer buy re-entry
           await answerEveryPeerGiven({ route: tempDir, stone: '1.test' });
-          // concede the carried concern — the default stance — so the entrance gate
+          // concede the carried concern, so the entrance gate
           // clears and the next round runs, exactly as it did before the gate existed
           await concedeEveryPeerConcern({
             route: tempDir,

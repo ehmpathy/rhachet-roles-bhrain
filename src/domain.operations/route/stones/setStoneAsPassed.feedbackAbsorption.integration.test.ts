@@ -205,7 +205,7 @@ describe('setStoneAsPassed.feedbackAbsorption', () => {
             //         silently write zero files and every assertion below would
             //         pass for the wrong reason (rule.forbid.failhide)
             expect(pathsTaken).toHaveLength(1);
-            // concede the carried concern — the default stance — so the entrance
+            // concede the carried concern, so the entrance
             // gate clears and the second round runs, as it did before the gate
             await concedeEveryPeerConcern({
               route: scene.tempDir,

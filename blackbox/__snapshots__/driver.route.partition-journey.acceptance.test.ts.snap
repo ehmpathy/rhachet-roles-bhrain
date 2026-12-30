@@ -209,7 +209,7 @@ exports[`driver.route.partition-journey.acceptance given: [case1] a guarded ston
 }
 `;
 
-exports[`driver.route.partition-journey.acceptance given: [case1] a guarded stone whose lane overflows (arc A) when: [t6] the driver arrives; the lane splits and the guard reads one tally, attempt 1 then: the report skeleton matches snapshot 1`] = `
+exports[`driver.route.partition-journey.acceptance given: [case1] a guarded stone whose lane overflows (arc A) given: a live brain to review each partition when: [t6] the driver arrives; the lane splits and the guard reads one tally, attempt 1 then: the report skeleton matches snapshot 1`] = `
 "## partition: alpha
 - targets: 4 narrow targets
 ## partition: beta
