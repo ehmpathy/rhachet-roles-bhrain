@@ -385,6 +385,17 @@ describe('driver.route.answer-proven.journey.acceptance', () => {
           expect(answer.stdout).not.toContain('halted');
         }
       });
+      then('what was put off is asked for no fix', () => {
+        expect(answers.later.stdout).toContain(
+          'its repair waits in its cascade',
+        );
+        expect(answers.later.stdout).not.toContain('fix');
+        expect(answers.later.stdout).toMatchSnapshot();
+      });
+      then('what is repaired now is asked for its fix', () => {
+        expect(answers.now.stdout).toContain('fix, then re-arrive');
+        expect(answers.now.stdout).toMatchSnapshot();
+      });
     });
 
     when('[t1.1] the driver files work of its own that cannot wait', () => {

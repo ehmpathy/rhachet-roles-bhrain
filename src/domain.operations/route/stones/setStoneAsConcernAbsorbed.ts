@@ -390,6 +390,7 @@ export const setStoneAsConcernAbsorbed = async (input: {
         concern,
         why: input.why ?? null,
         severity: severity ?? null,
+        repair: input.as === 'conceded' ? (input.repair ?? 'now') : null,
         meter: {
           level: reviewConfigured?.level ?? LEVEL_OF_UNMAPPED_REVIEW,
           rounds: meter?.rounds ?? 0,

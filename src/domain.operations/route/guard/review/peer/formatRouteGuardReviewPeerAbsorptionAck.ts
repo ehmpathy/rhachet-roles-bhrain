@@ -121,6 +121,8 @@ const asAbsorptionAckSteps = (input: {
   concern: ReviewConcernRef;
   /** the lane spent its budget AND the concede is urgent — only then is a round earned */
   buysRound: boolean;
+  /** the concession was put off to its cascade, so this concern owes no fix before the re-arrival */
+  isPutOff: boolean;
   concernsLeft: number;
   concernNextOnLane: string | null;
   concernsElsewhere: number;
@@ -192,10 +194,12 @@ const asAbsorptionAckSteps = (input: {
         ]
       : [];
 
-  // (c) the re-arrival re-runs the guard; a concede re-arrives only once its fix is in
+  // (c) the re-arrival re-runs the guard; a concede re-arrives only once its fix is in. one put
+  //     off owes no fix now, though another concern of the round still may
   const stepRearrive: AbsorptionAckStep = {
-    title:
-      input.absorption === 'conceded'
+    title: input.isPutOff
+      ? `${STEP_REARRIVE}, once what you repair now is in`
+      : input.absorption === 'conceded'
         ? `${STEP_REARRIVE}, once the fix is in`
         : STEP_REARRIVE,
     commands: [
@@ -259,6 +263,8 @@ export const formatRouteGuardReviewPeerAbsorptionAck = (input: {
   why: string | null;
   /** the concede's graded harm — 'better' or 'urgent' (S14). absent on a dispute */
   severity: 'better' | 'urgent' | null;
+  /** when the concession is repaired: 'now', or 'later' in its cascade. null on a dispute */
+  repair: 'now' | 'later' | null;
   meter: AbsorptionAckMeter;
   /** how many concerns this lane still owes a stance on, AFTER this one */
   concernsLeft: number;
@@ -287,6 +293,10 @@ export const formatRouteGuardReviewPeerAbsorptionAck = (input: {
   // does. a dispute grades naught, so its severity is null and the term elides.
   const severityFlag = input.severity ? ` --severity ${input.severity}` : ``;
 
+  // `--repair later` is another: its tail asks for no fix. `now` is the default, so it elides
+  const isPutOff = input.repair === 'later';
+  const repairFlag = isPutOff ? ` --repair later` : ``;
+
   // .note = deliberate local line-builder, scoped to this formatter: the array is born in
   //         this call, grows by the conditional pushes below in render order, and only
   //         its joined string escapes
@@ -294,7 +304,7 @@ export const formatRouteGuardReviewPeerAbsorptionAck = (input: {
   const lines = [
     `🦉 so it is`,
     ``,
-    `🗿 route.stone.set --as ${input.absorption}${severityFlag}`,
+    `🗿 route.stone.set --as ${input.absorption}${severityFlag}${repairFlag}`,
     `   ├─ stone = ${input.stone}`,
     `   ├─ with  = ${asReviewerMeterLine({ slug: input.slug, meter: input.meter })}`,
     `   ├─ about = ${about}${aboutTail}`,
@@ -376,11 +386,13 @@ export const formatRouteGuardReviewPeerAbsorptionAck = (input: {
   const close =
     input.absorption === 'disputed'
       ? `the council will read it`
-      : buysRound
-        ? `the hold stands. ${STEP_FIX} the ${input.concern.kind}, buy the round, then ${STEP_REARRIVE}`
-        : spent
-          ? `the hold stands. ${STEP_FIX} the ${input.concern.kind}, then ${STEP_REARRIVE}`
-          : `the hold stands. ${STEP_FIX}, then ${STEP_REARRIVE}`;
+      : isPutOff
+        ? `it is put off, and its repair waits in its cascade`
+        : buysRound
+          ? `the hold stands. ${STEP_FIX} the ${input.concern.kind}, buy the round, then ${STEP_REARRIVE}`
+          : spent
+            ? `the hold stands. ${STEP_FIX} the ${input.concern.kind}, then ${STEP_REARRIVE}`
+            : `the hold stands. ${STEP_FIX}, then ${STEP_REARRIVE}`;
   lines.push(`   └─ ${close}`);
 
   const steps = asAbsorptionAckSteps({
@@ -389,6 +401,7 @@ export const formatRouteGuardReviewPeerAbsorptionAck = (input: {
     slug: input.slug,
     concern: input.concern,
     buysRound,
+    isPutOff,
     concernsLeft: input.concernsLeft,
     concernNextOnLane: input.concernNextOnLane,
     concernsElsewhere: input.concernsElsewhere,
