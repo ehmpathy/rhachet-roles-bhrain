@@ -30,6 +30,10 @@ import { asHelpfulMessageParts } from './asHelpfulMessageParts';
  *         so a throw site carries ADDRESSES only — never an echo of the caller's own argv,
  *         and never a value its message already states. a key allowlist here would hide
  *         that defect rather than fix it
+ *
+ * .note = a body drawn as a tree is the one kind left as written, right below the lead line,
+ *         and the bag goes beneath it. a blank line would part the tree from its headline, and
+ *         a trim would cut the indent of its first branch alone
  */
 export const asConstraintErrorHeader = (input: {
   error: BadRequestError;
@@ -42,15 +46,21 @@ export const asConstraintErrorHeader = (input: {
 
   // part the first line of the message from the body beneath it
   const [lead, ...bodyLines] = parts.headline.split('\n');
-  const body = bodyLines.join('\n').trim();
+  const bodyText = bodyLines.join('\n').trimEnd();
 
-  // render each field but the hint as one compact line, directly under the lead line
+  // render each field but the hint as one compact line
   const contextLines = asMetadataContextLines({ metadata: parts.metadata });
   const contextBlock = contextLines.length
     ? `\n\n${contextLines.join('\n')}`
     : '';
-  const bodyBlock = body ? `\n\n${body}` : '';
   const hintBlock = parts.hint ? `\n\nhint: ${parts.hint}` : '';
+
+  // a tree belongs to the lead line, so naught comes between the two
+  if (/^[├└]/.test(bodyText.trimStart()))
+    return `✋ ConstraintError: ${lead}\n${bodyText.replace(/^\n+/, '')}${contextBlock}${hintBlock}`;
+
+  const body = bodyText.trim();
+  const bodyBlock = body ? `\n\n${body}` : '';
   return `✋ ConstraintError: ${lead}${contextBlock}${bodyBlock}${hintBlock}`;
 };
 

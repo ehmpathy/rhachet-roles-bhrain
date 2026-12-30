@@ -1,6 +1,7 @@
 import * as fs from 'fs/promises';
 import * as path from 'path';
 
+import { asTakenProven } from '../../src/domain.operations/route/__test_assets__/asTakenProven';
 import { getRouteGuardReviewPeerPathMeta } from '../../src/domain.operations/route/guard/review/peer/getRouteGuardReviewPeerPathMeta';
 import {
   getRouteGuardReviewPeerPathTaken,
@@ -11,18 +12,17 @@ import { concedeEveryPeerConcern } from './concedeEveryPeerConcern';
 import { invokeRouteSkill } from './invokeRouteSkill';
 
 /**
- * .what = drives the FULL default-norm conversation a driver has between two review
+ * .what = drives the FULL conversation a driver has between two review
  *         rounds: writes a .taken.by_self beside every .given.by_peer, signals
  *         `--as absorbed --that <slug>` once per reviewer, THEN declares
  *         `--as conceded` on every concern the stone still owes a stance
  * .why = two entrance gates stand between a rejected lane and its next round, and
  *        an edit alone clears neither. the FIRST is the contemplation gate — it
  *        refuses a new round while an articulation is owed. the SECOND is the stance
- *        gate — it refuses a new round while any concern stands undeclared. concede
- *        is the DEFAULT stance (S11): it keeps the concern in the tally and keeps the
- *        hold, so the lane re-runs and the round flows as it did before either gate
- *        existed. a journey that drives more than one round must clear BOTH gates
- *        between them, which is why this helper answers AND concedes in one call —
+ *        gate — it refuses a new round while any concern stands undeclared. it
+ *        concedes, since that keeps the concern in the tally, so the lane re-runs and
+ *        the round flows as it did before either gate existed. a journey that drives
+ *        more than one round must clear BOTH gates between them, which is why this helper answers AND concedes in one call —
  *        the same cadence the two acts keep for a real driver.
  *
  * .note = 🔴 the concede is the salient NEW half. the name keeps its established
@@ -91,7 +91,7 @@ export const answerEveryPeerGiven = async (input: {
 
     await fs.writeFile(
       path.join(peerDir, nameTaken),
-      input.reply ?? '[REPAIR] answered — the repair is in the artifact\n',
+      asTakenProven({ reply: input.reply }),
     );
 
     const { slug } = getRouteGuardReviewPeerPathMeta({ path: nameGiven });

@@ -1,0 +1,21 @@
+# rule.require.label-each-concern-with-severity
+
+> **label every concern on TWO axes, in the strict form `[blocker|nitpick][urgent|better]`: two adjacent bracketed tokens at the head of the concern, kind first. never leave the severity to inference.**
+
+no separator, no middle dot: `[blocker][better]`, never `[blocker · better]`. **kind** = does it block the stone? **severity** = does harm ship? separate questions, so all four pairs are legal:
+
+| pair | the concern |
+|---|---|
+| `[blocker][urgent]` | a shipped harm that must not pass |
+| `[nitpick][urgent]` | a shipped harm the budget already conceded |
+| `[blocker][better]` | a rule-forbidden must-fix that ships NO harm; it makes the codebase better |
+| `[nitpick][better]` | a polish suggestion |
+
+test: **name the harm that ships if this is not fixed.** nameable (who suffers, and how), in security · safety · monetary · reputation · behavioral → `urgent`. cannot → `better`.
+
+bias to `better`: a rule violation is not a harm, correctness is not a harm. an unlabeled concern reads as `better`, so an `urgent` left unlabeled cannot be recovered.
+
+blocker: `urgent` with no nameable shipped harm · a nameable harm in the closed set, labeled `better`.
+nitpick: a concern with no explicit `[urgent|better]` label.
+
+⇒ `contract.reviewer-output` · `rule.forbid.overzealous-blockers` · `rule.require.grade-a-concession-by-its-harm`

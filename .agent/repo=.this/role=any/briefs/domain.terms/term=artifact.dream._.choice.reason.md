@@ -44,7 +44,7 @@ move, which is why `reseed` is a kind of dream rather than a kind of seed.
 
 | state | what holds |
 |---|---|
-| **caught** | the file exists in `.dream/`, symlinked at its route |
+| **caught** | the file exists in `.dream/` |
 | **dispatched** | it has been pushed to the repo that owns it |
 
 a `reseed` dream that reads as dispatched, when it was only caught, asserts a delivery no peer repo
@@ -62,7 +62,7 @@ here per `rule.require.boundary-qualified-terms`, and closed once `term=artifact
 
 | candidate | for | against | verdict |
 |---|---|---|---|
-| `route.` | a dream is caught mid-route and symlinked at the route that found it | the original lives in `.dream/`, outside every route — the route is where it was seen, not where it sits | 🔴 rejected |
+| `route.` | the work may have been seen on a route | what a bound route finds is a cascade; a dream lives in `.dream/`, outside every route | 🔴 rejected |
 | `work.` | a dream is a unit of deferred work | `work` is not a declared term, so the chain reaches no root | 🔴 rejected |
 | root (dropped) | `dream` is a repo-wide primitive, like `seed` | reads as an evasion unless argued | 🔴 rejected |
 | `artifact.` | a dream is a durable file the repo keeps, exactly as a brief or a fulcrum is | it was not a declared term | ✅ **taken — the term was paved** |
@@ -78,7 +78,7 @@ made `artifact` a term the glossary owed rather than a guess
 
 ## .disputes
 
-none open.
+none open. where a dream ends and a cascade begins is settled in `term=route.cascade._.choice.reason.md`.
 
 ## .evidence
 
@@ -87,7 +87,5 @@ none open.
 - **the first dogfood** — `.dream/v2026_08_30.amend.research-stones-use-forbidden-brackets.md`,
   caught the same round the rule was written, for a fix that was SAFE and not CLEAN (~130 lines
   across two stones in a namespace the round had not opened)
-- **the retro sweep** — 9 dreams caught before the symlink convention were linked into their
-  route's `dreams/` when the rule landed
-- **invariant:** a dream's original is in `.dream/`; the route holds a symlink. **caught** is not
+- **invariant:** a dream is one file, in `.dream/`, caught with no route bound. **caught** is not
   **dispatched**

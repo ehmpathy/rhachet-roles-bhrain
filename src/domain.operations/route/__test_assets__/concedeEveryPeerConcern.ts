@@ -9,13 +9,12 @@ import { setStoneAsConcernAbsorbed } from '../stones/setStoneAsConcernAbsorbed';
 
 /**
  * .what = declares `--as conceded` on every concern the stone still owes a stance,
- *         as a driver does by default after it answers a critique it will fix
+ *         as a driver does once it has proven each one real, and ours
  * .why = the entrance gate refuses a new review round while any concern stands
  *        undeclared, so any test that drives more than one round must declare a
- *        stance between them — an answer alone no longer buys re-entry. concede is
- *        the DEFAULT stance (S11): it keeps the concern in the tally and keeps the
- *        hold, so the lane re-runs and the round flows exactly as it did before the
- *        gate existed
+ *        stance between them — an answer alone no longer buys re-entry. it concedes,
+ *        since that keeps the concern in the tally, so the lane re-runs and the round
+ *        flows exactly as it did before the gate existed
  *
  * .note = a concede lapses per generation (invariant 3): a fresh round mints a new
  *         given and renumbers its concerns, so this must be called each round, right

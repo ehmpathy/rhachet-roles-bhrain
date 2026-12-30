@@ -47,8 +47,8 @@ to **absorb** a concern is to render its disposition — `disputed` or `conceded
 a body of feedback is absorbed only once every concern within it is (the composition).
 
 - ⇒ sub-law: **`define.invariant.review.peer.absorb`** — `feedbackAbsorbed(given) ⟺ ∀ concern :
-  absorbed(concern)`. the feedback-grain act (the `.taken`) is refused until each concern carries a
-  disposition.
+  absorbed(concern)`. the feedback-grain act (`--as absorbed`) is refused until each concern carries
+  a disposition.
 - ⇒ sub-law: **`define.invariant.review.peer.absorption.disputable-regardless-of-verdict`** — which
   concerns a driver MAY absorb-as-dispute: any the tally INCLUDES, approved lane or rejected lane
   alike. OWED (a rejected lane must be absorbed) ≠ PERMITTED (any included concern may be).
@@ -109,7 +109,7 @@ blind to an unlocked level that should have a verdict but produced no file.
 
 ## .see also
 
-- `define.invariant.review.peer.absorb` — condition (b): each concern absorbed, the `.taken` gated on it
+- `define.invariant.review.peer.absorb` — condition (b): each concern absorbed, `--as absorbed` gated on it
 - `define.invariant.review.peer.absorption.disputable-regardless-of-verdict` — condition (b): which concerns MAY be absorbed
 - `define.invariant.review.peer.exhausted` — condition (a): exhausted ⟺ skipped
 - `define.invariant.review.peer.budget.urgent-earns-budget` — condition (c): only urgent earns budget

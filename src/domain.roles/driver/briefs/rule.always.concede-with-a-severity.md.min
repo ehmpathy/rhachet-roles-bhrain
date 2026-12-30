@@ -2,11 +2,7 @@
 
 > **when you concede a concern, grade it `better` or `urgent`. `--severity` is REQUIRED. `better` never earns budget; `urgent` is the only concession that earns more.**
 
-```sh
-rhx route.stone.set --stone <stone> --as conceded --with <reviewer> --about <concern> --severity better|urgent
-```
-
-urgent = security · safety · monetary · reputation · behavioral. code idealism is never urgent.
+urgent = security · safety · monetary · reputation · behavioral. code idealism is never urgent, and an urgent one is never deferred.
 
 test: **name the harm that ships if this is not fixed now.** can → `urgent` · cannot → `better`.
 

@@ -1,0 +1,20 @@
+{
+  "key": "fef81ee54fbd663a",
+  "kind": "create",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "rhachet-roles-ehmpathy"
+  },
+  "exid": null,
+  "title": "the two decode-friction rules name what they do not reach",
+  "description": "from the route `feat-answer-proven-leftover-filed`, of `ehmpathy/rhachet-roles-bhrain`.\n\n- **where**: `rule.forbid.decode-friction-in-orchestrators` (architect), and `rule.forbid.inline-decode-friction` (mechanic)\n- **what is owed**: a \"false positive\" line in the enforcement of each\n- **the cause**: each forbids decode logic in an orchestrator, and sends it to a named transformer. neither says that the body of that transformer is where it belongs. the architect's note, \"the rule applies to any logic that requires mental simulation\", reads as if it reached there too\n- **the case**: in one round a reviewer raised 11 blockers on the regex, or the few lines of logic, inside operations such as `asLineValue` and `asFulcrumConfidence`, each a named transformer already. on several it wrote itself that the grain was acceptable, and raised a blocker all the same\n- **the cost**: a repair would wrap one named transformer in another, with the same regex one file further away\n- **why it is not done here**: the rules are owned there, and this repo reads them as a dependency\n- **the shape of the repair**: under `.enforcement`, in both:\n  - false positive: a regex, a pipeline, or a compound boolean in the body of a named transformer (`as*`, `is*`): that is where the rule sends it\n  - false positive: a named call within a simple conditional, a sort by a named comparator, or an object literal: there is naught to decode",
+  "status": null,
+  "via": "gh.issues",
+  "auth": null,
+  "idem": null,
+  "promise": "task-to-public-repo-is-anonymized",
+  "heldSeq": 48,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "deliveredExid": "1949"
+}

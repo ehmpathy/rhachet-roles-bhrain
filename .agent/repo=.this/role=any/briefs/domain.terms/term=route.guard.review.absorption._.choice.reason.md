@@ -52,7 +52,7 @@ converges an ARGUMENT, never an ABSENCE"* — and an absorption converges neithe
 - `S06` — the mechanism is a **tally exclusion**, so an absorption is read by the judge
 - `S07` — the atom is a **concern**, so the absorption's target is one
 - `S19` · `S20` — the driver **absorbs** each concern; `absorption` supersedes `stance`, and the act
-  composes a coarse grain (the `.taken`, gated on each concern)
+  composes a coarse grain (`--as absorbed`, gated on each concern)
 
 ## .disputes
 
@@ -61,7 +61,7 @@ converges an ARGUMENT, never an ABSENCE"* — and an absorption converges neithe
 - raised.by  = the wisher
 - claim      = *"stance is a forbidden term that was superceeded by absorb; propogate this as well"* —
   the driver ABSORBS a concern; the recorded disposition is an absorption. `absorb` also composes a
-  second grain: absorb-the-feedback (the `.taken`) is gated on absorb-each-concern
+  second grain: absorb-the-feedback (`--as absorbed`) is gated on absorb-each-concern
 - counter    = `stance` was the invented umbrella (`F007`), and it read cleanly — but it named a
   *posture*, where the domain act TAKES the concern UP, and it gave the feedback grain no shared word
 - resolution = keep `absorption` as the noun (`disputed`|`conceded` unchanged), `absorb` as the verb

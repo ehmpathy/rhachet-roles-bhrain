@@ -311,3 +311,19 @@ exports[`formatRouteGuardReviewPeerAbsorptionAck given: [case7] a stance lands o
       └─ 2. re-arrive
          └─ rhx route.stone.set --stone 5.1.execution --as arrived"
 `;
+
+exports[`formatRouteGuardReviewPeerAbsorptionAck given: [case9] a CONCEDE put off, its repair filed in a cascade when: [t0] it is the last concern the stone owed then: the bytes a driver reads are pinned 1`] = `
+"🦉 so it is
+
+🗿 route.stone.set --as conceded --severity better --repair later
+   ├─ stone = 5.1.execution
+   ├─ with  = mechanic (l1), 2 rounds, 4 budget — 2 rounds left
+   ├─ about = blocker.1 — the last concern this lane owed
+   ├─ later = .cascades/CL001-audit-field-name.md
+   │
+   └─ it is put off, and its repair waits in its cascade
+      ├─ 1. now absorb mechanic as a whole — each of its concerns carries a stance
+      │  └─ rhx route.stone.set --stone 5.1.execution --as absorbed --that mechanic
+      └─ 2. re-arrive, once what you repair now is in
+         └─ rhx route.stone.set --stone 5.1.execution --as arrived"
+`;

@@ -80,6 +80,32 @@ const TEST_CASES: Array<{
     },
   },
   {
+    description:
+      '🔴 clamp. a tree sits right below its headline, and its first branch keeps its indent',
+    given: {
+      error: new ConstraintError(
+        'blocker.1 is not answered\n   ├─ in: taken.md\n   └─ answer it',
+      ),
+    },
+    expect: {
+      output:
+        '✋ ConstraintError: blocker.1 is not answered\n   ├─ in: taken.md\n   └─ answer it',
+    },
+  },
+  {
+    description: 'the bag and the hint go below a tree, never above it',
+    given: {
+      error: new ConstraintError('blocker.1 is not answered\n   └─ answer it', {
+        route: '/repo/demo',
+        hint: 'run it again',
+      }),
+    },
+    expect: {
+      output:
+        '✋ ConstraintError: blocker.1 is not answered\n   └─ answer it\n\nroute: /repo/demo\n\nhint: run it again',
+    },
+  },
+  {
     description: 'leaves a class word inside the body as written',
     given: {
       error: new BadRequestError('a BadRequestError: was named in the body'),

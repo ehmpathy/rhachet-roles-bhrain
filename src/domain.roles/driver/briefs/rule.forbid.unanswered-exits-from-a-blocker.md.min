@@ -13,7 +13,7 @@ answer = a `.taken.by_self` that states the repair or refutation, then `--as abs
 | `--as blocked` | an unanswered concern is not a wall | open |
 | call the re-raise a malfunction | a blocker that returns after your fix is a driver error: did you tell the reviewer? | open |
 
-`--as blocked` covers a concern you have **not answered**. one you **have** answered and cannot close is a real wall: `rule.always.raise-a-blocker-a-taken-cannot-close`. sort by: *"is there a change I am PERMITTED to make that would close this point?"* yes → write the `.taken` · no → halt.
+`--as blocked` covers a concern you have **not answered**. one you **have** answered and cannot close is a real wall: `rule.always.raise-a-blocker-a-taken-cannot-close`.
 
 sanctioned exits: the answer; a human overrule (only after you answer what you can).
 

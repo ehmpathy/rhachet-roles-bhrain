@@ -1,0 +1,28 @@
+# rule.forbid.overzealous-blockers
+
+> **grade a point a blocker only when you can name a harm that ships with it. otherwise grade it a nitpick.**
+
+a blocker means *"do not ship this"*; never *"this is a real defect"*, never *"this violates a rule"*. severity measures harm, never correctness.
+
+test, per point: **what harm does a user or an on-call engineer suffer if this ships?** you can name it → **blocker**, and write that line in the review · you cannot → **nitpick**. harm lines look like: *"a caller sees X and concludes Y"* · *"an on-call engineer debugs Z for an hour"* · *"a future reader trusts a baseline that lies."*
+
+a rule's `severity:` header is the author's default for the class, never a verdict on your instance.
+
+## after 3 rounds, re-grade before you re-raise
+
+write down one explanation before the fourth raise:
+
+| explanation | what you do |
+|---|---|
+| the driver misread it | say it again plainly, with the concrete fix. keep it a blocker |
+| the driver **cannot** close it: needs a credential, quota, or scope call | re-grade to nitpick, and say why. *permitted* is narrower than *possible* |
+| it is correct and cosmetic | re-grade to nitpick |
+
+worked pair: three `then` blocks repeat one local call, suite green → **nitpick** · a snapshot pins `malfunctioned 💥` for a case whose name says the guard approves → **blocker**, since every future reader trusts a lie.
+
+bound: no licence to soften. a real blocker stays one under a long round count, a tired driver, and a deadline alike. the target is a MIS-GRADE, never a defect.
+
+blocker: a blocker with no named harm · a third raise of one point with no re-grade and no clearer word · a blocker the driver is not **permitted** to close, kept past one round.
+nitpick: a correct-but-cosmetic point graded blocker.
+
+⇒ `rule.require.blockers-prove-their-harm` · `contract.reviewer-output` · `rule.always.raise-a-blocker-a-taken-cannot-close` (driver)

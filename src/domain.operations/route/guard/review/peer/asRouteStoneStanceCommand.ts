@@ -14,13 +14,22 @@ import { asRouteStoneSetCommandHead } from './asRouteStoneSetCommandHead';
  *                       dispute), so a copied command is never refused at the boundary
  *         - `flags`   = `stance` + `tail`, for a surface that wraps after the head
  *         - `command` = the whole command, on one line
+ * .note = a concede's `severity` is printed where the driver has already graded it; `repair` is
+ *         printed only where the refusal is about which one was chosen
  */
 export const asRouteStoneStanceCommand = (
   input: {
     stone: string;
     with: string;
     about: string;
-  } & ({ as: 'conceded' } | { as: 'disputed'; why: string }),
+  } & (
+    | {
+        as: 'conceded';
+        severity?: 'better' | 'urgent';
+        repair?: 'now' | 'later';
+      }
+    | { as: 'disputed'; why: string }
+  ),
 ): {
   head: string;
   stance: string;
@@ -31,7 +40,12 @@ export const asRouteStoneStanceCommand = (
   const head = asRouteStoneSetCommandHead({ stone: input.stone });
   const stance = `--as ${input.as} --with ${input.with} --about ${input.about}`;
   const tail =
-    input.as === 'conceded' ? `--severity better|urgent` : `--why ${input.why}`;
+    input.as === 'conceded'
+      ? [
+          `--severity ${input.severity ?? 'better|urgent'}`,
+          ...(input.repair ? [`--repair ${input.repair}`] : []),
+        ].join(' ')
+      : `--why ${input.why}`;
   const flags = `${stance} ${tail}`;
   return { head, stance, tail, flags, command: `${head} ${flags}` };
 };

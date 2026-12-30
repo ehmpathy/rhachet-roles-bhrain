@@ -1,10 +1,11 @@
 import type { RouteStone } from '@src/domain.objects/Driver/RouteStone';
 import type { RouteStoneGuardBlockerReport } from '@src/domain.objects/Driver/RouteStoneGuardBlockerReport';
 
+import { getAllCascades } from '../cascades/getAllCascades';
+import { getAllDisputesUnsure } from '../fulcrums/getAllDisputesUnsure';
 import { getRepoRootWithFallback } from '../guard/getRepoRootWithFallback';
 import { asStoneGuardPartitionGapLines } from '../guard/partition/asStoneGuardPartitionGapLines';
 import { getAllStoneGuardPartitionGaps } from '../guard/partition/getAllStoneGuardPartitionGaps';
-import { asRouteStoneSetCommandHead } from '../guard/review/peer/asRouteStoneSetCommandHead';
 import { genRouteGuardExhaustedReason } from '../guard/review/peer/genRouteGuardExhaustedReason';
 import { getAllStoneGuardReviewPeerFeedbackUnabsorbedUnforgiven } from '../guard/review/peer/getAllStoneGuardReviewPeerFeedbackUnabsorbedUnforgiven';
 import { getAllStoneUndeclaredConcerns } from '../guard/review/peer/getAllStoneUndeclaredConcerns';
@@ -13,7 +14,7 @@ import { formatRouteGuardReviewPeerAbsorptionPrompt } from '../guard/tree/format
 import { formatRouteGuardReviewPeerFeedbackAbsorbPrompt } from '../guard/tree/formatRouteGuardReviewPeerFeedbackAbsorbPrompt';
 import { getOneStoneGuardApproval } from '../judges/getOneStoneGuardApproval';
 import { formatRouteDriveBudgetExhausted } from './formatRouteDriveBudgetExhausted';
-import { formatRouteDriveHeader } from './formatRouteDriveHeader';
+import { formatRouteDriveNeedsApproval } from './formatRouteDriveNeedsApproval';
 import { getCurrentExhaustedSlugs } from './getCurrentExhaustedSlugs';
 
 /**
@@ -73,6 +74,8 @@ export const getOneRouteDriveBlockerMessage = async (input: {
         stone: stone.name,
         brain,
         effort,
+        cascades: await getAllCascades({ route }),
+        disputes: await getAllDisputesUnsure({ route }),
       }),
       blocksStop: false,
     };
@@ -248,28 +251,4 @@ const computeFeedbackAbsorptionReplyPrompt = async (input: {
     root,
     reviewers: unforgiven,
   });
-};
-
-/**
- * .what = formats route.drive output when stone needs human approval
- * .why = allows agent to stop gracefully when blocked on human approval
- */
-const formatRouteDriveNeedsApproval = (input: {
-  route: string;
-  stone: string;
-  brain: string | null;
-  effort: string | null;
-}): string => {
-  const head = asRouteStoneSetCommandHead({ stone: input.stone });
-  const approveCmd = `${head} --as approved`;
-  const passCmd = `${head} --as passed`;
-  return [
-    ...formatRouteDriveHeader(input),
-    `   └─ halted, human approval required`,
-    `      ├─ please ask a human to`,
-    `      │  └─ ${approveCmd}`,
-    `      │`,
-    `      └─ once they do, run`,
-    `         └─ ${passCmd}`,
-  ].join('\n');
 };

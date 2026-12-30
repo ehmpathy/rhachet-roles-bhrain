@@ -1,8 +1,18 @@
+---
+rework: clean
+revoke: two-way
+disputes: lane/i001/blocker.1
+confidence: 80%
+verdict: null
+---
+
 # F001 — the shape is deliberate
 
-- rework: clean
-- status: open
-- confidence: 80%
+- reachable: yes. the shape is exported, so any caller can read it
+- rational: no. one caller reads it, and it has read it right since it shipped
+- relevant: yes. the stone promises a shape its caller can read
+- baseless: no. read src/feature.ts, and its one caller
+- orphaned: no. none, the shape stays as it is
 
 ## the fork
 

@@ -8,7 +8,7 @@ exports[`stepRouteStoneSet given: [case6] a stance-only flag on a non-stance --a
 you passed --as passed, which takes no absorption flags.
 
 to absorb a concern:
-  --as conceded --with <reviewer> --about <concern> --severity better|urgent
+  --as conceded --with <reviewer> --about <concern> --severity better|urgent [--repair now|later]
   --as disputed --with <reviewer> --about <concern> --why <fulcrum-path>
 
 {
@@ -24,7 +24,7 @@ exports[`stepRouteStoneSet given: [case6] a stance-only flag on a non-stance --a
 you passed --as passed, which takes no absorption flags.
 
 to absorb a concern:
-  --as conceded --with <reviewer> --about <concern> --severity better|urgent
+  --as conceded --with <reviewer> --about <concern> --severity better|urgent [--repair now|later]
   --as disputed --with <reviewer> --about <concern> --why <fulcrum-path>
 
 {
@@ -40,7 +40,7 @@ exports[`stepRouteStoneSet given: [case6] a stance-only flag on a non-stance --a
 you passed --as approved, which takes no absorption flags.
 
 to absorb a concern:
-  --as conceded --with <reviewer> --about <concern> --severity better|urgent
+  --as conceded --with <reviewer> --about <concern> --severity better|urgent [--repair now|later]
   --as disputed --with <reviewer> --about <concern> --why <fulcrum-path>
 
 {

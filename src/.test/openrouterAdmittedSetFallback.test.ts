@@ -71,8 +71,11 @@ const runAdmittedSet = async (input: {
   const error = await getOneAdmittedSetCompletion(
       {
         request: { model: 'deepseek/deepseek-v4-flash', messages: [] },
+        expectsJson: false,
+        bound: { minutes: 1 },
         filters: {
           floor: false,
+          sort: null,
           speedMinTps: 100,
           region: null,
           precision: null,

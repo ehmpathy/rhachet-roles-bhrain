@@ -6,7 +6,7 @@ a halt is a diagnosis to make, not a message to relay. the guard never says who 
 |---|---|
 | `rhx route.stone.set --as absorbed --that <reviewer>` | driver |
 | edit `$route/<stone>.guard` (`--paths-wout`/`--paths-with`, `--conversation`, `level`) | driver, once the mutate grant stands |
-| diagnosed reviewer malfunction | driver |
+| reviewer malfunction or overflow: read `rule.always.diagnose-reviewer-malfunctions` first | driver |
 | `rhx route.guard.budget --for review --add N --stone <stone>` | driver, ONLY with a warrant |
 | `rhx route.mutate grant allow` · `--as approved` · `--as overruled` · commit quota · `absent` credential · release auth | human |
 
@@ -14,13 +14,8 @@ a halt is a diagnosis to make, not a message to relay. the guard never says who 
 
 ## budget: refused by default
 
-all three owed: a **live urgent concession** · a **target reviewer run dry** · a `--stone` for **one** stone.
+all three owed: a **live urgent concession** (`rule.always.concede-with-a-severity`) · a **target reviewer run dry** · a `--stone` for **one** stone. then: `rhx route.guard.budget --for review --add N --peer <reviewer> --stone <s>`
 
-```sh
-rhx route.stone.set --stone <s> --as conceded --with <reviewer> --about <concern> --severity urgent
-rhx route.guard.budget --for review --add N --peer <reviewer> --stone <s>
-```
-
-`urgent` = security · safety · monetary · reputation · behavioral, harm nameable; else `better` earns no round (`rule.always.concede-with-a-severity`). a bare `--add N` lands on the latest level only; pass `--level` or `--peer` for a lower one. `exhausted` with closed blockers: real harm → grade `urgent`; taste → the fix is the remedy.
+a bare `--add N` lands on the latest level only; pass `--level` or `--peer` for a lower one. `exhausted` with closed blockers: real harm → grade `urgent`; taste → the fix is the remedy.
 
 test: **"is there a command i could run right now that would move this stone?"** yes → run it · no → surface the exact command the human must run.

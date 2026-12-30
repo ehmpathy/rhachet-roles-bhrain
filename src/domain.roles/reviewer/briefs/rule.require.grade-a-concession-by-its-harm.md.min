@@ -1,0 +1,16 @@
+# rule.require.grade-a-concession-by-its-harm
+
+> **a concession's severity is graded by the same harm test you grade a blocker by. `urgent` is a nameable shipped harm; `better` is every point that is not.**
+
+test: **can you name the harm a user or an on-call engineer suffers if this ships?** yes, and it sits in security · safety · monetary · reputation · behavioral → `urgent` · no → `better`. a rule violation is not a harm, and correctness is not harm.
+
+why it matters: the severity decides whether a budget hit needs a human. all `better`, or none → good enough, the stone proceeds. ≥1 `urgent` → more budget, and the driver owes its human a written why; no engine sends it.
+
+| the mis-grade | the cost |
+|---|---|
+| a `better` point graded `urgent` | it earns a round and a human's glance it did not warrant |
+| an `urgent` point graded `better` | a shipped harm slips past good-enough and reaches a user |
+
+blocker: `urgent` with no nameable shipped harm · a nameable harm in the closed set, graded `better` · a `better` concession cited as a reason to increase the budget.
+
+⇒ `rule.forbid.overzealous-blockers` · `rule.require.grade-each-disposition` · `rule.always.concede-with-a-severity` (driver)

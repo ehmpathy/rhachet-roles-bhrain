@@ -68,6 +68,15 @@ always:
       # philosophy is understood, never produced (rule.prefer.rules-that-refout), and its
       # bracketed name forbids a min beside it (rule.forbid.brackets-in-filenames)
       - briefs/define.routes-are-gardened.kind=philosophy.md
+      # what to do once a reviewer has BROKEN: each cause and its remedy, the overflow
+      # recipe among them. ref, since it fires after the fact and never at a choice: the
+      # halt that reports the fault arrives first, an overflow's refusal prints the lever
+      # that fits, and spend-own-levers (say) names this path in its table
+      - briefs/rule.always.diagnose-reviewer-malfunctions.md
+    not:
+      # for work found with NO route bound; inside one, itemize-the-cascades (say) is what a
+      # followup owes. the learner boots it at say, by symlink
+      - briefs/rule.always.catch-dreams-for-followups.md
     say:
       # the map of the SYSTEM a driver operates within — the review gates in order,
       # the invariant behind each, and what is required of the driver to clear it.
@@ -105,6 +114,10 @@ always:
       # every concern absorbed — and merges the old per-reviewer .taken into the
       # per-concern act, so the argument lives once (a fulcrum for a dispute)
       - briefs/rule.always.absorb-every-concern.md
+      # WHICH answer a concern gets, and what each owes. say-level because it fires at the
+      # moment of the choice: a concession agrees too fast, a dispute wants out of the work,
+      # and either is recorded before a rule fetched later could be read
+      - briefs/rule.always.prove-each-disposition.md
       # the FORBID twin of the two rules above — they say what to write and that every
       # point owes one; this says a blocker may not be left by any other door. say-level
       # because every forbidden exit is CHEAPER than the answer, so the cheap door is
@@ -137,22 +150,14 @@ always:
       # after the yield is done meets a driver who must cut two thirds of a finished
       # document — a teardown, where the same rule read early is free
       - briefs/rule.always.yield-the-output-not-the-archaeology.md
-      # it carries the overflowed-reviewer recipe as one of its driver-fixable causes:
-      # an overflowed reviewer exits 2 and so grades `constraint` where the taxonomy
-      # says `malfunction` — one cause row here rather than a separate brief
-      - briefs/rule.always.diagnose-reviewer-malfunctions.md
-      # the repair/defer pair, and the driver OWNS both. the act is a route act: a
-      # defect found mid-drive, priced against the diff already open. the achiever
-      # and the learner keep it by symlink, so neither loses it
-      #
-      # the REPAIR half. say-level because it fires at the moment a fix is SEEN: a
-      # deferral is cheap to make and expensive to reverse, since the comprehension
-      # that made the fix small is spent in that turn and gone by the next
+      # the REPAIR half of a defect found mid-drive. say-level because it fires at the
+      # moment a fix is SEEN: a deferral is cheap to make and expensive to reverse, since
+      # the comprehension that made the fix small is spent in that turn and gone by the
+      # next. the driver OWNS it; the achiever keeps it by symlink
       - briefs/rule.always.fix-forward-under-scouts-honor.md
-      # the CATCH half — what a followup owes when the two questions send it to a
-      # deferral. say-level beside its pair because a followup merely spoken is gone
-      # with the round, and by then the context that made the fix cheap is gone too
-      - briefs/rule.always.catch-dreams-for-followups.md
+      # the FILE half: what a deferral owes inside a route. say-level because it fires at
+      # the moment work is put off, and a followup merely spoken is gone with the round
+      - briefs/rule.always.itemize-the-cascades.md
       # the escalation family. it names the driver role in its own text, so it
       # boots here rather than under role=any
       - briefs/rule.always.spend-own-levers-before-escalation.md
@@ -200,5 +205,14 @@ always:
       - briefs/howto.drive-routes.md
       - briefs/howto.navigate-fulcrum-choices.md
   skills:
+    not:
+      # no driver runs these by hand: the hooks fire the first three, the drive fires the
+      # daemon, and the `output` files are sourced. each path cost a line on every boot
+      - skills/route.bounce.sh
+      - skills/route.foreground.guard.sh
+      - skills/route.mutate.guard.sh
+      - skills/route.reminder.daemon.sh
+      - skills/route.foreground.guard.output.sh
+      - skills/route.mutate.guard.output.sh
     say:
       - skills/route.stone.set.sh

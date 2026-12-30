@@ -8,6 +8,7 @@ import { computeDisputedConcernCounts } from '@src/domain.operations/route/guard
 import { getStoneReviewCorpus } from '@src/domain.operations/route/guard/review/peer/getStoneReviewCorpus';
 
 import { answerEveryPeerGiven } from '../__test_assets__/answerEveryPeerGiven';
+import { asFulcrumProven } from '../__test_assets__/asFulcrumProven';
 import { genContextReviewBrainSupplyDemo } from '../__test_assets__/genContextReviewBrainSupplyDemo';
 import { setStoneAsConcernAbsorbed } from './setStoneAsConcernAbsorbed';
 import { setStoneAsPassed } from './setStoneAsPassed';
@@ -92,7 +93,7 @@ describe('setStoneAsRewound.absorption.integration', () => {
       fulcrumRel = '.fulcrums/inventory.of=fulcrums.case=F001-test.md';
       await fs.writeFile(
         path.join(tempDir, fulcrumRel),
-        '# F001 — the argument the council reads',
+        asFulcrumProven({ disputes: 'limited/i001/blocker.1' }),
       );
     });
 

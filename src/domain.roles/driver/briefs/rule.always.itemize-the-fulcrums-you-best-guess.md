@@ -6,9 +6,11 @@ when you best-guess a design fork mid-drive, **itemize it into the route's fulcr
 that moment** — never at the end, never only in yield prose.
 
 ```
-$route/.fulcrums/inventory.of=fulcrums._.md                # the SUMMARY — axes, counts, gaps
-$route/.fulcrums/inventory.of=fulcrums.case=F$n-$slug.md   # one ENTRY per fulcrum
+$route/.fulcrums/inventory.of=fulcrums._.md                 # the SUMMARY — axes, counts, gaps
+$route/.fulcrums/inventory.of=fulcrums.case=F00N-$slug.md   # one ENTRY per fulcrum
 ```
+
+the ordinal has three digits, `F002` or `F019`, so a plain sort lists them in order.
 
 **both are owed, every time.** the summary is where a council scans; the entry is where a reviewer
 cites. neither substitutes for the other.
@@ -20,7 +22,7 @@ applied to `case`, and every piece of the form is owned elsewhere:
 |---|---|
 | `._.` for the summary | `rule.require.summary-at-the-cluster-root` (librarian) |
 | `of=fulcrums` + `case=$id` for each entry | `rule.forbid.itemization-without-coordinates` (librarian) |
-| the ordinal-plus-slug shape of `F14-entoolment-ladder-is-fluid-rigid-solid` | the same rule, `.the case dimension` |
+| the ordinal-plus-slug shape of `F014-entoolment-ladder-is-fluid-rigid-solid` | the same rule, `.the case dimension` |
 | the claim that an occurrence axis is inventoriable at all | `rule.require.inventory-for-enumerable-concepts` (librarian) |
 
 ⇒ read those for the WHY of the form. this rule says only **which** occurrences a driver owes, and
@@ -112,22 +114,37 @@ one row per fulcrum, and no narrative about any one of them
 | **case** | the id — the coordinate, and the path to its entry |
 | **title** | one line: what forked, or what call was made |
 | **rework** | `clean` or `dirty` — per `howto.navigate-fulcrum-choices`'s ladder |
+| **revoke** | `two-way` or `one-way` — once released, can the call be taken back? |
 | **status** | `best-guessed` → `wisher-ruled` (with the verdict) |
 | **confidence** | a percentage. a call under **93%** earns a row, fork or not |
 
-🟡 **`rework` is the column the council actually sorts on.** a human scans the `dirty` rows first,
-because those are the only ones where a late reversal costs more than a rename. a summary without
-it is a list of decisions with no priority.
+🟡 **`revoke`, then `rework`, are the columns the council sorts on.** a human reads each open
+`one-way` call first: once the release ships, that choice is gone. then the `dirty` rows, where a
+late reversal costs more than a rename. a summary without both is a list of decisions with no
+priority.
+
+an extant inventory gains the `revoke` column on contact; no sweep is owed.
 
 ## .the entry — `inventory.of=fulcrums.case=$id.md`
 
-the full record, ejected so the summary stays a summary:
+the full record, ejected so the summary stays a summary. its head declares both axes, where a tool
+can read them:
+
+```md
+---
+rework: clean | dirty
+revoke: two-way | one-way
+---
+```
+
+then the fields:
 
 | field | holds |
 |---|---|
 | **the fork** | option A vs option B, stated fairly. **on a confidence-floor entry with no rival**, state what you would have weighed had one been in view |
 | **taken, and why** | the best guess, plus the reason **as it stood at the time** |
 | **rework, and why** | what a reversal would cost, judged live |
+| **revoke, and why** | what the release makes permanent, read as of the release the call rides in. unsure → `one-way` |
 | **confidence, and why it is low** | the percentage, plus the specific premise, sample size, or bound that holds it down |
 | **where** | a back-ref: the stone, or the yield line the decision lives in |
 | **the verdict** | once the wisher rules, what they ruled and in what words |
@@ -161,6 +178,8 @@ best-guesses — that ladder stays exactly as `rule.always.defer-fulcrums-to-las
 | impliedly answered | take the answer — it was never a fulcrum, and it gets no row |
 | open, rework **clean** | best-guess it, **itemize it**, drive on |
 | open, rework **dirty** | halt with `--as blocked` — last, and named. **itemize it too** |
+| open, revoke **one-way** | the same two moves, by its rework; a human rules it before the release |
+| a dispute of a reviewer's concern | **itemize it**, drive on. it never halts, dirty or not |
 
 🟡 a blocked fulcrum still gets its row and its entry. the block is the escalation; the record is
 the record, and the human reads both.
@@ -172,8 +191,12 @@ the record, and the human reads both.
   **blocker** — the census claim is what makes this an inventory
 - a record written in a sweep at the end rather than appended at each decision = **blocker** —
   the reconstructed reason is the part that was worth the record
-- a row with no `rework` column = **blocker** — it is the column the council sorts on
+- a row with no `rework` column = **blocker** — it is a column the council sorts on
+- an entry with no `revoke` in its head = **blocker** — unread, a permanent call looks like a rename
+- an open `one-way` fulcrum at its release = **blocker** — past it, no human can rule
 - a fulcrum record under a prose name (`fulcrums.md`, `register.md`, `catalog.md`) = **blocker**
+- a new fulcrum whose ordinal has fewer than three digits = **blocker**. one already on record stays
+  as it is until its route touches it
 - a `wisher-ruled` row whose verdict is not recorded = **blocker** — a settled fork that reads as
   open will be re-litigated
 - a call made **under 93% confidence** and never itemized = **blocker** — the floor is a trigger in
@@ -187,7 +210,7 @@ the record, and the human reads both.
 
 - `rule.always.get-a-second-opinion-before-foreman` — what catches the calls a self-grade rates 100%
 - `rule.always.defer-fulcrums-to-last` — the WHEN; this is the RECORD
-- `howto.navigate-fulcrum-choices` — the ladder the `rework` column encodes
+- `howto.navigate-fulcrum-choices` — the ladder the `rework` column encodes, and the two questions
 - `rule.always.yield-the-output-not-the-archaeology` — why the fulcrum row belongs beside the
   yield rather than narrated inside it
 - `rule.forbid.itemization-without-coordinates` (librarian) — the coordinate contract this obeys

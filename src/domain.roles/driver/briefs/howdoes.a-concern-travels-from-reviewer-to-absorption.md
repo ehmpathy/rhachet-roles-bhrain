@@ -29,7 +29,7 @@ readers**:
 | **audience** | the **reviewer**, next round | the **judge**, this round |
 | **what it moves** | whether the reviewer re-raises it | whether the concern counts in the tally |
 | **shape** | prose — `[REPAIR]` with a current-file quote, or `[REFUTE]` with cited evidence | a declaration — `--as disputed` or `--as conceded` |
-| **gate it clears** | the absorb gate at the entrance (the `.taken`, gated on each concern) | the threshold gate at passage |
+| **gate it clears** | the answer-first gate: a concession is read from it, and the next round is refused without it | the threshold gate at passage |
 
 ⇒ **a driver may owe BOTH on one concern**, and neither stands in for the other. an argument written
 only as a `.taken` never reaches the arithmetic; a dispute declared with no `.taken` never reaches
@@ -66,7 +66,7 @@ rhx route.stone.set --stone 1.vision --as conceded --with experience-coverage --
 rhx route.stone.set --stone 1.vision --as conceded --with experience-coverage --about nitpick.2 --severity better
 rhx route.stone.set --stone 1.vision --as conceded --with experience-coverage --about nitpick.3 --severity better
 rhx route.stone.set --stone 1.vision --as disputed --with experience-coverage --about nitpick.4 \
-     --why .fulcrums/inventory.of=fulcrums.case=F0NN-<slug>.md
+     --why .fulcrums/inventory.of=fulcrums.case=F00N-<slug>.md
 ```
 
 🟡 **there is no ungraded concede.** `--severity` is a mandatory invariant, so a concede without
@@ -116,9 +116,9 @@ which passes. a third lane at 5 would leave 10, and the dispute would change nau
 2. **the `.taken`** — so the reviewer learns your argument. a dispute the reviewer never reads is one
    it will re-raise
 
-🟡 **no gate reads the fulcrum's content** (`S04` — *"a reason is a nudge to reconsider"*). the
-beneficiary is the author: a gate cannot improve a mechanism whose action completes before any reader
-arrives. ⇒ **write it for the council, not for the guard.**
+🟡 **the command reads that each question has an answer, never whether it is true**
+(`rule.always.prove-each-disposition`). the reviewer and the council judge that. ⇒ **write it for the
+council, not for the guard.**
 
 ## .see also
 

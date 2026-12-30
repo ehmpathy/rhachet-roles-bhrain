@@ -1,6 +1,5 @@
 import { asDidYouKnowLines } from '@src/domain.operations/asDidYouKnowLines';
-
-import { asTreeLeaves } from './asTreeLeaves';
+import { asTreeLeaves } from '@src/infra/cli/asTreeLeaves';
 
 /**
  * .what = renders a halt as the owl vibe line, then one tree: the class, each fact a leaf,

@@ -12,7 +12,7 @@ exports[`learn.terms.hook.integration given: [case1] a split-layout repo with th
 `;
 
 exports[`learn.terms.hook.integration given: [case1] a split-layout repo with the learner linked when: [t1] set on runs then: the file diff is the one hook block alone: set on - the diff, split layout 1`] = `
-"@@ -51,2 +51,13 @@
+"@@ -$LINE,2 +$LINE,13 @@
          ]
 +      },
 +      {
@@ -485,7 +485,7 @@ exports[`learn.terms.hook.integration given: [case11] the layout splits while th
 `;
 
 exports[`learn.terms.hook.integration given: [case12] set on over a file a human formatted when: [t0] set on runs then: the diff matches the snapshot: set on - the diff, a hand-formatted file 1`] = `
-"@@ -8,2 +8,17 @@
+"@@ -$LINE,2 +$LINE,17 @@
          "A": "1"
 +    },
 +    "hooks": {

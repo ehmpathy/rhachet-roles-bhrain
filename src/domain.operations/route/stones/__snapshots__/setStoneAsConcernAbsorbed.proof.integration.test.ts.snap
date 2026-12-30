@@ -1,0 +1,436 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case1] a concession, repaired now when: [t1] its section leaves rational and relevant open then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 has not been considered in full
+   ├─ in: .reviews/peer/1.vision._.review.i001.<hash>.r001._.taken.by_self.architect.md
+   ├─ reachable    yes
+   ├─ rational     ?   is its chance well above zero?
+   ├─ relevant     ?   is it inside the scope, or exposed by it?
+   └─ answer each under \`## blocker.1\`, with a yes or a no and why, then run this again
+      ├─ - rational: <yes or no, and why>
+      └─ - relevant: <yes or no, and why>"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case1] a concession, repaired now when: [t3] relevant says no then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 cannot be conceded: it is not relevant
+   ├─ in: .reviews/peer/1.vision._.review.i001.<hash>.r001._.taken.by_self.architect.md
+   ├─ relevant     no   the promise is "the lesson is off, and its board is free"
+   ├─ dispute it
+   │  └─ rhx route.stone.set --stone 1.vision --as disputed --with architect --about blocker.1 --why .fulcrums/inventory.of=fulcrums.case=F00N-<slug>.md
+   └─ or, if a dispute would be reckless, add under \`## blocker.1\`, then run this again
+      └─ - reckless: yes. <why a dispute would harm>"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case1] a concession, repaired now when: [t4] an answer says pass then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 says pass, which reads both ways
+   ├─ in: .reviews/peer/1.vision._.review.i001.<hash>.r001._.taken.by_self.architect.md
+   ├─ reachable    pass
+   └─ write yes or no, and why, then run this again
+      └─ - reachable: <yes or no, and why>"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case1] a concession, repaired now when: [t5.1] the same, and reckless says yes with no why then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 says reckless: yes, with no why
+   ├─ in: .reviews/peer/1.vision._.review.i001.<hash>.r001._.taken.by_self.architect.md
+   ├─ reckless     yes   ?
+   └─ say why, on the same line: \`- reckless: yes. <why>\`"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case1] a concession, repaired now when: [t5.2] the same, with the line left as the refusal printed it then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 says reckless: yes, with no why
+   ├─ in: .reviews/peer/1.vision._.review.i001.<hash>.r001._.taken.by_self.architect.md
+   ├─ reckless     yes   ?
+   └─ say why, on the same line: \`- reckless: yes. <why>\`"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case1] a concession, repaired now when: [t6] an answer says yes, with no why then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 says reachable: yes, with no why
+   ├─ in: .reviews/peer/1.vision._.review.i001.<hash>.r001._.taken.by_self.architect.md
+   ├─ reachable    yes   ?
+   └─ say why, on the same line: \`- reachable: yes. <why>\`"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case1] a concession, repaired now when: [t7] its section names a cascade later then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 names a cascade later, so it is not a repair now
+   ├─ in: .reviews/peer/1.vision._.review.i001.<hash>.r001._.taken.by_self.architect.md
+   ├─ later        .cascades/CL001-audit-field-name.md
+   ├─ put it off
+   │  └─ rhx route.stone.set --stone 1.vision --as conceded --with architect --about blocker.1 --severity better --repair later
+   └─ or, if you repaired it, cut the \`- later:\` line, and mark the cascade \`task: dropped. repaired in <where>\`"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case1] a concession, repaired now when: [t8] no .taken is there then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: answer architect before you absorb it
+
+1 blocker stands with no .taken.by_self.architect
+
+answer first, then dispose each concern, then absorb:
+  1. write <route>/.reviews/peer/1.vision._.review.i001.<hash>.r001._.taken.by_self.architect.md
+     └─ with one section per concern, such as
+        ├─ ## blocker.1
+        ├─ [REPAIR] <what you changed>, or [REFUTE] <why it is not real, or not ours>
+        ├─ - reachable: <yes or no, and why>
+        ├─ - rational: <yes or no, and why>
+        └─ - relevant: <yes or no, and why>
+  2. once per concern — 1 blocker:
+     ├─ concede it, where it is real, and ours
+     │  └─ rhx route.stone.set --stone 1.vision \\
+     │       --as conceded --with architect --about <concern> --severity better|urgent
+     └─ or dispute it, where it is not real, or not ours
+        └─ rhx route.stone.set --stone 1.vision \\
+             --as disputed --with architect --about <concern> --why <fulcrum-path>
+  3. rhx route.stone.set --stone 1.vision --as absorbed --that architect"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession, put off when: [t1] no cascade is named then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 leaves work behind, and names no cascade
+   ├─ in: .reviews/peer/1.vision._.review.i001.<hash>.r001._.taken.by_self.architect.md
+   ├─ later        ?
+   ├─ write it at .cascades/CL00N-<slug>.md, from the template in rule.always.itemize-the-cascades
+   └─ then name it under \`## blocker.1\`, and run this again
+      └─ - later: .cascades/CL00N-<slug>.md"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession, put off when: [t2.1] the cascade it names is a CR then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 names a cascade that is not a CL
+   ├─ in: .reviews/peer/1.vision._.review.i001.<hash>.r001._.taken.by_self.architect.md
+   ├─ later        .cascades/CR001-notify-resend.md
+   ├─ a repair put off is ours, so its cascade is a CL
+   └─ write it at .cascades/CL00N-<slug>.md, and name it there, then run this again"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession, put off when: [t2.2] the cascade it names is there, yet kept outside of this route then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 names a cascade that is not there
+   ├─ in: .reviews/peer/1.vision._.review.i001.<hash>.r001._.taken.by_self.architect.md
+   ├─ later        other/.cascades/CL001-audit-field-name.md
+   ├─ looked at    .cascades/CL001-audit-field-name.md
+   └─ write it there, from the template in rule.always.itemize-the-cascades, then run this again"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession, put off when: [t2.3] the route sits within a repo, and the cascade is not there then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 names a cascade that is not there
+   ├─ in: .reviews/peer/1.vision._.review.i001.<hash>.r001._.taken.by_self.architect.md
+   ├─ later        .cascades/CL001-audit-field-name.md
+   ├─ looked at    .behavior/v1.surf/.cascades/CL001-audit-field-name.md
+   └─ write it there, from the template in rule.always.itemize-the-cascades, then run this again"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession, put off when: [t2.5] the cascade it names was dropped then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 names a cascade that was dropped, so it is never sent
+   ├─ in: .reviews/peer/1.vision._.review.i001.<hash>.r001._.taken.by_self.architect.md
+   ├─ later        .cascades/CL001-audit-field-name.md
+   ├─ task         dropped. repaired in audit.ts:9
+   ├─ write a new one at .cascades/CL00N-<slug>.md, from the template in rule.always.itemize-the-cascades
+   └─ then name it under \`## blocker.1\`, and run this again
+      └─ - later: .cascades/CL00N-<slug>.md"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession, put off when: [t2] the cascade it names is not there then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 names a cascade that is not there
+   ├─ in: .reviews/peer/1.vision._.review.i001.<hash>.r001._.taken.by_self.architect.md
+   ├─ later        .cascades/CL001-audit-field-name.md
+   ├─ looked at    .cascades/CL001-audit-field-name.md
+   └─ write it there, from the template in rule.always.itemize-the-cascades, then run this again"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession, put off when: [t3] the cascade says bothersome: yes then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: CL001-audit-field-name cannot wait: it says bothersome: yes
+   ├─ in: .cascades/CL001-audit-field-name.md
+   ├─ bothersome   yes   this change wrote the field
+   └─ repair it now, then
+      ├─ cut the \`- later:\` line under \`## blocker.1\`
+      ├─ mark the cascade, at its head: \`task: dropped. repaired in <where>\`
+      └─ rhx route.stone.set --stone 1.vision --as conceded --with architect --about blocker.1 --severity better --repair now"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession, put off when: [t6] its section leaves a question open then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 has not been considered in full
+   ├─ in: .reviews/peer/1.vision._.review.i001.<hash>.r001._.taken.by_self.architect.md
+   ├─ reachable    yes
+   ├─ rational     yes
+   ├─ relevant     ?   is it inside the scope, or exposed by it?
+   └─ answer each under \`## blocker.1\`, with a yes or a no and why, then run this again
+      └─ - relevant: <yes or no, and why>"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession, put off when: [t7] no .taken is there then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: answer architect before you absorb it
+
+1 blocker stands with no .taken.by_self.architect
+
+answer first, then dispose each concern, then absorb:
+  1. write <route>/.reviews/peer/1.vision._.review.i001.<hash>.r001._.taken.by_self.architect.md
+     └─ with one section per concern, such as
+        ├─ ## blocker.1
+        ├─ [REPAIR] <what you changed>, or [REFUTE] <why it is not real, or not ours>
+        ├─ - reachable: <yes or no, and why>
+        ├─ - rational: <yes or no, and why>
+        └─ - relevant: <yes or no, and why>
+  2. once per concern — 1 blocker:
+     ├─ concede it, where it is real, and ours
+     │  └─ rhx route.stone.set --stone 1.vision \\
+     │       --as conceded --with architect --about <concern> --severity better|urgent
+     └─ or dispute it, where it is not real, or not ours
+        └─ rhx route.stone.set --stone 1.vision \\
+             --as disputed --with architect --about <concern> --why <fulcrum-path>
+  3. rhx route.stone.set --stone 1.vision --as absorbed --that architect"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession, put off when: [t8.1] one of its three is blank, but for its comment then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: CL001-audit-field-name has not been considered in full
+   ├─ in: .cascades/CL001-audit-field-name.md
+   ├─ hazardous    no
+   ├─ pointless    no
+   ├─ bothersome   ?   does it make instant rework of what is still greenfield?
+   └─ answer each at its head, with a yes or a no, then run this again
+      └─ bothersome: <yes or no>"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession, put off when: [t8.2] the cascade is the template of the brief, as shipped then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: CL001-audit-field-name has not been considered in full
+   ├─ in: .cascades/CL001-audit-field-name.md
+   ├─ hazardous    ?   does the deferral expose a behavioral issue?
+   ├─ pointless    ?   is it more work to explain and run later than to do now?
+   ├─ bothersome   ?   does it make instant rework of what is still greenfield?
+   └─ answer each at its head, with a yes or a no, then run this again
+      ├─ hazardous: <yes or no>
+      ├─ pointless: <yes or no>
+      └─ bothersome: <yes or no>"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession, put off when: [t8.3] the cascade is the template of its short form, as shipped then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: CL001-audit-field-name has not been considered in full
+   ├─ in: .cascades/CL001-audit-field-name.md
+   ├─ hazardous    ?   does the deferral expose a behavioral issue?
+   ├─ pointless    ?   is it more work to explain and run later than to do now?
+   ├─ bothersome   ?   does it make instant rework of what is still greenfield?
+   └─ answer each at its head, with a yes or a no, then run this again
+      ├─ hazardous: <yes or no>
+      ├─ pointless: <yes or no>
+      └─ bothersome: <yes or no>"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession, put off when: [t8] the cascade leaves one of its three open then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: CL001-audit-field-name has not been considered in full
+   ├─ in: .cascades/CL001-audit-field-name.md
+   ├─ hazardous    no
+   ├─ pointless    ?   is it more work to explain and run later than to do now?
+   ├─ bothersome   ?   does it make instant rework of what is still greenfield?
+   └─ answer each at its head, with a yes or a no, then run this again
+      ├─ pointless: <yes or no>
+      └─ bothersome: <yes or no>"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t2.1] its fulcrum has a revoke that is neither word then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: the fulcrum of blocker.1 has a revoke that is neither one-way nor two-way
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
+   ├─ revoke       oneway   once released, can the call be taken back? unsure → one-way
+   └─ write one of the two at the head, then run this again"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t2] its fulcrum says revoke: one-way then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 cannot be disputed: its fulcrum says the call cannot be taken back
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
+   ├─ revoke       one-way   so to dispute it would be reckless
+   ├─ write these lines under \`## blocker.1\` in the .taken
+   │  ├─ - reachable: <yes or no, and why>
+   │  ├─ - rational: <yes or no, and why>
+   │  ├─ - relevant: <yes or no, and why>
+   │  └─ - reckless: yes. <why a dispute would harm>
+   └─ then concede it
+      └─ rhx route.stone.set --stone 1.vision --as conceded --with architect --about blocker.1 --severity better|urgent"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t3] no revoke is declared, and it is reckless then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 cannot be disputed: it is reckless
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
+   ├─ reckless     yes   a lost board is lost
+   ├─ write these lines under \`## blocker.1\` in the .taken
+   │  ├─ - reachable: <yes or no, and why>
+   │  ├─ - rational: <yes or no, and why>
+   │  ├─ - relevant: <yes or no, and why>
+   │  └─ - reckless: yes. <why a dispute would harm>
+   └─ then concede it
+      └─ rhx route.stone.set --stone 1.vision --as conceded --with architect --about blocker.1 --severity better|urgent"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t4.1] its head lacks disputes then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: the fulcrum of blocker.1 lacks disputes
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
+   ├─ disputes     ?   which concern? <reviewer>/<round>/<concern>
+   ├─ confidence   70%
+   └─ write it at the head, between its \`---\` lines, then run this again"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t4.2] its confidence is no percent then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: the fulcrum of blocker.1 has a confidence that is no percent
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
+   ├─ disputes     architect/i1/blocker.1
+   ├─ confidence   high   how sure are you, as a percent? e.g. confidence: 70%
+   └─ write it at the head, between its \`---\` lines, then run this again"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t4.3] its fulcrum is empty then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: the fulcrum of blocker.1 lacks disputes and confidence
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
+   ├─ disputes     ?   which concern? <reviewer>/<round>/<concern>
+   ├─ confidence   ?   how sure are you, as a percent? e.g. confidence: 70%
+   ├─ write it at the head, between its \`---\` lines
+   └─ and answer below the head, then run this again
+      ├─ - relevant: no. <why. or reachable, or rational: one no is enough>
+      ├─ - baseless: no. <what you read, and where>
+      ├─ - reckless: no. <why it can be undone, if you are wrong>
+      ├─ - orphaned: no. .cascades/CR00N-<slug>.md
+      └─ - orphaned: no. none, <why>"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t4.4] its body is the lines the refusal printed, left as they were then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 says relevant: no, with no why
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
+   ├─ relevant     no   ?
+   └─ say why, on the same line: \`- relevant: no. <why>\`"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t4] its head lacks confidence then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: the fulcrum of blocker.1 lacks confidence
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
+   ├─ disputes     architect/i1/blocker.1
+   ├─ confidence   ?   how sure are you, as a percent? e.g. confidence: 70%
+   └─ write it at the head, between its \`---\` lines, then run this again"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t5] orphaned names no cascade, and does not say none then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 leaves work behind, and names no cascade
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
+   ├─ orphaned     no. it is fine
+   ├─ write it at .cascades/CR00N-<slug>.md, from the template in rule.always.itemize-the-cascades
+   └─ then name it in the fulcrum, and run this again. or, if it leaves naught, say none, and why
+      ├─ - orphaned: no. .cascades/CR00N-<slug>.md
+      └─ - orphaned: no. none, <why>"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t6] each of the first three says yes then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 cannot be disputed: reachable, rational, and relevant each say yes
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
+   ├─ write these lines under \`## blocker.1\` in the .taken
+   │  ├─ - reachable: yes. a deploy ends the process between two writes (cancel.ts:12)
+   │  ├─ - rational: yes. three deploys a day
+   │  └─ - relevant: yes. "its board is free"
+   └─ then concede it
+      └─ rhx route.stone.set --stone 1.vision --as conceded --with architect --about blocker.1 --severity better|urgent"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t10] no revoke is declared, and reckless is not asked then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 has not been considered in full
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
+   ├─ relevant     no
+   ├─ baseless     no
+   ├─ reckless     ?   if you are wrong, is the harm one that cannot be undone?
+   ├─ orphaned     no
+   ├─ a \`revoke: two-way | one-way\` at its head answers reckless too
+   └─ answer each below its head, with a yes or a no and why, then run this again
+      └─ - reckless: <yes or no, and why>"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t11] not one of the first three says no then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 has not been considered in full
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
+   ├─ reachable    yes
+   ├─ rational     ?   is its chance well above zero?
+   ├─ relevant     ?   is it inside the scope, or exposed by it?
+   ├─ baseless     no
+   ├─ orphaned     no
+   └─ answer each below its head, with a yes or a no and why, then run this again
+      ├─ - rational: <yes or no, and why>
+      └─ - relevant: <yes or no, and why>"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t12.1] the cascade it names is a CL then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 names a cascade that is not a CR
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
+   ├─ orphaned     .cascades/CL001-audit-field-name.md
+   ├─ what a dispute leaves is another's, so its cascade is a CR
+   └─ write it at .cascades/CR00N-<slug>.md, and name it there, then run this again"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t12.2] the CR it names was dropped then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 names a cascade that was dropped, so it is never sent
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
+   ├─ orphaned     .cascades/CR001-notify-resend.md
+   ├─ task         dropped. repaired in audit.ts:9
+   ├─ write a new one at .cascades/CR00N-<slug>.md, from the template in rule.always.itemize-the-cascades
+   └─ then name it in the fulcrum, and run this again. or, if it leaves naught, say none, and why
+      ├─ - orphaned: no. .cascades/CR00N-<slug>.md
+      └─ - orphaned: no. none, <why>"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t12] the CR it names is not there then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 names a cascade that is not there
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
+   ├─ orphaned     .cascades/CR001-notify-resend.md
+   ├─ looked at    .cascades/CR001-notify-resend.md
+   └─ write it there, from the template in rule.always.itemize-the-cascades, then run this again"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t13] an answer says fail then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 says fail, which reads both ways
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
+   ├─ relevant     fail
+   └─ write yes or no, and why, then run this again
+      └─ - relevant: <yes or no, and why>"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t14] it is baseless then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 cannot be disputed yet: it is baseless
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
+   ├─ baseless     yes   it is how i recall it
+   └─ check it in the code or the docs, cite what you read, then run this again
+      └─ - baseless: no. <what you read, and where>"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t15.1] it says orphaned, yet its CR is there then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 cannot be disputed yet: it is orphaned
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
+   ├─ orphaned     yes   it owes .cascades/CR001-notify-resend.md
+   └─ its cascade is there, so say so, then run this again
+      └─ - orphaned: no. .cascades/CR001-notify-resend.md"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t15] it is orphaned then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 leaves work behind, and names no cascade
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F007-email.md
+   ├─ orphaned     yes. the notifier owes a resend
+   ├─ write it at .cascades/CR00N-<slug>.md, from the template in rule.always.itemize-the-cascades
+   └─ then name it in the fulcrum, and run this again. or, if it leaves naught, say none, and why
+      ├─ - orphaned: no. .cascades/CR00N-<slug>.md
+      └─ - orphaned: no. none, <why>"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t16] its fulcrum is whole, yet kept outside of this route then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 is disputed by a fulcrum kept outside of this route
+   ├─ in: other/.fulcrums/inventory.of=fulcrums.case=F007-email.md
+   └─ move it into .behavior/v1.surf/.fulcrums/, name it there, then run this again"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case6] a nitpick on an approved lane when: [t1] it is conceded with no .taken then: one put off is printed with its cascade too 1`] = `
+"✋ ConstraintError: nitpick.1 has not been considered: no .taken is there to read
+   ├─ looked at: .reviews/peer/1.vision._.review.i001.<hash>.r001._.taken.by_self.architect.md
+   └─ write it, with a section for this concern, then run this again
+      ├─ ## nitpick.1
+      ├─ [REPAIR] <what is owed, and why it can wait>
+      ├─ - reachable: yes. <the steps from a real start, each with a cite>
+      ├─ - rational: yes. <a count, a rate, or a past case>
+      ├─ - relevant: yes. <the line of the promise it breaks, quoted>
+      └─ - later: .cascades/CL00N-<slug>.md"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case6] a nitpick on an approved lane when: [t1] it is conceded with no .taken then: the section to write is printed, line by line 1`] = `
+"✋ ConstraintError: nitpick.1 has not been considered: no .taken is there to read
+   ├─ looked at: .reviews/peer/1.vision._.review.i001.<hash>.r001._.taken.by_self.architect.md
+   └─ write it, with a section for this concern, then run this again
+      ├─ ## nitpick.1
+      ├─ [REPAIR] <what you changed, quoted from the file as it is now>
+      ├─ - reachable: yes. <the steps from a real start, each with a cite>
+      ├─ - rational: yes. <a count, a rate, or a past case>
+      └─ - relevant: yes. <the line of the promise it breaks, quoted>"
+`;

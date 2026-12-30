@@ -385,19 +385,21 @@ exports[`driver.route.exhausted-all-better given: [case3] two lanes exhausted, f
    │     it, or hold that it is fine to continue — and it goes on record
    │     where a council can rule on it.
    │
-   ├─ what to do — concede, by default
-   │  └─ the reviewer is right and you will fix it. that is the ordinary
-   │     answer, and the sequence is: concede → fix → budget → re-arrive.
+   ├─ what to do — concede, where it is real, and ours
+   │  └─ the reviewer is right and you will fix it. its section in the .taken
+   │     proves it, and the sequence is: concede → fix → budget → re-arrive.
    │
    │     rhx route.stone.set --stone 1.vision \\
    │       --as conceded --with <slug> --about <concern> \\
    │       --severity better|urgent
    │
-   └─ what to do — dispute, to escalate
-      └─ this ONE concern is fine to continue, and you want a human council
-         to rule on it at the close. it costs a fulcrum entry you author and
-         a human's attention, so reach for it where the concern is severe or
-         recurs — never as the default.
+   │     a \`better\` one may wait: add --repair later, and name its cascade
+   │     in that section: - later: .cascades/CL00N-<slug>.md
+   │
+   └─ what to do — dispute, where it is not real, or not ours
+      └─ this ONE concern is fine to continue, and a fulcrum you author proves
+         it: the concern is not reachable, or not rational, or not relevant.
+         no human is asked now. the council will read the fulcrum at the close.
 
          rhx route.stone.set --stone 1.vision \\
            --as disputed --with <slug> --about <concern> \\

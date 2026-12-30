@@ -64,6 +64,7 @@ _(none open)_
 
 - `S01` — *"the fulcrum mint is welcome"* ⇒ the command makes its own record
 - `S03` — a dispute skips a lane for **one artifact generation**, never for the stone
-- `S04` — the reason is a nudge; **ungated is correct**, since no gate can check content
+- `S04` — the reason is a nudge, and no gate can check whether it is true. that each question is
+  answered can be checked, and is (ehmpathy/rhachet-roles-bhrain#957)
 - `S05` — the reason and the fulcrum are ONE artifact; `--why` is a **path**
 - `S07` — one fulcrum backs N disputes, one concern each

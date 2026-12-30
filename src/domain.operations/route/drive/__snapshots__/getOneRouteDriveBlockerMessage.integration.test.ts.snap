@@ -43,3 +43,28 @@ exports[`getOneRouteDriveBlockerMessage given: [case5] malpartitioned, and a cha
    ├─ claim each domain whole, in every layer, and the files you edit next stay covered
    └─ e.g. src/route/** and blackbox/{,__snapshots__/}driver.route.* in one partition"
 `;
+
+exports[`getOneRouteDriveBlockerMessage given: [case7] a route at its approval halt when: [t1] cascades wait, and disputes differ in how sure they are then: the halt matches the snapshot 1`] = `
+"🦉 where were we?
+
+🗿 route.drive
+   ├─ where do we go?
+   │  ├─ route = <route>
+   │  └─ stone = 1.vision
+   │
+   └─ halted, human approval required
+      ├─ cascades, to send at the shipgate
+      │  ├─ CL001-audit-field-name   later    ehmpathy/svc-audit
+      │  └─ CR001-notify-resend      reseed   ehmpathy/svc-audit
+      │
+      ├─ disputes under 90%
+      │  ├─ F05-word    ?     rules-lane/i3/blocker.3
+      │  ├─ F06-near    89%   rules-lane/i3/blocker.3
+      │  └─ F07-email   70%   rules-lane/i3/blocker.3
+      │
+      ├─ please ask a human to
+      │  └─ rhx route.stone.set --stone 1.vision --as approved
+      │
+      └─ once they do, run
+         └─ rhx route.stone.set --stone 1.vision --as passed"
+`;

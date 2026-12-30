@@ -18,6 +18,23 @@ describe('asRouteStoneStanceCommand', () => {
       },
     },
     {
+      description: 'a concede already graded, and put off, says both',
+      given: {
+        stone: '5.1.execution',
+        as: 'conceded' as const,
+        with: 'mechanic',
+        about: 'nitpick.3',
+        severity: 'better' as const,
+        repair: 'later' as const,
+      },
+      expect: {
+        stance: '--as conceded --with mechanic --about nitpick.3',
+        tail: '--severity better --repair later',
+        command:
+          'rhx route.stone.set --stone 5.1.execution --as conceded --with mechanic --about nitpick.3 --severity better --repair later',
+      },
+    },
+    {
       description: 'a dispute carries the required --why',
       given: {
         stone: '5.1.execution',

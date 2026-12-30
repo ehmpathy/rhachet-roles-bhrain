@@ -1,0 +1,182 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`driver.route.answer-proven.journey.acceptance given: [case1] a round with five blockers on one lane when: [t0.1] the driver misspells when it will repair then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: invalid --repair: "latr". expected one of: now, later
+"
+`;
+
+exports[`driver.route.answer-proven.journey.acceptance given: [case1] a round with five blockers on one lane when: [t0.2] the driver replies to each, and proves none then: a dispute that cannot be taken back is refused 1`] = `
+"✋ ConstraintError: blocker.4 cannot be disputed: its fulcrum says the call cannot be taken back
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F009-old-table-dropped.md
+   ├─ revoke       one-way   so to dispute it would be reckless
+   ├─ write these lines under \`## blocker.4\` in the .taken
+   │  ├─ - reachable: <yes or no, and why>
+   │  ├─ - rational: <yes or no, and why>
+   │  ├─ - relevant: <yes or no, and why>
+   │  └─ - reckless: yes. <why a dispute would harm>
+   └─ then concede it
+      └─ rhx route.stone.set --stone 1.vision --as conceded --with rules-lane --about blocker.4 --severity better|urgent
+"
+`;
+
+exports[`driver.route.answer-proven.journey.acceptance given: [case1] a round with five blockers on one lane when: [t0.2] the driver replies to each, and proves none then: a dispute with no revoke is asked if it is reckless 1`] = `
+"✋ ConstraintError: blocker.4 has not been considered in full
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F006-old-table-dropped.md
+   ├─ relevant     no
+   ├─ baseless     no
+   ├─ reckless     ?   if you are wrong, is the harm one that cannot be undone?
+   ├─ orphaned     no
+   ├─ a \`revoke: two-way | one-way\` at its head answers reckless too
+   └─ answer each below its head, with a yes or a no and why, then run this again
+      └─ - reckless: <yes or no, and why>
+"
+`;
+
+exports[`driver.route.answer-proven.journey.acceptance given: [case1] a round with five blockers on one lane when: [t0.2] the driver replies to each, and proves none then: an urgent repair put off is refused 1`] = `
+"✋ ConstraintError: --repair later is not accepted for --severity urgent
+   ├─ an urgent concern ships a harm, so its repair cannot wait
+   └─ repair it now, then run this again with no --repair later
+"
+`;
+
+exports[`driver.route.answer-proven.journey.acceptance given: [case1] a round with five blockers on one lane when: [t0.2] the driver replies to each, and proves none then: the concede is refused, and asks each of the three 1`] = `
+"✋ ConstraintError: blocker.1 has not been considered in full
+   ├─ in: .reviews/peer/1.vision._.review.i001.[HASH].r001._.taken.by_self.rules-lane.md
+   ├─ reachable    ?   can it occur, from a real start?
+   ├─ rational     ?   is its chance well above zero?
+   ├─ relevant     ?   is it inside the scope, or exposed by it?
+   └─ answer each under \`## blocker.1\`, with a yes or a no and why, then run this again
+      ├─ - reachable: <yes or no, and why>
+      ├─ - rational: <yes or no, and why>
+      └─ - relevant: <yes or no, and why>
+"
+`;
+
+exports[`driver.route.answer-proven.journey.acceptance given: [case1] a round with five blockers on one lane when: [t0] the driver arrives, and concedes by reflex then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: answer rules-lane before you absorb it
+
+5 blockers stand with no .taken.by_self.rules-lane
+
+answer first, then dispose each concern, then absorb:
+  1. write [TEMP]/.reviews/peer/1.vision._.review.i001.[HASH].r001._.taken.by_self.rules-lane.md
+     └─ with one section per concern, such as
+        ├─ ## blocker.1
+        ├─ [REPAIR] <what you changed>, or [REFUTE] <why it is not real, or not ours>
+        ├─ - reachable: <yes or no, and why>
+        ├─ - rational: <yes or no, and why>
+        └─ - relevant: <yes or no, and why>
+  2. once per concern — 5 blockers:
+     ├─ concede it, where it is real, and ours
+     │  └─ rhx route.stone.set --stone 1.vision \\
+     │       --as conceded --with rules-lane --about <concern> --severity better|urgent
+     └─ or dispute it, where it is not real, or not ours
+        └─ rhx route.stone.set --stone 1.vision \\
+             --as disputed --with rules-lane --about <concern> --why <fulcrum-path>
+  3. rhx route.stone.set --stone 1.vision --as absorbed --that rules-lane
+"
+`;
+
+exports[`driver.route.answer-proven.journey.acceptance given: [case1] a round with five blockers on one lane when: [t1.1] the driver files work of its own that cannot wait then: the arrival is refused, and says to repair it now 1`] = `
+"✋ ConstraintError: CL002-retry-backoff cannot wait: it says pointless: yes
+   ├─ in: .cascades/CL002-retry-backoff.md
+   ├─ pointless    yes   is it more work to explain and run later than to do now?
+   └─ repair it now, and say so at its head, then arrive again
+      └─ task: dropped. repaired in <where>
+"
+`;
+
+exports[`driver.route.answer-proven.journey.acceptance given: [case1] a round with five blockers on one lane when: [t1] the driver writes each doc, then runs each command then: the last answer says what the lane owes next 1`] = `
+"🦉 the way speaks for itself
+
+🦉 so it is
+
+🗿 route.stone.set --as disputed
+   ├─ stone = 1.vision
+   ├─ with  = rules-lane (l1), 1 round, 3 budget — 2 rounds left
+   ├─ about = blocker.5 — the last concern this lane owed
+   ├─ why   = .fulcrums/inventory.of=fulcrums.case=F008-board-never-shared.md
+   │
+   └─ the council will read it
+      ├─ 1. now absorb rules-lane as a whole — each of its concerns carries a stance
+      │  └─ rhx route.stone.set --stone 1.vision --as absorbed --that rules-lane
+      └─ 2. re-arrive
+         └─ rhx route.stone.set --stone 1.vision --as arrived
+"
+`;
+
+exports[`driver.route.answer-proven.journey.acceptance given: [case1] a round with five blockers on one lane when: [t1] the driver writes each doc, then runs each command then: what is disputed names its fulcrum 1`] = `
+"🦉 the way speaks for itself
+
+🦉 so it is
+
+🗿 route.stone.set --as disputed
+   ├─ stone = 1.vision
+   ├─ with  = rules-lane (l1), 1 round, 3 budget — 2 rounds left
+   ├─ about = blocker.3 — 2 more on this lane
+   ├─ why   = .fulcrums/inventory.of=fulcrums.case=F007-email-not-in-promise.md
+   │
+   └─ the council will read it
+      └─ absorb blocker.4 — 2 still owed on this lane
+         ├─ rhx route.stone.set --stone 1.vision --as conceded --with rules-lane --about blocker.4 --severity better|urgent
+         └─ rhx route.stone.set --stone 1.vision --as disputed --with rules-lane --about blocker.4 --why <fulcrum-path>
+"
+`;
+
+exports[`driver.route.answer-proven.journey.acceptance given: [case1] a round with five blockers on one lane when: [t1] the driver writes each doc, then runs each command then: what is repaired now is asked for its fix 1`] = `
+"🦉 the way speaks for itself
+
+🦉 so it is
+
+🗿 route.stone.set --as conceded --severity better
+   ├─ stone = 1.vision
+   ├─ with  = rules-lane (l1), 1 round, 3 budget — 2 rounds left
+   ├─ about = blocker.1 — 4 more on this lane
+   │
+   └─ the hold stands. fix, then re-arrive
+      └─ absorb blocker.2 — 4 still owed on this lane
+         ├─ rhx route.stone.set --stone 1.vision --as conceded --with rules-lane --about blocker.2 --severity better|urgent
+         └─ rhx route.stone.set --stone 1.vision --as disputed --with rules-lane --about blocker.2 --why <fulcrum-path>
+"
+`;
+
+exports[`driver.route.answer-proven.journey.acceptance given: [case1] a round with five blockers on one lane when: [t1] the driver writes each doc, then runs each command then: what was put off is asked for no fix 1`] = `
+"🦉 the way speaks for itself
+
+🦉 so it is
+
+🗿 route.stone.set --as conceded --severity better --repair later
+   ├─ stone = 1.vision
+   ├─ with  = rules-lane (l1), 1 round, 3 budget — 2 rounds left
+   ├─ about = blocker.2 — 3 more on this lane
+   ├─ later = .cascades/CL001-audit-field-name.md
+   │
+   └─ it is put off, and its repair waits in its cascade
+      └─ absorb blocker.3 — 3 still owed on this lane
+         ├─ rhx route.stone.set --stone 1.vision --as conceded --with rules-lane --about blocker.3 --severity better|urgent
+         └─ rhx route.stone.set --stone 1.vision --as disputed --with rules-lane --about blocker.3 --why <fulcrum-path>
+"
+`;
+
+exports[`driver.route.answer-proven.journey.acceptance given: [case1] a round with five blockers on one lane when: [t2] the driver repairs, arrives, and meets the approval then: the halt matches the snapshot 1`] = `
+"🦉 where were we?
+
+🗿 route.drive
+   ├─ where do we go?
+   │  ├─ route = .
+   │  └─ stone = 1.vision
+   │
+   └─ halted, human approval required
+      ├─ cascades, to send at the shipgate
+      │  ├─ CL001-audit-field-name   later    ehmpathy/svc-audit
+      │  └─ CR001-notify-resend      reseed   ehmpathy/svc-notify
+      │
+      ├─ disputes under 90%
+      │  └─ F007-email-not-in-promise   89%   rules-lane/i1/blocker.3
+      │
+      ├─ please ask a human to
+      │  └─ rhx route.stone.set --stone 1.vision --as approved
+      │
+      └─ once they do, run
+         └─ rhx route.stone.set --stone 1.vision --as passed
+"
+`;

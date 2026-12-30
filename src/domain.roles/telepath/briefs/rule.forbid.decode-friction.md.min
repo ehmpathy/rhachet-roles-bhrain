@@ -46,12 +46,12 @@ it survives every density rule. a decode-friction sentence can be short, active,
 
 ## 🟡 .an INDEX is computed; an ID is read — and only the first is a defect
 
-*"row 2"* over an unnumbered table makes the reader count · *"`case=F11`"* over a table that prints `F11` makes them read. **an id is a name that happens to be short**, and the two render alike, so a careless sweep cuts both — which would delete the one technique `declare-once` asks for.
+*"row 2"* over an unnumbered table makes the reader count · *"`case=F011`"* over a table that prints `F011` makes them read. **an id is a name that happens to be short**, and the two render alike, so a careless sweep cuts both — which would delete the one technique `declare-once` asks for.
 
 **the line that parts every case: does the reader hold what they need at the moment they read it?** yes → it reads, however dense · no → decode friction, however short.
 
 blocker: an undeclared term used as though declared · a reference by index where a name would serve · a qualifier placed away from the claim it bounds · a compound claim fused so neither half can be disputed · a glyph used with no declared sense.
 nitpick: a pronoun whose subject is more than one sentence back · a condition that precedes its consequence by more than a clause.
-false positive: a declared domain term in its declared sense · a dense sentence whose terms the reader holds · a deliberate double negative that names a logical shape · a verbatim quote · a reference by a printed id (`case=F11`, `S39`) · a reference into a binary just named.
+false positive: a declared domain term in its declared sense · a dense sentence whose terms the reader holds · a deliberate double negative that names a logical shape · a verbatim quote · a reference by a printed id (`case=F011`, `S039`) · a reference into a binary just named.
 
 ⇒ see also: `rule.forbid.riddles` (the second species) · `rule.forbid.inline-decode-friction` (ehmpathy/mechanic) · `rule.require.elucidation` · `rule.forbid.subversive-prose`.

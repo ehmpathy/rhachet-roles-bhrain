@@ -4,6 +4,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { genTempDir, given, then, useBeforeAll, when } from 'test-fns';
 
+import { PassageReport } from '@src/domain.objects/Driver/PassageReport';
 import { RouteStone } from '@src/domain.objects/Driver/RouteStone';
 import { RouteStoneGuard } from '@src/domain.objects/Driver/RouteStoneGuard';
 import { RouteStoneGuardBlockerReport } from '@src/domain.objects/Driver/RouteStoneGuardBlockerReport';
@@ -11,6 +12,7 @@ import { RouteStoneGuardBlockerReport } from '@src/domain.objects/Driver/RouteSt
 import { asStableGuardEmit } from '../__test_assets__/asStableGuardEmit';
 import { setRouteGuardPartitions } from '../guard/partition/setRouteGuardPartitions';
 import { computeStoneReviewInputHash } from '../guard/review/computeStoneReviewInputHash';
+import { setPassageReport } from '../passage/setPassageReport';
 import { getOneRouteDriveBlockerMessage } from './getOneRouteDriveBlockerMessage';
 
 /**
@@ -322,4 +324,169 @@ describe('getOneRouteDriveBlockerMessage', () => {
       });
     },
   );
+
+  // the render of the halt is clamped by formatRouteDriveNeedsApproval.test.ts; this one proves
+  // that the halt reads the route's own files, and which of them it leaves out
+  given('[case7] a route at its approval halt', () => {
+    const asHalt = async (input: {
+      docs: Record<string, string>;
+      /** each fulcrum a dispute was let through on, as its `--why` named it */
+      disputed?: string[];
+      /** each fulcrum a dispute was let through on, ahead of a rewind of its stone */
+      rewound?: string[];
+    }): Promise<{ stdout: string; blocksStop: boolean }> => {
+      const { route, stone } = await genRouteScene({ givens: [], takens: [] });
+      // each is on its own concern, since the last word on one concern is the one that stands
+      const asDisputed = (fulcrum: string, index: number): PassageReport =>
+        new PassageReport({
+          stone: '1.vision',
+          status: 'disputed',
+          reviewer: 'rules-lane',
+          about: `blocker.${index + 1}`,
+          given: 'given.md',
+          fulcrum,
+        });
+      const rewound = (input.rewound ?? []).map(asDisputed);
+      const reports = [
+        ...rewound,
+        ...(rewound.length > 0
+          ? [new PassageReport({ stone: '1.vision', status: 'rewound' })]
+          : []),
+        ...(input.disputed ?? []).map(asDisputed),
+      ];
+      for (const report of reports) await setPassageReport({ report, route });
+      for (const [docPath, text] of Object.entries(input.docs)) {
+        await fs.mkdir(path.dirname(path.join(route, docPath)), {
+          recursive: true,
+        });
+        await fs.writeFile(path.join(route, docPath), text);
+      }
+      const message = await getOneRouteDriveBlockerMessage({
+        blockerReport: new RouteStoneGuardBlockerReport({
+          stone: '1.vision',
+          blocker: 'approval',
+          reason: null,
+        }),
+        stone,
+        route,
+        brain: null,
+        effort: null,
+      });
+      return {
+        stdout: asStableGuardEmit({ emit: message!.stdout, route }),
+        blocksStop: message!.blocksStop,
+      };
+    };
+    const asCascade = (task: string): string =>
+      `---\nrepo: ehmpathy/svc-audit\ntask: ${task}\n---\n`;
+    const asDispute = (input: { percent: string; verdict: string }): string =>
+      [
+        '---',
+        'revoke: two-way',
+        'disputes: rules-lane/i3/blocker.3',
+        `confidence: ${input.percent}`,
+        `verdict: ${input.verdict}`,
+        '---',
+        '',
+      ].join('\n');
+
+    when('[t1] cascades wait, and disputes differ in how sure they are', () => {
+      const halt = useBeforeAll(async () =>
+        asHalt({
+          docs: {
+            '.cascades/CL001-audit-field-name.md': asCascade('null'),
+            '.cascades/CL002-retry-backoff.md': asCascade(
+              'dropped. repaired in this pull',
+            ),
+            '.cascades/CR001-notify-resend.md': asCascade('null'),
+            '.cascades/CR002-sent.md': asCascade('ehmpathy/svc-audit#12'),
+            // a word that begins as a cascade's mark does is no cascade
+            '.cascades/CLEAN-notes.md': '# notes\n',
+            // no percent at all: unknown is not sure
+            '.fulcrums/inventory.of=fulcrums.case=F05-word.md': asDispute({
+              percent: 'high',
+              verdict: 'null',
+            }),
+            // one percent under sure, beside F08 at exactly sure
+            '.fulcrums/inventory.of=fulcrums.case=F06-near.md': asDispute({
+              percent: '89%',
+              verdict: 'null',
+            }),
+            '.fulcrums/inventory.of=fulcrums.case=F07-email.md': asDispute({
+              percent: '70%',
+              verdict: 'null',
+            }),
+            '.fulcrums/inventory.of=fulcrums.case=F08-sure.md': asDispute({
+              percent: '90%',
+              verdict: 'null',
+            }),
+            '.fulcrums/inventory.of=fulcrums.case=F09-ruled.md': asDispute({
+              percent: '60%',
+              verdict: 'upheld',
+            }),
+            // a fulcrum that disputes naught is no dispute
+            '.fulcrums/inventory.of=fulcrums.case=F10-plain.md':
+              '---\nrework: clean\nrevoke: two-way\n---\n',
+            // its dispute was refused, and its concern was then conceded
+            '.fulcrums/inventory.of=fulcrums.case=F11-conceded.md': asDispute({
+              percent: '60%',
+              verdict: 'null',
+            }),
+            // its dispute was let through, and a rewind then took it back
+            '.fulcrums/inventory.of=fulcrums.case=F12-rewound.md': asDispute({
+              percent: '60%',
+              verdict: 'null',
+            }),
+          },
+          rewound: ['.fulcrums/inventory.of=fulcrums.case=F12-rewound.md'],
+          disputed: [
+            '.fulcrums/inventory.of=fulcrums.case=F05-word.md',
+            '.fulcrums/inventory.of=fulcrums.case=F06-near.md',
+            // named from the root of its repo, as a driver may
+            '.behavior/v1.surf/.fulcrums/inventory.of=fulcrums.case=F07-email.md',
+            '.fulcrums/inventory.of=fulcrums.case=F08-sure.md',
+            '.fulcrums/inventory.of=fulcrums.case=F09-ruled.md',
+          ],
+        }),
+      );
+      then('each cascade that waits is listed, by its kind and repo', () => {
+        expect(halt.stdout).toContain('CL001-audit-field-name   later');
+        expect(halt.stdout).toContain('CR001-notify-resend      reseed');
+        expect(halt.stdout).toContain('ehmpathy/svc-audit');
+      });
+      then('each dispute under 90% with no verdict is listed', () => {
+        expect(halt.stdout).toContain('F06-near    89%');
+        expect(halt.stdout).toContain('F07-email   70%');
+      });
+      then('one whose confidence cannot be read is listed as unknown', () => {
+        expect(halt.stdout).toContain('F05-word    ?');
+      });
+      then('what is dropped, sent, sure, or ruled is left out', () => {
+        for (const name of ['CL002', 'CR002', 'CLEAN', 'F08', 'F09', 'F10'])
+          expect(halt.stdout).not.toContain(name);
+      });
+      then('a fulcrum whose concern was conceded is no dispute', () => {
+        expect(halt.stdout).not.toContain('F11');
+      });
+      then('a dispute a rewind took back is left out', () => {
+        expect(halt.stdout).not.toContain('F12');
+      });
+      then('it bars no approval: the command is printed, stop allowed', () => {
+        expect(halt.stdout).toContain('--as approved');
+        expect(halt.blocksStop).toBe(false);
+      });
+      then('the halt matches the snapshot', () => {
+        expect(halt.stdout).toMatchSnapshot();
+      });
+    });
+
+    when('[t6] the route has neither directory', () => {
+      const halt = useBeforeAll(async () => asHalt({ docs: {} }));
+      then('it says no word of either', () => {
+        expect(halt.stdout).toContain('halted, human approval required');
+        expect(halt.stdout).not.toContain('cascade');
+        expect(halt.stdout).not.toContain('dispute');
+      });
+    });
+  });
 });

@@ -1,0 +1,20 @@
+{
+  "key": "7fcb9ffc7c0c7e20",
+  "kind": "create",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "rhachet-roles-bhrain"
+  },
+  "exid": null,
+  "title": "fix(driver): route.mutate.guard lets Read, Write, and Edit reach .route/**, since their paths are absolute",
+  "description": "## what is wrong\n\n`route.mutate.guard` refuses a Bash command that names a route's `.route/**`, yet lets `Read`, `Write`, and `Edit` through to the same file.\n\nseen on 2026-12-30: an `Edit` of a bound route's `.route/passage.jsonl` landed with no grant. a Bash command that named the same path was refused moments later: \"the route is sealed\". the edit was put back.\n\n## the cause\n\n`src/domain.roles/driver/skills/route.mutate.guard.sh`, line 157:\n\n```\ngrep -qE \"^${ROUTE_DIR}/\\.route/\"\n```\n\n`ROUTE_DIR` is relative to the repo root. the three file tools send an absolute `file_path`. so the `^` never matches, and the guard exits 0.\n\n- the `*.stone` and `*.guard` checks have no `^` before the route, so they still refuse\n- the Bash checks have none either, so they refuse too\n\nread from the code and from the one edit above; no test was run on it yet.\n\n## why no test caught it\n\n`blackbox/driver.route.mutate.acceptance.test.ts` sends relative paths, such as `.behavior/example/.route/passage.jsonl`. the file tools send absolute ones.\n\n## why it matters\n\n`passage.jsonl` is the record of which stone passed, and which concern was conceded or disputed. a clone can rewrite it with one `Edit`, and no human is told.\n\n## the shape of the repair\n\n1. make `file_path` relative to the repo root before any match, with each `..` in it collapsed\n2. keep the `^`: it lets a route that itself lives under `.route/` write its own yields\n3. give the file tests an absolute path, as a real call has. the test of `.route/passage.jsonl` must be red without the repair\n\n## not the same as\n\n#952: there the guard times out, and the timeout lets the call through. here it runs to its end and answers wrong.",
+  "status": null,
+  "via": "gh.issues",
+  "auth": null,
+  "idem": null,
+  "promise": "task-to-public-repo-is-anonymized",
+  "heldSeq": 49,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "deliveredExid": "962"
+}

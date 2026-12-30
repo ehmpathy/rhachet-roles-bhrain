@@ -6,8 +6,8 @@ when the wisher says a word that **changes the work**, catch it **verbatim** int
 inventory before you distill it.
 
 ```
-$route/.seeds/inventory.of=seeds._.md                # the SUMMARY — the axis, the counts, the gaps
-$route/.seeds/inventory.of=seeds.case=S$n-$slug.md   # one ENTRY per utterance
+$route/.seeds/inventory.of=seeds._.md                 # the SUMMARY — the axis, the counts, the gaps
+$route/.seeds/inventory.of=seeds.case=S00N-$slug.md   # one ENTRY per utterance
 ```
 
 the distillate is what the next traveler reads. **the seed is what they check it against.**
@@ -157,7 +157,7 @@ fulcrums are, so it takes the itemization contract every occurrence set takes:
 |---|---|
 | `._.` for the summary | `rule.require.summary-at-the-cluster-root` (librarian) |
 | `of=seeds` + `case=$id` per entry | `rule.forbid.itemization-without-coordinates` (librarian) |
-| `S$n-$slug` — an ordinal for the sequence, a slug for the sense | the same rule, `.the case dimension` |
+| `S00N-$slug` — an ordinal for the sequence, a slug for the sense | the same rule, `.the case dimension` |
 | the claim that an occurrence axis is inventoriable at all | `rule.require.inventory-for-enumerable-concepts` (librarian) |
 
 ⇒ **the summary is what a `refs/`-flat seed set could never have.** `refs/` holds mixed input — a

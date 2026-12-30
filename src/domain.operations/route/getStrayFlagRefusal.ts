@@ -38,7 +38,7 @@ export interface StrayFlagRefusal {
 const ABSORPTION_HINT = [
   ``,
   `to absorb a concern:`,
-  `  --as conceded --with <reviewer> --about <concern> --severity better|urgent`,
+  `  --as conceded --with <reviewer> --about <concern> --severity better|urgent [--repair now|later]`,
   `  --as disputed --with <reviewer> --about <concern> --why <fulcrum-path>`,
 ];
 
@@ -54,6 +54,7 @@ const asFlagOwnership = (input: {
     about?: string;
     why?: string;
     severity?: string;
+    repair?: string;
     that?: string;
     into?: string;
   };
@@ -111,6 +112,17 @@ const asFlagOwnership = (input: {
     takesNone: `you passed --as ${input.as}, which takes no absorption flags.`,
     hint: ABSORPTION_HINT,
   },
+  // --repair is in the family for the same reason --severity is: a dispute that carries one is
+  // refused one layer down, in words that name where its leftover goes. what is said here names
+  // the one verb that takes it
+  {
+    flag: '--repair',
+    value: input.flags.repair,
+    allowedFor: ['disputed', 'conceded'],
+    refusal: `--repair is only accepted for --as conceded`,
+    takesNone: `you passed --as ${input.as}, which takes no absorption flags.`,
+    hint: ABSORPTION_HINT,
+  },
   // --that: a `--as passed --that architect` silently read the passed branch, and a
   // `--as disputed --that architect` silently read only with/about/why/severity, so a
   // mistyped verb on the --that side never told the driver (r002 nitpick.1, i005)
@@ -150,6 +162,7 @@ export const getStrayFlagRefusal = (input: {
     about?: string;
     why?: string;
     severity?: string;
+    repair?: string;
     that?: string;
     into?: string;
   };

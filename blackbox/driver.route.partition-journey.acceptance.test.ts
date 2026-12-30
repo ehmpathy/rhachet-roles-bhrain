@@ -5,6 +5,7 @@ import { given, then, useBeforeAll, useThen, useWhen, when } from 'test-fns';
 
 import { RUN_BRAIN_TEST } from '@src/.test/utils/RUN_BRAIN_TEST';
 
+import { asTakenProven } from '../src/domain.operations/route/__test_assets__/asTakenProven';
 import {
   getRouteGuardReviewPeerPathTaken,
   isRouteGuardReviewPeerGivenPath,
@@ -267,8 +268,8 @@ const asRepairCommandFromStdout = (input: { stdout: string }): string => {
  *         of that step re-arrives on the same branch and asserts structure, never verdict
  */
 describe('driver.route.partition-journey.acceptance', () => {
-  // a live brain (the [t6] split lane): runs only on BRAIN_LIVE=true (bulletin live-brain-tests-three-tiers)
-  given.runIf(RUN_BRAIN_TEST)('[case1] a guarded stone whose lane overflows (arc A)', () => {
+  // both refusals fire before any brain call, so [t0] to [t5] run on every push; [t6] alone is gated
+  given('[case1] a guarded stone whose lane overflows (arc A)', () => {
     const scene = useBeforeAll(async () => {
       const tempDir = await genRepoOnBranch({ slug: 'route-partition-journey' });
       return { tempDir };
@@ -348,8 +349,6 @@ describe('driver.route.partition-journey.acceptance', () => {
         expect(result.given).toContain('or cut a subtree the rubric does not grade');
       });
 
-      // .note = unnamed snapshots: under the BRAIN_LIVE gate a skipped case orphans any named
-      //         snapshot key (`…: stdout 1`), so a keyless run reports it obsolete
       then('stdout matches snapshot', () => {
         expect(asNormalized(result.invoked.stdout)).toMatchSnapshot();
       });
@@ -425,7 +424,10 @@ describe('driver.route.partition-journey.acceptance', () => {
         const taken = getRouteGuardReviewPeerPathTaken({ pathGiven: given });
         fs.writeFileSync(
           path.join(scene.tempDir, ROUTE, '.reviews', 'peer', taken),
-          '[REPAIR] the lane overflowed; the set its lever named is now declared\n',
+          asTakenProven({
+            reply:
+              '[REPAIR] the lane overflowed; the set its lever named is now declared',
+          }),
         );
         await concedeEveryPeerConcern({
           cwd: scene.tempDir,
@@ -584,64 +586,67 @@ describe('driver.route.partition-journey.acceptance', () => {
       });
     });
 
-    when.repeatably(REPEATABLE_CONFIG)(
-      '[t6] the driver arrives; the lane splits and the guard reads one tally',
-      () => {
-        const result = useThen('the guard runs the split lane', async () => {
-          const invoked = await setStoneArrived({ tempDir: scene.tempDir });
-          const given = getOneLatestGiven({ tempDir: scene.tempDir });
-          const report = getOneLatestReport({ tempDir: scene.tempDir });
-          const peer = getAllPeerFileNames({ tempDir: scene.tempDir });
-          return { invoked, given, report, peer };
-        });
+    // a live brain: runs only on BRAIN_LIVE=true (bulletin live-brain-tests-three-tiers)
+    given.runIf(RUN_BRAIN_TEST)('a live brain to review each partition', () => {
+      when.repeatably(REPEATABLE_CONFIG)(
+        '[t6] the driver arrives; the lane splits and the guard reads one tally',
+        () => {
+          const result = useThen('the guard runs the split lane', async () => {
+            const invoked = await setStoneArrived({ tempDir: scene.tempDir });
+            const given = getOneLatestGiven({ tempDir: scene.tempDir });
+            const report = getOneLatestReport({ tempDir: scene.tempDir });
+            const peer = getAllPeerFileNames({ tempDir: scene.tempDir });
+            return { invoked, given, report, peer };
+          });
 
-        then('the entrance no longer refuses', () => {
-          expect(result.invoked.stdout).not.toContain(
-            'the partitions would leave changed files unreviewed',
-          );
-        });
+          then('the entrance no longer refuses', () => {
+            expect(result.invoked.stdout).not.toContain(
+              'the partitions would leave changed files unreviewed',
+            );
+          });
 
-        then('the lane is not a malfunction', () => {
-          expect(result.invoked.stdout.toLowerCase()).not.toContain('malfunction');
-          expect(result.given).not.toContain('prompt exceeds 75% of context window');
-        });
+          then('the lane is not a malfunction', () => {
+            expect(result.invoked.stdout.toLowerCase()).not.toContain('malfunction');
+            expect(result.given).not.toContain('prompt exceeds 75% of context window');
+          });
 
-        then('the lane split into the declared partitions — the two prior and the repair', () => {
-          expect(result.report).toContain('## partition: alpha');
-          expect(result.report).toContain('## partition: beta');
-          expect(result.report).toContain('## partition: gamma');
-        });
+          then('the lane split into the declared partitions — the two prior and the repair', () => {
+            expect(result.report).toContain('## partition: alpha');
+            expect(result.report).toContain('## partition: beta');
+            expect(result.report).toContain('## partition: gamma');
+          });
 
-        then('every partition returned a verdict — none failed', () => {
-          expect(result.report).not.toContain('this partition did not review');
-        });
+          then('every partition returned a verdict — none failed', () => {
+            expect(result.report).not.toContain('this partition did not review');
+          });
 
-        then('every given is under the lane slug — no partition minted its own', () => {
-          const givens = result.peer.filter(
-            (name) => name.includes('_.given.by_peer.') && !name.endsWith('.report.md'),
-          );
-          expect(givens.length).toBeGreaterThan(0);
-          expect(
-            givens.every((name) => name.endsWith(`_.given.by_peer.${SLUG}.md`)),
-          ).toEqual(true);
-        });
+          then('every given is under the lane slug — no partition minted its own', () => {
+            const givens = result.peer.filter(
+              (name) => name.includes('_.given.by_peer.') && !name.endsWith('.report.md'),
+            );
+            expect(givens.length).toBeGreaterThan(0);
+            expect(
+              givens.every((name) => name.endsWith(`_.given.by_peer.${SLUG}.md`)),
+            ).toEqual(true);
+          });
 
-        then('the merged tally carries both numeric counts', () => {
-          expect(result.given).toMatch(/\d+ blockers?/);
-          expect(result.given).toMatch(/\d+ nitpicks?/);
-        });
+          then('the merged tally carries both numeric counts', () => {
+            expect(result.given).toMatch(/\d+ blockers?/);
+            expect(result.given).toMatch(/\d+ nitpicks?/);
+          });
 
-        then('the report skeleton matches snapshot', () => {
-          // the verdict a brain returns varies run to run; the split's shape does not. so the
-          // snapshot holds each partition's header and its target line, never the verdict
-          const skeleton = result.report
-            .split('\n')
-            .filter((line) => line.startsWith('## partition:') || line.startsWith('- targets:'))
-            .join('\n');
-          expect(skeleton).toMatchSnapshot();
-        });
-      },
-    );
+          then('the report skeleton matches snapshot', () => {
+            // the verdict a brain returns varies run to run; the split's shape does not. so the
+            // snapshot has each partition's header and its target line, never the verdict
+            const skeleton = result.report
+              .split('\n')
+              .filter((line) => line.startsWith('## partition:') || line.startsWith('- targets:'))
+              .join('\n');
+            expect(skeleton).toMatchSnapshot();
+          });
+        },
+      );
+    });
   });
 
   // a live brain: runs only on BRAIN_LIVE=true (bulletin live-brain-tests-three-tiers)

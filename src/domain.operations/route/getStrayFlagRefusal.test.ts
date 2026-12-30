@@ -41,6 +41,7 @@ describe('getStrayFlagRefusal', () => {
               about: 'blocker.1',
               why: 'f.md',
               severity: 'better',
+              repair: 'later',
             },
           }),
         ).toEqual(null);
@@ -122,6 +123,19 @@ describe('getStrayFlagRefusal', () => {
             flags: { severity: 'better' },
           }),
         ).toEqual(null);
+      });
+    });
+
+    when('[t2] --repair on --as absorbed', () => {
+      then('it is refused, and the verb that owns it is named', () => {
+        const refusal = getStrayFlagRefusal({
+          as: 'absorbed',
+          flags: { that: 'arch', repair: 'later' },
+        });
+        expect(refusal?.flag).toEqual('--repair');
+        // a dispute repairs naught, so to name it here would send a driver into a second refusal
+        expect(refusal?.message).toContain('only accepted for --as conceded\n');
+        expect(refusal?.message).toMatchSnapshot();
       });
     });
   });

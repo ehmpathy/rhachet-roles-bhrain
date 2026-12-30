@@ -3,7 +3,10 @@ import { ConstraintError } from 'helpful-errors';
 import { PassageReport } from '@src/domain.objects/Driver/PassageReport';
 import { getGuardPeerReviews } from '@src/domain.objects/Driver/RouteStoneGuard';
 
+import { asRefusalTree } from '../asRefusalTree';
 import { asUrgentHarmSet } from '../asUrgentHarmSet';
+import { CASCADE_KINDS } from '../cascades/asCascadePathOfText';
+import { FULCRUM_PATH_OWED } from '../fulcrums/asFulcrumName';
 import { getRepoRootWithFallback } from '../guard/getRepoRootWithFallback';
 import { asAbsorptionIsAnswered } from '../guard/review/peer/asAbsorptionIsAnswered';
 import { asAbsorptionIsNotContrary } from '../guard/review/peer/asAbsorptionIsNotContrary';
@@ -23,12 +26,16 @@ import { computeUndeclaredConcernLabels } from '../guard/review/peer/computeUnde
 import { formatRouteGuardReviewPeerAbsorptionAck } from '../guard/review/peer/formatRouteGuardReviewPeerAbsorptionAck';
 import { getLatestPeerGivensPerSlug } from '../guard/review/peer/getLatestPeerGivensPerSlug';
 import { getOneRouteGuardReviewPeerFeedbackAbsorptionStatus } from '../guard/review/peer/getOneRouteGuardReviewPeerFeedbackAbsorptionStatus';
+import { getRouteGuardReviewPeerPathTaken } from '../guard/review/peer/getRouteGuardReviewPeerPathTaken';
 import { getAbsorptionOnConcern } from '../guard/review/peer/getStoneReviewAbsorptions';
 import { getStoneReviewCorpus } from '../guard/review/peer/getStoneReviewCorpus';
 import { LEVEL_OF_UNMAPPED_REVIEW } from '../guard/review/peer/meter/getOneReviewLevelByIndex';
 import { getOneRouteStoneGuardReviewPeerMeter } from '../guard/review/peer/meter/getOneRouteStoneGuardReviewPeerMeter';
 import { getReviewedJudgeThresholds } from '../guard/review/peer/meter/getReviewedJudgeThresholds';
 import { isLevelOverruled } from '../guard/review/peer/meter/isLevelOverruled';
+import { getOneCascadePathOfTaken } from '../guard/review/peer/proof/getOneCascadePathOfTaken';
+import { getOneConcessionRefusal } from '../guard/review/peer/proof/getOneConcessionRefusal';
+import { getOneDisputeRefusal } from '../guard/review/peer/proof/getOneDisputeRefusal';
 import { getStoneGuardOverruledLevels } from '../judges/getStoneGuardOverruledLevels';
 import { setPassageReport } from '../passage/setPassageReport';
 import { findOneStoneByPattern } from './asStoneGlob';
@@ -46,6 +53,7 @@ import { getAllStones } from './getAllStones';
  *      R1 — is the critique answered?        (a stance does not discharge the duty to answer)
  *      R2 — is there a readable concern?     (any lane that counts is a subject, verdict aside)
  *      R3 — is a contrary stance on record?  (a stance is final for its given)
+ *      R4 — is the answer proven?            (its doc answers each question it owes)
  *    each refuses for its own reason and prints its own message; a shared message would send
  *    the driver to the wrong next step (case=3 [t3]).
  *
@@ -68,6 +76,8 @@ export const setStoneAsConcernAbsorbed = async (input: {
   about: string;
   why?: string;
   severity?: 'better' | 'urgent';
+  /** whether a concession is repaired now, the default, or later, with its cascade */
+  repair?: 'now' | 'later';
 }): Promise<{
   disputed?: boolean;
   conceded?: boolean;
@@ -84,7 +94,7 @@ export const setStoneAsConcernAbsorbed = async (input: {
         ``,
         `a dispute is a guarantee to the council, so it must cite the argument they will read.`,
         `write the entry first, then point at it:`,
-        `  .fulcrums/inventory.of=fulcrums.case=F00N-<slug>.md`,
+        `  ${FULCRUM_PATH_OWED}`,
       ].join('\n'),
     );
 
@@ -113,6 +123,35 @@ export const setStoneAsConcernAbsorbed = async (input: {
       ].join('\n'),
     );
 
+  // --repair says when a CONCEDED concern is repaired. a dispute repairs naught, and what it
+  // leaves behind is another's, so the way to file that is named instead
+  if (input.as === 'disputed' && input.repair)
+    throw new ConstraintError(
+      asRefusalTree({
+        headline: `--repair is not accepted for --as disputed`,
+        leaves: [
+          `a dispute repairs naught`,
+          {
+            line: `what it leaves behind goes in a cascade, which its fulcrum names`,
+            children: [`- orphaned: no. ${CASCADE_KINDS.reseed.pathOwed}`],
+          },
+        ],
+      }),
+    );
+
+  // an urgent concern ships a harm, so its repair cannot wait.
+  // .note = no regrade is offered: a lower grade, named here, would read as the way past the check
+  if (input.severity === 'urgent' && input.repair === 'later')
+    throw new ConstraintError(
+      asRefusalTree({
+        headline: `--repair later is not accepted for --severity urgent`,
+        leaves: [
+          `an urgent concern ships a harm, so its repair cannot wait`,
+          `repair it now, then run this again with no --repair later`,
+        ],
+      }),
+    );
+
   // the graded severity — the driver's explicit grade on a concede (required above); a dispute
   // concedes naught, so it grades naught
   const severity: 'better' | 'urgent' | undefined =
@@ -137,11 +176,12 @@ export const setStoneAsConcernAbsorbed = async (input: {
     });
 
   // the fulcrum path is checked BEFORE any state moves, so a refusal mutates naught
+  const repoRoot = await getRepoRootWithFallback({ from: input.route });
   if (input.why)
     assertFulcrumPathExists({
       why: input.why,
       route: input.route,
-      repoRoot: await getRepoRootWithFallback({ from: input.route }),
+      repoRoot,
     });
 
   // the shared readiness computation, scoped to this one reviewer. it reports every slug
@@ -245,6 +285,33 @@ export const setStoneAsConcernAbsorbed = async (input: {
     why: input.why,
   });
 
+  // R4 — the answer is proven: the doc that explains it answers each question it owes, and
+  // names a cascade for what it leaves behind
+  const pathTaken = getRouteGuardReviewPeerPathTaken({
+    pathGiven: given.pathGiven,
+  });
+  const refusal =
+    input.as === 'conceded'
+      ? await getOneConcessionRefusal({
+          stone: stoneMatched.name,
+          with: slug,
+          about,
+          severity,
+          repair: input.repair ?? 'now',
+          pathTaken,
+          route: input.route,
+          repoRoot,
+        })
+      : await getOneDisputeRefusal({
+          stone: stoneMatched.name,
+          with: slug,
+          about,
+          why: input.why!,
+          route: input.route,
+          repoRoot,
+        });
+  if (refusal) throw new ConstraintError(refusal);
+
   // every gate passed — record the stance, keyed to the given it answers.
   // 🔴 an IDENTICAL stance already on record writes NO second row (r6 b2 / r7 b2). R3 above
   //    already refused a CONTRARY one — and, since r7 b1, a RE-GRADED or RE-CITED one too —
@@ -332,6 +399,11 @@ export const setStoneAsConcernAbsorbed = async (input: {
         concern,
         why: input.why ?? null,
         severity: severity ?? null,
+        repair: input.as === 'conceded' ? (input.repair ?? 'now') : null,
+        cascade:
+          input.repair === 'later'
+            ? await getOneCascadePathOfTaken({ pathTaken, about, repoRoot })
+            : null,
         meter: {
           level: reviewConfigured?.level ?? LEVEL_OF_UNMAPPED_REVIEW,
           rounds: meter?.rounds ?? 0,

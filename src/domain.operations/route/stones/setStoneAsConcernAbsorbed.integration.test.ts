@@ -4,6 +4,7 @@ import * as path from 'path';
 import { getError, given, then, useThen, when } from 'test-fns';
 
 import { answerEveryPeerGiven } from '../__test_assets__/answerEveryPeerGiven';
+import { asFulcrumProven } from '../__test_assets__/asFulcrumProven';
 import { genContextReviewBrainSupplyDemo } from '../__test_assets__/genContextReviewBrainSupplyDemo';
 import { setStoneAsConcernAbsorbed } from './setStoneAsConcernAbsorbed';
 import { setStoneAsPassed } from './setStoneAsPassed';
@@ -89,7 +90,7 @@ describe('setStoneAsConcernAbsorbed.integration', () => {
       fulcrumRel = '.fulcrums/inventory.of=fulcrums.case=F001-test.md';
       await fs.writeFile(
         path.join(tempDir, fulcrumRel),
-        '# F001 — the argument the council reads',
+        asFulcrumProven({ disputes: 'limited/i001/blocker.1' }),
       );
     });
 
@@ -400,7 +401,7 @@ describe('setStoneAsConcernAbsorbed.integration', () => {
         fulcrumRel = '.fulcrums/inventory.of=fulcrums.case=F001-test.md';
         await fs.writeFile(
           path.join(tempDir, fulcrumRel),
-          '# F001 — the argument the council reads',
+          asFulcrumProven({ disputes: 'limited/i001/blocker.1' }),
         );
       });
 
@@ -493,7 +494,7 @@ describe('setStoneAsConcernAbsorbed.integration', () => {
       fulcrumRel = '.fulcrums/inventory.of=fulcrums.case=F001-test.md';
       await fs.writeFile(
         path.join(tempDir, fulcrumRel),
-        '# F001 — the argument the council reads',
+        asFulcrumProven({ disputes: 'limited/i001/blocker.1' }),
       );
     });
 
@@ -557,6 +558,43 @@ describe('setStoneAsConcernAbsorbed.integration', () => {
           expect(error.message).toMatchSnapshot();
         },
       );
+    });
+
+    when('[t2.1] a dispute WITH a --repair', () => {
+      then('the error says where what it leaves goes instead', async () => {
+        const error = await getError(
+          setStoneAsConcernAbsorbed({
+            stone: '1.test',
+            route: tempDir,
+            as: 'disputed',
+            with: 'limited',
+            about: 'blocker.1',
+            why: fulcrumRel,
+            repair: 'later',
+          }),
+        );
+        expect(error.message).toContain('--repair is not accepted');
+        expect(error.message).toContain('.cascades/CR00N-<slug>.md');
+        expect(error.message).toMatchSnapshot();
+      });
+    });
+
+    when('[t2.2] an urgent concede WITH --repair later', () => {
+      then('the error says that an urgent repair cannot wait', async () => {
+        const error = await getError(
+          setStoneAsConcernAbsorbed({
+            stone: '1.test',
+            route: tempDir,
+            as: 'conceded',
+            with: 'limited',
+            about: 'blocker.1',
+            severity: 'urgent',
+            repair: 'later',
+          }),
+        );
+        expect(error.message).toContain('--repair later is not accepted');
+        expect(error.message).toMatchSnapshot();
+      });
     });
 
     when(

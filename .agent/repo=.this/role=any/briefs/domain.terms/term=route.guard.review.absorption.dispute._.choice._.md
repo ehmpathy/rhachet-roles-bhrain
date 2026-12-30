@@ -28,19 +28,16 @@ it does two separate jobs, and each carries weight:
 🔴 **it does not silence the reviewer.** the lane returns next generation (`S03` → fork C), so the
 loop remains the correction mechanism. a dispute buys one generation, never the stone.
 
-## 🔴 .the two grounds — and ONLY these two
+## 🔴 .the three grounds — and ONLY these three
 
-a dispute stands on **exactly one** of two grounds. no third ground exists:
+a dispute stands where at least one of the three fails, and no other ground exists:
 
-1. **it is WRONG** — the concern is not a defect. the `--why` fulcrum argues why the reviewer is
-   mistaken, out of scope, or has flagged a deliberate tradeoff.
-2. **it is MASSIVELY DIRTY** — the concern is a real defect, but its fix ripples so far past this PR
-   (a cross-file rename, a contract change, a migration) that it belongs in an independent PR. the
-   `--why` fulcrum carries the deferral decision **and** cites the caught dream that holds the work.
+1. **not reachable** — it cannot occur, from a real start
+2. **not rational** — its chance is near zero
+3. **not relevant** — it is neither inside the scope, nor exposed by it
 
-🔴 **a dispute is NEVER *"valid, clean, but not important right now."*** a concern that is valid and
-whose fix is SAFE and CLEAN is fixed **this round** — that is a `concede`, not a dispute. a deferral
-because a fix is *minor* or *later* is forbidden outright (`rule.forbid.lazy-review-deferrals`).
+🔴 **a dispute is NEVER *"real and ours, but large"*, nor *"not important right now."*** that is a
+concession, repaired now, or put off with its `CL` (`rule.forbid.lazy-review-deferrals`).
 
 ## .the invariants
 
@@ -48,9 +45,9 @@ because a fix is *minor* or *later* is forbidden outright (`rule.forbid.lazy-rev
 2. `--why` is **required**, and it is a **path** to a fulcrum entry the driver authored — never prose
    (`S05` → `F018`)
 3. one fulcrum entry may back **N** disputes
-4. no gate reads the entry's content (`S04` — *"a reason is a nudge to reconsider"*). the beneficiary
-   is the author, and a gate cannot improve a mechanism whose action completes before any reader
-   arrives
+4. the command reads that the entry answers each question the dispute owes
+   (`term=route.guard.review.absorption.proof`), never whether an answer is true: the reviewer and
+   the council judge that
 5. it discharges **only** the concern it names — every un-named concern still gates
    (`rule.forbid.suppression-of-undeclared-concerns`)
 

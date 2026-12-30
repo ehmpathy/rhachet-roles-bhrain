@@ -44,6 +44,7 @@ const runQualify = (input: {
       priceMaxUsdPerMillion: null,
     },
     paramsRequired: ['response_format', 'structured_outputs'],
+    tokensThoughtBudget: null,
     tagsJsonIgnored: [],
     tokens: { input: 1000 },
   } as unknown as QualifyInput); // .note = a stub of the third-party contract; only the fields the checks read

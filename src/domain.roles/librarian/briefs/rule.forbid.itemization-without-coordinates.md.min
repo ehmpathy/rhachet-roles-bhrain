@@ -10,19 +10,19 @@ $kind.of=$concept.$dimension=$position.md   # one ENTRY per member — always
 the kind (inventory, catalog, ejected example) does not change the name; both files are owed.
 
 ```
-inventory.of=fulcrums._.md              catalog.of=archetype._.md
-inventory.of=fulcrums.case=F14-slug.md  catalog.of=archetype.kind=article.md
+inventory.of=fulcrums._.md               catalog.of=archetype._.md
+inventory.of=fulcrums.case=F014-slug.md  catalog.of=archetype.kind=article.md
 ```
 
 `example=$id` is the same form (`term=$x._.choice.example=$id`).
 
 ## .the case dimension
 
-for occurrences (fulcrum, incident, review round) the dimension is `case`. an ordinal is not an id:
+for occurrences (fulcrum, incident, review round) the dimension is `case`. an ordinal is padded to three digits, and is not an id:
 
 ```
-👎  case=F14
-👍  case=F14-entoolment-ladder-is-fluid-rigid-solid
+👎  case=F014
+👍  case=F014-entoolment-ladder-is-fluid-rigid-solid
 ```
 
 join with a hyphen, never a dot (a dot is the segment separator).

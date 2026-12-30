@@ -2,6 +2,8 @@ import * as fs from 'fs/promises';
 import * as path from 'path';
 import { given, then, useBeforeAll, when } from 'test-fns';
 
+import { asFulcrumProven } from '../src/domain.operations/route/__test_assets__/asFulcrumProven';
+import { asTakenProven } from '../src/domain.operations/route/__test_assets__/asTakenProven';
 import {
   getRouteGuardReviewPeerPathTaken,
   isRouteGuardReviewPeerGivenPath,
@@ -149,7 +151,7 @@ const driveToExhaustionUnderGuard = async (input: {
   });
   await fs.writeFile(
     path.join(tempDir, FULCRUM_PATH),
-    '# F1 — held, for the council\n',
+    asFulcrumProven({ disputes: 'any lane, any round, any concern' }),
   );
 
   // serial by nature: each round's reviews read the artifact the prior round edited
@@ -197,7 +199,7 @@ const driveToExhaustionUnderGuard = async (input: {
           peerDir,
           getRouteGuardReviewPeerPathTaken({ pathGiven: name }),
         ),
-        '[REPAIR] answered\n',
+        asTakenProven(),
       );
 
     // the stances: a dispute cites the fulcrum; a concession carries its grade

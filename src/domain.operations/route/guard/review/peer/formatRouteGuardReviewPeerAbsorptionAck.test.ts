@@ -16,6 +16,8 @@ const asInput = (
   concern: { kind: 'blocker', ordinal: 1 },
   why: null,
   severity: null,
+  repair: null,
+  cascade: null,
   meter: { level: 1, rounds: 2, budget: 4 },
   concernsLeft: 0,
   concernNextOnLane: null,
@@ -802,6 +804,56 @@ describe('formatRouteGuardReviewPeerAbsorptionAck', () => {
           'mechanic (l1), 1 round, 2 budget — 1 round left',
         );
         expect(stdout).not.toContain('1 rounds');
+      });
+    });
+  });
+
+  given('[case9] a CONCEDE put off, its repair filed in a cascade', () => {
+    when('[t0] it is the last concern the stone owed', () => {
+      const stdout = formatRouteGuardReviewPeerAbsorptionAck(
+        asInput({
+          severity: 'better',
+          repair: 'later',
+          cascade: '.cascades/CL001-audit-field-name.md',
+        }),
+      );
+      then('it names the file the repair waits in', () => {
+        expect(stdout).toContain('later = .cascades/CL001-audit-field-name.md');
+      });
+
+      // 🔴 clamp. it said `fix, then re-arrive` of a repair the driver had just put off
+      then('it asks for no fix of what was put off', () => {
+        expect(stdout).toContain('its repair waits in its cascade');
+        expect(stdout).not.toContain('fix');
+      });
+      then('the bytes a driver reads are pinned', () => {
+        expect(stdout).toContain('--severity better --repair later');
+        expect(stdout).toMatchSnapshot();
+      });
+    });
+
+    when('[t1] the lane has spent its budget', () => {
+      const stdout = formatRouteGuardReviewPeerAbsorptionAck(
+        asInput({
+          severity: 'better',
+          repair: 'later',
+          meter: { level: 1, rounds: 4, budget: 4 },
+        }),
+      );
+      then('it asks for no fix, and offers no round', () => {
+        expect(stdout).not.toContain('fix');
+        expect(stdout).not.toContain('route.guard.budget');
+      });
+    });
+
+    when('[t2] it is repaired now', () => {
+      const stdout = formatRouteGuardReviewPeerAbsorptionAck(
+        asInput({ severity: 'better', repair: 'now' }),
+      );
+      then('the default is not echoed, and the fix is asked for', () => {
+        expect(stdout).not.toContain('--repair');
+        expect(stdout).not.toContain('later =');
+        expect(stdout).toContain('fix, then re-arrive');
       });
     });
   });

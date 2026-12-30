@@ -5,10 +5,12 @@ import { genTempDir, given, then, useBeforeAll, when } from 'test-fns';
 import { pathToFileURL } from 'url';
 
 import { answerEveryPeerGiven } from '../../domain.operations/route/__test_assets__/answerEveryPeerGiven';
+import { asFulcrumProven } from '../../domain.operations/route/__test_assets__/asFulcrumProven';
 import { asStableGuardEmit } from '../../domain.operations/route/__test_assets__/asStableGuardEmit';
 import { asStderrSansPourAnnounce } from '../../domain.operations/route/__test_assets__/asStderrSansPourAnnounce';
 import { concedeEveryPeerConcern } from '../../domain.operations/route/__test_assets__/concedeEveryPeerConcern';
 import { countReviewerRuns } from '../../domain.operations/route/__test_assets__/countReviewerRuns';
+import { setStoneAsConcernAbsorbed } from '../../domain.operations/route/stones/setStoneAsConcernAbsorbed';
 
 /**
  * .what = acceptance tests for the entrance gate, driven through the real
@@ -466,8 +468,8 @@ describe('routeStoneSetFeedbackAbsorption.acceptance', () => {
 
       when('[t3b] the driver concedes the blocker, then re-runs', () => {
         const out = useBeforeAll(async () => {
-          // concede is the DEFAULT stance (S11): the reviewer is right, and the driver
-          //    will fix it. it keeps the concern in the tally and keeps the hold, so once
+          // here the reviewer is right, and the driver will fix it, so it concedes. that
+          //    keeps the concern in the tally, so once
           //    it is declared the lane re-runs and the round flows exactly as it did
           //    before the stance gate existed. the declaration is SETUP here — the
           //    subject under test remains the spawned `--as passed` — and it goes through
@@ -656,11 +658,21 @@ describe('routeStoneSetFeedbackAbsorption.acceptance', () => {
           expect(round.exitCode).toBeDefined();
           // a nitpick-only lane is rejected under --allow-nitpicks 0, so its nitpicks
           //    count and owe absorption — the composition gate refuses `--as absorbed`
-          //    until they are absorbed. concede needs no `.taken` (R1 fires on blockers only),
-          //    so "no `.taken` ever written" still holds.
-          await concedeEveryPeerConcern({
-            route: scene.tempDir,
+          //    until they are absorbed. a dispute is proven by its fulcrum rather than by the
+          //    `.taken`, so it is the one answer that leaves no `.taken` ever written.
+          const fulcrum = '.fulcrums/inventory.of=fulcrums.case=F001-shape.md';
+          fs.mkdirSync(path.join(scene.tempDir, '.fulcrums'));
+          fs.writeFileSync(
+            path.join(scene.tempDir, fulcrum),
+            asFulcrumProven({ disputes: 'cleanly/i001/nitpick.1' }),
+          );
+          await setStoneAsConcernAbsorbed({
             stone: '1.test',
+            route: scene.tempDir,
+            as: 'disputed',
+            with: 'cleanly',
+            about: 'nitpick.1',
+            why: fulcrum,
           });
           return runStoneSet({
             cwd: scene.tempDir,

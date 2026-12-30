@@ -16,8 +16,8 @@ itemizations of an enumerable concept, and **both take this one name.** the kind
 entry *carries*; the coordinates decide where each entry *sits*:
 
 ```
-inventory.of=fulcrums._.md              catalog.of=archetype._.md
-inventory.of=fulcrums.case=F14.md       catalog.of=archetype.kind=article.md
+inventory.of=fulcrums._.md               catalog.of=archetype._.md
+inventory.of=fulcrums.case=F014.md       catalog.of=archetype.kind=article.md
 ```
 
 **both files are owed, always.** a summary with no entries is a list wearing a manifest's name; an
@@ -81,19 +81,22 @@ when the members are **occurrences** rather than cells of a product — a fulcru
 an incident, a review round — the dimension is `case`:
 
 ```
-inventory.of=fulcrums._.md          # the axes: id, rework, status. the counts. the gaps
-inventory.of=fulcrums.case=F14.md   # one occurrence, its full record
-inventory.of=fulcrums.case=F15.md
+inventory.of=fulcrums._.md           # the axes: id, rework, status. the counts. the gaps
+inventory.of=fulcrums.case=F014.md   # one occurrence, its full record
+inventory.of=fulcrums.case=F015.md
 ```
 
 `case=` names the axis explicitly, so the id is an address rather than a bare label. `*.case=*.md`
 returns every occurrence.
 
+**an ordinal is padded to three digits**: `F002`, `F019`, `S001`, `CR001`. a plain sort then lists the
+occurrences in the order they arose; unpadded, `F19` lists ahead of `F2`.
+
 ### 🟡 an ordinal is not an id — it needs a slug beside it
 
 ```
-👎  case=F14                                        # F14 of WHAT?
-👍  case=F14-entoolment-ladder-is-fluid-rigid-solid
+👎  case=F014                                        # F014 of WHAT?
+👍  case=F014-entoolment-ladder-is-fluid-rigid-solid
 ```
 
 the two halves do different jobs, and to drop either costs a real property:
@@ -108,7 +111,7 @@ of the coordinate form and delivers none of what the form is for: the path is co
 you already know which number you want, which is the search the address was meant to retire.
 
 🟡 **join the two with a hyphen, never a dot.** a dot is the segment separator, so
-`case=F14.entoolment-ladder` parses as a second coordinate with no dimension — a bare position,
+`case=F014.entoolment-ladder` parses as a second coordinate with no dimension — a bare position,
 which this rule forbids outright.
 
 ## .the cues — when → then
@@ -189,7 +192,7 @@ ordinal, never to reconcile the three derivations**, and the path is now keyed o
 - entries with no `._.md` summary = **blocker** — the axes, the counts, and the gaps have no home
 - inconsistent dimension order across one itemization = **blocker** (the path stops being computable)
 - ordinal prefixes (`1.`, `2.`) on entries = **blocker** (order belongs in the summary)
-- an occurrence id that is a **bare ordinal** (`case=F14`) with no slug = **blocker** — the number
+- an occurrence id that is a **bare ordinal** (`case=F014`) with no slug = **blocker** — the number
   keeps the sequence and carries no sense, so the path is computable only by someone who already
   knows the answer
 - a forbidden cell with no file = **blocker** — the invariant needs its coordinate home too

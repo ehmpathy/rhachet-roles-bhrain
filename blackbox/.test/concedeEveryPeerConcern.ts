@@ -8,14 +8,13 @@ import { invokeRouteSkill } from './invokeRouteSkill';
 
 /**
  * .what = declares `--as conceded` on every concern the stone still owes a stance, with
- *         one real cli call per concern, exactly as a driver does by default after it
- *         answers a critique it will fix
+ *         one real cli call per concern, as a driver does once it has proven each one
+ *         real, and ours
  * .why = the entrance gate refuses a new review round while any concern stands
  *        undeclared, so any blackbox journey that drives more than one round must
  *        declare a stance between them — an answer alone no longer buys re-entry.
- *        concede is the DEFAULT stance (S11): it keeps the concern in the tally and
- *        keeps the hold, so the lane re-runs and the round flows as it did before the
- *        gate existed
+ *        it concedes, since that keeps the concern in the tally, so the lane re-runs
+ *        and the round flows as it did before the gate existed
  *
  * .note = 🔴 this is the blackbox twin of
  *         `src/domain.operations/route/__test_assets__/concedeEveryPeerConcern.ts`.

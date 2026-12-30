@@ -364,6 +364,11 @@ describe('routeStoneJudge.tally.acceptance', () => {
             //    `urgent` so the concern is KEPT in the tally (an `urgent` concession is not
             //    shed, S16): the driver commits to fix it, and the tally judge below still
             //    counts its 5 and blocks. this is the cross-hash undercount this case pins.
+            //    a concession is proven in the `.taken`, so the driver answers first.
+            await answerEveryPeerGiven({
+              route: scene.tempDir,
+              stone: '1.test',
+            });
             await concedeEveryPeerConcern({
               route: scene.tempDir,
               stone: '1.test',

@@ -33,6 +33,40 @@ review later. a block is what remains only when both of those are truly closed.
 you re-arrive and drive on after a best-guess. you do not wait for the human to confirm a
 fork you already flagged.
 
+## .rework and revoke — two axes, never one
+
+each fulcrum declares both, in the head of its entry:
+
+| axis | the question | positions |
+|---|---|---|
+| **rework** | what churn does a change cost? | `clean` · `dirty` |
+| **revoke** | once released, can the call be taken back? | `two-way` · `one-way` |
+
+the two are independent. a published term is a clean rename on the branch, and one-way once others
+use it. `rework` alone ranks that call `clean`, so the council would read it last, and by then the
+choice is gone.
+
+the pair picks the move:
+
+| rework | revoke | you |
+|---|---|---|
+| clean | two-way | best-guess, flag for the end |
+| dirty | two-way | `--as blocked`, last and named |
+| clean | one-way | best-guess, drive on; a human rules it before the release |
+| dirty | one-way | `--as blocked`, last and named; a human rules it before the release |
+
+- `revoke` is read as of the release the call rides in. before a release, every call can be taken
+  back; read as of today, each entry would say `two-way`
+- **`revoke` halts the release, never the drive.** an open `one-way` call at its release is a blocker
+- one-way: a notice sent · a public term others now use · a record deleted in prod · a private fact
+  in a public repo, where the push is the release
+- two-way: a feature behind a flag · a swapped default · an internal rename
+- unsure which → `one-way`. a needless ask costs a turn; a wrong guess is permanent
+
+🟡 **the `dirty` line does not bind a dispute.** a dispute of a reviewer's concern is a fulcrum too,
+and it never halts for a human: decide it, record it with how sure you are, and drive on. where its
+`revoke` says `one-way`, do not dispute at all. concede.
+
 ## .clean and dirty — the two positions on the rework axis
 
 a rework is **clean** when a later change can apply it without a teardown and without harm
@@ -71,6 +105,8 @@ a driver that reaches for `--as blocked` early or often has broken this rule. th
 - a block raised mid-drive, before other work is done
 - a block on a fork that a rename or default-swap could reverse
 - a "which do you prefer?" halt where a best-guess plus a rework offer would serve
+- a halt raised mid-drive because a call is `one-way` — that halts the release, not the drive
+- a halt to ask a human whether a reviewer's concern should be disputed
 
 each of these pulls the human before the autonomous path is spent. flag and drive instead.
 

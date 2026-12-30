@@ -25,13 +25,21 @@ describe('formatRouteGuardReviewPeerAbsorptionPrompt', () => {
         ],
       });
 
-      // 🔴 S11 — concede LEADS, and the order is the design. the default answer to a critique
-      //    is to fix it; to print the dispute first would teach the escalation as the norm
+      // 🔴 S11 — concede LEADS, and the order is the design: to print the dispute first would
+      //    teach the escalation as the norm
       then('concede is named before dispute', () => {
         const atConcede = stdout.indexOf('what to do — concede');
         const atDispute = stdout.indexOf('what to do — dispute');
         expect(atConcede).toBeGreaterThan(-1);
         expect(atDispute).toBeGreaterThan(atConcede);
+      });
+
+      // 🔴 the proof picks the answer, so a halt that called one the default would teach the
+      //    reflex the proof is there to stop
+      then('neither is called the default', () => {
+        expect(stdout).not.toContain('default');
+        expect(stdout).toContain('where it is real, and ours');
+        expect(stdout).toContain('where it is not');
       });
 
       then('the undeclared concerns are listed under the lane', () => {
@@ -50,6 +58,17 @@ describe('formatRouteGuardReviewPeerAbsorptionPrompt', () => {
       then('the taught DISPUTE carries its mandatory --why', () => {
         expect(stdout).toContain('--as disputed');
         expect(stdout).toContain('--why');
+      });
+
+      // 🔴 the choice is made here, so a repair that may wait is named here, with its cascade
+      then('a repair put off is taught, with the cascade it owes', () => {
+        expect(stdout).toContain('--repair later');
+        expect(stdout).toContain('- later: .cascades/CL00N-<slug>.md');
+      });
+
+      then('a dispute is never said to ask for a human now', () => {
+        expect(stdout).toContain('no human is asked now');
+        expect(stdout).not.toContain('you want a human');
       });
 
       then('the bytes a driver reads are pinned', () => {

@@ -1,0 +1,28 @@
+🦉 the way speaks for itself
+
+🗿 route.stone.set
+   ├─ stone = 1.vision
+   ├─ passage = allowed
+   ├─ guard
+   │  ├─ artifacts
+   │  ├─ reviews
+   │  │   ├─ r1: dimensional-decomposition (l1, 2/3)
+   │  │   │   ├─ approved 164.6s
+   │  │   │   ├─ 0 blockers ✓
+   │  │   │   ├─ 3 nitpicks 🟠
+   │  │   │   ├─ given: .behavior/v2026_12_29.feat-answer-proven-leftover-filed/.reviews/peer/1.vision._.review.i002.16892424451e472131.r001._.given.by_peer.dimensional-decomposition.md
+   │  │   │   └─ taken: .behavior/v2026_12_29.feat-answer-proven-leftover-filed/.reviews/peer/1.vision._.review.i002.16892424451e472131.r001._.taken.by_self.dimensional-decomposition.md
+   │  │   └─ r2: experience-coverage (l1, 2/3)
+   │  │       ├─ approved 113.8s
+   │  │       ├─ 0 blockers ✓
+   │  │       ├─ 2 nitpicks 🟠
+   │  │       ├─ given: .behavior/v2026_12_29.feat-answer-proven-leftover-filed/.reviews/peer/1.vision._.review.i002.16892424451e472131.r002._.given.by_peer.experience-coverage.md
+   │  │       └─ taken: .behavior/v2026_12_29.feat-answer-proven-leftover-filed/.reviews/peer/1.vision._.review.i002.16892424451e472131.r002._.taken.by_self.experience-coverage.md
+   │  └─ judges
+   │      ├─ j1: $rhachet run --repo bhrain --skill route.stone.judge --mechanism reviewed? --stone $stone --route $route --allow-blockers 0 --allow-nitpicks 7
+   │      │   └─ finished 3.2s ✓
+   │      └─ j2: $rhachet run --repo bhrain --skill route.stone.judge --mechanism approved? --stone $stone --route $route
+   │          └─ finished 2.2s ✓
+   │
+   └─ the way continues, run
+      └─ rhx route.drive

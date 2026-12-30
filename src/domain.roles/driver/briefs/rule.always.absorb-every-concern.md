@@ -27,21 +27,21 @@ reviewer.
 | the act | grain | what it is |
 |---|---|---|
 | **absorb a concern** | one concern | a disposition — `disputed` or `conceded` — with its argument |
-| **absorb the feedback** | the reviewer's given | the `.taken` — engages the reviewer as a whole |
+| **absorb the feedback** | the reviewer's given | `--as absorbed --that <reviewer>` |
 
-🔴 **the added gate: the `.taken` is REFUSED until each concern within it is absorbed.** you cannot
-absorb the feedback before you absorb each concern — the whole is accepted only once its parts are.
-the `.taken` is not retired; it gains a precondition.
+🔴 **the added gate: `--as absorbed` is REFUSED until each concern is absorbed.** the `.taken` comes
+before both: a concession is read from its section there.
 
 each concern's disposition carries its own argument:
 
 | the disposition | what it commits you to | where its argument lives |
 |---|---|---|
-| `conceded` — the default | fix it, run again | an optional `--why`, or the fix itself |
-| `disputed` — the escalation | shed it from the tally; the council rules | the fulcrum the `--why` path names — **required** |
+| `conceded` — real, and ours | repair it now, and run again; or later, where the three tests of a deferral allow | its `## blocker.N` section of the `.taken` |
+| `disputed` — not real, or not ours | shed it from the tally; the council rules | the fulcrum the `--why` path names — **required** |
 
-🟡 **concede-and-fix is the default; a dispute is an escalation** (`rule.always.concede-with-a-severity`,
-`S11`). reach for a dispute only where the concern is severe or recurs — never to skip the fix.
+🟡 **neither answer is the default.** the tests of `rule.always.prove-each-disposition` pick it, and
+the command refuses an answer whose tests are open or fail. to concede each point that sounds true
+grows a design and never converges; to dispute what you would rather not do ships the defect.
 
 ## .the moves
 
@@ -59,7 +59,7 @@ rhx route.stone.set --stone <stone> --as disputed  --with <reviewer> --about <co
 | when… | then… |
 |---|---|
 | a reviewer's given rejects | the strongest cue. every concern it enumerates owes an absorption before the round passes |
-| you would write the `.taken` to engage the reviewer "as a whole" | absorb each concern FIRST — the `.taken` is refused until you do. the whole is gated on its parts |
+| you would answer the reviewer "as a whole" | give each concern its own section and its own disposition. `--as absorbed` is refused until each has one |
 | you fix the code and re-arrive | 🔴 a fix is not an absorption. the debt is keyed to the concern — declare `conceded` on it, or the gate holds |
 | you disagree with one concern | `disputed`, with a fulcrum `--why`. the argument lives in the fulcrum, never in a second file |
 | an approved lane carries a nitpick that pushes the stone over the floor | you MAY absorb it — the judge tallies stone-wide (`define.invariant.review.peer.absorption.disputable-regardless-of-verdict`) |

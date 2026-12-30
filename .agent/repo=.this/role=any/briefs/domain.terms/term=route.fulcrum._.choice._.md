@@ -16,8 +16,8 @@ made.**
 it takes the itemization form every occurrence set takes:
 
 ```
-$route/.fulcrums/inventory.of=fulcrums._.md                # the SUMMARY — axes, counts, gaps
-$route/.fulcrums/inventory.of=fulcrums.case=F$n-$slug.md   # one ENTRY per fulcrum
+$route/.fulcrums/inventory.of=fulcrums._.md                 # the SUMMARY — axes, counts, gaps
+$route/.fulcrums/inventory.of=fulcrums.case=F00N-$slug.md   # one ENTRY per fulcrum
 ```
 
 ⇒ `case` is an **occurrence axis** — a drive's calls cannot be listed before the drive, so the
@@ -47,6 +47,17 @@ entry (*"the fork"* — option A vs option B, stated fairly), never a second wor
 | a call under **93% confidence** | the invented claim, the unverified premise, the n=1 generalization — **and the fork too** |
 
 ⇒ the floor is the broader trigger. the threshold is the wisher's, set 2026-08-30.
+
+## .the two axes
+
+each entry declares both in its head. they are independent, so neither is read from the other:
+
+| axis | the question | positions |
+|---|---|---|
+| `rework` | what churn does a change cost? | `clean` · `dirty` |
+| `revoke` | once released, can the call be taken back? | `two-way` · `one-way` |
+
+⇒ `rework` picks whether the drive halts; `revoke` picks whether the release does.
 
 ## .refs
 where the term composes declared contracts:
