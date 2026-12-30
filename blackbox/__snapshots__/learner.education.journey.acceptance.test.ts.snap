@@ -333,13 +333,11 @@ exports[`learner education journey, via rhx given: [case2] a repo with the learn
 "
 `;
 
-exports[`learner education journey, via rhx given: [case2] a repo with the learner linked, educated as a mod when: [t2] the mod holds a brief its boot spec never names, as case=8 walks it then: the refusal renders as the snapshot shows 1`] = `
-"✗ brain://repo=ambient/boot.md not written
-   ├─ ✋ ConstraintError: the mod of role=learner is refused: it holds briefs/rule.require.orphan-kernel.md, a path the role does not hold, and no say or ref names it
-   ├─ mod = .agent/repo=.mods/role=learner/
-   ├─ subject = briefs/rule.require.orphan-kernel.md
-   └─ fix = to shadow, move it to the held path; to add, say it in the mod boot.yml (always.briefs.say: [briefs/rule.require.orphan-kernel.md])
-"
+exports[`learner education journey, via rhx given: [case2] a repo with the learner linked, educated as a mod when: [t2] the mod holds a brief its boot spec never names, as case=8 walks it then: the notice renders as the snapshot shows 1`] = `
+"🧢 .agent/repo=.mods
+   └─ skipped, booted as published until cured
+      └─ role=learner — ✋ ConstraintError: the mod of role=learner is refused: it holds briefs/rule.require.orphan-kernel.md, a path the role does not hold, and no say or ref names it
+         └─ fix = to shadow, move it to the held path; to add, say it in the mod boot.yml (always.briefs.say: [briefs/rule.require.orphan-kernel.md])"
 `;
 
 exports[`learner education journey, via rhx given: [case3] a pursuit whose review asks for a second course, as case=9 walks it when: [t0] the first course is pushed, driven, and popped then: the pop renders as the snapshot shows 1`] = `

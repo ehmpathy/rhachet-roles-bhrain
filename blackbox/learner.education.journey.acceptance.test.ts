@@ -48,6 +48,16 @@ const asFramedOutput = (input: {
     .replace(/\b\d+(\.\d+)?s\b/g, '$ELAPSEDs');
 
 /**
+ * .what = the tree `rhx init` prints about the repo's mods, or '' when it prints none
+ * .why = init prints other trees beside it, which no claim here rests on
+ */
+const getModsNotice = (input: { stdout: string }): string =>
+  input.stdout
+    .replace(ANSI_COLOR, '')
+    .split('\n\n')
+    .find((block) => block.includes('🧢 .agent/repo=.mods')) ?? '';
+
+/**
  * .what = the stones of a course before `6.exit`, in route order
  */
 const STONES_OF_COURSE = [
@@ -698,41 +708,90 @@ describe('learner education journey, via rhx', () => {
       '[t2] the mod holds a brief its boot spec never names, as case=8 walks it',
       () => {
         const result = useThen('a render runs, then again once fixed', async () => {
+          const pursuit = fs.readdirSync(path.join(scene.tempDir, '.route'))[0]!;
           const orphanPath = path.join(
             scene.tempDir,
             modDir,
             'briefs',
             'rule.require.orphan-kernel.md',
           );
+
+          // one render, then the judge that graduation rests on, then what the role view has
+          const runRenderThenJudge = async () => {
+            const render = await runRhx({
+              cmd: 'npx rhx init --roles learner --hooks',
+              cwd: scene.tempDir,
+              home: scene.home,
+            });
+            const judge = await runRhx({
+              cmd: `npx rhx education.pursuit judge --criterion pedigree-stamped --route .route/${pursuit}`,
+              cwd: scene.tempDir,
+              home: scene.home,
+            });
+            const viewBriefsDir = path.join(
+              scene.tempDir,
+              '.agent/repo=bhrain/role=learner/briefs',
+            );
+            return {
+              render,
+              judge,
+              view: {
+                orphan: fs.existsSync(
+                  path.join(viewBriefsDir, 'rule.require.orphan-kernel.md'),
+                ),
+                pedigree: fs.existsSync(
+                  path.join(viewBriefsDir, 'education/pedigree._.md'),
+                ),
+              },
+            };
+          };
+
           fs.writeFileSync(orphanPath, '# rule.require.orphan-kernel\n');
-          const refused = await runRhx({
-            cmd: 'npx rhx init --roles learner --hooks',
-            cwd: scene.tempDir,
-            home: scene.home,
-          });
+          const skipped = await runRenderThenJudge();
           fs.rmSync(orphanPath);
-          const healed = await runRhx({
-            cmd: 'npx rhx init --roles learner --hooks',
-            cwd: scene.tempDir,
-            home: scene.home,
-          });
-          return { refused, healed };
+          const healed = await runRenderThenJudge();
+          return { skipped, healed };
         });
 
-        then('rhachet refuses the mod and names the unnamed brief', () => {
-          expect(result.refused.code).not.toEqual(0);
+        then('init exits 0, and names the mod it skipped, the brief, and the fix', () => {
+          expect(result.skipped.render.code).toEqual(0);
+          const notice = getModsNotice({ stdout: result.skipped.render.stdout });
+          expect(notice).toContain('skipped, booted as published until cured');
+          expect(notice).toContain('role=learner');
+          expect(notice).toContain('briefs/rule.require.orphan-kernel.md');
+          expect(notice).toContain('fix = ');
+        });
+
+        then('no file of the skipped mod is in the role view', () => {
+          expect(result.skipped.view).toEqual({ orphan: false, pedigree: false });
+        });
+
+        then('the judge blocks graduation, though the pedigree is stamped in the mod', () => {
           expect(
-            `${result.refused.stdout}\n${result.refused.stderr}`,
-          ).toContain('rule.require.orphan-kernel.md');
+            fs.existsSync(
+              path.join(scene.tempDir, modDir, 'briefs/education/pedigree._.md'),
+            ),
+          ).toEqual(true);
+          expect(result.skipped.judge.stdout).toContain('passed: false');
+          expect(result.skipped.judge.stdout).toContain(
+            'no clean render has reached the role',
+          );
         });
 
-        then('once the brief is gone, the render is clean again', () => {
-          expect(result.healed.code).toEqual(0);
+        then('once the brief is gone, so is the notice, and the judge passes', () => {
+          expect(result.healed.render.code).toEqual(0);
+          expect(result.healed.render.stdout).not.toContain('skipped, booted');
+          expect(result.healed.render.stdout).not.toContain('orphan-kernel');
+          expect(result.healed.view).toEqual({ orphan: false, pedigree: true });
+          expect(result.healed.judge.stdout).toContain('passed: true');
         });
 
-        then('the refusal renders as the snapshot shows', () => {
+        then('the notice renders as the snapshot shows', () => {
           expect(
-            asFramedOutput({ text: result.refused.stderr, scene }),
+            asFramedOutput({
+              text: getModsNotice({ stdout: result.skipped.render.stdout }),
+              scene,
+            }),
           ).toMatchSnapshot();
         });
       },

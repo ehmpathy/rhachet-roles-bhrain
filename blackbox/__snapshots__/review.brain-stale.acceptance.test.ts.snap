@@ -12,6 +12,7 @@ exports[`review.brain-stale.acceptance given: [case1] a guard or human names the
    │  ├─ openrouter/z-ai/pro
    │  ├─ openrouter/z-ai/flash
    │  ├─ openrouter/deepseek/flash/floor&speed=min50tps&privacy=full
+   │  ├─ openrouter/deepseek/flash/floor&speed=min50tps&privacy=full&sort=throughput
    │  ├─ openai/gpt/4o
    │  ├─ anthropic/claude/code
    │  ├─ anthropic/claude/code/haiku

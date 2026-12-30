@@ -707,7 +707,7 @@ exports[`roleBootClamps given: [case1] the learner role boot when: [t3] the real
 exports[`roleBootClamps given: [case1] the learner role boot when: [t4] it boots in the form a seat boots it then: its seat payload is pinned, so growth is a snapshot diff 1`] = `
 {
   "budget": 10000,
-  "payload": 9928,
+  "payload": 9929,
 }
 `;
 
@@ -1374,7 +1374,7 @@ exports[`roleBootClamps given: [case2] the driver role boot when: [t3] the real 
 exports[`roleBootClamps given: [case2] the driver role boot when: [t4] it boots in the form a seat boots it then: its seat payload is pinned, so growth is a snapshot diff 1`] = `
 {
   "budget": 10000,
-  "payload": 9969,
+  "payload": 9977,
 }
 `;
 
@@ -1798,7 +1798,7 @@ exports[`roleBootClamps given: [case3] the librarian role boot when: [t3] the re
 exports[`roleBootClamps given: [case3] the librarian role boot when: [t4] it boots in the form a seat boots it then: its seat payload is pinned, so growth is a snapshot diff 1`] = `
 {
   "budget": 5000,
-  "payload": 4964,
+  "payload": 4971,
 }
 `;
 

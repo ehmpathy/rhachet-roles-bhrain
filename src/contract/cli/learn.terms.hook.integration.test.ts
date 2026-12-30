@@ -242,6 +242,8 @@ const getSettingsRaw = (input: { repo: string }): string =>
  * .what = the line diff between two texts, as a reviewer reads it, with no path headers
  * .why = the toggle's promise is a diff of its own block alone; the clamp reads the diff git
  *        itself computes, never a parsed compare that cannot see a reformat
+ * .note = where the block starts is masked: rhachet writes the settings above it, so its next
+ *         release moves the line. the counts of lines, and each line of the block, stay pinned
  */
 const getLineDiff = (input: {
   before: string;
@@ -260,7 +262,8 @@ const getLineDiff = (input: {
   return result.stdout
     .split('\n')
     .filter((line) => !/^(diff |index |--- |\+\+\+ )/.test(line))
-    .join('\n');
+    .join('\n')
+    .replace(/^@@ -\d+(,\d+)? \+\d+(,\d+)? @@/gm, '@@ -$LINE$1 +$LINE$2 @@');
 };
 
 /**

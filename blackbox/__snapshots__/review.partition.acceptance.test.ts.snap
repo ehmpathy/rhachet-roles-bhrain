@@ -129,7 +129,8 @@ options:
    ├── ↻ anthropic/claude/code/opus
    ├── ↻ anthropic/claude/code/haiku
    ├── ↻ anthropic/claude/code/sonnet
-   └── ○ openrouter/deepseek/flash/floor&speed=min50tps&privacy=full
+   ├── ○ openrouter/deepseek/flash/floor&speed=min50tps&privacy=full
+   └── ○ openrouter/deepseek/flash/floor&speed=min50tps&privacy=full&sort=throughput
 "
 `;
 

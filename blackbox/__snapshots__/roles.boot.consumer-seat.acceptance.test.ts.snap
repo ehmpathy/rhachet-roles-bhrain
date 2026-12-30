@@ -45,11 +45,11 @@ exports[`roles.boot.consumer-seat.acceptance given: [case1] a consumer repo that
   │   └── skills = 0
   │       ├── say = 0
   │       └── ref = 0
-  ├── tokens = 9,928 (full emitted payload, o200k_base)
-  └── budget = 9,928 / 10,000 tokens (99% used)"
+  ├── tokens = 9,929 (full emitted payload, o200k_base)
+  └── budget = 9,929 / 10,000 tokens (99% used)"
 `;
 
-exports[`roles.boot.consumer-seat.acceptance given: [case1] a consumer repo that links the learner role when: [t1] the consumer costs its boot specs then: the linked spec reads as linked, under its budget 1`] = `"9,928 / 10,000 tokens (99%)  .agent/repo=bhrain/role=learner/boot.yml (linked)"`;
+exports[`roles.boot.consumer-seat.acceptance given: [case1] a consumer repo that links the learner role when: [t1] the consumer costs its boot specs then: the linked spec reads as linked, under its budget 1`] = `"9,929 / 10,000 tokens (99%)  .agent/repo=bhrain/role=learner/boot.yml (linked)"`;
 
 exports[`roles.boot.consumer-seat.acceptance given: [case2] a consumer repo that links the driver role when: [t0] the consumer boots the linked role then: its booted say paths, briefs and skills, match the snapshot 1`] = `
 {
@@ -96,11 +96,11 @@ exports[`roles.boot.consumer-seat.acceptance given: [case2] a consumer repo that
   │   └── skills = 1
   │       ├── say = 1
   │       └── ref = 0
-  ├── tokens = 9,923 (full emitted payload, o200k_base)
-  └── budget = 9,923 / 10,000 tokens (99% used)"
+  ├── tokens = 9,931 (full emitted payload, o200k_base)
+  └── budget = 9,931 / 10,000 tokens (99% used)"
 `;
 
-exports[`roles.boot.consumer-seat.acceptance given: [case2] a consumer repo that links the driver role when: [t1] the consumer costs its boot specs then: the linked spec reads as linked, under its budget 1`] = `"9,923 / 10,000 tokens (99%)  .agent/repo=bhrain/role=driver/boot.yml (linked)"`;
+exports[`roles.boot.consumer-seat.acceptance given: [case2] a consumer repo that links the driver role when: [t1] the consumer costs its boot specs then: the linked spec reads as linked, under its budget 1`] = `"9,931 / 10,000 tokens (99%)  .agent/repo=bhrain/role=driver/boot.yml (linked)"`;
 
 exports[`roles.boot.consumer-seat.acceptance given: [case3] a consumer repo that links the librarian role when: [t0] the consumer boots the linked role then: its booted say paths, briefs and skills, match the snapshot 1`] = `
 {
@@ -129,8 +129,8 @@ exports[`roles.boot.consumer-seat.acceptance given: [case3] a consumer repo that
   │   └── skills = 0
   │       ├── say = 0
   │       └── ref = 0
-  ├── tokens = 4,964 (full emitted payload, o200k_base)
-  └── budget = 4,964 / 5,000 tokens (99% used)"
+  ├── tokens = 4,971 (full emitted payload, o200k_base)
+  └── budget = 4,971 / 5,000 tokens (99% used)"
 `;
 
-exports[`roles.boot.consumer-seat.acceptance given: [case3] a consumer repo that links the librarian role when: [t1] the consumer costs its boot specs then: the linked spec reads as linked, under its budget 1`] = `"4,964 / 5,000 tokens (99%)  .agent/repo=bhrain/role=librarian/boot.yml (linked)"`;
+exports[`roles.boot.consumer-seat.acceptance given: [case3] a consumer repo that links the librarian role when: [t1] the consumer costs its boot specs then: the linked spec reads as linked, under its budget 1`] = `"4,971 / 5,000 tokens (99%)  .agent/repo=bhrain/role=librarian/boot.yml (linked)"`;
