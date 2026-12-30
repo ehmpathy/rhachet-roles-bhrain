@@ -17,6 +17,7 @@ const asInput = (
   why: null,
   severity: null,
   repair: null,
+  cascade: null,
   meter: { level: 1, rounds: 2, budget: 4 },
   concernsLeft: 0,
   concernNextOnLane: null,
@@ -810,8 +811,15 @@ describe('formatRouteGuardReviewPeerAbsorptionAck', () => {
   given('[case9] a CONCEDE put off, its repair filed in a cascade', () => {
     when('[t0] it is the last concern the stone owed', () => {
       const stdout = formatRouteGuardReviewPeerAbsorptionAck(
-        asInput({ severity: 'better', repair: 'later' }),
+        asInput({
+          severity: 'better',
+          repair: 'later',
+          cascade: '.cascades/CL001-audit-field-name.md',
+        }),
       );
+      then('it names the file the repair waits in', () => {
+        expect(stdout).toContain('later = .cascades/CL001-audit-field-name.md');
+      });
 
       // 🔴 clamp. it said `fix, then re-arrive` of a repair the driver had just put off
       then('it asks for no fix of what was put off', () => {
@@ -844,6 +852,7 @@ describe('formatRouteGuardReviewPeerAbsorptionAck', () => {
       );
       then('the default is not echoed, and the fix is asked for', () => {
         expect(stdout).not.toContain('--repair');
+        expect(stdout).not.toContain('later =');
         expect(stdout).toContain('fix, then re-arrive');
       });
     });

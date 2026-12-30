@@ -396,10 +396,10 @@ exports[`driver.route.exhausted-all-better given: [case3] two lanes exhausted, f
    │     a \`better\` one may wait: add --repair later, and name its cascade
    │     in that section: - later: .cascades/CL00N-<slug>.md
    │
-   └─ what to do — dispute, where it is not
+   └─ what to do — dispute, where it is not real, or not ours
       └─ this ONE concern is fine to continue, and a fulcrum you author proves
          it: the concern is not reachable, or not rational, or not relevant.
-         no human is asked now. a council may read the fulcrum at the close.
+         no human is asked now. the council will read the fulcrum at the close.
 
          rhx route.stone.set --stone 1.vision \\
            --as disputed --with <slug> --about <concern> \\

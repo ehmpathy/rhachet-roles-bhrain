@@ -94,6 +94,9 @@ describe('formatRouteDriveNeedsApproval', () => {
         expect(stdout).toContain('cascades, to send at the shipgate');
         expect(stdout).not.toContain('disputes under');
       });
+      then('the halt matches the snapshot', () => {
+        expect(stdout).toMatchSnapshot();
+      });
     });
 
     when('[t4] only a dispute is open', () => {
@@ -106,6 +109,9 @@ describe('formatRouteDriveNeedsApproval', () => {
         expect(stdout).toContain('disputes under 90%');
         expect(stdout).not.toContain('cascades, to send');
       });
+      then('the halt matches the snapshot', () => {
+        expect(stdout).toMatchSnapshot();
+      });
     });
 
     when('[t5] a cascade names no repo', () => {
@@ -116,6 +122,9 @@ describe('formatRouteDriveNeedsApproval', () => {
       });
       then('its repo reads as unknown, never as absent from the list', () => {
         expect(stdout).toContain('CL001-audit-field-name   later   ?');
+      });
+      then('the halt matches the snapshot', () => {
+        expect(stdout).toMatchSnapshot();
       });
     });
   });

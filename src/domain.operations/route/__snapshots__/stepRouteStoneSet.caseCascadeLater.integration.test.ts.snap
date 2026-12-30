@@ -13,7 +13,7 @@ exports[`stepRouteStoneSet.caseCascadeLater given: [case1] a driver arrives when
 exports[`stepRouteStoneSet.caseCascadeLater given: [case1] a driver arrives when: [t4] a CL filed by own eye says pointless: yes then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: CL002-retry-backoff cannot wait: it says pointless: yes
    ├─ in: .cascades/CL002-retry-backoff.md
-   ├─ pointless    yes
+   ├─ pointless    yes   is it more work to explain and run later than to do now?
    └─ repair it now, and say so at its head, then arrive again
       └─ task: dropped. repaired in <where>"
 `;

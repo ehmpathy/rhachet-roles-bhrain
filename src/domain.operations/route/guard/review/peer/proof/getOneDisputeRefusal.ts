@@ -73,10 +73,14 @@ export const getOneDisputeRefusal = async (input: {
   }).command;
   // every line the concession is asked for is printed: a driver who meant to dispute has a
   // `[REFUTE]` alone in the .taken, so one line of the four would earn a second refusal
-  const asWayToConcede = (lines: string[]): TreeLeaf => ({
-    line: `concede it, with these lines under \`## ${about}\` in the .taken`,
-    children: [...lines, concede],
-  });
+  // .note = the lines go in a doc and the command in a shell, so each has a branch of its own
+  const asWayToConcede = (lines: string[]): TreeLeaf[] => [
+    {
+      line: `write these lines under \`## ${about}\` in the .taken`,
+      children: lines,
+    },
+    { line: 'then concede it', children: [concede] },
+  ];
   const wayToConcede = asWayToConcede([
     ...PROOF_KEYS_OF_CONCERN.map((key) => `- ${key}: <yes or no, and why>`),
     '- reckless: yes. <why a dispute would harm>',
@@ -89,8 +93,12 @@ export const getOneDisputeRefusal = async (input: {
       headline: `${about} cannot be disputed: its fulcrum says the call cannot be taken back`,
       leaves: [
         from,
-        asRefusalFact({ key: 'revoke', value: 'one-way → reckless: yes' }),
-        wayToConcede,
+        asRefusalFact({
+          key: 'revoke',
+          value: revoke,
+          why: 'so to dispute it would be reckless',
+        }),
+        ...wayToConcede,
       ],
     });
 
@@ -161,7 +169,7 @@ export const getOneDisputeRefusal = async (input: {
       headline: `${about} cannot be disputed: reachable, rational, and relevant each say yes`,
       leaves: [
         from,
-        asWayToConcede(three.map((one) => `- ${one.key}: ${one.value}`)),
+        ...asWayToConcede(three.map((one) => `- ${one.key}: ${one.value}`)),
       ],
     });
 
@@ -181,10 +189,12 @@ export const getOneDisputeRefusal = async (input: {
       // what an orphaned line says after its yes or no is judged below, by the cascade it names
       { ...orphaned, why: orphaned.value },
     ],
-    where: reckless
-      ? 'below its head (or, for reckless, say at its head whether the call can be taken back: `revoke: two-way | one-way`)'
-      : 'below its head',
+    where: 'below its head',
     form: 'body',
+    also:
+      reckless?.answer === 'open'
+        ? 'a `revoke: two-way | one-way` at its head answers reckless too'
+        : null,
   });
   if (gap) return gap;
 
@@ -195,7 +205,7 @@ export const getOneDisputeRefusal = async (input: {
       leaves: [
         from,
         asRefusalFact({ key: 'reckless', value: 'yes', why: reckless.why }),
-        wayToConcede,
+        ...wayToConcede,
       ],
     });
   if (baseless.answer === 'yes')

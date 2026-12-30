@@ -1,7 +1,7 @@
 ---
 from: mech-decode-friction/i001/blocker.3
 repo: ehmpathy/rhachet-roles-ehmpathy
-task: null
+task: ehmpathy/rhachet-roles-ehmpathy#1949
 ---
 # the two decode-friction rules name what they do not reach
 

@@ -54,10 +54,11 @@ note:
   --as overruled bypasses reviewed? judge thresholds for overzealous reviewers
   --as forced is shorthand for --as approved + --as overruled
   neither --as conceded nor --as disputed is the default: each is read from the doc that explains it
-    conceded  its section in the .taken (## blocker.1) says yes, and why, to each of
+    conceded  under ## blocker.1 in the .taken: yes, and why, to each of
               reachable, rational, relevant
-    disputed  its fulcrum says no to one of those three, and to each of baseless, reckless
-              (or revoke: two-way at its head), orphaned; its head has disputes and confidence
+    disputed  at the head of its fulcrum: disputes, confidence, and revoke: two-way
+              below its head: no, and why, to one of those three
+              below its head: no, and why, to each of baseless, orphaned
     what is absent or does not fit is refused, and the way out is printed
 
 examples:

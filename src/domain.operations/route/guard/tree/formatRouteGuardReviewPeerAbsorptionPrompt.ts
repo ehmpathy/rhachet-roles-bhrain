@@ -117,14 +117,14 @@ export const formatRouteGuardReviewPeerAbsorptionPrompt = (input: {
   lines.push(`   │`);
 
   // the dispute second, and it costs more to read because it costs more to take
-  lines.push(`   └─ what to do — dispute, where it is not`);
+  lines.push(`   └─ what to do — dispute, where it is not real, or not ours`);
   lines.push(
     ...asBranchBodyLines({
       indent: `      `,
       body: [
         `this ONE concern is fine to continue, and a fulcrum you author proves`,
         `it: the concern is not reachable, or not rational, or not relevant.`,
-        `no human is asked now. a council may read the fulcrum at the close.`,
+        `no human is asked now. the council will read the fulcrum at the close.`,
         ``,
         `${dispute.head} \\`,
         `  ${dispute.stance} \\`,

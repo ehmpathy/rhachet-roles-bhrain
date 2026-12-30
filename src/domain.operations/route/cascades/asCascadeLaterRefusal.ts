@@ -2,6 +2,7 @@ import { asDocWithHead } from '@src/domain.operations/route/asDocWithHead';
 import {
   asProofAnswer,
   PROOF_KEYS_OF_DEFERRAL,
+  PROOF_QUESTIONS,
 } from '@src/domain.operations/route/proof/asProofAnswer';
 import { asProofGapRefusal } from '@src/domain.operations/route/proof/asProofGapRefusal';
 import type { TreeLeaf } from '@src/infra/cli/asTreeLeaves';
@@ -34,6 +35,7 @@ export const asCascadeLaterRefusal = (input: {
     answers,
     where: 'at its head',
     form: 'head',
+    also: null,
   });
   if (gap) return gap;
 
@@ -43,8 +45,14 @@ export const asCascadeLaterRefusal = (input: {
     headline: `${name} cannot wait: it says ${said.map((one) => `${one.key}: yes`).join(', ')}`,
     leaves: [
       `in: ${input.path}`,
+      // a head owes no why, and `pointless` alone reads as "this work is pointless". so where no
+      // why was written, the question it said yes to is printed
       ...said.map((one) =>
-        asRefusalFact({ key: one.key, value: 'yes', why: one.why }),
+        asRefusalFact({
+          key: one.key,
+          value: 'yes',
+          why: one.why ?? PROOF_QUESTIONS[one.key],
+        }),
       ),
       input.wayOut,
     ],

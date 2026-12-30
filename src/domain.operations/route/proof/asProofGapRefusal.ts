@@ -24,6 +24,8 @@ export const asProofGapRefusal = (input: {
   where: string;
   /** a line at a doc's head owes its yes or no alone; a line in its body owes a why too */
   form: 'head' | 'body';
+  /** another place that answers an open question, said ahead of the way out; null where none is */
+  also: string | null;
 }): string | null => {
   const from = `in: ${input.path}`;
   // the line to write, drawn with no answer in it: one that said `no` would answer for the driver
@@ -47,10 +49,10 @@ export const asProofGapRefusal = (input: {
       ],
     });
 
-  // a question with no answer: each is listed, so one pass answers them all, and the line to write
-  // is drawn: `reachable yes` and `rational - yes` are answers a driver wrote and no key finds
-  const open = input.answers.find((one) => one.answer === 'open');
-  if (open)
+  // a question with no answer: each is listed, and each line to write is drawn, so one pass answers
+  // them all: `reachable yes` and `rational - yes` are answers a driver wrote and no key finds
+  const open = input.answers.filter((one) => one.answer === 'open');
+  if (open.length > 0)
     return asRefusalTree({
       headline: `${input.subject} has not been considered in full`,
       leaves: [
@@ -62,9 +64,10 @@ export const asProofGapRefusal = (input: {
               : { key: one.key, value: one.answer },
           ),
         ),
+        ...(input.also ? [input.also] : []),
         {
           line: `answer each ${input.where}, with a yes or a no${input.form === 'body' ? ' and why' : ''}, then run this again`,
-          children: [asLineOwed({ key: open.key })],
+          children: open.map(asLineOwed),
         },
       ],
     });

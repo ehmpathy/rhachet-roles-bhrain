@@ -319,6 +319,7 @@ exports[`formatRouteGuardReviewPeerAbsorptionAck given: [case9] a CONCEDE put of
    ├─ stone = 5.1.execution
    ├─ with  = mechanic (l1), 2 rounds, 4 budget — 2 rounds left
    ├─ about = blocker.1 — the last concern this lane owed
+   ├─ later = .cascades/CL001-audit-field-name.md
    │
    └─ it is put off, and its repair waits in its cascade
       ├─ 1. now absorb mechanic as a whole — each of its concerns carries a stance

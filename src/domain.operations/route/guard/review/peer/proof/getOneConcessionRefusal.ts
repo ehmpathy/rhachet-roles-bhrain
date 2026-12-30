@@ -74,6 +74,7 @@ export const getOneConcessionRefusal = async (input: {
     answers,
     where: `under \`## ${about}\``,
     form: 'body',
+    also: null,
   });
   if (gap) return gap;
 
@@ -93,6 +94,7 @@ export const getOneConcessionRefusal = async (input: {
       answers: [reckless],
       where: `under \`## ${about}\``,
       form: 'body',
+      also: null,
     });
     if (gapOfExcuse) return gapOfExcuse;
   }

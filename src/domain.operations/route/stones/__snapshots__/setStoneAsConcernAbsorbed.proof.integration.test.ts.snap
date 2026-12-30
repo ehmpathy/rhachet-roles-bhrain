@@ -7,7 +7,8 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case1] a concession
    ├─ rational     ?   is its chance well above zero?
    ├─ relevant     ?   is it inside the scope, or exposed by it?
    └─ answer each under \`## blocker.1\`, with a yes or a no and why, then run this again
-      └─ - rational: <yes or no, and why>"
+      ├─ - rational: <yes or no, and why>
+      └─ - relevant: <yes or no, and why>"
 `;
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case1] a concession, repaired now when: [t3] relevant says no then: the refusal matches the snapshot 1`] = `
@@ -65,13 +66,19 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case1] a concession
 
 answer first, then dispose each concern, then absorb:
   1. write <route>/.reviews/peer/1.vision._.review.i001.<hash>.r001._.taken.by_self.architect.md
-     └─ one section per concern, titled \`## blocker.1\`: [REPAIR] or [REFUTE],
-        then \`- reachable: …\`, \`- rational: …\`, \`- relevant: …\`, each yes or no, and why
+     └─ with one section per concern, such as
+        ├─ ## blocker.1
+        ├─ [REPAIR] <what you changed>, or [REFUTE] <why it is not real, or not ours>
+        ├─ - reachable: <yes or no, and why>
+        ├─ - rational: <yes or no, and why>
+        └─ - relevant: <yes or no, and why>
   2. once per concern — 1 blocker:
-     ├─ rhx route.stone.set --stone 1.vision \\
-     │    --as conceded --with architect --about <concern> --severity better|urgent
-     └─ rhx route.stone.set --stone 1.vision \\
-          --as disputed --with architect --about <concern> --why <fulcrum-path>
+     ├─ concede it, where it is real, and ours
+     │  └─ rhx route.stone.set --stone 1.vision \\
+     │       --as conceded --with architect --about <concern> --severity better|urgent
+     └─ or dispute it, where it is not real, or not ours
+        └─ rhx route.stone.set --stone 1.vision \\
+             --as disputed --with architect --about <concern> --why <fulcrum-path>
   3. rhx route.stone.set --stone 1.vision --as absorbed --that architect"
 `;
 
@@ -153,13 +160,19 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession
 
 answer first, then dispose each concern, then absorb:
   1. write <route>/.reviews/peer/1.vision._.review.i001.<hash>.r001._.taken.by_self.architect.md
-     └─ one section per concern, titled \`## blocker.1\`: [REPAIR] or [REFUTE],
-        then \`- reachable: …\`, \`- rational: …\`, \`- relevant: …\`, each yes or no, and why
+     └─ with one section per concern, such as
+        ├─ ## blocker.1
+        ├─ [REPAIR] <what you changed>, or [REFUTE] <why it is not real, or not ours>
+        ├─ - reachable: <yes or no, and why>
+        ├─ - rational: <yes or no, and why>
+        └─ - relevant: <yes or no, and why>
   2. once per concern — 1 blocker:
-     ├─ rhx route.stone.set --stone 1.vision \\
-     │    --as conceded --with architect --about <concern> --severity better|urgent
-     └─ rhx route.stone.set --stone 1.vision \\
-          --as disputed --with architect --about <concern> --why <fulcrum-path>
+     ├─ concede it, where it is real, and ours
+     │  └─ rhx route.stone.set --stone 1.vision \\
+     │       --as conceded --with architect --about <concern> --severity better|urgent
+     └─ or dispute it, where it is not real, or not ours
+        └─ rhx route.stone.set --stone 1.vision \\
+             --as disputed --with architect --about <concern> --why <fulcrum-path>
   3. rhx route.stone.set --stone 1.vision --as absorbed --that architect"
 `;
 
@@ -180,7 +193,9 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession
    ├─ pointless    ?   is it more work to explain and run later than to do now?
    ├─ bothersome   ?   does it make instant rework of what is still greenfield?
    └─ answer each at its head, with a yes or a no, then run this again
-      └─ hazardous: <yes or no>"
+      ├─ hazardous: <yes or no>
+      ├─ pointless: <yes or no>
+      └─ bothersome: <yes or no>"
 `;
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession, put off when: [t8.3] the cascade is the template of its short form, as shipped then: the refusal matches the snapshot 1`] = `
@@ -190,7 +205,9 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession
    ├─ pointless    ?   is it more work to explain and run later than to do now?
    ├─ bothersome   ?   does it make instant rework of what is still greenfield?
    └─ answer each at its head, with a yes or a no, then run this again
-      └─ hazardous: <yes or no>"
+      ├─ hazardous: <yes or no>
+      ├─ pointless: <yes or no>
+      └─ bothersome: <yes or no>"
 `;
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession, put off when: [t8] the cascade leaves one of its three open then: the refusal matches the snapshot 1`] = `
@@ -200,7 +217,8 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession
    ├─ pointless    ?   is it more work to explain and run later than to do now?
    ├─ bothersome   ?   does it make instant rework of what is still greenfield?
    └─ answer each at its head, with a yes or a no, then run this again
-      └─ pointless: <yes or no>"
+      ├─ pointless: <yes or no>
+      └─ bothersome: <yes or no>"
 `;
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t2.1] its fulcrum has a revoke that is neither word then: the refusal matches the snapshot 1`] = `
@@ -213,12 +231,13 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t2] its fulcrum says revoke: one-way then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: blocker.1 cannot be disputed: its fulcrum says the call cannot be taken back
    ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
-   ├─ revoke       one-way → reckless: yes
-   └─ concede it, with these lines under \`## blocker.1\` in the .taken
-      ├─ - reachable: <yes or no, and why>
-      ├─ - rational: <yes or no, and why>
-      ├─ - relevant: <yes or no, and why>
-      ├─ - reckless: yes. <why a dispute would harm>
+   ├─ revoke       one-way   so to dispute it would be reckless
+   ├─ write these lines under \`## blocker.1\` in the .taken
+   │  ├─ - reachable: <yes or no, and why>
+   │  ├─ - rational: <yes or no, and why>
+   │  ├─ - relevant: <yes or no, and why>
+   │  └─ - reckless: yes. <why a dispute would harm>
+   └─ then concede it
       └─ rhx route.stone.set --stone 1.vision --as conceded --with architect --about blocker.1 --severity better|urgent"
 `;
 
@@ -226,11 +245,12 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 "✋ ConstraintError: blocker.1 cannot be disputed: it is reckless
    ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
    ├─ reckless     yes   a lost board is lost
-   └─ concede it, with these lines under \`## blocker.1\` in the .taken
-      ├─ - reachable: <yes or no, and why>
-      ├─ - rational: <yes or no, and why>
-      ├─ - relevant: <yes or no, and why>
-      ├─ - reckless: yes. <why a dispute would harm>
+   ├─ write these lines under \`## blocker.1\` in the .taken
+   │  ├─ - reachable: <yes or no, and why>
+   │  ├─ - rational: <yes or no, and why>
+   │  ├─ - relevant: <yes or no, and why>
+   │  └─ - reckless: yes. <why a dispute would harm>
+   └─ then concede it
       └─ rhx route.stone.set --stone 1.vision --as conceded --with architect --about blocker.1 --severity better|urgent"
 `;
 
@@ -292,10 +312,11 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t6] each of the first three says yes then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: blocker.1 cannot be disputed: reachable, rational, and relevant each say yes
    ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
-   └─ concede it, with these lines under \`## blocker.1\` in the .taken
-      ├─ - reachable: yes. a deploy ends the process between two writes (cancel.ts:12)
-      ├─ - rational: yes. three deploys a day
-      ├─ - relevant: yes. "its board is free"
+   ├─ write these lines under \`## blocker.1\` in the .taken
+   │  ├─ - reachable: yes. a deploy ends the process between two writes (cancel.ts:12)
+   │  ├─ - rational: yes. three deploys a day
+   │  └─ - relevant: yes. "its board is free"
+   └─ then concede it
       └─ rhx route.stone.set --stone 1.vision --as conceded --with architect --about blocker.1 --severity better|urgent"
 `;
 
@@ -306,7 +327,8 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
    ├─ baseless     no
    ├─ reckless     ?   if you are wrong, is the harm one that cannot be undone?
    ├─ orphaned     no
-   └─ answer each below its head (or, for reckless, say at its head whether the call can be taken back: \`revoke: two-way | one-way\`), with a yes or a no and why, then run this again
+   ├─ a \`revoke: two-way | one-way\` at its head answers reckless too
+   └─ answer each below its head, with a yes or a no and why, then run this again
       └─ - reckless: <yes or no, and why>"
 `;
 
@@ -319,7 +341,8 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
    ├─ baseless     no
    ├─ orphaned     no
    └─ answer each below its head, with a yes or a no and why, then run this again
-      └─ - rational: <yes or no, and why>"
+      ├─ - rational: <yes or no, and why>
+      └─ - relevant: <yes or no, and why>"
 `;
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t12.1] the cascade it names is a CL then: the refusal matches the snapshot 1`] = `

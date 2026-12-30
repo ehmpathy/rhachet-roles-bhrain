@@ -38,3 +38,60 @@ exports[`formatRouteDriveNeedsApproval given: [case1] a route at its approval ha
       └─ once they do, run
          └─ rhx route.stone.set --stone 5.1.execution --as passed"
 `;
+
+exports[`formatRouteDriveNeedsApproval given: [case1] a route at its approval halt when: [t3] only a cascade is open then: the halt matches the snapshot 1`] = `
+"🦉 where were we?
+
+🗿 route.drive
+   ├─ where do we go?
+   │  ├─ route = .behavior/v2026_12_29.cancel-lesson
+   │  └─ stone = 5.1.execution
+   │
+   └─ halted, human approval required
+      ├─ cascades, to send at the shipgate
+      │  └─ CL001-audit-field-name   later   ehmpathy/svc-audit
+      │
+      ├─ please ask a human to
+      │  └─ rhx route.stone.set --stone 5.1.execution --as approved
+      │
+      └─ once they do, run
+         └─ rhx route.stone.set --stone 5.1.execution --as passed"
+`;
+
+exports[`formatRouteDriveNeedsApproval given: [case1] a route at its approval halt when: [t4] only a dispute is open then: the halt matches the snapshot 1`] = `
+"🦉 where were we?
+
+🗿 route.drive
+   ├─ where do we go?
+   │  ├─ route = .behavior/v2026_12_29.cancel-lesson
+   │  └─ stone = 5.1.execution
+   │
+   └─ halted, human approval required
+      ├─ disputes under 90%
+      │  └─ F07-email-not-in-promise   70%   rules-lane/i3/blocker.3
+      │
+      ├─ please ask a human to
+      │  └─ rhx route.stone.set --stone 5.1.execution --as approved
+      │
+      └─ once they do, run
+         └─ rhx route.stone.set --stone 5.1.execution --as passed"
+`;
+
+exports[`formatRouteDriveNeedsApproval given: [case1] a route at its approval halt when: [t5] a cascade names no repo then: the halt matches the snapshot 1`] = `
+"🦉 where were we?
+
+🗿 route.drive
+   ├─ where do we go?
+   │  ├─ route = .behavior/v2026_12_29.cancel-lesson
+   │  └─ stone = 5.1.execution
+   │
+   └─ halted, human approval required
+      ├─ cascades, to send at the shipgate
+      │  └─ CL001-audit-field-name   later   ?
+      │
+      ├─ please ask a human to
+      │  └─ rhx route.stone.set --stone 5.1.execution --as approved
+      │
+      └─ once they do, run
+         └─ rhx route.stone.set --stone 5.1.execution --as passed"
+`;

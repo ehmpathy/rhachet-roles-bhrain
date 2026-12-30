@@ -16,6 +16,18 @@ describe('asCascadeLaterRefusal', () => {
     ).toEqual(null);
   });
 
+  // 🔴 clamp. `pointless    yes` alone reads as "this work is pointless", so a driver would drop it
+  test('a `yes` with no why prints the question it said yes to', () => {
+    const refusal = asRefusal([
+      'hazardous: no',
+      'pointless: yes',
+      'bothersome: no',
+    ]);
+    expect(refusal).toContain(
+      'pointless    yes   is it more work to explain and run later than to do now?',
+    );
+  });
+
   const REFUSED = [
     {
       description: 'one `yes` cannot wait, and is named with its why',

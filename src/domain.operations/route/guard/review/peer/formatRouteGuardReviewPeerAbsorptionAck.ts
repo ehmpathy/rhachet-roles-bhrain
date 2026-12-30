@@ -265,6 +265,8 @@ export const formatRouteGuardReviewPeerAbsorptionAck = (input: {
   severity: 'better' | 'urgent' | null;
   /** when the concession is repaired: 'now', or 'later' in its cascade. null on a dispute */
   repair: 'now' | 'later' | null;
+  /** the cascade a repair put off waits in. null where the repair is now, and on a dispute */
+  cascade: string | null;
   meter: AbsorptionAckMeter;
   /** how many concerns this lane still owes a stance on, AFTER this one */
   concernsLeft: number;
@@ -320,6 +322,9 @@ export const formatRouteGuardReviewPeerAbsorptionAck = (input: {
 
   // a dispute cites the argument a council will read; a concede cites naught
   if (input.why) lines.push(`   ├─ why   = ${input.why}`);
+
+  // a repair put off names the file it waits in
+  if (input.cascade) lines.push(`   ├─ later = ${input.cascade}`);
 
   // an urgent concede ships nameable harm, so the driver owes its human an explanation (S14)
   //

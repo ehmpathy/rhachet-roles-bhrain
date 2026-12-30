@@ -27,6 +27,8 @@ const FULCRUM_SURE =
   '.fulcrums/inventory.of=fulcrums.case=F08-board-never-shared.md';
 const FULCRUM_ONE_WAY =
   '.fulcrums/inventory.of=fulcrums.case=F09-old-table-dropped.md';
+const FULCRUM_NO_REVOKE =
+  '.fulcrums/inventory.of=fulcrums.case=F06-old-table-dropped.md';
 
 /**
  * .what = one round, every answer, through the real cli: five blockers, each answered its own way,
@@ -193,6 +195,12 @@ const FULCRUM_ONE_WAY_TEXT = asFulcrum({
   ],
 });
 
+// the same, begun before a fulcrum said at its head whether the call can be taken back
+const FULCRUM_NO_REVOKE_TEXT = FULCRUM_ONE_WAY_TEXT.replace(
+  'revoke: one-way\n',
+  '',
+);
+
 // work a driver saw by its own eye, and put off though it is quicker done than explained
 const LATER_BY_EYE_TEXT = [
   '---',
@@ -295,7 +303,8 @@ describe('driver.route.answer-proven.journey.acceptance', () => {
           'answer rules-lane before you absorb it',
         );
         expect(result.stderr).toContain('## blocker.1');
-        expect(result.stderr).toContain('- reachable: …');
+        for (const key of ['reachable', 'rational', 'relevant'])
+          expect(result.stderr).toContain(`- ${key}: <yes or no, and why>`);
       });
       then('the refusal matches the snapshot', () => {
         expect(result.stderr).toMatchSnapshot();
@@ -312,12 +321,16 @@ describe('driver.route.answer-proven.journey.acceptance', () => {
           'invalid --repair: "latr". expected one of: now, later',
         );
       });
+      then('the refusal matches the snapshot', () => {
+        expect(result.stderr).toMatchSnapshot();
+      });
     });
 
     when('[t0.2] the driver replies to each, and proves none', () => {
       const refusals = useThen('each command is run', async () => {
         await setTaken(TAKEN_OF_REPLIES);
         await setDoc(FULCRUM_ONE_WAY, FULCRUM_ONE_WAY_TEXT);
+        await setDoc(FULCRUM_NO_REVOKE, FULCRUM_NO_REVOKE_TEXT);
         return {
           concede: await asConcede({ about: 'blocker.1' }),
           urgentLater: await asConcede({
@@ -328,6 +341,10 @@ describe('driver.route.answer-proven.journey.acceptance', () => {
           disputeOneWay: await asDispute({
             about: 'blocker.4',
             why: FULCRUM_ONE_WAY,
+          }),
+          disputeNoRevoke: await asDispute({
+            about: 'blocker.4',
+            why: FULCRUM_NO_REVOKE,
           }),
         };
       });
@@ -352,6 +369,13 @@ describe('driver.route.answer-proven.journey.acceptance', () => {
           'its fulcrum says the call cannot be taken back',
         );
         expect(refusals.disputeOneWay.stderr).toMatchSnapshot();
+      });
+      then('a dispute with no revoke is asked if it is reckless', () => {
+        expect(refusals.disputeNoRevoke.code).toEqual(2);
+        expect(refusals.disputeNoRevoke.stderr).toContain(
+          'if you are wrong, is the harm one that cannot be undone?',
+        );
+        expect(refusals.disputeNoRevoke.stderr).toMatchSnapshot();
       });
     });
 
@@ -389,12 +413,21 @@ describe('driver.route.answer-proven.journey.acceptance', () => {
         expect(answers.later.stdout).toContain(
           'its repair waits in its cascade',
         );
+        expect(answers.later.stdout).toContain(`later = ${LATER}`);
         expect(answers.later.stdout).not.toContain('fix');
         expect(answers.later.stdout).toMatchSnapshot();
       });
       then('what is repaired now is asked for its fix', () => {
         expect(answers.now.stdout).toContain('fix, then re-arrive');
         expect(answers.now.stdout).toMatchSnapshot();
+      });
+      then('what is disputed names its fulcrum', () => {
+        expect(answers.disputedUnsure.stdout).toContain(FULCRUM_UNSURE);
+        expect(answers.disputedUnsure.stdout).toMatchSnapshot();
+      });
+      then('the last answer says what the lane owes next', () => {
+        expect(answers.disputedSure.stdout).toContain('now absorb rules-lane');
+        expect(answers.disputedSure.stdout).toMatchSnapshot();
       });
     });
 

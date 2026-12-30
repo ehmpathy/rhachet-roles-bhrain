@@ -5,8 +5,10 @@ describe('asProofGapRefusal', () => {
   const asGap = (input: {
     values: (string | null)[];
     form: 'head' | 'body';
+    also?: string;
   }): string | null =>
     asProofGapRefusal({
+      also: input.also ?? null,
       subject: 'blocker.1',
       path: '.reviews/peer/taken.md',
       answers: PROOF_KEYS_OF_CONCERN.map((key, index) =>
@@ -26,18 +28,33 @@ describe('asProofGapRefusal', () => {
     expect(asGap({ values: ['yes', 'no', 'yes'], form: 'head' })).toEqual(null);
   });
 
-  test('the line to write is drawn, and pasted as it is, it answers naught', () => {
+  test('each line to write is drawn, and pasted as it is, it answers naught', () => {
     const open: (string | null)[] = [null, null, null];
     const drawn = '<yes or no, and why>';
-    expect(asGap({ values: open, form: 'body' })).toContain(
-      `└─ - reachable: ${drawn}`,
-    );
-    expect(asGap({ values: open, form: 'head' })).toContain(
-      '└─ reachable: <yes or no>',
-    );
+    for (const key of PROOF_KEYS_OF_CONCERN) {
+      expect(asGap({ values: open, form: 'body' })).toContain(
+        `─ - ${key}: ${drawn}`,
+      );
+      expect(asGap({ values: open, form: 'head' })).toContain(
+        `─ ${key}: <yes or no>`,
+      );
+    }
     expect(asGap({ values: [drawn, drawn, drawn], form: 'body' })).toEqual(
       asGap({ values: open, form: 'body' }),
     );
+  });
+
+  test('another place that answers is said right ahead of the way out', () => {
+    const also = 'a `revoke` at its head answers it too';
+    const lines =
+      asGap({
+        values: ['yes. a', null, 'yes. c'],
+        form: 'body',
+        also,
+      })?.split('\n') ?? [];
+    const place = lines.indexOf(`   ├─ ${also}`);
+    expect(place).toBeGreaterThan(0);
+    expect(lines[place + 1]).toContain('└─ answer each');
   });
 
   test('where a word reads both ways, the line drawn answers for no one', () => {

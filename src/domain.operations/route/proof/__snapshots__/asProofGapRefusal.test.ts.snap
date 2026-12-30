@@ -30,5 +30,6 @@ exports[`asProofGapRefusal each open question is listed at once, with what it as
    ├─ rational     ?   is its chance well above zero?
    ├─ relevant     ?   is it inside the scope, or exposed by it?
    └─ answer each under \`## blocker.1\`, with a yes or a no and why, then run this again
-      └─ - rational: <yes or no, and why>"
+      ├─ - rational: <yes or no, and why>
+      └─ - relevant: <yes or no, and why>"
 `;

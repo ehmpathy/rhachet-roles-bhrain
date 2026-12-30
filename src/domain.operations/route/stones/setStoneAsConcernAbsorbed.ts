@@ -3,7 +3,9 @@ import { ConstraintError } from 'helpful-errors';
 import { PassageReport } from '@src/domain.objects/Driver/PassageReport';
 import { getGuardPeerReviews } from '@src/domain.objects/Driver/RouteStoneGuard';
 
+import { asRefusalTree } from '../asRefusalTree';
 import { asUrgentHarmSet } from '../asUrgentHarmSet';
+import { CASCADE_KINDS } from '../cascades/asCascadePathOfText';
 import { FULCRUM_PATH_OWED } from '../fulcrums/asFulcrumName';
 import { getRepoRootWithFallback } from '../guard/getRepoRootWithFallback';
 import { asAbsorptionIsAnswered } from '../guard/review/peer/asAbsorptionIsAnswered';
@@ -31,6 +33,7 @@ import { LEVEL_OF_UNMAPPED_REVIEW } from '../guard/review/peer/meter/getOneRevie
 import { getOneRouteStoneGuardReviewPeerMeter } from '../guard/review/peer/meter/getOneRouteStoneGuardReviewPeerMeter';
 import { getReviewedJudgeThresholds } from '../guard/review/peer/meter/getReviewedJudgeThresholds';
 import { isLevelOverruled } from '../guard/review/peer/meter/isLevelOverruled';
+import { getOneCascadePathOfTaken } from '../guard/review/peer/proof/getOneCascadePathOfTaken';
 import { getOneConcessionRefusal } from '../guard/review/peer/proof/getOneConcessionRefusal';
 import { getOneDisputeRefusal } from '../guard/review/peer/proof/getOneDisputeRefusal';
 import { getStoneGuardOverruledLevels } from '../judges/getStoneGuardOverruledLevels';
@@ -124,24 +127,29 @@ export const setStoneAsConcernAbsorbed = async (input: {
   // leaves behind is another's, so the way to file that is named instead
   if (input.as === 'disputed' && input.repair)
     throw new ConstraintError(
-      [
-        `--repair is not accepted for --as disputed`,
-        ``,
-        `a dispute repairs naught. what it leaves behind goes in a cascade its fulcrum names:`,
-        `  - orphaned: no. .cascades/CR00N-<slug>.md`,
-      ].join('\n'),
+      asRefusalTree({
+        headline: `--repair is not accepted for --as disputed`,
+        leaves: [
+          `a dispute repairs naught`,
+          {
+            line: `what it leaves behind goes in a cascade, which its fulcrum names`,
+            children: [`- orphaned: no. ${CASCADE_KINDS.reseed.pathOwed}`],
+          },
+        ],
+      }),
     );
 
-  // an urgent concern ships a harm, so its repair cannot wait
+  // an urgent concern ships a harm, so its repair cannot wait.
+  // .note = no regrade is offered: a lower grade, named here, would read as the way past the check
   if (input.severity === 'urgent' && input.repair === 'later')
     throw new ConstraintError(
-      [
-        `--repair later is not accepted for --severity urgent`,
-        ``,
-        `an urgent concern ships a harm, so its repair cannot wait. either`,
-        `  repair it now, and run this again with no --repair later`,
-        `  or, if no harm ships while it waits, grade it --severity better`,
-      ].join('\n'),
+      asRefusalTree({
+        headline: `--repair later is not accepted for --severity urgent`,
+        leaves: [
+          `an urgent concern ships a harm, so its repair cannot wait`,
+          `repair it now, then run this again with no --repair later`,
+        ],
+      }),
     );
 
   // the graded severity — the driver's explicit grade on a concede (required above); a dispute
@@ -279,6 +287,9 @@ export const setStoneAsConcernAbsorbed = async (input: {
 
   // R4 — the answer is proven: the doc that explains it answers each question it owes, and
   // names a cascade for what it leaves behind
+  const pathTaken = getRouteGuardReviewPeerPathTaken({
+    pathGiven: given.pathGiven,
+  });
   const refusal =
     input.as === 'conceded'
       ? await getOneConcessionRefusal({
@@ -287,9 +298,7 @@ export const setStoneAsConcernAbsorbed = async (input: {
           about,
           severity,
           repair: input.repair ?? 'now',
-          pathTaken: getRouteGuardReviewPeerPathTaken({
-            pathGiven: given.pathGiven,
-          }),
+          pathTaken,
           route: input.route,
           repoRoot,
         })
@@ -391,6 +400,10 @@ export const setStoneAsConcernAbsorbed = async (input: {
         why: input.why ?? null,
         severity: severity ?? null,
         repair: input.as === 'conceded' ? (input.repair ?? 'now') : null,
+        cascade:
+          input.repair === 'later'
+            ? await getOneCascadePathOfTaken({ pathTaken, about, repoRoot })
+            : null,
         meter: {
           level: reviewConfigured?.level ?? LEVEL_OF_UNMAPPED_REVIEW,
           rounds: meter?.rounds ?? 0,

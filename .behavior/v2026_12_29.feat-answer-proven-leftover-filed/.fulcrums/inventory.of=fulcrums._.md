@@ -21,3 +21,5 @@
 | [F17](./inventory.of=fulcrums.case=F17-a-concern-that-names-no-defect.md) | a dispute: a concern that names no defect is disputed, never repaired | clean | two-way | upheld by the shepherd (S07) | 97% |
 | [F18](./inventory.of=fulcrums.case=F18-the-head-decides-what-can-be-taken-back.md) | a dispute: the head alone decides what can be taken back | clean | two-way | upheld by the shepherd (S08) | 92% |
 | [F19](./inventory.of=fulcrums.case=F19-a-cascade-is-its-file.md) | a dispute: a cascade and a fulcrum have no domain object yet | clean | two-way | upheld by the shepherd (S08) | 85% |
+| [F20](./inventory.of=fulcrums.case=F20-the-thinker-flake-is-filed-not-repaired.md) | the thinker flake is filed, not repaired here | clean | two-way | best-guessed | 82% |
+| [F21](./inventory.of=fulcrums.case=F21-the-halt-lists-stay-as-approved.md) | the lists at the approval halt stay as the vision drew them | clean | two-way | best-guessed | 85% |

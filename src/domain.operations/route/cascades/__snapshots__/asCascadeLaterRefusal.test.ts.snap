@@ -28,7 +28,7 @@ exports[`asCascadeLaterRefusal one \`yes\` cannot wait, and is named with its wh
 exports[`asCascadeLaterRefusal two \`yes\` are both named 1`] = `
 "CL001-reader cannot wait: it says hazardous: yes, pointless: yes
    ├─ in: .cascades/CL001-reader.md
-   ├─ hazardous    yes
-   ├─ pointless    yes
+   ├─ hazardous    yes   does the deferral expose a behavioral issue?
+   ├─ pointless    yes   is it more work to explain and run later than to do now?
    └─ repair it now"
 `;

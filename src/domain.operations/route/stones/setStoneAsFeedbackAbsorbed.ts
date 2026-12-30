@@ -181,7 +181,7 @@ export const setStoneAsFeedbackAbsorbed = async (input: {
           `absorb each, THEN absorb the feedback:`,
           // each taught command carries its REQUIRED flag, so a driver who copies one is not
           // refused at the boundary (r9 b1). concede leads: it is the cheaper of the two to read
-          `  1. per concern — concede it, or dispute it, as its proof says:`,
+          `  1. per concern — concede it, where it is real, and ours. else, dispute it:`,
           `     ${concede.head} \\`,
           `       ${concede.flags}`,
           `     ${dispute.head} \\`,
