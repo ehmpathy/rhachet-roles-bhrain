@@ -86,11 +86,11 @@ still owes a `.taken` — so a halt that names slugs at re-submission is this st
 guard defect. and step 3's code fix does **not** stand in for step 4: the debt is keyed to the
 reviewer, so an edit alone leaves it open.
 
-## 🔴 .a third move sits BEFORE escalation — dispute, never a default
+## 🔴 .a third move sits BEFORE escalation — dispute
 
-concede-and-fix is the default (row 1 above); a dispute is an **escalation lever short of a
-human** — reach for it only when the defect is severe or keeps recurring, and you want the
-council to rule on it at the close:
+neither a concession nor a dispute is the default: the tests of `rule.always.prove-each-disposition`
+pick the answer. a dispute is yours to decide, short of a human — one of the three fails, you checked
+it, and the council reads it at the close:
 
 ```sh
 rhx route.stone.set --stone <stone> --as disputed --with <reviewer> --about <concern> \

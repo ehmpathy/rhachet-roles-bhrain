@@ -37,11 +37,12 @@ each concern's disposition carries its own argument:
 
 | the disposition | what it commits you to | where its argument lives |
 |---|---|---|
-| `conceded` — the default | fix it, run again | an optional `--why`, or the fix itself |
-| `disputed` — the escalation | shed it from the tally; the council rules | the fulcrum the `--why` path names — **required** |
+| `conceded` — real, and ours | repair it now, and run again; or later, where the three tests of a deferral allow | its `## blocker.N` section of the `.taken` |
+| `disputed` — not real, or not ours | shed it from the tally; the council rules | the fulcrum the `--why` path names — **required** |
 
-🟡 **concede-and-fix is the default; a dispute is an escalation** (`rule.always.concede-with-a-severity`,
-`S11`). reach for a dispute only where the concern is severe or recurs — never to skip the fix.
+🟡 **neither answer is the default.** the tests of `rule.always.prove-each-disposition` pick it, and
+the command refuses an answer whose tests are open or fail. to concede each point that sounds true
+grows a design and never converges; to dispute what you would rather not do ships the defect.
 
 ## .the moves
 

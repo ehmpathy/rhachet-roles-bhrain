@@ -1,6 +1,6 @@
 # rule.always.converge-with-reviewers.via-a-taken-per-point
 
-for EVERY `.given.by_peer` point author the paired `.taken.by_self` before you re-arrive. every round.
+for EVERY `.given.by_peer` point author the paired `.taken.by_self` before you re-arrive, each under its own `## blocker.N` / `## nitpick.N`. every round.
 
 - `[REPAIR]` ("i fixed it"): quote the **current** file
 - `[REFUTE]` ("it does not hold"): cited evidence (out of scope, false positive, deliberate tradeoff)

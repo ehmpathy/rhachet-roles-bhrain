@@ -33,7 +33,11 @@ reviewer cannot see your diff's intent; it sees the points and the responses.
 | `[REPAIR]` | "i fixed it" | a quote of the current `target.file`, as proof the fix is present now |
 | `[REFUTE]` | "the concern does not hold" | a reasoned, evidence-cited argument — extant code out of scope, a false positive, a deliberate tradeoff |
 
-then, per point:
+each point sits under its own `## blocker.N` or `## nitpick.N`, the ordinal `--about` takes, with the
+three lines that prove it beneath (`rule.always.prove-each-disposition`). the concede reads that
+section, and refuses where it is absent or a line of it is open.
+
+then, once each point is conceded or disputed:
 
 ```sh
 rhx route.stone.set --stone <stone> --as absorbed --that <slug>

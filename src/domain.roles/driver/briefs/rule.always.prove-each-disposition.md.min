@@ -1,0 +1,33 @@
+# rule.always.prove-each-disposition
+
+> **each concern is conceded or disputed, and a concession is repaired now or later. ask each choice's own questions before you choose; write each answer where you explain it.**
+
+**reachable**: can it occur? the steps, cited · **rational**: chance well above zero? a count, a rate, a past case · **relevant**: the line of the promise it breaks, quoted, or what this change newly exposes.
+three `yes` → concede · any `no` → dispute · a `no`, yet a dispute would be reckless → concede, with `- reckless: yes. <why>`
+
+in the `.taken`; a dispute, the same lines in its fulcrum:
+
+```md
+## blocker.1
+[REPAIR] <the change, quoted>
+- reachable: yes. <why>
+- rational: yes. <why>
+- relevant: yes. <why>
+```
+
+**dispute**: yours to decide, no human asked. head: `disputes: <reviewer>/<round>/<concern>` · `confidence: NN%` · `verdict: null`. forbidden while **baseless** (unchecked in code or docs → go check) · **reckless** (if wrong, cannot be undone → concede) · **orphaned** (its leftover has no `CR`, and no `none, <why>`).
+
+**concede**: `--repair now` is the default. `--repair later` is forbidden if **hazardous** · **pointless** · **bothersome** to defer (`rule.always.fix-forward-under-scouts-honor`). three `no` → `- later: .cascades/CL001-….md`.
+
+repair: eliminate → reuse → constrain → add; say which rung.
+
+| when… | then… |
+|---|---|
+| a concern is about a part you added for an earlier concern | sharpest cue: remove that part |
+| a theme comes back a second round | does it belong at all? |
+| you concede a whole round | ask again on each |
+| the design grew, the blockers did not fall | cut before you arrive |
+| you can already write the repair you would defer | pointless |
+| you would defer what this change created | bothersome |
+
+blocker: a question unanswered · a baseless, reckless, or orphaned dispute · a halt for a human to settle a concern · a hazardous, pointless, or bothersome deferral · an added part with no word on earlier rungs.

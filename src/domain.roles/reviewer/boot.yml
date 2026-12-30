@@ -7,6 +7,12 @@ always:
     say:
       - briefs/contract.reviewer-output.md
       - briefs/rule.forbid.overzealous-blockers.md
+      # the proof the named harm owes: reachable, rational, relevant. say-level because it fires
+      # while a blocker is written, and it asks for a removal before an addition
+      - briefs/rule.require.blockers-prove-their-harm.md
+      # the read of a driver's answer: is each claim TRUE? say-level because it fires on every
+      # round past the first, the moment a disputed or deferred concern would be raised again
+      - briefs/rule.require.grade-each-disposition.md
       # the same harm test, applied to a CONCESSION's severity: `urgent` is a
       # nameable shipped harm, `better` is every point that is not. say-level
       # beside overzealous-blockers because it reuses that rule's one test — so a

@@ -1,0 +1,33 @@
+# rule.always.itemize-the-cascades
+
+> **a cascade = work this route found, and does not do. one file each, at the moment you decide; sent at the shipgate, never before. a cascade with no file was dropped.**
+
+`$route/.cascades/CL$00N-$slug.md`: later, ours, put off · `CR$00N-$slug.md`: reseed, another's defect, or a rule that misled a reviewer.
+
+```md
+---
+from: self            # or <reviewer>/<round>/<concern>
+repo: <org>/<repo>    # who owes the repair
+task: null            # once sent: <org>/<repo>#NNN
+hazardous: no         # these three in a CL alone; a yes → repair it now
+pointless: no
+bothersome: no
+---
+# what is owed
+
+🟡 this text will be public, and what is sent cannot be taken back. never a private fact.
+
+where · why not here · the shape of the repair
+```
+
+| when… | then… |
+|---|---|
+| you write "later", "a followup", "out of scope", "their repo" in any file | that is a cascade: the file is owed now |
+| you repair it after all, or it is no longer so | `task: dropped. <why>`; never delete a file |
+| you defer a concern | `CL` first, then in the `.taken`: `- later: .cascades/CL001-….md` |
+| you dispute one | `CR` first, then in the fulcrum: `- orphaned: no. .cascades/CR001-….md`, or `none, <why>` |
+| you would send one while the route builds | wait, unless harm is live at its owner now |
+| its dispute is under 90% | it waits for the sponsor's verdict |
+| no route is bound | a dream, in `.dream/` |
+
+blocker: a cascade with no file · a file deleted · a `CL` with a question open, or `yes` · files swept together at the end.
