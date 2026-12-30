@@ -8,3 +8,4 @@
 | [S04](./inventory.of=seeds.case=S04-the-shepherd-reads-each-push.md) | the budgets; `calls to check`; the order of the refusals stays; ready once green | the roles, the proof suite, the journey |
 | [S05](./inventory.of=seeds.case=S05-a-cascade-is-told-by-its-whole-form.md) | a cascade by its whole form, in this route alone; the briefs say `--as absorbed`; the CL template ships blank | cascades/, proof/, the proof suite, the driver briefs |
 | [S06](./inventory.of=seeds.case=S06-a-quoted-line-is-no-answer.md) | F09 to F16 stand; a quoted line is no answer; round 3's result is owed before the pull goes on | proof/asLineValue.ts, .fulcrums/, the description |
+| [S07](./inventory.of=seeds.case=S07-the-ledger-is-the-test-of-a-dispute.md) | F17 stands; the ledger is the test of a dispute; the pull goes on once the last push is green and the gate has passed | fulcrums/getAllDisputesUnsure.ts, .fulcrums/ |

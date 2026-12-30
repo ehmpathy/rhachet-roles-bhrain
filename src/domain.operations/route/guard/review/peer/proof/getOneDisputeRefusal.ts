@@ -7,7 +7,7 @@ import {
   asRefusalTree,
 } from '@src/domain.operations/route/asRefusalTree';
 import { asRoutePathAbs } from '@src/domain.operations/route/asRoutePathAbs';
-import { CASCADE_PATH_OWED } from '@src/domain.operations/route/cascades/asCascadePathOfText';
+import { CASCADE_KINDS } from '@src/domain.operations/route/cascades/asCascadePathOfText';
 import { getOneCascadeNamed } from '@src/domain.operations/route/cascades/getOneCascadeNamed';
 import { asFulcrumConfidence } from '@src/domain.operations/route/fulcrums/asFulcrumConfidence';
 import { asFulcrumRevoke } from '@src/domain.operations/route/fulcrums/asFulcrumRevoke';
@@ -94,7 +94,27 @@ export const getOneDisputeRefusal = async (input: {
       ],
     });
 
-  // the head names what it disputes, and how sure it is
+  // a word that is neither may have meant one-way, so it is asked again, never passed over
+  if (head.revoke && revoke === null)
+    return asRefusalTree({
+      headline: `the fulcrum of ${about} has a revoke that is neither one-way nor two-way`,
+      leaves: [
+        from,
+        asRefusalFact({
+          key: 'revoke',
+          value: head.revoke,
+          why: 'once released, can the call be taken back? unsure → one-way',
+        }),
+        'write one of the two at the head, then run this again',
+      ],
+    });
+
+  // the head names what it disputes, and how sure it is. where the body is not begun either, its
+  // lines are printed too, so a driver writes the doc once, never one refusal at a time
+  const asAnswer = (key: ProofKey): ProofAnswer =>
+    asProofAnswer({ key, value: asLineValue({ text: body, key }) });
+  const three = PROOF_KEYS_OF_CONCERN.map(asAnswer);
+  const isBodyBegun = three.some((one) => one.value !== null);
   const confidence = asFulcrumConfidence({ raw: head.confidence });
   const absent = ['disputes', 'confidence'].filter((key) => !head[key]);
   if (absent.length > 0 || confidence === null)
@@ -120,14 +140,19 @@ export const getOneDisputeRefusal = async (input: {
               ? 'how sure are you, as a percent? e.g. confidence: 70%'
               : null,
         }),
-        'write it at the head, between its `---` lines, then run this again',
+        ...(isBodyBegun
+          ? [
+              'write it at the head, between its `---` lines, then run this again',
+            ]
+          : [
+              'write it at the head, between its `---` lines',
+              {
+                line: 'and answer below the head, then run this again',
+                children: asFulcrumBodyOwed({ isRevokeSaid: revoke !== null }),
+              },
+            ]),
       ],
     });
-
-  // each question asked is answered, and says why
-  const asAnswer = (key: ProofKey): ProofAnswer =>
-    asProofAnswer({ key, value: asLineValue({ text: body, key }) });
-  const three = PROOF_KEYS_OF_CONCERN.map(asAnswer);
 
   // naught fails: it is real, likely, and ours. said before its own doubts are asked for, since
   // no answer to those would let it through
@@ -157,7 +182,7 @@ export const getOneDisputeRefusal = async (input: {
       { ...orphaned, why: orphaned.value },
     ],
     where: reckless
-      ? 'below its head (or `revoke: two-way` at its head, for reckless)'
+      ? 'below its head (or, for reckless, say at its head whether the call can be taken back: `revoke: two-way | one-way`)'
       : 'below its head',
     form: 'body',
   });
@@ -191,15 +216,12 @@ export const getOneDisputeRefusal = async (input: {
     return null;
   const named = await getOneCascadeNamed({
     about,
-    line: { key: 'orphaned', value: orphaned.value },
+    value: orphaned.value,
     kind: 'reseed',
     docPath,
     wayToName: {
       line: 'then name it in the fulcrum, and run this again. or, if it leaves naught, say none, and why',
-      children: [
-        `- orphaned: no. ${CASCADE_PATH_OWED.reseed}`,
-        `- orphaned: no. none, <why>`,
-      ],
+      children: ORPHANED_LINES_OWED,
     },
     route,
     repoRoot,
@@ -221,6 +243,26 @@ export const getOneDisputeRefusal = async (input: {
     });
   return null;
 };
+
+/** the two ways to answer `orphaned`: what the dispute leaves has a file, or it leaves naught */
+const ORPHANED_LINES_OWED = [
+  `- orphaned: no. ${CASCADE_KINDS.reseed.pathOwed}`,
+  '- orphaned: no. none, <why>',
+];
+
+/**
+ * .what = the lines a fulcrum's body owes for a dispute, for a driver to fill in
+ * .why = a driver with an empty fulcrum has no example at hand, so the refusal is the example
+ * .note = what is to be filled in sits wholly in `<…>`, so a line left as printed is refused
+ */
+const asFulcrumBodyOwed = (input: { isRevokeSaid: boolean }): string[] => [
+  '- relevant: no. <why. or reachable, or rational: one no is enough>',
+  '- baseless: no. <what you read, and where>',
+  ...(input.isRevokeSaid
+    ? []
+    : ['- reckless: no. <why it can be undone, if you are wrong>']),
+  ...ORPHANED_LINES_OWED,
+];
 
 /**
  * .what = decides whether a line says there is naught to file, and why: `none, <why>`

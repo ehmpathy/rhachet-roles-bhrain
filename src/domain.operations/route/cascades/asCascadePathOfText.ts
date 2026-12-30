@@ -5,11 +5,28 @@ import * as path from 'path';
  */
 export type CascadeKind = 'later' | 'reseed';
 
-/** where a cascade of each kind is written, for a refusal to print */
-export const CASCADE_PATH_OWED = {
-  later: '.cascades/CL00N-<slug>.md',
-  reseed: '.cascades/CR00N-<slug>.md',
-} as const satisfies Record<CascadeKind, string>;
+/**
+ * .what = all that is true of each kind of cascade, said once
+ * .why = its mark, the line that names it, and where it is written go together, so a caller says
+ *        the kind and no pair that disagrees can be built
+ */
+export const CASCADE_KINDS = {
+  later: {
+    mark: 'CL',
+    key: 'later',
+    pathOwed: '.cascades/CL00N-<slug>.md',
+    why: 'a repair put off is ours, so its cascade is a CL',
+  },
+  reseed: {
+    mark: 'CR',
+    key: 'orphaned',
+    pathOwed: '.cascades/CR00N-<slug>.md',
+    why: "what a dispute leaves is another's, so its cascade is a CR",
+  },
+} as const satisfies Record<
+  CascadeKind,
+  { mark: string; key: string; pathOwed: string; why: string }
+>;
 
 /**
  * .what = the kind of a cascade, told by its filename alone
@@ -20,10 +37,9 @@ export const CASCADE_PATH_OWED = {
  *         each ask here
  */
 export const asCascadeKind = (input: { path: string }): CascadeKind | null => {
-  const mark = path.basename(input.path).match(/^(CL|CR)\d+-/)?.[1];
-  if (mark === 'CL') return 'later';
-  if (mark === 'CR') return 'reseed';
-  return null;
+  const mark = path.basename(input.path).match(/^([A-Z]+)\d+-/)?.[1];
+  const kinds: CascadeKind[] = ['later', 'reseed'];
+  return kinds.find((kind) => CASCADE_KINDS[kind].mark === mark) ?? null;
 };
 
 /**

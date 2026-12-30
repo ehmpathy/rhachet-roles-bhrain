@@ -1,3 +1,5 @@
+import { asTextWithoutFences } from './asTextWithoutFences';
+
 /**
  * .what = the part of a `.taken` that answers one concern: what sits under `## blocker.1`
  * .why = one `.taken` answers every concern of a reviewer, so each answer is found by the same
@@ -9,12 +11,14 @@
  * .note = the section runs to the next title that names a concern, at that depth or above. a
  *         `[REPAIR]` quotes the file as it is now, and a `# comment` in what it quotes reads as a
  *         title: were any title the end, it would cut off the answers below the quote
+ * .note = what sits in a code fence is cut ahead of the read. a quoted `## blocker.3` would else
+ *         end this section, and lend its answers to that concern
  */
 export const asConcernSection = (input: {
   text: string;
   about: string;
 }): string | null => {
-  const lines = input.text.split('\n');
+  const lines = asTextWithoutFences({ text: input.text }).split('\n');
   const start = lines.findIndex(
     (line) => asConcernTitle({ line })?.about === input.about,
   );

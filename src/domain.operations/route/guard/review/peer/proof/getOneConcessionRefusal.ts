@@ -8,9 +8,10 @@ import { asRoutePathAbs } from '@src/domain.operations/route/asRoutePathAbs';
 import { asCascadeLaterRefusal } from '@src/domain.operations/route/cascades/asCascadeLaterRefusal';
 import {
   asCascadePathOfText,
-  CASCADE_PATH_OWED,
+  CASCADE_KINDS,
 } from '@src/domain.operations/route/cascades/asCascadePathOfText';
 import { getOneCascadeNamed } from '@src/domain.operations/route/cascades/getOneCascadeNamed';
+import { FULCRUM_PATH_OWED } from '@src/domain.operations/route/fulcrums/asFulcrumName';
 import {
   asProofAnswer,
   PROOF_KEYS_OF_CONCERN,
@@ -111,7 +112,7 @@ export const getOneConcessionRefusal = async (input: {
               as: 'disputed',
               with: input.with,
               about,
-              why: '.fulcrums/inventory.of=fulcrums.case=F00N-<slug>.md',
+              why: FULCRUM_PATH_OWED,
             }).command,
           ],
         },
@@ -150,12 +151,12 @@ export const getOneConcessionRefusal = async (input: {
   // a repair put off has its cascade, and the cascade says it can wait
   const named = await getOneCascadeNamed({
     about,
-    line: { key: 'later', value: later },
+    value: later,
     kind: 'later',
     docPath,
     wayToName: {
       line: `then name it under \`## ${about}\`, and run this again`,
-      children: [`- later: ${CASCADE_PATH_OWED.later}`],
+      children: [`- later: ${CASCADE_KINDS.later.pathOwed}`],
     },
     route,
     repoRoot,
@@ -195,7 +196,7 @@ const asConcernSectionOwed = (input: {
       `## ${input.about}`,
       `[REPAIR] <what is owed, and why it can wait>`,
       ...proofs,
-      `- later: ${CASCADE_PATH_OWED.later}`,
+      `- later: ${CASCADE_KINDS.later.pathOwed}`,
     ];
   return [
     `## ${input.about}`,

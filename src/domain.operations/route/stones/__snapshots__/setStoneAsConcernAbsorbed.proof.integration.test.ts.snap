@@ -196,6 +196,13 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case2] a concession
    └─ answer each at its head, with a yes or a no, then run this again"
 `;
 
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t2.1] its fulcrum has a revoke that is neither word then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: the fulcrum of blocker.1 has a revoke that is neither one-way nor two-way
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ revoke       oneway   once released, can the call be taken back? unsure → one-way
+   └─ write one of the two at the head, then run this again"
+`;
+
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t2] its fulcrum says revoke: one-way then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: blocker.1 cannot be disputed: its fulcrum says the call cannot be taken back
    ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
@@ -236,6 +243,27 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
    └─ write it at the head, between its \`---\` lines, then run this again"
 `;
 
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t4.3] its fulcrum is empty then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: the fulcrum of blocker.1 lacks disputes and confidence
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ disputes     ?   which concern? <reviewer>/<round>/<concern>
+   ├─ confidence   ?   how sure are you, as a percent? e.g. confidence: 70%
+   ├─ write it at the head, between its \`---\` lines
+   └─ and answer below the head, then run this again
+      ├─ - relevant: no. <why. or reachable, or rational: one no is enough>
+      ├─ - baseless: no. <what you read, and where>
+      ├─ - reckless: no. <why it can be undone, if you are wrong>
+      ├─ - orphaned: no. .cascades/CR00N-<slug>.md
+      └─ - orphaned: no. none, <why>"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t4.4] its body is the lines the refusal printed, left as they were then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 says relevant: no, with no why
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ relevant     no   ?
+   └─ say why, on the same line: \`- relevant: no. <why>\`"
+`;
+
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t4] its head lacks confidence then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: the fulcrum of blocker.1 lacks confidence
    ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
@@ -271,7 +299,7 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
    ├─ baseless     no
    ├─ reckless     ?   if you are wrong, is the harm one that cannot be undone?
    ├─ orphaned     no
-   └─ answer each below its head (or \`revoke: two-way\` at its head, for reckless), with a yes or a no and why, then run this again"
+   └─ answer each below its head (or, for reckless, say at its head whether the call can be taken back: \`revoke: two-way | one-way\`), with a yes or a no and why, then run this again"
 `;
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t11] not one of the first three says no then: the refusal matches the snapshot 1`] = `

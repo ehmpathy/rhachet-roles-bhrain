@@ -7,22 +7,10 @@ import { asRouteDocPaths } from '../asRouteDocPaths';
 import { asRoutePathAbs } from '../asRoutePathAbs';
 import {
   asCascadePathOfText,
-  CASCADE_PATH_OWED,
+  CASCADE_KINDS,
   type CascadeKind,
 } from './asCascadePathOfText';
 import { getAllCascades } from './getAllCascades';
-
-/** the mark each kind of cascade is filed under, and why an answer owes that one */
-const CASCADE_OWED = {
-  later: {
-    mark: 'CL',
-    why: 'a repair put off is ours, so its cascade is a CL',
-  },
-  reseed: {
-    mark: 'CR',
-    why: "what a dispute leaves is another's, so its cascade is a CR",
-  },
-} as const satisfies Record<CascadeKind, { mark: string; why: string }>;
 
 /**
  * .what = finds the cascade an answer names, or says why it cannot stand: none is named, one of
@@ -33,8 +21,8 @@ const CASCADE_OWED = {
 export const getOneCascadeNamed = async (input: {
   /** the concern the answer is on: `blocker.2` */
   about: string;
-  /** the key of the line that names it, and what that line says */
-  line: { key: 'later' | 'orphaned'; value: string | null };
+  /** what the line that names it says; which line that is follows from the kind */
+  value: string | null;
   kind: CascadeKind;
   /** the doc the line was read from, as a driver would type it */
   docPath: string;
@@ -48,7 +36,8 @@ export const getOneCascadeNamed = async (input: {
 > => {
   const from = `in: ${input.docPath}`;
   const template = 'the template in rule.always.itemize-the-cascades';
-  const named = asCascadePathOfText({ text: input.line.value });
+  const owed = CASCADE_KINDS[input.kind];
+  const named = asCascadePathOfText({ text: input.value });
 
   // no cascade is named
   if (!named)
@@ -58,27 +47,25 @@ export const getOneCascadeNamed = async (input: {
         headline: `${input.about} leaves work behind, and names no cascade`,
         leaves: [
           from,
-          asRefusalFact({
-            key: input.line.key,
-            value: input.line.value || '?',
-          }),
-          `write it at ${CASCADE_PATH_OWED[input.kind]}, from ${template}`,
+          asRefusalFact({ key: owed.key, value: input.value || '?' }),
+          `write it at ${owed.pathOwed}, from ${template}`,
           input.wayToName,
         ],
       }),
     };
 
   // one of the other kind is named
+  const namedFact = asRefusalFact({ key: owed.key, value: named.path });
   if (named.kind !== input.kind)
     return {
       cascade: null,
       refusal: asRefusalTree({
-        headline: `${input.about} names a cascade that is not a ${CASCADE_OWED[input.kind].mark}`,
+        headline: `${input.about} names a cascade that is not a ${owed.mark}`,
         leaves: [
           from,
-          asRefusalFact({ key: input.line.key, value: named.path }),
-          CASCADE_OWED[input.kind].why,
-          `write it at ${CASCADE_PATH_OWED[input.kind]}, and name it there, then run this again`,
+          namedFact,
+          owed.why,
+          `write it at ${owed.pathOwed}, and name it there, then run this again`,
         ],
       }),
     };
@@ -105,7 +92,7 @@ export const getOneCascadeNamed = async (input: {
         headline: `${input.about} names a cascade that is not there`,
         leaves: [
           from,
-          asRefusalFact({ key: input.line.key, value: named.path }),
+          namedFact,
           asRefusalFact({
             key: 'looked at',
             value: relative(
@@ -127,9 +114,9 @@ export const getOneCascadeNamed = async (input: {
         headline: `${input.about} names a cascade that was dropped, so it is never sent`,
         leaves: [
           from,
-          asRefusalFact({ key: input.line.key, value: named.path }),
+          namedFact,
           asRefusalFact({ key: 'task', value: cascade.task ?? '?' }),
-          `write a new one at ${CASCADE_PATH_OWED[input.kind]}, from ${template}`,
+          `write a new one at ${owed.pathOwed}, from ${template}`,
           input.wayToName,
         ],
       }),

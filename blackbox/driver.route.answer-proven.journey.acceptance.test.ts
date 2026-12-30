@@ -19,19 +19,26 @@ const ASSETS_DIR = path.join(
 );
 const STONE = '1.vision';
 const LATER = '.cascades/CL001-audit-field-name.md';
+const LATER_BY_EYE = '.cascades/CL002-retry-backoff.md';
 const RESEED = '.cascades/CR001-notify-resend.md';
-const FULCRUM =
+const FULCRUM_UNSURE =
   '.fulcrums/inventory.of=fulcrums.case=F07-email-not-in-promise.md';
+const FULCRUM_SURE =
+  '.fulcrums/inventory.of=fulcrums.case=F08-board-never-shared.md';
+const FULCRUM_ONE_WAY =
+  '.fulcrums/inventory.of=fulcrums.case=F09-old-table-dropped.md';
 
 /**
- * .what = one round, every answer, through the real cli: three blockers, one conceded and
- *         repaired now, one put off, one disputed, then the approval halt that lists what is owed
- * .why = each check is clamped alone below; this proves they compose. a driver that writes each
- *        doc before it runs each command meets no refusal and calls no human until the approval,
- *        and the human then reads what is left in two short lists
+ * .what = one round, every answer, through the real cli: five blockers, each answered its own way,
+ *         and each kind of refusal met once on the way there
+ * .why = each check is clamped alone below; this proves they compose. a driver that skips a doc is
+ *        refused, with what to write; one that writes each doc first meets no refusal and calls no
+ *        human until the approval, and the human then reads what is left in two short lists
  *
- * .note = the lane raises three blockers while the repair is absent from the artifact, and none
+ * .note = the lane raises five blockers while the repair is absent from the artifact, and none
  *         once it is there, so the round ends as a real one does
+ * .note = what turns on where a route sits (a nested `--route`, a doc kept outside of it), and each
+ *         refusal not met here, is proven under `src/`, in the proof suite of the same command
  */
 const GUARD = [
   'artifacts:',
@@ -40,7 +47,7 @@ const GUARD = [
   'reviews:',
   '  peer:',
   '    - slug: rules-lane',
-  '      run: if grep -q transaction src/feature.ts; then bash $route/.test/mock-review-lane.sh --blockers 0 --nitpicks 0; else bash $route/.test/mock-review-lane.sh --blockers 3 --nitpicks 0; fi',
+  '      run: if grep -q transaction src/feature.ts; then bash $route/.test/mock-review-lane.sh --blockers 0 --nitpicks 0; else bash $route/.test/mock-review-lane.sh --blockers 5 --nitpicks 0; fi',
   '      budget: 3',
   '      level: 1',
   '',
@@ -60,10 +67,30 @@ const YES_THREE = [
   '- rational: yes. three deploys a day',
   '- relevant: yes. "its board is free"',
 ];
-const TAKEN = [
+
+/** a reply to each concern, and naught that proves it */
+const TAKEN_OF_REPLIES = [
   ...asSection({
     about: 'blocker.1',
-    lines: ['[REPAIR] both writes share one transaction', ...YES_THREE],
+    lines: ['[REPAIR] both writes share one transaction'],
+  }),
+  ...asSection({ about: 'blocker.2', lines: ['[REPAIR] owed'] }),
+  ...asSection({ about: 'blocker.3', lines: ['[REFUTE] not in the promise'] }),
+  ...asSection({ about: 'blocker.4', lines: ['[REFUTE] not in the promise'] }),
+  ...asSection({ about: 'blocker.5', lines: ['[REFUTE] never shared'] }),
+].join('\n');
+const TAKEN_PROVEN = [
+  ...asSection({
+    about: 'blocker.1',
+    lines: [
+      '[REPAIR] both writes share one transaction. the doc now says',
+      // a quote with the title of another concern, and a line with a key: neither is an answer
+      '```md',
+      '## blocker.2',
+      '- relevant: no. quoted',
+      '```',
+      ...YES_THREE,
+    ],
   }),
   ...asSection({
     about: 'blocker.2',
@@ -73,7 +100,39 @@ const TAKEN = [
     about: 'blocker.3',
     lines: ['[REFUTE] the email is not in the promise'],
   }),
+  ...asSection({
+    about: 'blocker.4',
+    lines: [
+      '[REPAIR] the old table stays until its copy is checked',
+      ...YES_THREE.slice(0, 2),
+      '- relevant: no. the promise says naught of the old table',
+      '- reckless: yes. once dropped, its bookings are gone',
+    ],
+  }),
+  ...asSection({
+    about: 'blocker.5',
+    lines: ['[REFUTE] one surfer has a board at a time'],
+  }),
 ].join('\n');
+
+const asFulcrum = (input: {
+  revoke: string;
+  about: string;
+  confidence: string;
+  body: string[];
+}): string =>
+  [
+    '---',
+    'rework: clean',
+    `revoke: ${input.revoke}`,
+    `disputes: rules-lane/i1/${input.about}`,
+    `confidence: ${input.confidence}`,
+    'verdict: null',
+    '---',
+    '',
+    ...input.body,
+    '',
+  ].join('\n');
 
 const DOCS: Record<string, string> = {
   [LATER]: [
@@ -99,24 +158,58 @@ const DOCS: Record<string, string> = {
     '# a lost email is never sent again',
     '',
   ].join('\n'),
-  [FULCRUM]: [
-    '---',
-    'rework: clean',
-    'revoke: two-way',
-    'disputes: rules-lane/i1/blocker.3',
-    'confidence: 70%',
-    'verdict: null',
-    '---',
-    '',
-    '- relevant: no. the promise is "the lesson is off, and its board is free"',
-    '- baseless: no. the notifier sends it (notify.ts:12)',
-    `- orphaned: no. ${RESEED}`,
-    '',
-  ].join('\n'),
+  // one percent under sure, beside one at exactly sure: the halt lists the first alone
+  [FULCRUM_UNSURE]: asFulcrum({
+    revoke: 'two-way',
+    about: 'blocker.3',
+    confidence: '89%',
+    body: [
+      '- relevant: no. the promise is "the lesson is off, and its board is free"',
+      '- baseless: no. the notifier sends it (notify.ts:12)',
+      `- orphaned: no. ${RESEED}`,
+    ],
+  }),
+  [FULCRUM_SURE]: asFulcrum({
+    revoke: 'two-way',
+    about: 'blocker.5',
+    confidence: '90%',
+    body: [
+      '- reachable: no. one board is reserved to one surfer at a time',
+      '- baseless: no. the reserve is keyed by board and slot (reserve.ts:8)',
+      '- orphaned: no. none, the rule reads right; the reviewer misread it',
+    ],
+  }),
 };
 
+// a call that cannot be taken back, which a driver may not decide alone
+const FULCRUM_ONE_WAY_TEXT = asFulcrum({
+  revoke: 'one-way',
+  about: 'blocker.4',
+  confidence: '60%',
+  body: [
+    '- relevant: no. the promise says naught of the old table',
+    '- baseless: no. the drop is its own command (drop.ts:3)',
+    '- orphaned: no. none, the table is ours',
+  ],
+});
+
+// work a driver saw by its own eye, and put off though it is quicker done than explained
+const LATER_BY_EYE_TEXT = [
+  '---',
+  'from: own eye',
+  'repo: ehmpathy/svc-lessons',
+  'hazardous: no',
+  'pointless: yes',
+  'bothersome: no',
+  'task: null',
+  '---',
+  '',
+  '# the retry backoff is written by hand',
+  '',
+].join('\n');
+
 describe('driver.route.answer-proven.journey.acceptance', () => {
-  given('[case1] a round with three blockers on one lane', () => {
+  given('[case1] a round with five blockers on one lane', () => {
     const scene = useBeforeAll(async () => {
       const tempDir = genTempDirForRhachet({
         slug: 'answer-proven',
@@ -147,19 +240,52 @@ describe('driver.route.answer-proven.journey.acceptance', () => {
       return {
         code: result.code,
         stdout: sanitizeTimeForSnapshot(result.stdout),
-        stderr: sanitizeTimeForSnapshot(result.stderr),
+        stderr: sanitizeTimeForSnapshot(result.stderr).replace(
+          /\b[0-9a-f]{18}\b/g,
+          '[HASH]',
+        ),
       };
+    };
+    const asConcede = async (
+      args: Record<string, string>,
+    ): Promise<{ code: number; stdout: string; stderr: string }> =>
+      asCommand({
+        as: 'conceded',
+        with: 'rules-lane',
+        severity: 'better',
+        ...args,
+      });
+    const asDispute = async (args: {
+      about: string;
+      why: string;
+    }): Promise<{ code: number; stdout: string; stderr: string }> =>
+      asCommand({ as: 'disputed', with: 'rules-lane', ...args });
+
+    const setDoc = async (docPath: string, text: string): Promise<void> => {
+      const docAbs = path.join(scene.tempDir, docPath);
+      await fs.mkdir(path.dirname(docAbs), { recursive: true });
+      await fs.writeFile(docAbs, text);
+    };
+    const getAllGivens = async (): Promise<string[]> =>
+      (await fs.readdir(path.join(scene.tempDir, '.reviews', 'peer'))).filter(
+        (name) => isRouteGuardReviewPeerGivenPath({ pathGiven: name }),
+      );
+    const setTaken = async (text: string): Promise<void> => {
+      const pathGiven = (await getAllGivens())[0]!;
+      await setDoc(
+        path.join(
+          '.reviews',
+          'peer',
+          getRouteGuardReviewPeerPathTaken({ pathGiven }),
+        ),
+        text,
+      );
     };
 
     when('[t0] the driver arrives, and concedes by reflex', () => {
       const result = useThen('the round runs, then the concede', async () => {
         await asCommand({ as: 'arrived' });
-        return asCommand({
-          as: 'conceded',
-          with: 'rules-lane',
-          about: 'blocker.1',
-          severity: 'better',
-        });
+        return asConcede({ about: 'blocker.1' });
       });
 
       then('it is refused as a constraint, and prints what to write', () => {
@@ -172,19 +298,13 @@ describe('driver.route.answer-proven.journey.acceptance', () => {
         expect(result.stderr).toContain('- reachable: …');
       });
       then('the refusal matches the snapshot', () => {
-        expect(result.stderr.replace(/\b[0-9a-f]{18}\b/g, '[HASH]')).toMatchSnapshot();
+        expect(result.stderr).toMatchSnapshot();
       });
     });
 
     when('[t0.1] the driver misspells when it will repair', () => {
       const result = useThen('the concede is run', async () =>
-        asCommand({
-          as: 'conceded',
-          with: 'rules-lane',
-          about: 'blocker.1',
-          severity: 'better',
-          repair: 'latr',
-        }),
+        asConcede({ about: 'blocker.1', repair: 'latr' }),
       );
       then('it is refused as a constraint, and names the two words', () => {
         expect(result.code).toEqual(2);
@@ -194,43 +314,65 @@ describe('driver.route.answer-proven.journey.acceptance', () => {
       });
     });
 
-    when('[t1] the driver writes each doc, then runs each command', () => {
-      const answers = useThen('each is let through', async () => {
-        const peerDir = path.join(scene.tempDir, '.reviews', 'peer');
-        const given = (await fs.readdir(peerDir)).find((name) =>
-          isRouteGuardReviewPeerGivenPath({ pathGiven: name }),
-        )!;
-        await fs.writeFile(
-          path.join(
-            peerDir,
-            getRouteGuardReviewPeerPathTaken({ pathGiven: given }),
-          ),
-          TAKEN,
-        );
-        for (const [docPath, text] of Object.entries(DOCS)) {
-          const docAbs = path.join(scene.tempDir, docPath);
-          await fs.mkdir(path.dirname(docAbs), { recursive: true });
-          await fs.writeFile(docAbs, text);
-        }
-
-        const conceded = { as: 'conceded', with: 'rules-lane' };
+    when('[t0.2] the driver replies to each, and proves none', () => {
+      const refusals = useThen('each command is run', async () => {
+        await setTaken(TAKEN_OF_REPLIES);
+        await setDoc(FULCRUM_ONE_WAY, FULCRUM_ONE_WAY_TEXT);
         return {
-          now: await asCommand({
-            ...conceded,
-            about: 'blocker.1',
-            severity: 'better',
-          }),
-          later: await asCommand({
-            ...conceded,
+          concede: await asConcede({ about: 'blocker.1' }),
+          urgentLater: await asConcede({
             about: 'blocker.2',
-            severity: 'better',
+            severity: 'urgent',
             repair: 'later',
           }),
-          disputed: await asCommand({
-            as: 'disputed',
-            with: 'rules-lane',
+          disputeOneWay: await asDispute({
+            about: 'blocker.4',
+            why: FULCRUM_ONE_WAY,
+          }),
+        };
+      });
+
+      then('the concede is refused, and asks each of the three', () => {
+        expect(refusals.concede.code).toEqual(2);
+        expect(refusals.concede.stderr).toContain(
+          'blocker.1 has not been considered in full',
+        );
+        expect(refusals.concede.stderr).toMatchSnapshot();
+      });
+      then('an urgent repair put off is refused', () => {
+        expect(refusals.urgentLater.code).toEqual(2);
+        expect(refusals.urgentLater.stderr).toContain(
+          '--repair later is not accepted for --severity urgent',
+        );
+        expect(refusals.urgentLater.stderr).toMatchSnapshot();
+      });
+      then('a dispute that cannot be taken back is refused', () => {
+        expect(refusals.disputeOneWay.code).toEqual(2);
+        expect(refusals.disputeOneWay.stderr).toContain(
+          'its fulcrum says the call cannot be taken back',
+        );
+        expect(refusals.disputeOneWay.stderr).toMatchSnapshot();
+      });
+    });
+
+    when('[t1] the driver writes each doc, then runs each command', () => {
+      const answers = useThen('each is let through', async () => {
+        await setTaken(TAKEN_PROVEN);
+        for (const [docPath, text] of Object.entries(DOCS))
+          await setDoc(docPath, text);
+
+        return {
+          now: await asConcede({ about: 'blocker.1' }),
+          later: await asConcede({ about: 'blocker.2', repair: 'later' }),
+          disputedUnsure: await asDispute({
             about: 'blocker.3',
-            why: FULCRUM,
+            why: FULCRUM_UNSURE,
+          }),
+          // its dispute was refused above, so it is conceded with the line that refusal printed
+          reckless: await asConcede({ about: 'blocker.4' }),
+          disputedSure: await asDispute({
+            about: 'blocker.5',
+            why: FULCRUM_SURE,
           }),
           absorbed: await asCommand({ as: 'absorbed', that: 'rules-lane' }),
         };
@@ -245,10 +387,38 @@ describe('driver.route.answer-proven.journey.acceptance', () => {
       });
     });
 
+    when('[t1.1] the driver files work of its own that cannot wait', () => {
+      const outcome = useThen('it arrives', async () => {
+        await setDoc(LATER_BY_EYE, LATER_BY_EYE_TEXT);
+        const givensBefore = await getAllGivens();
+        const arrival = await asCommand({ as: 'arrived' });
+        return { arrival, givensBefore, givensAfter: await getAllGivens() };
+      });
+
+      then('the arrival is refused, and says to repair it now', () => {
+        expect(outcome.arrival.code).toEqual(2);
+        expect(outcome.arrival.stderr).toContain(
+          'CL002-retry-backoff cannot wait: it says pointless: yes',
+        );
+        expect(outcome.arrival.stderr).toMatchSnapshot();
+      });
+      then('no review was spent on it', () => {
+        expect(outcome.givensBefore).toHaveLength(1);
+        expect(outcome.givensAfter).toEqual(outcome.givensBefore);
+      });
+    });
+
     when('[t2] the driver repairs, arrives, and meets the approval', () => {
       const halt = useThen('the stone halts for approval', async () => {
-        await fs.writeFile(
-          path.join(scene.tempDir, 'src', 'feature.ts'),
+        await setDoc(
+          LATER_BY_EYE,
+          LATER_BY_EYE_TEXT.replace(
+            'task: null',
+            'task: dropped. repaired in src/feature.ts',
+          ),
+        );
+        await setDoc(
+          'src/feature.ts',
           `export const feature = (): string => 'one transaction';\n`,
         );
         const arrival = await asCommand({ as: 'arrived' });
@@ -264,7 +434,7 @@ describe('driver.route.answer-proven.journey.acceptance', () => {
       });
 
       then('the halt is the approval alone', () => {
-        expect(halt.arrival.code).not.toEqual(0);
+        expect(halt.arrival.code).toEqual(2);
         expect(halt.stdout).toContain('halted, human approval required');
       });
       then('both cascades are listed, with kind and repo', () => {
@@ -277,8 +447,12 @@ describe('driver.route.answer-proven.journey.acceptance', () => {
       });
       then('the unsure dispute is listed, with its percent', () => {
         expect(halt.stdout).toMatch(
-          /F07-email-not-in-promise\s+70%\s+rules-lane\/i1\/blocker\.3/,
+          /F07-email-not-in-promise\s+89%\s+rules-lane\/i1\/blocker\.3/,
         );
+      });
+      then('what is dropped, sure, or conceded is left out', () => {
+        for (const name of ['CL002', 'F08', 'F09'])
+          expect(halt.stdout).not.toContain(name);
       });
       then('the halt matches the snapshot', () => {
         expect(halt.stdout).toMatchSnapshot();

@@ -1,3 +1,5 @@
+import { asTextWithoutFences } from './asTextWithoutFences';
+
 /**
  * .what = what a driver wrote after `<key>:` in a stretch of text; null where no line names the key
  * .why = an answer is one line under a title (`- reachable: yes. the cut (cancelLesson.ts:18)`),
@@ -33,13 +35,3 @@ export const asLineValue = (input: {
     .flatMap((part) => part.trim() || [])
     .join(' ');
 };
-
-/**
- * .what = the text with each closed code fence cut out, its marks and all between them
- * .note = a fence never shut is left as it is, or it would hide every answer below it
- */
-const asTextWithoutFences = (input: { text: string }): string =>
-  input.text.replace(
-    /^[ \t]*(`{3,}|~{3,})[^\n`]*\n(?:.*\n)*?[ \t]*\1[`~]*[ \t]*(?:\n|$)/gm,
-    '',
-  );

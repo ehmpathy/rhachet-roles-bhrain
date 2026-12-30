@@ -4,6 +4,7 @@ import { compareStrings } from '@src/utils/compareStrings';
 import { enumFilesFromGlob } from '@src/utils/enumFilesFromGlob';
 
 import { asDocWithHead } from '../asDocWithHead';
+import { getStoneReviewAbsorptions } from '../guard/review/peer/getStoneReviewAbsorptions';
 import { getAllPassageReportsRaw } from '../passage/getAllPassageReportsRaw';
 import { asFulcrumConfidence, CONFIDENCE_OF_SURE } from './asFulcrumConfidence';
 import { asFulcrumName } from './asFulcrumName';
@@ -48,16 +49,22 @@ export const getAllDisputesUnsure = async (input: {
 /**
  * .what = the name of every fulcrum a dispute on record was let through on
  * .note = told by name, since a driver may write its path from the route or from the repo
+ * .note = a dispute a rewind took back is on record no more. one on a given since passed is, since
+ *         the call was made and a council has yet to rule on it
  */
 const getAllFulcrumNamesDisputed = async (input: {
   route: string;
 }): Promise<Set<string>> => {
   const reports = await getAllPassageReportsRaw({ route: input.route });
-  return new Set(
-    reports.flatMap((report) =>
-      report.status === 'disputed' && report.fulcrum
-        ? [asFulcrumName({ path: report.fulcrum })]
-        : [],
-    ),
-  );
+  const names = new Set<string>();
+  for (const stone of new Set(reports.map((report) => report.stone))) {
+    const absorptions = await getStoneReviewAbsorptions({
+      route: input.route,
+      stone,
+    });
+    for (const { status, fulcrum } of absorptions)
+      if (status === 'disputed' && fulcrum)
+        names.add(asFulcrumName({ path: fulcrum }));
+  }
+  return names;
 };

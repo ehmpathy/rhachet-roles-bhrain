@@ -4,6 +4,7 @@ import { PassageReport } from '@src/domain.objects/Driver/PassageReport';
 import { getGuardPeerReviews } from '@src/domain.objects/Driver/RouteStoneGuard';
 
 import { asUrgentHarmSet } from '../asUrgentHarmSet';
+import { FULCRUM_PATH_OWED } from '../fulcrums/asFulcrumName';
 import { getRepoRootWithFallback } from '../guard/getRepoRootWithFallback';
 import { asAbsorptionIsAnswered } from '../guard/review/peer/asAbsorptionIsAnswered';
 import { asAbsorptionIsNotContrary } from '../guard/review/peer/asAbsorptionIsNotContrary';
@@ -90,7 +91,7 @@ export const setStoneAsConcernAbsorbed = async (input: {
         ``,
         `a dispute is a guarantee to the council, so it must cite the argument they will read.`,
         `write the entry first, then point at it:`,
-        `  .fulcrums/inventory.of=fulcrums.case=F00N-<slug>.md`,
+        `  ${FULCRUM_PATH_OWED}`,
       ].join('\n'),
     );
 

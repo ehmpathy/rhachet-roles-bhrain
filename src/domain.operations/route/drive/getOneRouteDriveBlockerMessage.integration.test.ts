@@ -332,20 +332,29 @@ describe('getOneRouteDriveBlockerMessage', () => {
       docs: Record<string, string>;
       /** each fulcrum a dispute was let through on, as its `--why` named it */
       disputed?: string[];
+      /** each fulcrum a dispute was let through on, ahead of a rewind of its stone */
+      rewound?: string[];
     }): Promise<{ stdout: string; blocksStop: boolean }> => {
       const { route, stone } = await genRouteScene({ givens: [], takens: [] });
-      for (const fulcrum of input.disputed ?? [])
-        await setPassageReport({
-          report: new PassageReport({
-            stone: '1.vision',
-            status: 'disputed',
-            reviewer: 'rules-lane',
-            about: 'blocker.3',
-            given: 'given.md',
-            fulcrum,
-          }),
-          route,
+      // each is on its own concern, since the last word on one concern is the one that stands
+      const asDisputed = (fulcrum: string, index: number): PassageReport =>
+        new PassageReport({
+          stone: '1.vision',
+          status: 'disputed',
+          reviewer: 'rules-lane',
+          about: `blocker.${index + 1}`,
+          given: 'given.md',
+          fulcrum,
         });
+      const rewound = (input.rewound ?? []).map(asDisputed);
+      const reports = [
+        ...rewound,
+        ...(rewound.length > 0
+          ? [new PassageReport({ stone: '1.vision', status: 'rewound' })]
+          : []),
+        ...(input.disputed ?? []).map(asDisputed),
+      ];
+      for (const report of reports) await setPassageReport({ report, route });
       for (const [docPath, text] of Object.entries(input.docs)) {
         await fs.mkdir(path.dirname(path.join(route, docPath)), {
           recursive: true,
@@ -423,7 +432,13 @@ describe('getOneRouteDriveBlockerMessage', () => {
               percent: '60%',
               verdict: 'null',
             }),
+            // its dispute was let through, and a rewind then took it back
+            '.fulcrums/inventory.of=fulcrums.case=F12-rewound.md': asDispute({
+              percent: '60%',
+              verdict: 'null',
+            }),
           },
+          rewound: ['.fulcrums/inventory.of=fulcrums.case=F12-rewound.md'],
           disputed: [
             '.fulcrums/inventory.of=fulcrums.case=F05-word.md',
             '.fulcrums/inventory.of=fulcrums.case=F06-near.md',
@@ -452,6 +467,9 @@ describe('getOneRouteDriveBlockerMessage', () => {
       });
       then('a fulcrum whose concern was conceded is no dispute', () => {
         expect(halt.stdout).not.toContain('F11');
+      });
+      then('a dispute a rewind took back is left out', () => {
+        expect(halt.stdout).not.toContain('F12');
       });
       then('it bars no approval: the command is printed, stop allowed', () => {
         expect(halt.stdout).toContain('--as approved');

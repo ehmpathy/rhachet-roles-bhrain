@@ -54,7 +54,23 @@ describe('asConcernSection', () => {
         text: '## blocker.1\n```sh\n# free the board\n```\n- reachable: yes\n## blocker.2\ntwo',
         about: 'blocker.1',
       },
-      expect: '```sh\n# free the board\n```\n- reachable: yes',
+      expect: '- reachable: yes',
+    },
+    {
+      description: 'a title of another concern, quoted in a fence, ends naught',
+      given: {
+        text: '## blocker.2\n```md\n## blocker.3\n```\n- reachable: yes',
+        about: 'blocker.2',
+      },
+      expect: '- reachable: yes',
+    },
+    {
+      description: 'a title quoted in a fence never answers for its concern',
+      given: {
+        text: '## blocker.2\n```md\n## blocker.3\n```\n- reachable: yes',
+        about: 'blocker.3',
+      },
+      expect: null,
     },
     {
       description: 'a comment in code quoted with no fence cuts naught',

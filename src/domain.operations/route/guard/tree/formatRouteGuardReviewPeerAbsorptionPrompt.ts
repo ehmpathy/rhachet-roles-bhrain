@@ -1,4 +1,5 @@
-import { CASCADE_PATH_OWED } from '../../cascades/asCascadePathOfText';
+import { CASCADE_KINDS } from '../../cascades/asCascadePathOfText';
+import { FULCRUM_PATH_OWED } from '../../fulcrums/asFulcrumName';
 import { ABSORPTION_CONCEDE_SEQUENCE } from '../review/peer/absorptionConcedeSequence';
 import { asRouteStoneStanceCommand } from '../review/peer/asRouteStoneStanceCommand';
 import { computeTotalUndeclaredConcerns } from '../review/peer/computeTotalUndeclaredConcerns';
@@ -54,7 +55,7 @@ export const formatRouteGuardReviewPeerAbsorptionPrompt = (input: {
     as: 'disputed',
     with: '<slug>',
     about: '<concern>',
-    why: '.fulcrums/inventory.of=fulcrums.case=F00N-<slug>.md',
+    why: FULCRUM_PATH_OWED,
   });
 
   lines.push(`🦉 each concern awaits your absorption`);
@@ -109,7 +110,7 @@ export const formatRouteGuardReviewPeerAbsorptionPrompt = (input: {
         `  ${concede.tail}`,
         ``,
         `a \`better\` one may wait: add --repair later, and name its cascade`,
-        `in that section: - later: ${CASCADE_PATH_OWED.later}`,
+        `in that section: - later: ${CASCADE_KINDS.later.pathOwed}`,
       ],
     }),
   );

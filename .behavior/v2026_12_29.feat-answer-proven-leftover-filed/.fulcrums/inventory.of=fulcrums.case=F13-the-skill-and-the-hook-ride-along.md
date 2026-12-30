@@ -1,7 +1,7 @@
 ---
 rework: clean
 revoke: two-way
-disputes: enroll-impl-arch-defects/i002/nitpick.1
+disputes: enroll-impl-arch-defects/i002/nitpick.1; enroll-impl-behavior-intent/i004/nitpick.9
 confidence: 95%
 verdict: upheld by the shepherd, S06
 ---

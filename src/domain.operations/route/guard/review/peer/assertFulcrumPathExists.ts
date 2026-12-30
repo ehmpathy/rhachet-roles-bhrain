@@ -3,6 +3,7 @@ import { BadRequestError } from 'helpful-errors';
 import { isAbsolute } from 'path';
 
 import { asRouteDocPaths } from '@src/domain.operations/route/asRouteDocPaths';
+import { FULCRUM_PATH_OWED } from '@src/domain.operations/route/fulcrums/asFulcrumName';
 
 /**
  * .what = asserts the `--why` path names a fulcrum entry that EXISTS on disk
@@ -48,7 +49,7 @@ export const assertFulcrumPathExists = (input: {
         ``,
         `a dispute cites an argument the council will read, so the entry must exist first.`,
         `write it there, then re-run this command:`,
-        `  ${input.route}/.fulcrums/inventory.of=fulcrums.case=F00N-<slug>.md`,
+        `  ${input.route}/${FULCRUM_PATH_OWED}`,
       ].join('\n'),
     );
 
@@ -62,11 +63,11 @@ export const assertFulcrumPathExists = (input: {
       ``,
       `a dispute cites an argument the council will read, so the entry must exist first.`,
       `write it there, then re-run this command:`,
-      `  ${input.route}/.fulcrums/inventory.of=fulcrums.case=F00N-<slug>.md`,
+      `  ${input.route}/${FULCRUM_PATH_OWED}`,
       ``,
       `and pass either the ROUTE-relative path (canonical), or the repo-root-relative one:`,
-      `  --why .fulcrums/inventory.of=fulcrums.case=F00N-<slug>.md`,
-      `  --why ${input.route}/.fulcrums/inventory.of=fulcrums.case=F00N-<slug>.md`,
+      `  --why ${FULCRUM_PATH_OWED}`,
+      `  --why ${input.route}/${FULCRUM_PATH_OWED}`,
     ].join('\n'),
   );
 };

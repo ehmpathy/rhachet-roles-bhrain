@@ -190,6 +190,11 @@ const CASES: { given: string; cases: ProofCase[] }[] = [
         taken: asTaken(['- relevant: no. quoted', ...YES_THREE]),
       },
       {
+        // it would else end this section above the answers, and lend them to the concern quoted
+        when: '[t5.6] its repair quotes, in a fence, the title of another concern',
+        taken: asTaken(['```md', '## blocker.2', '```', ...YES_THREE]),
+      },
+      {
         when: '[t6] an answer says yes, with no why',
         taken: asTaken(['- reachable: yes', ...YES_THREE.slice(1)]),
         refused: ['says reachable: yes, with no why'],
@@ -408,6 +413,19 @@ const CASES: { given: string; cases: ProofCase[] }[] = [
         refused: ['cannot be taken back', '--as conceded', '- reckless: yes.'],
       },
       {
+        // it may have meant one-way, so it is never passed over
+        when: '[t2.1] its fulcrum has a revoke that is neither word',
+        answer: 'dispute',
+        docs: {
+          [FULCRUM]: asFulcrum({
+            head: [...HEAD_NO_REVOKE, 'revoke: oneway'],
+            body: [...BODY_PROVEN, '- reckless: no. a resend cures it'],
+          }),
+          [CASCADE_RESEED]: CASCADE_THAT_WAITS,
+        },
+        refused: ['neither one-way nor two-way', 'unsure → one-way'],
+      },
+      {
         when: '[t3] no revoke is declared, and it is reckless',
         answer: 'dispute',
         docs: {
@@ -457,6 +475,35 @@ const CASES: { given: string; cases: ProofCase[] }[] = [
           [CASCADE_RESEED]: CASCADE_THAT_WAITS,
         },
         refused: ['has a confidence that is no percent', 'confidence: 70%'],
+      },
+      {
+        // each line owed is printed at once, so a driver meets one refusal and never four
+        when: '[t4.3] its fulcrum is empty',
+        answer: 'dispute',
+        docs: { [FULCRUM]: '' },
+        refused: [
+          'lacks disputes and confidence',
+          '- relevant: no.',
+          '- baseless: no.',
+          '- reckless: no.',
+          '- orphaned: no.',
+        ],
+      },
+      {
+        // the head is filled in, and each line below it is left as that refusal printed it
+        when: '[t4.4] its body is the lines the refusal printed, left as they were',
+        answer: 'dispute',
+        docs: {
+          [FULCRUM]: asFulcrum({
+            head: HEAD_TWO_WAY,
+            body: [
+              '- relevant: no. <why. or reachable, or rational: one no is enough>',
+              '- baseless: no. <what you read, and where>',
+              '- orphaned: no. .cascades/CR00N-<slug>.md',
+            ],
+          }),
+        },
+        refused: ['says relevant: no, with no why'],
       },
       {
         when: '[t5] orphaned names no cascade, and does not say none',
