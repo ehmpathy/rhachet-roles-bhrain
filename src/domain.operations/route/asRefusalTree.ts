@@ -1,8 +1,4 @@
-/** one branch of a refusal, with what sits beneath it */
-export interface RefusalLeaf {
-  text: string;
-  under?: string[];
-}
+import { asTreeLeaves, type TreeLeaf } from '@src/infra/cli/asTreeLeaves';
 
 /**
  * .what = a refusal as a headline and a tree: what failed, then what was read, then the way out
@@ -11,32 +7,22 @@ export interface RefusalLeaf {
  */
 export const asRefusalTree = (input: {
   headline: string;
-  leaves: RefusalLeaf[];
-}): string => {
-  const lines = [input.headline];
-  for (const [index, leaf] of input.leaves.entries()) {
-    const isLast = index === input.leaves.length - 1;
-    lines.push(`   ${isLast ? '└─' : '├─'} ${leaf.text}`);
-
-    const under = leaf.under ?? [];
-    for (const [indexUnder, text] of under.entries())
-      lines.push(
-        `   ${isLast ? ' ' : '│'}  ${indexUnder === under.length - 1 ? '└─' : '├─'} ${text}`,
-      );
-  }
-  return lines.join('\n');
-};
+  leaves: TreeLeaf[];
+}): string =>
+  [
+    input.headline,
+    ...asTreeLeaves({ leaves: input.leaves }).map((line) => `   ${line}`),
+  ].join('\n');
 
 /**
- * .what = one fact read from a doc, as a branch: its key, its value, and what is said of it
+ * .what = one fact read from a doc, as a leaf: its key, its value, and what is said of it
  */
 export const asRefusalFact = (input: {
   key: string;
   value: string;
   why?: string | null;
-}): RefusalLeaf => ({
-  text: [
+}): string =>
+  [
     input.key.padEnd(12),
     [input.value, ...(input.why ? [input.why] : [])].join('   '),
-  ].join(' '),
-});
+  ].join(' ');

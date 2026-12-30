@@ -25,7 +25,7 @@ export const asProofGapRefusal = (input: {
   /** a line at a doc's head owes its yes or no alone; a line in its body owes a why too */
   form: 'head' | 'body';
 }): string | null => {
-  const from = { text: `in: ${input.path}` };
+  const from = `in: ${input.path}`;
   const asExample = (example: { key: string; answer: string }): string =>
     input.form === 'head'
       ? `\`${example.key}: ${example.answer}\``
@@ -39,9 +39,7 @@ export const asProofGapRefusal = (input: {
       leaves: [
         from,
         asRefusalFact({ key: unclear.key, value: unclear.word ?? '?' }),
-        {
-          text: `write yes or no${input.form === 'body' ? ', then why' : ''}: ${asExample({ key: unclear.key, answer: 'no' })}`,
-        },
+        `write yes or no${input.form === 'body' ? ', then why' : ''}: ${asExample({ key: unclear.key, answer: 'no' })}`,
       ],
     });
 
@@ -51,16 +49,14 @@ export const asProofGapRefusal = (input: {
       headline: `${input.subject} has not been considered in full`,
       leaves: [
         from,
-        ...input.answers.flatMap((one) =>
+        ...input.answers.map((one) =>
           asRefusalFact(
             one.answer === 'open'
               ? { key: one.key, value: '?', why: PROOF_QUESTIONS[one.key] }
               : { key: one.key, value: one.answer },
           ),
         ),
-        {
-          text: `answer each ${input.where}, with a yes or a no${input.form === 'body' ? ' and why' : ''}, then run this again`,
-        },
+        `answer each ${input.where}, with a yes or a no${input.form === 'body' ? ' and why' : ''}, then run this again`,
       ],
     });
 
@@ -72,9 +68,7 @@ export const asProofGapRefusal = (input: {
       leaves: [
         from,
         asRefusalFact({ key: bare.key, value: bare.answer, why: '?' }),
-        {
-          text: `say why, on the same line: ${asExample({ key: bare.key, answer: bare.answer })}`,
-        },
+        `say why, on the same line: ${asExample({ key: bare.key, answer: bare.answer })}`,
       ],
     });
 

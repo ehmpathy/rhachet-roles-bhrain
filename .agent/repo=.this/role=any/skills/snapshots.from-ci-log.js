@@ -62,7 +62,7 @@ const isCodeFrame = (line) => /^\s+>?\s*\d+ \|/.test(line);
 const getBodyLines = (lines, start) => {
   const end = lines.findIndex((line, at) => at > start && isCodeFrame(line));
   // the line ahead of the frame is a blank that jest adds
-  return lines.slice(start, end - 1).flatMap((line) => [line.replace(/^ {4}/, '')]);
+  return lines.slice(start, end - 1).map((line) => line.replace(/^ {4}/, ''));
 };
 
 /** .what = each failed snapshot a log names, once */
@@ -109,9 +109,7 @@ const asSnapParts = (content) => {
 const asSnapContent = ({ header, entries }) => {
   const texts = [...entries]
     .sort((one, two) => compareNatural(one.key, two.key))
-    .flatMap((entry) => [
-      `exports[\`${entry.key}\`] = \`${asEscaped(asWrapped(entry.value))}\`;`,
-    ]);
+    .map((entry) => `exports[\`${entry.key}\`] = \`${asEscaped(asWrapped(entry.value))}\`;`);
   return `${[header, ...texts].join('\n\n')}\n`;
 };
 
@@ -188,7 +186,7 @@ const failures = flags.log
       fs
         .readFileSync(log, 'utf8')
         .split('\n')
-        .flatMap((line) => [asPlainLine(line)]),
+        .map((line) => asPlainLine(line)),
     ),
   )
   .filter(

@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|
 | [F01](./inventory.of=fulcrums.case=F01-taken-section-is-headed-by-ordinal.md) | a `.taken` section is found by `## blocker.N` | clean | two-way | best-guessed | 85% |
 | [F02](./inventory.of=fulcrums.case=F02-fulcrum-head-is-yaml-frontmatter.md) | a fulcrum head is yaml frontmatter; no head → every question asked from the body | clean | two-way | best-guessed | 90% |
-| [F03](./inventory.of=fulcrums.case=F03-confidence-is-a-percent.md) | `confidence` parses only as `NN%`, 0..100 | clean | one-way | ruled yes by the shepherd (S03) | 80% |
+| [F03](./inventory.of=fulcrums.case=F03-confidence-is-a-percent.md) | `confidence` parses only as `NN%`, 0..100 | clean | two-way | ruled yes by the shepherd (S03) | 80% |
 | [F04](./inventory.of=fulcrums.case=F04-the-list-rides-the-approval-halt.md) | the list prints on the approval halt alone | clean | two-way | best-guessed | 88% |
 | [F05](./inventory.of=fulcrums.case=F05-approved-lane-concede-owes-a-taken.md) | a concede on an approved lane now owes a `.taken` | clean | two-way | ruled yes by the shepherd (S03) | 85% |
 | [F06](./inventory.of=fulcrums.case=F06-one-no-settles-the-three.md) | in a dispute, one `no` settles the first three | clean | two-way | best-guessed | 88% |

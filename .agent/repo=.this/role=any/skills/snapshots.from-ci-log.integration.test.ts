@@ -23,12 +23,12 @@ const asLogOfFailure = (input: { key: string; body: string[] }): string =>
   [
     `    Snapshot name: \`${input.key}\``,
     '',
-    ...input.body.flatMap((line) => [`    \u001b[36m${line}\u001b[39m`]),
+    ...input.body.map((line) => `    \u001b[36m${line}\u001b[39m`),
     '',
     '    \u001b[0m \u001b[90m 12 |\u001b[39m   then(() => {',
     '      at Object.toMatchSnapshot (src/wave.integration.test.ts:12:3)',
   ]
-    .flatMap((line) => [`${new Date(0).toISOString()} ${line}`])
+    .map((line) => `${new Date(0).toISOString()} ${line}`)
     .join('\n');
 
 const LOG_WRITTEN_FIRST = asLogOfFailure({

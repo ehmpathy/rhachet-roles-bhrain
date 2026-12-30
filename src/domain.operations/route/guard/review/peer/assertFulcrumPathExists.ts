@@ -1,6 +1,8 @@
 import { existsSync } from 'fs';
 import { BadRequestError } from 'helpful-errors';
-import { isAbsolute, join } from 'path';
+import { isAbsolute } from 'path';
+
+import { asRouteDocPaths } from '@src/domain.operations/route/asRouteDocPaths';
 
 /**
  * .what = asserts the `--why` path names a fulcrum entry that EXISTS on disk
@@ -32,12 +34,14 @@ export const assertFulcrumPathExists = (input: {
   route: string;
   repoRoot: string;
 }): void => {
-  const routeAbs = isAbsolute(input.route)
-    ? input.route
-    : join(input.repoRoot, input.route);
+  const looked = asRouteDocPaths({
+    path: input.why,
+    route: input.route,
+    repoRoot: input.repoRoot,
+  });
+  if (looked.some((path) => existsSync(path))) return;
 
-  if (isAbsolute(input.why)) {
-    if (existsSync(input.why)) return;
+  if (isAbsolute(input.why))
     throw new BadRequestError(
       [
         `no fulcrum entry at "${input.why}"`,
@@ -47,21 +51,14 @@ export const assertFulcrumPathExists = (input: {
         `  ${input.route}/.fulcrums/inventory.of=fulcrums.case=F00N-<slug>.md`,
       ].join('\n'),
     );
-  }
-
-  const asRouteRelative = join(routeAbs, input.why);
-  if (existsSync(asRouteRelative)) return;
-
-  const asRepoRootRelative = join(input.repoRoot, input.why);
-  if (existsSync(asRepoRootRelative)) return;
 
   throw new BadRequestError(
     [
       `no fulcrum entry at "${input.why}"`,
       ``,
       `a relative --why is checked two ways, and neither resolved:`,
-      `   route-relative     = ${asRouteRelative}`,
-      `   repo-root-relative = ${asRepoRootRelative}`,
+      `   route-relative     = ${looked.at(0)}`,
+      `   repo-root-relative = ${looked.at(-1)}`,
       ``,
       `a dispute cites an argument the council will read, so the entry must exist first.`,
       `write it there, then re-run this command:`,

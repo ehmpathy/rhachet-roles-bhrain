@@ -45,7 +45,7 @@ export const getOneConcessionRefusal = async (input: {
     ? input.pathTaken
     : join(repoRoot, input.pathTaken);
   const docPath = relative(routeAbs, takenAbs);
-  const from = { text: `in: ${docPath}` };
+  const from = `in: ${docPath}`;
 
   // no doc to read: the section to write is printed whole
   const text = await getOneFileTextOrNull({ path: takenAbs });
@@ -53,10 +53,10 @@ export const getOneConcessionRefusal = async (input: {
     return asRefusalTree({
       headline: `${about} has not been considered: no .taken is there to read`,
       leaves: [
-        { text: `looked at: ${docPath}` },
+        `looked at: ${docPath}`,
         {
-          text: 'write it, with a section for this concern, then run this again',
-          under: [
+          line: 'write it, with a section for this concern, then run this again',
+          children: [
             `## ${about}`,
             input.repair === 'later'
               ? `[REPAIR] <what is owed, and why it can wait>`
@@ -74,7 +74,7 @@ export const getOneConcessionRefusal = async (input: {
 
   // each of the three is answered, and says why
   const section = asConcernSection({ text, about }) ?? '';
-  const answers = PROOF_KEYS_OF_CONCERN.flatMap((key) =>
+  const answers = PROOF_KEYS_OF_CONCERN.map((key) =>
     asProofAnswer({ key, value: asLineValue({ text: section, key }) }),
   );
   const gap = asProofGapRefusal({
@@ -95,15 +95,15 @@ export const getOneConcessionRefusal = async (input: {
   const isExcused = reckless.answer === 'yes' && reckless.why !== null;
   if (fails.length > 0 && !isExcused)
     return asRefusalTree({
-      headline: `${about} cannot be conceded: it is not ${fails.flatMap((one) => one.key).join(', nor ')}`,
+      headline: `${about} cannot be conceded: it is not ${fails.map((one) => one.key).join(', nor ')}`,
       leaves: [
         from,
-        ...fails.flatMap((one) =>
+        ...fails.map((one) =>
           asRefusalFact({ key: one.key, value: 'no', why: one.why }),
         ),
         {
-          text: 'dispute it',
-          under: [
+          line: 'dispute it',
+          children: [
             asRouteStoneStanceCommand({
               stone,
               as: 'disputed',
@@ -114,8 +114,8 @@ export const getOneConcessionRefusal = async (input: {
           ],
         },
         {
-          text: `or, if a dispute would be reckless, add under \`## ${about}\`, then run this again`,
-          under: ['- reckless: yes. <why a dispute would harm>'],
+          line: `or, if a dispute would be reckless, add under \`## ${about}\`, then run this again`,
+          children: ['- reckless: yes. <why a dispute would harm>'],
         },
       ],
     });
@@ -139,10 +139,8 @@ export const getOneConcessionRefusal = async (input: {
       leaves: [
         from,
         asRefusalFact({ key: 'later', value: named.path }),
-        { text: 'put it off', under: [asConcede('later')] },
-        {
-          text: `or, if you repaired it, cut the \`- later:\` line, and mark the cascade \`task: dropped. repaired in <where>\``,
-        },
+        { line: 'put it off', children: [asConcede('later')] },
+        `or, if you repaired it, cut the \`- later:\` line, and mark the cascade \`task: dropped. repaired in <where>\``,
       ],
     });
   }
@@ -154,8 +152,8 @@ export const getOneConcessionRefusal = async (input: {
     kind: 'later',
     docPath,
     wayToName: {
-      text: `then name it under \`## ${about}\`, and run this again`,
-      under: [`- later: ${CASCADE_PATH_OWED.later}`],
+      line: `then name it under \`## ${about}\`, and run this again`,
+      children: [`- later: ${CASCADE_PATH_OWED.later}`],
     },
     route,
     repoRoot,
@@ -167,8 +165,8 @@ export const getOneConcessionRefusal = async (input: {
     // each step is said: with the `- later:` line still there, the command alone is refused, and
     // that refusal would send the driver back to this one
     wayOut: {
-      text: 'repair it now, then',
-      under: [
+      line: 'repair it now, then',
+      children: [
         `cut the \`- later:\` line under \`## ${about}\``,
         'mark the cascade, at its head: `task: dropped. repaired in <where>`',
         asConcede('now'),

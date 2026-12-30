@@ -7,10 +7,10 @@ describe('asRefusalTree', () => {
     const tree = asRefusalTree({
       headline: 'blocker.1 cannot wait',
       leaves: [
-        { text: 'in: .cascades/CL001-reader.md' },
+        'in: .cascades/CL001-reader.md',
         asRefusalFact({ key: 'hazardous', value: 'yes', why: 'it doubles' }),
         asRefusalFact({ key: 'pointless', value: 'no' }),
-        { text: 'choose one', under: ['repair it now', 'or dispute it'] },
+        { line: 'choose one', children: ['repair it now', 'or dispute it'] },
       ],
     });
     expect(tree).toEqual(
@@ -32,8 +32,8 @@ describe('asRefusalTree', () => {
       asRefusalTree({
         headline: 'blocker.1 cannot wait',
         leaves: [
-          { text: 'either', under: ['repair it now'] },
-          { text: 'or dispute it' },
+          { line: 'either', children: ['repair it now'] },
+          'or dispute it',
         ],
       }),
     ).toEqual(

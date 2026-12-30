@@ -23,6 +23,13 @@ every concession is graded by its harm — there is no ungraded concede.
   --severity better  — code idealism / maintenance; the floor, never earns budget"
 `;
 
+exports[`setStoneAsConcernAbsorbed.integration given: [case2] the flag-shape refusals — each fails before any i/o when: [t2.1] a dispute WITH a --repair then: the error says where what it leaves goes instead 1`] = `
+"✋ ConstraintError: --repair is not accepted for --as disputed
+
+a dispute repairs naught. what it leaves behind goes in a cascade its fulcrum names:
+  - orphaned: no. .cascades/CR00N-<slug>.md"
+`;
+
 exports[`setStoneAsConcernAbsorbed.integration given: [case2] the flag-shape refusals — each fails before any i/o when: [t2] a dispute WITH a --severity then: the error names --severity as unaccepted for a dispute 1`] = `
 "✋ ConstraintError: --severity is not accepted for --as disputed
 

@@ -20,8 +20,8 @@ export const getOneCascadeLaterRefusal = async (input: {
       text: cascade.text,
       path: cascade.path,
       wayOut: {
-        text: 'repair it now, and say so at its head, then arrive again',
-        under: ['task: dropped. repaired in <where>'],
+        line: 'repair it now, and say so at its head, then arrive again',
+        children: ['task: dropped. repaired in <where>'],
       },
     });
     if (refusal) return refusal;

@@ -7,7 +7,7 @@ describe('asCascadeLaterRefusal', () => {
         '\n',
       ),
       path: '.cascades/CL001-reader.md',
-      wayOut: { text: 'repair it now' },
+      wayOut: 'repair it now',
     });
 
   test('three `no` may wait, and a head owes no why', () => {

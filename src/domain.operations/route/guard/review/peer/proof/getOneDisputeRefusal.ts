@@ -4,12 +4,12 @@ import { asDocWithHead } from '@src/domain.operations/route/asDocWithHead';
 import {
   asRefusalFact,
   asRefusalTree,
-  type RefusalLeaf,
 } from '@src/domain.operations/route/asRefusalTree';
 import { CASCADE_PATH_OWED } from '@src/domain.operations/route/cascades/asCascadePathOfText';
 import { getOneCascadeNamed } from '@src/domain.operations/route/cascades/getOneCascadeNamed';
 import { asFulcrumConfidence } from '@src/domain.operations/route/fulcrums/asFulcrumConfidence';
 import { getOneRouteDoc } from '@src/domain.operations/route/getOneRouteDoc';
+import type { TreeLeaf } from '@src/infra/cli/asTreeLeaves';
 
 import { asRouteStoneStanceCommand } from '../asRouteStoneStanceCommand';
 import { asLineValue } from './asLineValue';
@@ -48,16 +48,16 @@ export const getOneDisputeRefusal = async (input: {
       looked: fulcrum.looked,
     });
   const { head, body } = asDocWithHead({ text: fulcrum.found.text });
-  const from = { text: `in: ${docPath}` };
+  const from = `in: ${docPath}`;
   const concede = asRouteStoneStanceCommand({
     stone: input.stone,
     as: 'conceded',
     with: input.with,
     about,
   }).command;
-  const wayToConcede: RefusalLeaf = {
-    text: `concede it, with this line under \`## ${about}\` in the .taken`,
-    under: ['- reckless: yes. <why a dispute would harm>', concede],
+  const wayToConcede: TreeLeaf = {
+    line: `concede it, with this line under \`## ${about}\` in the .taken`,
+    children: ['- reckless: yes. <why a dispute would harm>', concede],
   };
 
   // a call that cannot be taken back is never the driver's to dispute
@@ -101,16 +101,14 @@ export const getOneDisputeRefusal = async (input: {
               ? 'how sure are you, as a percent? e.g. confidence: 70%'
               : null,
         }),
-        {
-          text: 'write it at the head, between its `---` lines, then run this again',
-        },
+        'write it at the head, between its `---` lines, then run this again',
       ],
     });
 
   // each question asked is answered, and says why
   const asAnswer = (key: ProofKey): ProofAnswer =>
     asProofAnswer({ key, value: asLineValue({ text: body, key }) });
-  const three = PROOF_KEYS_OF_CONCERN.flatMap(asAnswer);
+  const three = PROOF_KEYS_OF_CONCERN.map(asAnswer);
 
   // naught fails: it is real, likely, and ours. said before its own doubts are asked for, since
   // no answer to those would let it through
@@ -119,10 +117,10 @@ export const getOneDisputeRefusal = async (input: {
       headline: `${about} cannot be disputed: reachable, rational, and relevant each say yes`,
       leaves: [
         from,
-        ...three.flatMap((one) =>
+        ...three.map((one) =>
           asRefusalFact({ key: one.key, value: 'yes', why: one.why }),
         ),
-        { text: 'concede it', under: [concede] },
+        { line: 'concede it', children: [concede] },
       ],
     });
 
@@ -166,8 +164,8 @@ export const getOneDisputeRefusal = async (input: {
         from,
         asRefusalFact({ key: 'baseless', value: 'yes', why: baseless.why }),
         {
-          text: 'check it in the code or the docs, cite what you read, then run this again',
-          under: ['- baseless: no. <what you read, and where>'],
+          line: 'check it in the code or the docs, cite what you read, then run this again',
+          children: ['- baseless: no. <what you read, and where>'],
         },
       ],
     });
@@ -181,8 +179,8 @@ export const getOneDisputeRefusal = async (input: {
     kind: 'reseed',
     docPath,
     wayToName: {
-      text: 'then name it in the fulcrum, and run this again. or, if it leaves naught, say none, and why',
-      under: [
+      line: 'then name it in the fulcrum, and run this again. or, if it leaves naught, say none, and why',
+      children: [
         `- orphaned: no. ${CASCADE_PATH_OWED.reseed}`,
         `- orphaned: no. none, <why>`,
       ],
@@ -200,8 +198,8 @@ export const getOneDisputeRefusal = async (input: {
         from,
         asRefusalFact({ key: 'orphaned', value: 'yes', why: orphaned.why }),
         {
-          text: 'its cascade is there, so say so, then run this again',
-          under: [`- orphaned: no. ${named.cascade.path}`],
+          line: 'its cascade is there, so say so, then run this again',
+          children: [`- orphaned: no. ${named.cascade.path}`],
         },
       ],
     });

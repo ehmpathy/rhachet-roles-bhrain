@@ -16,13 +16,13 @@ import type {
 } from '@src/domain.objects/Reflector/TokenSpendReport';
 import { asTokenCountHuman } from '@src/infra/cli/asTokenCountHuman';
 import { asTreeBranchMarkers } from '@src/infra/cli/asTreeBranchMarkers';
+import { asTreeLeaves } from '@src/infra/cli/asTreeLeaves';
 
 import { asGroupsByKey } from './asGroupsByKey';
 import { asLeavesCapped } from './asLeavesCapped';
 import type { TokenProposalTarget } from './asTokenProposal';
 import { asTokenRepaidRank } from './asTokenRepaidRank';
 import { asTokenRepaidTotal } from './asTokenRepaidTotal';
-import { asTreeLeaves } from './asTreeLeaves';
 
 /**
  * .what = how many entries a list shows before the rest becomes one `(N more)` leaf

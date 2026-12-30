@@ -155,6 +155,14 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
    └─ write it at the head, between its \`---\` lines, then run this again"
 `;
 
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t4.2] its confidence is no percent then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: the fulcrum of blocker.1 has a confidence that is no percent
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ disputes     architect/i1/blocker.1
+   ├─ confidence   high   how sure are you, as a percent? e.g. confidence: 70%
+   └─ write it at the head, between its \`---\` lines, then run this again"
+`;
+
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t4] its head lacks confidence then: the refusal matches the snapshot 1`] = `
 "✋ ConstraintError: the fulcrum of blocker.1 lacks confidence
    ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
@@ -233,6 +241,14 @@ exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute wh
    ├─ baseless     yes   it is how i recall it
    └─ check it in the code or the docs, cite what you read, then run this again
       └─ - baseless: no. <what you read, and where>"
+`;
+
+exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t15.1] it says orphaned, yet its CR is there then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: blocker.1 cannot be disputed yet: it is orphaned
+   ├─ in: .fulcrums/inventory.of=fulcrums.case=F07-email.md
+   ├─ orphaned     yes   it owes .cascades/CR001-notify-resend.md
+   └─ its cascade is there, so say so, then run this again
+      └─ - orphaned: no. .cascades/CR001-notify-resend.md"
 `;
 
 exports[`setStoneAsConcernAbsorbed.proof.integration given: [case3] a dispute when: [t15] it is orphaned then: the refusal matches the snapshot 1`] = `

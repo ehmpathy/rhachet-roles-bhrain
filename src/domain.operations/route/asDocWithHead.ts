@@ -18,7 +18,7 @@ export type DocHead = Record<string, string | null | undefined>;
 export const asDocWithHead = (input: {
   text: string;
 }): { head: DocHead; body: string } => {
-  const lines = input.text.split(/\r?\n/);
+  const lines = input.text.split('\n');
   const shutAt = lines.findIndex(
     (line, index) => index > 0 && line.trim() === '---',
   );

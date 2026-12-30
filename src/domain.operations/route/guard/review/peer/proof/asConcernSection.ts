@@ -12,7 +12,7 @@ export const asConcernSection = (input: {
   text: string;
   about: string;
 }): string | null => {
-  const lines = input.text.split(/\r?\n/);
+  const lines = input.text.split('\n');
   const title = new RegExp(
     `^(#{1,6})\\s+[\`*]*${input.about.replace('.', '\\.')}(?![\\w])`,
     'i',

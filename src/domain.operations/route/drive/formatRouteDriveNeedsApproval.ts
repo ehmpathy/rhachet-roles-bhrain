@@ -1,3 +1,5 @@
+import { asTreeLeaves } from '@src/infra/cli/asTreeLeaves';
+
 import type { Cascade } from '../cascades/getAllCascades';
 import { CONFIDENCE_OF_SURE } from '../fulcrums/asFulcrumConfidence';
 import { asRouteStoneSetCommandHead } from '../guard/review/peer/asRouteStoneSetCommandHead';
@@ -29,14 +31,14 @@ export const formatRouteDriveNeedsApproval = (input: {
       title: 'cascades, to send at the shipgate',
       items: input.cascades
         .filter((cascade) => cascade.task === null)
-        .flatMap((cascade) => [
-          [cascade.name, cascade.kind, cascade.repo ?? '?'],
-        ]),
+        .map((cascade) => [cascade.name, cascade.kind, cascade.repo ?? '?']),
     }),
     ...asSectionOfOpen({
       title: `disputes under ${CONFIDENCE_OF_SURE}%`,
-      items: input.disputes.flatMap((dispute) => [
-        [dispute.name, dispute.confidence, dispute.disputes],
+      items: input.disputes.map((dispute) => [
+        dispute.name,
+        dispute.confidence,
+        dispute.disputes,
       ]),
     }),
     `      ├─ please ask a human to`,
@@ -58,18 +60,17 @@ const asSectionOfOpen = (input: {
 
   // each column is as wide as its widest cell, so the eye runs down it
   const asWidth = (column: number): number =>
-    Math.max(...input.items.flatMap((item) => item[column]?.length ?? 0));
+    Math.max(...input.items.map((item) => item[column]?.length ?? 0));
   const asLine = (item: string[]): string =>
     item
-      .flatMap((cell, column) => cell.padEnd(asWidth(column)))
+      .map((cell, column) => cell.padEnd(asWidth(column)))
       .join('   ')
       .trimEnd();
   return [
     `      ├─ ${input.title}`,
-    ...input.items.flatMap(
-      (item, index) =>
-        `      │  ${index === input.items.length - 1 ? '└─' : '├─'} ${asLine(item)}`,
-    ),
+    ...asTreeLeaves({
+      leaves: input.items.map((item) => asLine(item)),
+    }).map((line) => `      │  ${line}`),
     `      │`,
   ];
 };

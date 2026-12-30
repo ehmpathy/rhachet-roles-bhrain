@@ -4,12 +4,9 @@ import {
   PROOF_KEYS_OF_DEFERRAL,
 } from '@src/domain.operations/route/guard/review/peer/proof/asProofAnswer';
 import { asProofGapRefusal } from '@src/domain.operations/route/guard/review/peer/proof/asProofGapRefusal';
+import type { TreeLeaf } from '@src/infra/cli/asTreeLeaves';
 
-import {
-  asRefusalFact,
-  asRefusalTree,
-  type RefusalLeaf,
-} from '../asRefusalTree';
+import { asRefusalFact, asRefusalTree } from '../asRefusalTree';
 import { asCascadeName } from './asCascadeName';
 
 /**
@@ -23,10 +20,10 @@ export const asCascadeLaterRefusal = (input: {
   /** the cascade's path, as a driver would type it */
   path: string;
   /** what to do where it says yes */
-  wayOut: RefusalLeaf;
+  wayOut: TreeLeaf;
 }): string | null => {
   const { head } = asDocWithHead({ text: input.text });
-  const answers = PROOF_KEYS_OF_DEFERRAL.flatMap((key) =>
+  const answers = PROOF_KEYS_OF_DEFERRAL.map((key) =>
     asProofAnswer({ key, value: head[key] }),
   );
   const name = asCascadeName({ path: input.path });
@@ -43,10 +40,10 @@ export const asCascadeLaterRefusal = (input: {
   const said = answers.filter((one) => one.answer === 'yes');
   if (said.length === 0) return null;
   return asRefusalTree({
-    headline: `${name} cannot wait: it says ${said.flatMap((one) => `${one.key}: yes`).join(', ')}`,
+    headline: `${name} cannot wait: it says ${said.map((one) => `${one.key}: yes`).join(', ')}`,
     leaves: [
-      { text: `in: ${input.path}` },
-      ...said.flatMap((one) =>
+      `in: ${input.path}`,
+      ...said.map((one) =>
         asRefusalFact({ key: one.key, value: 'yes', why: one.why }),
       ),
       input.wayOut,

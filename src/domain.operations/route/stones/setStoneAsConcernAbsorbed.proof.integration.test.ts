@@ -273,6 +273,21 @@ const CASES: { given: string; cases: ProofCase[] }[] = [
         refused: ['lacks disputes'],
       },
       {
+        when: '[t4.2] its confidence is no percent',
+        answer: 'dispute',
+        docs: {
+          [FULCRUM]: asFulcrum({
+            head: [
+              ...HEAD_TWO_WAY.filter((line) => !/^confidence/.test(line)),
+              'confidence: high',
+            ],
+            body: BODY_PROVEN,
+          }),
+          [CASCADE_RESEED]: CASCADE_THAT_WAITS,
+        },
+        refused: ['has a confidence that is no percent', 'confidence: 70%'],
+      },
+      {
         when: '[t5] orphaned names no cascade, and does not say none',
         answer: 'dispute',
         docs: {
@@ -404,6 +419,21 @@ const CASES: { given: string; cases: ProofCase[] }[] = [
           }),
         },
         refused: ['names no cascade', '.cascades/CR00N-<slug>.md'],
+      },
+      {
+        when: '[t15.1] it says orphaned, yet its CR is there',
+        answer: 'dispute',
+        docs: {
+          [FULCRUM]: asFulcrum({
+            head: HEAD_TWO_WAY,
+            body: [
+              ...BODY_PROVEN.slice(0, 2),
+              `- orphaned: yes. it owes ${CASCADE_RESEED}`,
+            ],
+          }),
+          [CASCADE_RESEED]: CASCADE_THAT_WAITS,
+        },
+        refused: ['it is orphaned', `- orphaned: no. ${CASCADE_RESEED}`],
       },
     ],
   },
@@ -563,7 +593,7 @@ describe('setStoneAsConcernAbsorbed.proof.integration', () => {
               'task: dropped.',
               '--repair now',
             ];
-            const places = steps.flatMap((step) => message.indexOf(step));
+            const places = steps.map((step) => message.indexOf(step));
             expect(places).not.toContain(-1);
             expect(places).toEqual([...places].sort((one, two) => one - two));
           },
@@ -721,8 +751,8 @@ const getAllStances = async (input: {
   return text
     .split('\n')
     .filter((line) => line.trim())
-    .flatMap((line) => {
+    .map((line) => {
       const one = JSON.parse(line) as { status: string; about: string };
-      return [{ status: one.status, about: one.about }];
+      return { status: one.status, about: one.about };
     });
 };

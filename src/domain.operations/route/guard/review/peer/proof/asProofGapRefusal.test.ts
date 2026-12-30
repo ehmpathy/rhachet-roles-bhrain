@@ -9,7 +9,7 @@ describe('asProofGapRefusal', () => {
     asProofGapRefusal({
       subject: 'blocker.1',
       path: '.reviews/peer/taken.md',
-      answers: PROOF_KEYS_OF_CONCERN.flatMap((key, index) =>
+      answers: PROOF_KEYS_OF_CONCERN.map((key, index) =>
         asProofAnswer({ key, value: input.values[index] }),
       ),
       where: 'under `## blocker.1`',

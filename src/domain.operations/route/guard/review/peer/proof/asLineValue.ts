@@ -10,7 +10,7 @@ export const asLineValue = (input: {
   text: string;
   key: string;
 }): string | null => {
-  const lines = input.text.split(/\r?\n/);
+  const lines = input.text.split('\n');
   const opener = new RegExp(
     `^\\s*(?:[-*+]\\s+)?[*_\`]*${input.key}[*_\`]*\\s*:[*_]*\\s*(.*)$`,
     'i',

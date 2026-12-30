@@ -14,6 +14,10 @@
 
 — the director, relayed from the shepherd, 2026-12-29 (text 256d5806)
 
+> from the shepherd, on #960 at a41cfb8, whole: it passes my review: code, tests, every recorded text, the route docs, and the description. both changes are right, and case5 proves the loop is gone. one word, with your next push: F03 is two-way, not one-way. it says so itself: you took the narrow form, and "to widen it later is easy". the wide form would have been the one-way call. as one-way, your own brief asks for a human to rule it before the release, and he need not. fix its head, its reason, and the summary row. then finish your self reviews, and mark it ready once the checks are green. tell me the turn it is ready: it goes to the commander at the shipgate from there. if a self review changes code or a refusal text, say what, and the shepherd reads that part again.
+
+— the director, relayed from the shepherd, 2026-12-29 (text bbca9619)
+
 ## .settled
 
 - the driver role fits its cap in both boot forms; the reviewer's budget is 9250
@@ -24,11 +28,14 @@
 - a refusal prints every step of its way out, so done as printed it passes
 - a quote that opens a why stays
 - the pull's description names `snapshots.from-ci-log`, and why it is there
+- a call that takes the narrow form is two-way where to widen it later breaks naught
+- the pull is ready after the self reviews, and what they change in code or in a refusal is told
 
 ## .landed
 
 | where | what |
 |---|---|
+| .fulcrums/ F03, and its summary | two-way, and why |
 | src/domain.roles/driver, src/domain.roles/reviewer | the trim, the budget, the two words |
 | setStoneAsConcernAbsorbed.proof.integration.test.ts | a `.taken` in each dispute case; case1 [t8], case2 [t7]; case2 [t3] and case5 |
 | proof/getOneConcessionRefusal.ts, proof/asProofAnswer.ts | the steps; the quote |

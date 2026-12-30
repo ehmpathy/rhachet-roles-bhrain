@@ -560,6 +560,25 @@ describe('setStoneAsConcernAbsorbed.integration', () => {
       );
     });
 
+    when('[t2.1] a dispute WITH a --repair', () => {
+      then('the error says where what it leaves goes instead', async () => {
+        const error = await getError(
+          setStoneAsConcernAbsorbed({
+            stone: '1.test',
+            route: tempDir,
+            as: 'disputed',
+            with: 'limited',
+            about: 'blocker.1',
+            why: fulcrumRel,
+            repair: 'later',
+          }),
+        );
+        expect(error.message).toContain('--repair is not accepted');
+        expect(error.message).toContain('.cascades/CR00N-<slug>.md');
+        expect(error.message).toMatchSnapshot();
+      });
+    });
+
     when(
       '[t3] a dispute whose --why points at a file that does not exist',
       () => {

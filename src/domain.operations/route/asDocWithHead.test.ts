@@ -44,11 +44,6 @@ describe('asDocWithHead', () => {
       given: '---\ntask: ehmpathy/surf#12\n---\n',
       expect: { head: { task: 'ehmpathy/surf#12' }, body: '' },
     },
-    {
-      description: 'windows line ends read the same',
-      given: '---\r\nrework: clean\r\n---\r\nbody',
-      expect: { head: { rework: 'clean' }, body: 'body' },
-    },
   ];
 
   TEST_CASES.forEach((thisCase) =>

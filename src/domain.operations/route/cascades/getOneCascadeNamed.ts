@@ -1,12 +1,9 @@
 import { relative } from 'path';
 
 import { getOneRouteDoc } from '@src/domain.operations/route/getOneRouteDoc';
+import type { TreeLeaf } from '@src/infra/cli/asTreeLeaves';
 
-import {
-  asRefusalFact,
-  asRefusalTree,
-  type RefusalLeaf,
-} from '../asRefusalTree';
+import { asRefusalFact, asRefusalTree } from '../asRefusalTree';
 import {
   asCascadePathOfText,
   CASCADE_PATH_OWED,
@@ -28,14 +25,14 @@ export const getOneCascadeNamed = async (input: {
   /** the doc the line was read from, as a driver would type it */
   docPath: string;
   /** where none is named, the way to name one */
-  wayToName: RefusalLeaf;
+  wayToName: TreeLeaf;
   route: string;
   repoRoot: string;
 }): Promise<
   | { cascade: { path: string; text: string }; refusal: null }
   | { cascade: null; refusal: string }
 > => {
-  const from = { text: `in: ${input.docPath}` };
+  const from = `in: ${input.docPath}`;
   const template = 'the template in rule.always.itemize-the-cascades';
   const named = asCascadePathOfText({ text: input.line.value });
 
@@ -51,9 +48,7 @@ export const getOneCascadeNamed = async (input: {
             key: input.line.key,
             value: input.line.value || '?',
           }),
-          {
-            text: `write it at ${CASCADE_PATH_OWED[input.kind]}, from ${template}`,
-          },
+          `write it at ${CASCADE_PATH_OWED[input.kind]}, from ${template}`,
           input.wayToName,
         ],
       }),
@@ -75,10 +70,8 @@ export const getOneCascadeNamed = async (input: {
         leaves: [
           from,
           asRefusalFact({ key: input.line.key, value: named.path }),
-          { text: isFor },
-          {
-            text: `write it at ${CASCADE_PATH_OWED[input.kind]}, and name it there, then run this again`,
-          },
+          isFor,
+          `write it at ${CASCADE_PATH_OWED[input.kind]}, and name it there, then run this again`,
         ],
       }),
     };
@@ -98,13 +91,13 @@ export const getOneCascadeNamed = async (input: {
         leaves: [
           from,
           asRefusalFact({ key: input.line.key, value: named.path }),
-          ...doc.looked.flatMap((path) =>
+          ...doc.looked.map((path) =>
             asRefusalFact({
               key: 'looked at',
               value: relative(input.repoRoot, path),
             }),
           ),
-          { text: `write it there, from ${template}, then run this again` },
+          `write it there, from ${template}, then run this again`,
         ],
       }),
     };
