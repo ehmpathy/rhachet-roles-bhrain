@@ -16,10 +16,10 @@ never a license to coin a synonym.
 
 | root | terms (each name below is `$name`, prefixed by its root) |
 |---|---|
-| `route` | route · appendix · archive · bind · bind.swap · fulcrum · fulcrum.one-way · fulcrum.two-way · stone · stone.entry · stone.passage |
+| `route` | route · appendix · archive · bind · bind.swap · cascade · fulcrum · fulcrum.one-way · fulcrum.two-way · stone · stone.entry · stone.passage |
 | `route.brain` | address · halt · halt.cause · inheritance |
 | `route.guard` | guard · rung · brain · brain.dispatch · brain.dispatch.claim · brain.effort · brain.switch · budget · budget.grant · budget.grant.refusal · budget.grant.warrant · concurrency · concurrency.group · judge · judge.criterion · level · level.pour · level.slot · level.wave |
-| `route.guard.review` | review · absorption · absorption.concede · absorption.concede.severity · absorption.dispute · clearance · contemplate · contemplate.absent · contemplate.stale · converse · feedback · forgive · given · given.concern · latest · malfunction · overrule · peer · peer.meter · retired · reviewer · spoken · taken · tallier · terminal · unreadable · vibe |
+| `route.guard.review` | review · absorption · absorption.concede · absorption.concede.severity · absorption.dispute · absorption.proof · clearance · contemplate · contemplate.absent · contemplate.stale · converse · feedback · forgive · given · given.concern · latest · malfunction · overrule · peer · peer.meter · retired · reviewer · spoken · taken · tallier · terminal · unreadable · vibe |
 | `review` | attribution · breadth · breakdown · cost · focus · meter · trace · scope · scope.locus · scope.partition · scope.polluter · scope.split · scope.target |
 | `review.grade` | grade · attribution.attributed · attribution.unattributed · cache.cold · cache.warm · honesty · honesty.metered · honesty.refused · honesty.unknown |
 | `prompt` | chars · composition · cache · cache.eviction · cache.hit-rate · cache.lapsed · cache.meet · cache.poke · cache.seam · cache.shared-prefix · cache.stability · cache.touch |

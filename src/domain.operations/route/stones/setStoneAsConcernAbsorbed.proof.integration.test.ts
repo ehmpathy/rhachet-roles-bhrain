@@ -39,11 +39,26 @@ const asCascade = (lines: string[]): string =>
   ['---', ...lines, 'repo: ehmpathy/svc-audit', 'task: null', '---', ''].join(
     '\n',
   );
+// a lane that rejected owes its `.taken` before any answer, so a dispute has one too
+const TAKEN_OF_DISPUTE = [
+  '## blocker.1',
+  '[REFUTE] the email is not in the promise',
+  '',
+].join('\n');
+
 const CASCADE_THAT_WAITS = asCascade([
   'hazardous: no',
   'pointless: no',
   'bothersome: no',
 ]);
+
+// what a lane that rejected says where no `.taken` is there at all
+const REFUSED_UNANSWERED = [
+  'answer architect before you absorb it',
+  'with no .taken.by_self.architect',
+  '## blocker.1',
+  '- reachable: …',
+];
 
 const HEAD_TWO_WAY = [
   'rework: clean',
@@ -63,7 +78,7 @@ const asFulcrum = (input: { head: string[]; body: string[] }): string =>
 
 interface ProofCase {
   when: string;
-  /** the `.taken`; null where none is on disk */
+  /** the `.taken`; null where none is on disk, absent where a plain refute will do */
   taken?: string | null;
   /** each other doc on disk, by its path from the route */
   docs?: Record<string, string>;
@@ -121,9 +136,10 @@ const CASES: { given: string; cases: ProofCase[] }[] = [
         refused: ['so it is not a repair now', '--repair later'],
       },
       {
+        // the lane rejected, so the older check is first, and it says what to write
         when: '[t8] no .taken is there',
         taken: null,
-        refused: ['no .taken is there to read', '## blocker.1'],
+        refused: REFUSED_UNANSWERED,
       },
     ],
   },
@@ -179,7 +195,7 @@ const CASES: { given: string; cases: ProofCase[] }[] = [
         when: '[t7] no .taken is there',
         answer: 'concede later',
         taken: null,
-        refused: ['no .taken is there to read', '- later: .cascades/CL00N'],
+        refused: REFUSED_UNANSWERED,
       },
       {
         when: '[t8] the cascade leaves one of its three open',
@@ -395,7 +411,10 @@ describe('setStoneAsConcernAbsorbed.proof.integration', () => {
         when(thisCase.when, () => {
           const scene = useBeforeAll(async () => {
             const { route } = await genScene({
-              taken: thisCase.taken ?? null,
+              taken:
+                thisCase.taken === undefined
+                  ? TAKEN_OF_DISPUTE
+                  : thisCase.taken,
               docs: thisCase.docs ?? {},
             });
             const outcome = await declare({

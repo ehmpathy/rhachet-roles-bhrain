@@ -13,15 +13,15 @@ term.synonyms.forbidden:
 a **dream** is **a followup that was seen and not done, recorded with the context that made it
 visible.**
 
-it is a two-file contract, and both files are owed:
+it is one file, in the repo-wide queue:
 
 ```
-.dream/v$date.$kind.$slug.md            # the DREAM — the repo-wide queue. the ORIGINAL
-$route/dreams/v$date.$kind.$slug.md     # a SYMLINK back — so the route shows what it deferred
+.dream/v$date.$kind.$slug.md
 ```
 
-🟡 **the dream file is the original; the route holds the link.** never the reverse — a dream that
-lives inside one route dies with it, and the queue is what makes it findable at all.
+🟡 **a dream is caught only where no route is bound.** what a bound route finds and does not do is a
+cascade, one file in `$route/.cascades/` (`term=route.cascade._.choice._.md`). one piece of work is
+never both.
 
 the `$kind` names what the followup is, so the queue sorts by work type:
 
@@ -60,7 +60,7 @@ has no tracker.
 | **dispatched** | a `reseed` — a peer repo owns the ask | `✅ DISPATCHED <date> — <repo> #<n>, QUEUED` |
 | 🔴 **delivered** | a dream **this** repo served itself | `- **status** = ✅ DELIVERED <date>` plus a `## ✅ .delivered` section that cites the clamp and the fix |
 
-⇒ **measured 2026-09-08:** exactly one file in `.dream/` carries a status field —
+⇒ **measured 2026-09-08**, exactly one file in `.dream/` carries a status field —
 `v2026_09_04.fix.judge-tally-dies-on-hash-move-after-exhaustion.md`, which **coined** the field
 because no contract offered one. every other dream has `kind` · `owner` · `caught` and no way to say
 it is done.
@@ -81,8 +81,6 @@ where the term composes declared contracts:
 - src/domain.roles/learner/briefs/rule.always.catch-dreams-for-followups.md     # the rule
 - src/domain.roles/achiever/briefs/rule.always.fix-forward-under-scouts-honor.md # the peer
 - .dream/v*.md                                                                  # the queue
-- .behavior/*/dreams/v*.md                                                      # the symlinks
-
 ## .reason
 see the ref-level cluster beside this choice:
 - `term=artifact.dream._.choice.reason.md` — etymology, the rejected synonyms, and why it is no `seed`

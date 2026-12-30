@@ -45,11 +45,11 @@ exports[`roles.boot.consumer-seat.acceptance given: [case1] a consumer repo that
   │   └── skills = 0
   │       ├── say = 0
   │       └── ref = 0
-  ├── tokens = 9,986 (full emitted payload, o200k_base)
-  └── budget = 9,986 / 10,000 tokens (100% used)"
+  ├── tokens = 9,928 (full emitted payload, o200k_base)
+  └── budget = 9,928 / 10,000 tokens (99% used)"
 `;
 
-exports[`roles.boot.consumer-seat.acceptance given: [case1] a consumer repo that links the learner role when: [t1] the consumer costs its boot specs then: the linked spec reads as linked, under its budget 1`] = `"9,986 / 10,000 tokens (100%)  .agent/repo=bhrain/role=learner/boot.yml (linked)"`;
+exports[`roles.boot.consumer-seat.acceptance given: [case1] a consumer repo that links the learner role when: [t1] the consumer costs its boot specs then: the linked spec reads as linked, under its budget 1`] = `"9,928 / 10,000 tokens (99%)  .agent/repo=bhrain/role=learner/boot.yml (linked)"`;
 
 exports[`roles.boot.consumer-seat.acceptance given: [case2] a consumer repo that links the driver role when: [t0] the consumer boots the linked role then: its booted say paths, briefs and skills, match the snapshot 1`] = `
 {
@@ -61,17 +61,17 @@ exports[`roles.boot.consumer-seat.acceptance given: [case2] a consumer repo that
     ".agent/repo=bhrain/role=driver/briefs/rule.always.absorb-every-concern.md.min",
     ".agent/repo=bhrain/role=driver/briefs/rule.always.archive-the-wishers-words-verbatim.md.min",
     ".agent/repo=bhrain/role=driver/briefs/rule.always.bear-every-self-review.md.min",
-    ".agent/repo=bhrain/role=driver/briefs/rule.always.catch-dreams-for-followups.md.min",
     ".agent/repo=bhrain/role=driver/briefs/rule.always.concede-with-a-severity.md.min",
     ".agent/repo=bhrain/role=driver/briefs/rule.always.converge-to-terminal.md.min",
     ".agent/repo=bhrain/role=driver/briefs/rule.always.converge-with-reviewers._.md.min",
     ".agent/repo=bhrain/role=driver/briefs/rule.always.converge-with-reviewers.via-a-taken-per-point.md.min",
     ".agent/repo=bhrain/role=driver/briefs/rule.always.defer-fulcrums-to-last.md.min",
-    ".agent/repo=bhrain/role=driver/briefs/rule.always.diagnose-reviewer-malfunctions.md.min",
     ".agent/repo=bhrain/role=driver/briefs/rule.always.drive-autonomously.md.min",
     ".agent/repo=bhrain/role=driver/briefs/rule.always.fix-forward-under-scouts-honor.md.min",
     ".agent/repo=bhrain/role=driver/briefs/rule.always.get-a-second-opinion-before-foreman.md.min",
+    ".agent/repo=bhrain/role=driver/briefs/rule.always.itemize-the-cascades.md.min",
     ".agent/repo=bhrain/role=driver/briefs/rule.always.itemize-the-fulcrums-you-best-guess.md.min",
+    ".agent/repo=bhrain/role=driver/briefs/rule.always.prove-each-disposition.md.min",
     ".agent/repo=bhrain/role=driver/briefs/rule.always.raise-a-blocker-a-taken-cannot-close.md.min",
     ".agent/repo=bhrain/role=driver/briefs/rule.always.spend-own-levers-before-escalation.md.min",
     ".agent/repo=bhrain/role=driver/briefs/rule.always.yield-the-output-not-the-archaeology.md.min",
@@ -89,18 +89,18 @@ exports[`roles.boot.consumer-seat.acceptance given: [case2] a consumer repo that
 
 exports[`roles.boot.consumer-seat.acceptance given: [case2] a consumer repo that links the driver role when: [t0] the consumer boots the linked role then: its stats block, as the consumer reads it, matches the snapshot 1`] = `
 "quant
-  ├── files = 66
-  │   ├── briefs = 42
+  ├── files = 61
+  │   ├── briefs = 43
   │   │   ├── say = 26
-  │   │   └── ref = 16
+  │   │   └── ref = 17
   │   └── skills = 1
   │       ├── say = 1
   │       └── ref = 0
-  ├── tokens = 9,890 (full emitted payload, o200k_base)
-  └── budget = 9,890 / 10,000 tokens (99% used)"
+  ├── tokens = 9,928 (full emitted payload, o200k_base)
+  └── budget = 9,928 / 10,000 tokens (99% used)"
 `;
 
-exports[`roles.boot.consumer-seat.acceptance given: [case2] a consumer repo that links the driver role when: [t1] the consumer costs its boot specs then: the linked spec reads as linked, under its budget 1`] = `"9,890 / 10,000 tokens (99%)  .agent/repo=bhrain/role=driver/boot.yml (linked)"`;
+exports[`roles.boot.consumer-seat.acceptance given: [case2] a consumer repo that links the driver role when: [t1] the consumer costs its boot specs then: the linked spec reads as linked, under its budget 1`] = `"9,928 / 10,000 tokens (99%)  .agent/repo=bhrain/role=driver/boot.yml (linked)"`;
 
 exports[`roles.boot.consumer-seat.acceptance given: [case3] a consumer repo that links the librarian role when: [t0] the consumer boots the linked role then: its booted say paths, briefs and skills, match the snapshot 1`] = `
 {

@@ -1,0 +1,18 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`stepRouteStoneSet.caseCascadeLater given: [case1] a driver arrives when: [t4.1] it lacks one of the three then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: CL002-retry-backoff has not been considered in full
+   ├─ in: .cascades/CL002-retry-backoff.md
+   ├─ hazardous    no
+   ├─ pointless    no
+   ├─ bothersome   ?   does it make instant rework of what is still greenfield?
+   └─ answer each at its head, with a yes or a no, then run this again"
+`;
+
+exports[`stepRouteStoneSet.caseCascadeLater given: [case1] a driver arrives when: [t4] a CL filed by own eye says pointless: yes then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: CL002-retry-backoff cannot wait: it says pointless: yes
+   ├─ in: .cascades/CL002-retry-backoff.md
+   ├─ pointless    yes
+   └─ repair it now, and say so at its head, then arrive again
+      └─ task: dropped. repaired in <where>"
+`;

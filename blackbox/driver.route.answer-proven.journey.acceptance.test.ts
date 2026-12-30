@@ -164,8 +164,12 @@ describe('driver.route.answer-proven.journey.acceptance', () => {
 
       then('it is refused as a constraint, and prints what to write', () => {
         expect(result.code).toEqual(2);
-        expect(result.stderr).toContain('no .taken is there to read');
+        // the lane rejected, so what it is owed first is an answer
+        expect(result.stderr).toContain(
+          'answer rules-lane before you absorb it',
+        );
         expect(result.stderr).toContain('## blocker.1');
+        expect(result.stderr).toContain('- reachable: …');
       });
       then('the refusal matches the snapshot', () => {
         expect(result.stderr.replace(/\b[0-9a-f]{18}\b/g, '[HASH]')).toMatchSnapshot();
