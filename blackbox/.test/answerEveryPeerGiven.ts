@@ -1,6 +1,7 @@
 import * as fs from 'fs/promises';
 import * as path from 'path';
 
+import { asTakenProven } from '../../src/domain.operations/route/__test_assets__/asTakenProven';
 import { getRouteGuardReviewPeerPathMeta } from '../../src/domain.operations/route/guard/review/peer/getRouteGuardReviewPeerPathMeta';
 import {
   getRouteGuardReviewPeerPathTaken,
@@ -91,7 +92,7 @@ export const answerEveryPeerGiven = async (input: {
 
     await fs.writeFile(
       path.join(peerDir, nameTaken),
-      input.reply ?? '[REPAIR] answered — the repair is in the artifact\n',
+      asTakenProven({ reply: input.reply }),
     );
 
     const { slug } = getRouteGuardReviewPeerPathMeta({ path: nameGiven });

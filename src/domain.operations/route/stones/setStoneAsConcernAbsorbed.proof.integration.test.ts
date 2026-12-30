@@ -1,0 +1,636 @@
+import * as fs from 'fs/promises';
+import { ConstraintError } from 'helpful-errors';
+import * as path from 'path';
+import { genTempDir, given, then, useBeforeAll, when } from 'test-fns';
+
+import { asStableGuardEmit } from '../__test_assets__/asStableGuardEmit';
+import { computeStoneReviewInputHash } from '../guard/review/computeStoneReviewInputHash';
+import { findOneStoneByPattern } from './asStoneGlob';
+import { getAllStones } from './getAllStones';
+import { setStoneAsConcernAbsorbed } from './setStoneAsConcernAbsorbed';
+
+/**
+ * .what = each answer to a concern, over a real route: refused where its doc does not prove it,
+ *         recorded where it does
+ * .why = the pure casts under `proof/` say what a line means; this suite proves the command reads
+ *        the doc from disk, refuses BEFORE it writes, and lets a proven answer through
+ *
+ * 🔴 each case reads `passage.jsonl` back: a refusal that printed well and still recorded the
+ *    answer would pass a check of its words alone
+ */
+const YES_THREE = [
+  '- reachable: yes. a deploy ends the process between two writes (cancel.ts:12)',
+  '- rational: yes. three deploys a day',
+  '- relevant: yes. "its board is free"',
+];
+const RELEVANT_NO = [
+  ...YES_THREE.slice(0, 2),
+  '- relevant: no. the promise is "the lesson is off, and its board is free"',
+];
+const LATER = '- later: .cascades/CL001-audit-field-name.md';
+const FULCRUM = '.fulcrums/inventory.of=fulcrums.case=F07-email.md';
+const CASCADE_LATER = '.cascades/CL001-audit-field-name.md';
+const CASCADE_RESEED = '.cascades/CR001-notify-resend.md';
+
+const asTaken = (lines: string[]): string =>
+  ['## blocker.1', '[REPAIR] answered', ...lines, ''].join('\n');
+
+const asCascade = (lines: string[]): string =>
+  ['---', ...lines, 'repo: ehmpathy/svc-audit', 'task: null', '---', ''].join(
+    '\n',
+  );
+const CASCADE_THAT_WAITS = asCascade([
+  'hazardous: no',
+  'pointless: no',
+  'bothersome: no',
+]);
+
+const HEAD_TWO_WAY = [
+  'rework: clean',
+  'revoke: two-way',
+  'disputes: architect/i1/blocker.1',
+  'confidence: 70%',
+  'verdict: null',
+];
+const HEAD_NO_REVOKE = HEAD_TWO_WAY.filter((line) => !/^revoke/.test(line));
+const BODY_PROVEN = [
+  '- relevant: no. the promise is "the lesson is off, and its board is free"',
+  '- baseless: no. the notifier sends it (notify.ts:12)',
+  `- orphaned: no. ${CASCADE_RESEED}`,
+];
+const asFulcrum = (input: { head: string[]; body: string[] }): string =>
+  ['---', ...input.head, '---', '', ...input.body, ''].join('\n');
+
+interface ProofCase {
+  when: string;
+  /** the `.taken`; null where none is on disk */
+  taken?: string | null;
+  /** each other doc on disk, by its path from the route */
+  docs?: Record<string, string>;
+  /** default: a concede, repaired now */
+  answer?: 'concede later' | 'dispute';
+  /** the words a refusal must say; absent where the answer is let through */
+  refused?: string[];
+}
+
+const CASES: { given: string; cases: ProofCase[] }[] = [
+  {
+    given: '[case1] a concession, repaired now',
+    cases: [
+      {
+        when: '[t1] its section leaves rational and relevant open',
+        taken: asTaken(YES_THREE.slice(0, 1)),
+        refused: [
+          'has not been considered in full',
+          'rational',
+          'relevant',
+          '.taken.by_self.architect.md',
+        ],
+      },
+      { when: '[t2] each of the three says yes', taken: asTaken(YES_THREE) },
+      {
+        when: '[t3] relevant says no',
+        taken: asTaken(RELEVANT_NO),
+        refused: [
+          'it is not relevant',
+          '--as disputed --with architect --about blocker.1',
+          '- reckless: yes.',
+        ],
+      },
+      {
+        when: '[t4] an answer says pass',
+        taken: asTaken(['- reachable: pass', ...YES_THREE.slice(1)]),
+        refused: ['says pass, which reads both ways', 'write yes or no'],
+      },
+      {
+        when: '[t5] relevant says no, and a dispute would be reckless',
+        taken: asTaken([
+          ...RELEVANT_NO,
+          '- reckless: yes. a lost board cannot be found again',
+        ]),
+      },
+      {
+        when: '[t6] an answer says yes, with no why',
+        taken: asTaken(['- reachable: yes', ...YES_THREE.slice(1)]),
+        refused: ['says reachable: yes, with no why'],
+      },
+      {
+        when: '[t7] its section names a cascade later',
+        taken: asTaken([...YES_THREE, LATER]),
+        docs: { [CASCADE_LATER]: CASCADE_THAT_WAITS },
+        refused: ['so it is not a repair now', '--repair later'],
+      },
+      {
+        when: '[t8] no .taken is there',
+        taken: null,
+        refused: ['no .taken is there to read', '## blocker.1'],
+      },
+    ],
+  },
+  {
+    given: '[case2] a concession, put off',
+    cases: [
+      {
+        when: '[t1] no cascade is named',
+        answer: 'concede later',
+        taken: asTaken(YES_THREE),
+        refused: ['names no cascade', '.cascades/CL00N-<slug>.md'],
+      },
+      {
+        when: '[t2] the cascade it names is not there',
+        answer: 'concede later',
+        taken: asTaken([...YES_THREE, LATER]),
+        refused: ['names a cascade that is not there', CASCADE_LATER],
+      },
+      {
+        when: '[t2.1] the cascade it names is a CR',
+        answer: 'concede later',
+        taken: asTaken([...YES_THREE, `- later: ${CASCADE_RESEED}`]),
+        docs: { [CASCADE_RESEED]: CASCADE_THAT_WAITS },
+        refused: ['names a cascade that is not a CL', CASCADE_RESEED],
+      },
+      {
+        when: '[t3] the cascade says bothersome: yes',
+        answer: 'concede later',
+        taken: asTaken([...YES_THREE, LATER]),
+        docs: {
+          [CASCADE_LATER]: asCascade([
+            'hazardous: no',
+            'pointless: no',
+            'bothersome: yes. this change wrote the field',
+          ]),
+        },
+        refused: ['cannot wait: it says bothersome: yes', '--repair now'],
+      },
+      {
+        when: '[t4] the cascade says no to each of its three',
+        answer: 'concede later',
+        taken: asTaken([...YES_THREE, LATER]),
+        docs: { [CASCADE_LATER]: CASCADE_THAT_WAITS },
+      },
+      {
+        when: '[t6] its section leaves a question open',
+        answer: 'concede later',
+        taken: asTaken([...YES_THREE.slice(0, 2), LATER]),
+        docs: { [CASCADE_LATER]: CASCADE_THAT_WAITS },
+        refused: ['has not been considered in full', 'relevant'],
+      },
+      {
+        when: '[t7] no .taken is there',
+        answer: 'concede later',
+        taken: null,
+        refused: ['no .taken is there to read', '- later: .cascades/CL00N'],
+      },
+      {
+        when: '[t8] the cascade leaves one of its three open',
+        answer: 'concede later',
+        taken: asTaken([...YES_THREE, LATER]),
+        docs: {
+          [CASCADE_LATER]: asCascade(['hazardous: no', 'pointless: ?']),
+        },
+        refused: ['CL001-audit-field-name', 'pointless', 'bothersome'],
+      },
+    ],
+  },
+  {
+    given: '[case3] a dispute',
+    cases: [
+      {
+        when: '[t1] relevant fails, and it leaves a CR on disk',
+        answer: 'dispute',
+        docs: {
+          [FULCRUM]: asFulcrum({ head: HEAD_TWO_WAY, body: BODY_PROVEN }),
+          [CASCADE_RESEED]: CASCADE_THAT_WAITS,
+        },
+      },
+      {
+        when: '[t2] its fulcrum says revoke: one-way',
+        answer: 'dispute',
+        docs: {
+          [FULCRUM]: asFulcrum({
+            head: [...HEAD_NO_REVOKE, 'revoke: one-way'],
+            body: BODY_PROVEN,
+          }),
+          [CASCADE_RESEED]: CASCADE_THAT_WAITS,
+        },
+        refused: ['cannot be taken back', '--as conceded', '- reckless: yes.'],
+      },
+      {
+        when: '[t3] no revoke is declared, and it is reckless',
+        answer: 'dispute',
+        docs: {
+          [FULCRUM]: asFulcrum({
+            head: HEAD_NO_REVOKE,
+            body: [...BODY_PROVEN, '- reckless: yes. a lost board is lost'],
+          }),
+          [CASCADE_RESEED]: CASCADE_THAT_WAITS,
+        },
+        refused: ['it is reckless', '--as conceded'],
+      },
+      {
+        when: '[t4] its head lacks confidence',
+        answer: 'dispute',
+        docs: {
+          [FULCRUM]: asFulcrum({
+            head: HEAD_TWO_WAY.filter((line) => !/^confidence/.test(line)),
+            body: BODY_PROVEN,
+          }),
+          [CASCADE_RESEED]: CASCADE_THAT_WAITS,
+        },
+        refused: ['lacks confidence'],
+      },
+      {
+        when: '[t4.1] its head lacks disputes',
+        answer: 'dispute',
+        docs: {
+          [FULCRUM]: asFulcrum({
+            head: HEAD_TWO_WAY.filter((line) => !/^disputes/.test(line)),
+            body: BODY_PROVEN,
+          }),
+          [CASCADE_RESEED]: CASCADE_THAT_WAITS,
+        },
+        refused: ['lacks disputes'],
+      },
+      {
+        when: '[t5] orphaned names no cascade, and does not say none',
+        answer: 'dispute',
+        docs: {
+          [FULCRUM]: asFulcrum({
+            head: HEAD_TWO_WAY,
+            body: [...BODY_PROVEN.slice(0, 2), '- orphaned: no. it is fine'],
+          }),
+        },
+        refused: ['names no cascade', '.cascades/CR00N-<slug>.md'],
+      },
+      {
+        when: '[t6] each of the first three says yes',
+        answer: 'dispute',
+        docs: {
+          [FULCRUM]: asFulcrum({
+            head: HEAD_TWO_WAY,
+            body: [...YES_THREE, ...BODY_PROVEN.slice(1)],
+          }),
+          [CASCADE_RESEED]: CASCADE_THAT_WAITS,
+        },
+        refused: ['each say yes', '--as conceded'],
+      },
+      {
+        when: '[t7] orphaned says none, and why',
+        answer: 'dispute',
+        docs: {
+          [FULCRUM]: asFulcrum({
+            head: HEAD_TWO_WAY,
+            body: [
+              ...BODY_PROVEN.slice(0, 2),
+              '- orphaned: no. none, the rule read right; the reviewer misread the promise',
+            ],
+          }),
+        },
+      },
+      {
+        when: '[t9] no revoke is declared, and it is not reckless',
+        answer: 'dispute',
+        docs: {
+          [FULCRUM]: asFulcrum({
+            head: HEAD_NO_REVOKE,
+            body: [...BODY_PROVEN, '- reckless: no. a resend cures it'],
+          }),
+          [CASCADE_RESEED]: CASCADE_THAT_WAITS,
+        },
+      },
+      {
+        when: '[t10] no revoke is declared, and reckless is not asked',
+        answer: 'dispute',
+        docs: {
+          [FULCRUM]: asFulcrum({ head: HEAD_NO_REVOKE, body: BODY_PROVEN }),
+          [CASCADE_RESEED]: CASCADE_THAT_WAITS,
+        },
+        refused: ['reckless', 'revoke: two-way'],
+      },
+      {
+        when: '[t11] not one of the first three says no',
+        answer: 'dispute',
+        docs: {
+          [FULCRUM]: asFulcrum({
+            head: HEAD_TWO_WAY,
+            body: [YES_THREE[0]!, ...BODY_PROVEN.slice(1)],
+          }),
+          [CASCADE_RESEED]: CASCADE_THAT_WAITS,
+        },
+        refused: ['has not been considered in full', 'rational', 'relevant'],
+      },
+      {
+        when: '[t12] the CR it names is not there',
+        answer: 'dispute',
+        docs: {
+          [FULCRUM]: asFulcrum({ head: HEAD_TWO_WAY, body: BODY_PROVEN }),
+        },
+        refused: ['names a cascade that is not there', CASCADE_RESEED],
+      },
+      {
+        when: '[t12.1] the cascade it names is a CL',
+        answer: 'dispute',
+        docs: {
+          [FULCRUM]: asFulcrum({
+            head: HEAD_TWO_WAY,
+            body: [
+              ...BODY_PROVEN.slice(0, 2),
+              `- orphaned: no. ${CASCADE_LATER}`,
+            ],
+          }),
+          [CASCADE_LATER]: CASCADE_THAT_WAITS,
+        },
+        refused: ['names a cascade that is not a CR', CASCADE_LATER],
+      },
+      {
+        when: '[t13] an answer says fail',
+        answer: 'dispute',
+        docs: {
+          [FULCRUM]: asFulcrum({
+            head: HEAD_TWO_WAY,
+            body: ['- relevant: fail', ...BODY_PROVEN.slice(1)],
+          }),
+          [CASCADE_RESEED]: CASCADE_THAT_WAITS,
+        },
+        refused: ['says fail, which reads both ways'],
+      },
+      {
+        when: '[t14] it is baseless',
+        answer: 'dispute',
+        docs: {
+          [FULCRUM]: asFulcrum({
+            head: HEAD_TWO_WAY,
+            body: [
+              BODY_PROVEN[0]!,
+              '- baseless: yes. it is how i recall it',
+              BODY_PROVEN[2]!,
+            ],
+          }),
+          [CASCADE_RESEED]: CASCADE_THAT_WAITS,
+        },
+        refused: ['it is baseless', 'check it in the code or the docs'],
+      },
+      {
+        when: '[t15] it is orphaned',
+        answer: 'dispute',
+        docs: {
+          [FULCRUM]: asFulcrum({
+            head: HEAD_TWO_WAY,
+            body: [
+              ...BODY_PROVEN.slice(0, 2),
+              '- orphaned: yes. the notifier owes a resend',
+            ],
+          }),
+        },
+        refused: ['names no cascade', '.cascades/CR00N-<slug>.md'],
+      },
+    ],
+  },
+];
+
+describe('setStoneAsConcernAbsorbed.proof.integration', () => {
+  for (const group of CASES)
+    given(group.given, () => {
+      for (const thisCase of group.cases)
+        when(thisCase.when, () => {
+          const scene = useBeforeAll(async () => {
+            const { route } = await genScene({
+              taken: thisCase.taken ?? null,
+              docs: thisCase.docs ?? {},
+            });
+            const outcome = await declare({
+              route,
+              answer: thisCase.answer ?? 'concede now',
+            });
+            return { route, ...outcome };
+          });
+
+          const refused = thisCase.refused;
+          if (refused) {
+            then('it is refused, and says what to do', () => {
+              for (const words of refused)
+                expect(scene.message).toContain(words);
+            });
+            then('naught is on record', async () => {
+              expect(await getAllStances({ route: scene.route })).toEqual([]);
+            });
+            then('the refusal matches the snapshot', () => {
+              expect(
+                asStableGuardEmit({
+                  emit: scene.message ?? '',
+                  route: scene.route,
+                }),
+              ).toMatchSnapshot();
+            });
+            return;
+          }
+
+          then('it is let through, with no halt', () => {
+            expect(scene.message).toEqual(null);
+          });
+          then('the answer is on record, once', async () => {
+            expect(await getAllStances({ route: scene.route })).toEqual([
+              {
+                status: thisCase.answer === 'dispute' ? 'disputed' : 'conceded',
+                about: 'blocker.1',
+              },
+            ]);
+          });
+          then('each cascade still waits: naught is sent', async () => {
+            for (const docPath of Object.keys(thisCase.docs ?? {}))
+              expect(
+                await fs.readFile(path.join(scene.route, docPath), 'utf-8'),
+              ).toEqual(thisCase.docs?.[docPath]);
+          });
+        });
+    });
+
+  // 🔴 the two refusals must not send a driver in a circle: a one-way fulcrum refuses the
+  //    dispute, and a `no` among the three refuses the concede. the line the refusal prints is
+  //    what breaks it, so it is typed here as printed
+  given('[case4] a dispute refused as one-way, then done as it says', () => {
+    const scene = useBeforeAll(async () => {
+      const { route, pathTaken } = await genScene({
+        taken: asTaken(RELEVANT_NO),
+        docs: {
+          [FULCRUM]: asFulcrum({
+            head: [...HEAD_NO_REVOKE, 'revoke: one-way'],
+            body: BODY_PROVEN,
+          }),
+          [CASCADE_RESEED]: CASCADE_THAT_WAITS,
+        },
+      });
+      const dispute = await declare({ route, answer: 'dispute' });
+      const concedeEarly = await declare({ route, answer: 'concede now' });
+
+      // write the line the refusal printed, with its why
+      const line = dispute.message
+        ?.split('\n')
+        .find((one) => one.includes('- reckless: yes.'))
+        ?.replace(/^.*(- reckless: yes\.).*$/, '$1 the old table is gone');
+      await fs.appendFile(pathTaken, `${line}\n`);
+      const concede = await declare({ route, answer: 'concede now' });
+      return { route, dispute, concedeEarly, concede };
+    });
+
+    when('[t0] the dispute is run', () => {
+      then('it is refused, and prints the concede command', () => {
+        expect(scene.dispute.message).toContain(
+          '--as conceded --with architect --about blocker.1',
+        );
+      });
+    });
+    when('[t1] the concede is run without the line', () => {
+      then('it is refused, since one of the three says no', () => {
+        expect(scene.concedeEarly.message).toContain('it is not relevant');
+      });
+    });
+    when('[t2] the line is written as printed, and the concede run', () => {
+      then('it is recorded', async () => {
+        expect(scene.concede.message).toEqual(null);
+        expect(await getAllStances({ route: scene.route })).toEqual([
+          { status: 'conceded', about: 'blocker.1' },
+        ]);
+      });
+    });
+  });
+
+  // the tally is stone-wide, so a nitpick on a lane that approved is conceded by the same proof
+  given('[case6] a nitpick on an approved lane', () => {
+    const scene = useBeforeAll(async () => {
+      const { route, pathTaken } = await genScene({
+        taken: null,
+        docs: {},
+        givenText: '0 blockers\n1 nitpicks\n',
+        allowNitpicks: 3,
+      });
+      const before = await declare({ route, about: 'nitpick.1' });
+      const stancesBefore = await getAllStances({ route });
+      await fs.writeFile(
+        pathTaken,
+        ['## nitpick.1', '[REPAIR] renamed', ...YES_THREE, ''].join('\n'),
+      );
+      const after = await declare({ route, about: 'nitpick.1' });
+      return { route, before, stancesBefore, after };
+    });
+
+    when('[t1] it is conceded with no .taken', () => {
+      then('it is refused before any write', () => {
+        expect(scene.before.message).toContain('no .taken is there to read');
+        expect(scene.before.message).toContain('## nitpick.1');
+        expect(scene.stancesBefore).toEqual([]);
+      });
+    });
+    when('[t2] the section is written, and the same command run', () => {
+      then('it is recorded', async () => {
+        expect(scene.after.message).toEqual(null);
+        expect(await getAllStances({ route: scene.route })).toEqual([
+          { status: 'conceded', about: 'nitpick.1' },
+        ]);
+      });
+    });
+  });
+});
+
+/**
+ * .what = a route whose one lane has spoken, with the docs a case writes
+ */
+const genScene = async (input: {
+  taken: string | null;
+  docs: Record<string, string>;
+  givenText?: string;
+  allowNitpicks?: number;
+}): Promise<{ route: string; pathTaken: string }> => {
+  const route = genTempDir({ slug: 'concern-proof', git: true });
+  await fs.writeFile(path.join(route, '1.vision.yield.md'), '# vision\n');
+  await fs.writeFile(path.join(route, '1.vision.stone'), 'do the task\n');
+  await fs.writeFile(
+    path.join(route, '1.vision.guard'),
+    [
+      'reviews:',
+      '  peer:',
+      '    - slug: architect',
+      '      run: rhx review --rules briefs/arch.md',
+      'judges:',
+      `  - rhx route.stone.judge --mechanism reviewed? --allow-blockers 0 --allow-nitpicks ${input.allowNitpicks ?? 0}`,
+      '',
+    ].join('\n'),
+  );
+
+  // the given, keyed to the hash the command will compute
+  const stones = await getAllStones({ route });
+  const stone = findOneStoneByPattern({ stones, pattern: '1.vision' })!;
+  const hash = await computeStoneReviewInputHash({ stone, route });
+  const reviewsDir = path.join(route, '.reviews', 'peer');
+  await fs.mkdir(reviewsDir, { recursive: true });
+  const stem = path.join(reviewsDir, `1.vision._.review.i001.${hash}.r001._`);
+  await fs.writeFile(
+    `${stem}.given.by_peer.architect.md`,
+    input.givenText ?? '1 blockers\n0 nitpicks\n',
+  );
+
+  // what the driver wrote
+  const pathTaken = `${stem}.taken.by_self.architect.md`;
+  if (input.taken !== null) await fs.writeFile(pathTaken, input.taken);
+  for (const [docPath, text] of Object.entries(input.docs)) {
+    await fs.mkdir(path.dirname(path.join(route, docPath)), {
+      recursive: true,
+    });
+    await fs.writeFile(path.join(route, docPath), text);
+  }
+  return { route, pathTaken };
+};
+
+/**
+ * .what = one answer, run as a driver runs it; `message` is its refusal, or null
+ */
+const declare = async (input: {
+  route: string;
+  answer?: 'concede now' | 'concede later' | 'dispute';
+  about?: string;
+}): Promise<{ message: string | null }> => {
+  const subject = {
+    stone: '1.vision',
+    route: input.route,
+    with: 'architect',
+    about: input.about ?? 'blocker.1',
+  };
+  const act =
+    input.answer === 'dispute'
+      ? setStoneAsConcernAbsorbed({ ...subject, as: 'disputed', why: FULCRUM })
+      : setStoneAsConcernAbsorbed({
+          ...subject,
+          as: 'conceded',
+          severity: 'better',
+          repair: input.answer === 'concede later' ? 'later' : 'now',
+        });
+
+  // only a refusal is an outcome; any other fault is the suite's own, so it is thrown on
+  return act.then(
+    () => ({ message: null }),
+    (error: unknown) => {
+      if (!(error instanceof ConstraintError)) throw error;
+      return { message: error.message };
+    },
+  );
+};
+
+/**
+ * .what = every answer on record, as the council would read them
+ */
+const getAllStances = async (input: {
+  route: string;
+}): Promise<{ status: string; about: string }[]> => {
+  const dir = path.join(input.route, '.route');
+  const files = await fs.readdir(input.route);
+  if (!files.includes('.route')) return [];
+  if (!(await fs.readdir(dir)).includes('passage.jsonl')) return [];
+  const text = await fs.readFile(path.join(dir, 'passage.jsonl'), 'utf-8');
+  return text
+    .split('\n')
+    .filter((line) => line.trim())
+    .flatMap((line) => {
+      const one = JSON.parse(line) as { status: string; about: string };
+      return [{ status: one.status, about: one.about }];
+    });
+};

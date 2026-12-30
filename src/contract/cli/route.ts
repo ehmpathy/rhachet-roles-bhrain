@@ -42,6 +42,7 @@ import { setRouteGuardPartitionsOfScope } from '@src/domain.operations/route/gua
 import { computeReviewThresholdVerdict } from '@src/domain.operations/route/guard/review/computeReviewThresholdVerdict';
 import { computeStoneReviewInputHash } from '@src/domain.operations/route/guard/review/computeStoneReviewInputHash';
 import { getOneReviewTotalsFromFiles } from '@src/domain.operations/route/guard/review/getOneReviewTotalsFromFiles';
+import { asConcedeRepair } from '@src/domain.operations/route/guard/review/peer/asConcedeRepair';
 import { asConcedeSeverity } from '@src/domain.operations/route/guard/review/peer/asConcedeSeverity';
 import { asJudgeReasonWithShed } from '@src/domain.operations/route/guard/review/peer/asJudgeReasonWithShed';
 import { asJudgeResidualLines } from '@src/domain.operations/route/guard/review/peer/asJudgeResidualLines';
@@ -391,6 +392,9 @@ options:
                        urgent = a shipped harm — earns more budget, warns the human
                        (${asUrgentHarmSet({ separator: ' | ' })})
                        better = code idealism / maintenance — the floor, never earns budget
+  --repair <when>    when a conceded concern is repaired: now | later (default: now)
+                       later = it waits, so its .taken section names a cascade that says it can:
+                       - later: .cascades/CL001-<slug>.md
   --into <path>      the path you wrote your articulation to — copy it from the prompt
                        (REQUIRED for --as promised)
                        a diff needs both paths: with one, a mismatch reads "absent";
@@ -401,8 +405,12 @@ options:
 note:
   --as overruled bypasses reviewed? judge thresholds for overzealous reviewers
   --as forced is shorthand for --as approved + --as overruled
-  --as conceded is the DEFAULT absorption of a concern: fix it, then re-arrive.
-    --as disputed is an escalation — it asks a human council to rule at the close.
+  neither --as conceded nor --as disputed is the default: each is read from the doc that explains it
+    conceded  its section in the .taken (## blocker.1) says yes, and why, to each of
+              reachable, rational, relevant
+    disputed  its fulcrum says no to one of those three, and to each of baseless, reckless
+              (or revoke: two-way at its head), orphaned; its head has disputes and confidence
+    what is absent or does not fit is refused, and the way out is printed
 
 examples:
   route.stone.set --stone 1.vision --as arrived
@@ -413,6 +421,7 @@ examples:
   route.stone.set --stone 1.execute --as absorbed --that architect
   route.stone.set --stone 1.execute --as conceded --with architect --about nitpick.4 --severity better
   route.stone.set --stone 1.execute --as conceded --with architect --about blocker.2 --severity urgent
+  route.stone.set --stone 1.execute --as conceded --with architect --about blocker.3 --severity better --repair later
   route.stone.set --stone 1.execute --as disputed --with architect --about blocker.1 \\
     --why .fulcrums/inventory.of=fulcrums.case=F007-file-placement.md
   route.stone.set --stone 3.blueprint --as blocked
@@ -1073,6 +1082,7 @@ export const routeStoneSet = async (): Promise<void> =>
           about: options.about,
           why: options.why,
           severity: asConcedeSeverity({ raw: options.severity }),
+          repair: asConcedeRepair({ raw: options.repair }),
           into: options.into,
           yield: yieldMode,
         },

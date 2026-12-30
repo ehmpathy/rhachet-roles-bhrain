@@ -2,8 +2,7 @@
 
 > **you have not absorbed a reviewer's feedback until you absorb EACH concern within it: one disposition per concern, disputed or conceded, or the road does not pass.**
 
-concern = one blocker or nitpick a reviewer enumerated. law: `define.invariant.review.peer.absorb`. the `.taken` (absorb the feedback) is REFUSED until each concern within it is absorbed.
-
+concern = one blocker or nitpick a reviewer enumerated. law: `define.invariant.review.peer.absorb`.
 neither answer is the default. the tests of `rule.always.prove-each-disposition` pick it:
 
 - `disputed`: not real, or not ours. shed from tally, council rules, fulcrum `--why` required

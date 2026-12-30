@@ -7,7 +7,8 @@ exports[`asAbsorptionIsAnswered given: [case4] the rendered refusals, whole when
 
 answer first, then dispose each concern, then absorb:
   1. write .reviews/peer/.taken.by_self.mech.md
-     └─ one [REPAIR] or [REFUTE] per point
+     └─ one section per concern, titled \`## blocker.1\`: [REPAIR] or [REFUTE],
+        then \`- reachable: …\`, \`- rational: …\`, \`- relevant: …\`, each yes or no, and why
   2. once per concern — 3 blockers:
      ├─ rhx route.stone.set --stone test-stone \\
      │    --as conceded --with mech --about <concern> --severity better|urgent
@@ -23,7 +24,8 @@ exports[`asAbsorptionIsAnswered given: [case4] the rendered refusals, whole when
 
 answer first, then dispose each concern, then absorb:
   1. write .reviews/peer/.taken.by_self.mech.md
-     └─ one [REPAIR] or [REFUTE] per point
+     └─ one section per concern, titled \`## blocker.1\`: [REPAIR] or [REFUTE],
+        then \`- reachable: …\`, \`- rational: …\`, \`- relevant: …\`, each yes or no, and why
   2. once per concern — 1 blocker:
      ├─ rhx route.stone.set --stone test-stone \\
      │    --as conceded --with mech --about <concern> --severity better|urgent
@@ -39,7 +41,8 @@ an unreadable verdict (counted as 1 blocker) stands with no .taken.by_self.mech
 
 answer first, then dispose each concern, then absorb:
   1. write .reviews/peer/.taken.by_self.mech.md
-     └─ one [REPAIR] or [REFUTE] per point
+     └─ one section per concern, titled \`## blocker.1\`: [REPAIR] or [REFUTE],
+        then \`- reachable: …\`, \`- rational: …\`, \`- relevant: …\`, each yes or no, and why
   2. once per concern — an unreadable verdict (counted as 1 blocker):
      ├─ rhx route.stone.set --stone test-stone \\
      │    --as conceded --with mech --about <concern> --severity better|urgent

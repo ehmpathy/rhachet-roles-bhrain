@@ -26,7 +26,7 @@ a chance that a cosmetic fault is not.
 
 ## .to dispute, a dispute is
 
-yours to decide: you are trusted with it, and no human is asked. record it as a fulcrum, with `disputes: <reviewer>/<round>/<concern>` and `confidence: NN%` at its head, and drive on. one under 90% is named in the pull description, under "disputes to check", so the sponsor rules on it there; its `CR` waits for that.
+yours to decide: you are trusted with it, and no human is asked. record it as a fulcrum, with `disputes: <reviewer>/<round>/<concern>`, `confidence: NN%`, and `verdict: null` at its head, and drive on. one under 90% is named in the pull description, under "calls to check", so the sponsor rules on it there; its `CR` waits for that.
 
 name which of the three fails. then doubt yourself. the dispute is forbidden while it is any of these:
 

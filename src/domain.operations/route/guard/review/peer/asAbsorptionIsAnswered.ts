@@ -68,7 +68,10 @@ export const asAbsorptionIsAnswered = (input: {
       // fires BEFORE the given is re-read, so only the blocker count is known)
       `answer first, then dispose each concern, then absorb:`,
       `  1. write ${owed.pathTaken}`,
-      `     └─ one [REPAIR] or [REFUTE] per point`,
+      // the form a concession is read from, so the first refusal never teaches a shape the
+      // second one refuses
+      `     └─ one section per concern, titled \`## blocker.1\`: [REPAIR] or [REFUTE],`,
+      `        then \`- reachable: …\`, \`- rational: …\`, \`- relevant: …\`, each yes or no, and why`,
       `  2. once per concern — ${countLabel}:`,
       // 🔴 --severity is MANDATORY on a concede and --why is MANDATORY on a dispute
       //    (setStoneAsConcernAbsorbed refuses either without it). this is the FIRST

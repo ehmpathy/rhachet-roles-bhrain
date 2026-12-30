@@ -4,6 +4,7 @@ import type { ContextCliEmit } from '@src/domain.objects/Driver/ContextCliEmit';
 import { getGuardSelfReviews } from '@src/domain.objects/Driver/RouteStoneGuard';
 import type { ContextReviewBrainSupply } from '@src/domain.operations/brain/genReviewBrainSupply'; // brain/ is a declared shared subdomain (its .readme.md)
 
+import { getOneCascadeLaterRefusal } from './cascades/getOneCascadeLaterRefusal';
 import { delDriveBlockerState } from './drive/delDriveBlockerState';
 import { delRouteInflight } from './drive/delRouteInflight';
 import { formatRouteStoneEmit } from './formatRouteStoneEmit';
@@ -94,6 +95,13 @@ export const stepRouteStoneSet = async (
      */
     severity?: 'better' | 'urgent';
     /**
+     * whether a CONCESSION is repaired now, the default, or later (only for --as conceded)
+     *
+     * .why = a repair put off is work left behind, so `later` passes only where its cascade is
+     *        on disk and says it can wait
+     */
+    repair?: 'now' | 'later';
+    /**
      * the path the driver declares they wrote their articulation to (only for --as promised)
      *
      * .why = a check with one operand reports a failure; it takes two to report a DIFFERENCE.
@@ -137,6 +145,7 @@ export const stepRouteStoneSet = async (
       about: input.about,
       why: input.why,
       severity: input.severity,
+      repair: input.repair,
       that: input.that,
       into: input.into,
     },
@@ -206,6 +215,13 @@ export const stepRouteStoneSet = async (
   }
 
   if (input.as === 'passed') {
+    // a cascade later that says it cannot wait is a repair owed now, so the arrival is refused
+    // before the guard spends a review on it
+    const cascadeRefusal = await getOneCascadeLaterRefusal({
+      route: input.route,
+    });
+    if (cascadeRefusal) throw new ConstraintError(cascadeRefusal);
+
     // a guard round can outlive a foreground call and move to the background; the
     // round marks itself in flight, so the stop hook reads it as work, not a refusal
     await setStoneAsInflight({
@@ -432,6 +448,7 @@ export const stepRouteStoneSet = async (
       about: input.about,
       why: input.why,
       severity: input.severity,
+      repair: input.repair,
     });
     // setStoneAsConcernAbsorbed either throws (a refused declaration) or fully succeeds — its
     // success path never returns disputed:false / conceded:false — so a declaration that

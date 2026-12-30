@@ -2,6 +2,7 @@ import * as fs from 'fs/promises';
 
 import { enumRouteGuardReviewPeerFiles } from '../guard/review/peer/enumRouteGuardReviewPeerFiles';
 import { getRouteGuardReviewPeerPathTaken } from '../guard/review/peer/getRouteGuardReviewPeerPathTaken';
+import { asTakenProven } from './asTakenProven';
 
 /**
  * .what = writes a .taken.by_self beside every .given.by_peer on a stone,
@@ -39,10 +40,7 @@ export const answerEveryPeerGiven = async (input: {
 
   await Promise.all(
     pathsTaken.map(async (pathTaken) =>
-      fs.writeFile(
-        pathTaken,
-        '[REPAIR] answered — the repair is in the artifact',
-      ),
+      fs.writeFile(pathTaken, asTakenProven()),
     ),
   );
 

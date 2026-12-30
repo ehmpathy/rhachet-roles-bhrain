@@ -1,0 +1,32 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`asCascadeLaterRefusal a \`pass\` reads both ways 1`] = `
+"CL001-reader says pass, which reads both ways
+   ├─ in: .cascades/CL001-reader.md
+   ├─ hazardous    pass
+   └─ write yes or no: \`hazardous: no\`"
+`;
+
+exports[`asCascadeLaterRefusal a line never written is asked for 1`] = `
+"CL001-reader has not been considered in full
+   ├─ in: .cascades/CL001-reader.md
+   ├─ hazardous    no
+   ├─ pointless    no
+   ├─ bothersome   ?   does it make instant rework of what is still greenfield?
+   └─ answer each at its head, with a yes or a no, then run this again"
+`;
+
+exports[`asCascadeLaterRefusal one \`yes\` cannot wait, and is named with its why 1`] = `
+"CL001-reader cannot wait: it says bothersome: yes
+   ├─ in: .cascades/CL001-reader.md
+   ├─ bothersome   yes   the reader ships in this very pull
+   └─ repair it now"
+`;
+
+exports[`asCascadeLaterRefusal two \`yes\` are both named 1`] = `
+"CL001-reader cannot wait: it says hazardous: yes, pointless: yes
+   ├─ in: .cascades/CL001-reader.md
+   ├─ hazardous    yes
+   ├─ pointless    yes
+   └─ repair it now"
+`;

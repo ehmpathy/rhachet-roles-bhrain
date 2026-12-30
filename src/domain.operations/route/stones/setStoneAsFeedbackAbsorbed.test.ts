@@ -5,6 +5,7 @@ import * as path from 'path';
 import { given, then, useBeforeAll, useThen, when } from 'test-fns';
 
 import { asStableGuardEmit } from '../__test_assets__/asStableGuardEmit';
+import { asTakenProven } from '../__test_assets__/asTakenProven';
 import { computeStoneReviewInputHash } from '../guard/review/computeStoneReviewInputHash';
 import { findOneStoneByPattern } from './asStoneGlob';
 import { getAllStones } from './getAllStones';
@@ -153,7 +154,7 @@ judges:
         reviewsDir,
         `1.vision._.review.i001.${hashCurrent}.r001._.taken.by_self.architect.md`,
       ),
-      'fixed by X\n',
+      asTakenProven({ reply: 'fixed by X' }),
     );
 
   return { route };

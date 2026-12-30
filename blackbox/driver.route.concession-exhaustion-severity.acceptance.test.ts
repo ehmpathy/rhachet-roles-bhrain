@@ -2,6 +2,7 @@ import * as fs from 'fs/promises';
 import * as path from 'path';
 import { given, then, useBeforeAll, useThen, when } from 'test-fns';
 
+import { asTakenProven } from '../src/domain.operations/route/__test_assets__/asTakenProven';
 import {
   getRouteGuardReviewPeerPathTaken,
   isRouteGuardReviewPeerGivenPath,
@@ -34,7 +35,7 @@ const writeTakenResponse = async (input: {
       peerDir,
       getRouteGuardReviewPeerPathTaken({ pathGiven: nameGiven }),
     ),
-    input.body,
+    asTakenProven({ reply: input.body }),
   );
 };
 

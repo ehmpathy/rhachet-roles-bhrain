@@ -1,0 +1,11 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`getStrayFlagRefusal given: [case2] a verb that does NOT own the flag it was passed when: [t2] --repair on --as absorbed then: it is refused, and the verb that owns it is named 1`] = `
+"--repair is only accepted for --as disputed | conceded
+
+you passed --as absorbed, which takes no absorption flags.
+
+to absorb a concern:
+  --as conceded --with <reviewer> --about <concern> --severity better|urgent [--repair now|later]
+  --as disputed --with <reviewer> --about <concern> --why <fulcrum-path>"
+`;

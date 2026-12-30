@@ -5,6 +5,7 @@ import { given, then, useBeforeAll, useThen, useWhen, when } from 'test-fns';
 
 import { RUN_BRAIN_TEST } from '@src/.test/utils/RUN_BRAIN_TEST';
 
+import { asTakenProven } from '../src/domain.operations/route/__test_assets__/asTakenProven';
 import {
   getRouteGuardReviewPeerPathTaken,
   isRouteGuardReviewPeerGivenPath,
@@ -425,7 +426,10 @@ describe('driver.route.partition-journey.acceptance', () => {
         const taken = getRouteGuardReviewPeerPathTaken({ pathGiven: given });
         fs.writeFileSync(
           path.join(scene.tempDir, ROUTE, '.reviews', 'peer', taken),
-          '[REPAIR] the lane overflowed; the set its lever named is now declared\n',
+          asTakenProven({
+            reply:
+              '[REPAIR] the lane overflowed; the set its lever named is now declared',
+          }),
         );
         await concedeEveryPeerConcern({
           cwd: scene.tempDir,
