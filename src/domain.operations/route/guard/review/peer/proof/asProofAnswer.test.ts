@@ -10,6 +10,16 @@ describe('asProofAnswer', () => {
     { given: 'No — rare', expect: { answer: 'no', why: 'rare' } },
     { given: '`yes`. a cut', expect: { answer: 'yes', why: 'a cut' } },
     { given: '**yes** a cut', expect: { answer: 'yes', why: 'a cut' } },
+    { given: '**yes.** a cut', expect: { answer: 'yes', why: 'a cut' } },
+    {
+      given: 'yes. "its board is free"',
+      expect: { answer: 'yes', why: '"its board is free"' },
+    },
+    {
+      given: 'no. `audit.ts` reads both',
+      expect: { answer: 'no', why: '`audit.ts` reads both' },
+    },
+    { given: 'yes. "', expect: { answer: 'yes', why: null } },
     { given: 'yes', expect: { answer: 'yes', why: null } },
     { given: 'yes. <the steps>', expect: { answer: 'yes', why: null } },
     {

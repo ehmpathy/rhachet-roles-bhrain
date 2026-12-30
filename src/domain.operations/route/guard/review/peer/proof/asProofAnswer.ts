@@ -71,9 +71,13 @@ export const asProofAnswer = (input: {
 
 /**
  * .what = the why in a stretch of text, once the marks ahead of it are gone; null where none is
+ * .note = a quote or a backtick that opens the why is part of it: only one that shuts the word
+ *         ahead is a mark
  */
 export const asWhyWritten = (input: { text: string }): string | null => {
-  const why = input.text.replace(/^[\s.,:;—–`*_"'-]+/, '').trim();
+  const why = input.text
+    .replace(/^(?:[\s.,:;—–-]|[`*_"']+(?=[\s.,:;]|$))+/, '')
+    .trim();
   if (!why || /^<[^>]*>$/.test(why)) return null;
   return why;
 };

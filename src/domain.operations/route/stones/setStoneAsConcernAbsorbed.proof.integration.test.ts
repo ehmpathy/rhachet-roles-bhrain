@@ -176,7 +176,12 @@ const CASES: { given: string; cases: ProofCase[] }[] = [
             'bothersome: yes. this change wrote the field',
           ]),
         },
-        refused: ['cannot wait: it says bothersome: yes', '--repair now'],
+        refused: [
+          'cannot wait: it says bothersome: yes',
+          'cut the `- later:` line under `## blocker.1`',
+          'task: dropped. repaired in <where>',
+          '--repair now',
+        ],
       },
       {
         when: '[t4] the cascade says no to each of its three',
@@ -513,6 +518,74 @@ describe('setStoneAsConcernAbsorbed.proof.integration', () => {
       });
     });
   });
+
+  // 🔴 the same, for a repair that cannot wait: `--repair now` beside a `- later:` line is refused,
+  //    and offers `--repair later` first. so the refusal prints every step, each done here
+  given(
+    '[case5] a repair refused as one that cannot wait, then done as it says',
+    () => {
+      const scene = useBeforeAll(async () => {
+        const { route, pathTaken } = await genScene({
+          taken: asTaken([...YES_THREE, LATER]),
+          docs: {
+            [CASCADE_LATER]: asCascade([
+              'hazardous: no',
+              'pointless: no',
+              'bothersome: yes',
+            ]),
+          },
+        });
+        const later = await declare({ route, answer: 'concede later' });
+        const commandAlone = await declare({ route, answer: 'concede now' });
+
+        // cut the line, mark the cascade, then run the command, each as printed
+        await fs.writeFile(pathTaken, asTaken(YES_THREE));
+        const cascadeAbs = path.join(route, CASCADE_LATER);
+        const cascade = await fs.readFile(cascadeAbs, 'utf-8');
+        await fs.writeFile(
+          cascadeAbs,
+          cascade.replace(
+            'task: null',
+            'task: dropped. repaired in audit.ts:9',
+          ),
+        );
+        const now = await declare({ route, answer: 'concede now' });
+        return { route, later, commandAlone, now };
+      });
+
+      when('[t0] the repair is put off', () => {
+        then(
+          'it is refused, and prints each step in the order to do them',
+          () => {
+            const message = scene.later.message ?? '';
+            const steps = [
+              'cut the `- later:` line',
+              'task: dropped.',
+              '--repair now',
+            ];
+            const places = steps.flatMap((step) => message.indexOf(step));
+            expect(places).not.toContain(-1);
+            expect(places).toEqual([...places].sort((one, two) => one - two));
+          },
+        );
+      });
+      when('[t1] the command is run with the line still there', () => {
+        then('it is refused, since the section names a cascade later', () => {
+          expect(scene.commandAlone.message).toContain(
+            'so it is not a repair now',
+          );
+        });
+      });
+      when('[t2] each step is done as printed', () => {
+        then('it is recorded', async () => {
+          expect(scene.now.message).toEqual(null);
+          expect(await getAllStances({ route: scene.route })).toEqual([
+            { status: 'conceded', about: 'blocker.1' },
+          ]);
+        });
+      });
+    },
+  );
 
   // the tally is stone-wide, so a nitpick on a lane that approved is conceded by the same proof
   given('[case6] a nitpick on an approved lane', () => {

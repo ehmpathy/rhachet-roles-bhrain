@@ -1,0 +1,43 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`driver.route.answer-proven.journey.acceptance given: [case1] a round with three blockers on one lane when: [t0] the driver arrives, and concedes by reflex then: the refusal matches the snapshot 1`] = `
+"✋ ConstraintError: answer rules-lane before you absorb it
+
+3 blockers stand with no .taken.by_self.rules-lane
+
+answer first, then dispose each concern, then absorb:
+  1. write [TEMP]/.reviews/peer/1.vision._.review.i001.[HASH].r001._.taken.by_self.rules-lane.md
+     └─ one section per concern, titled \`## blocker.1\`: [REPAIR] or [REFUTE],
+        then \`- reachable: …\`, \`- rational: …\`, \`- relevant: …\`, each yes or no, and why
+  2. once per concern — 3 blockers:
+     ├─ rhx route.stone.set --stone 1.vision \\
+     │    --as conceded --with rules-lane --about <concern> --severity better|urgent
+     └─ rhx route.stone.set --stone 1.vision \\
+          --as disputed --with rules-lane --about <concern> --why <fulcrum-path>
+  3. rhx route.stone.set --stone 1.vision --as absorbed --that rules-lane
+"
+`;
+
+exports[`driver.route.answer-proven.journey.acceptance given: [case1] a round with three blockers on one lane when: [t2] the driver repairs, arrives, and meets the approval then: the halt matches the snapshot 1`] = `
+"🦉 where were we?
+
+🗿 route.drive
+   ├─ where do we go?
+   │  ├─ route = .
+   │  └─ stone = 1.vision
+   │
+   └─ halted, human approval required
+      ├─ cascades, to send at the shipgate
+      │  ├─ CL001-audit-field-name   later    ehmpathy/svc-audit
+      │  └─ CR001-notify-resend      reseed   ehmpathy/svc-notify
+      │
+      ├─ disputes under 90%
+      │  └─ F07-email-not-in-promise   70%   rules-lane/i1/blocker.3
+      │
+      ├─ please ask a human to
+      │  └─ rhx route.stone.set --stone 1.vision --as approved
+      │
+      └─ once they do, run
+         └─ rhx route.stone.set --stone 1.vision --as passed
+"
+`;

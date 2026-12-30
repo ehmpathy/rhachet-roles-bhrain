@@ -164,6 +164,15 @@ export const getOneConcessionRefusal = async (input: {
   return asCascadeLaterRefusal({
     text: named.cascade.text,
     path: named.cascade.path,
-    wayOut: { text: 'repair it now', under: [asConcede('now')] },
+    // each step is said: with the `- later:` line still there, the command alone is refused, and
+    // that refusal would send the driver back to this one
+    wayOut: {
+      text: 'repair it now, then',
+      under: [
+        `cut the \`- later:\` line under \`## ${about}\``,
+        'mark the cascade, at its head: `task: dropped. repaired in <where>`',
+        asConcede('now'),
+      ],
+    },
   });
 };

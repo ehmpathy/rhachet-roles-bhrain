@@ -223,6 +223,6 @@ const asRevokeDeclared = (input: {
  * .what = decides whether a line says there is naught to file, and why: `none, <why>`
  */
 const isNoneWithWhy = (input: { why: string | null }): boolean => {
-  const matched = input.why?.match(/^none\b([\s\S]*)$/i);
+  const matched = input.why?.match(/^[`*_"']*none\b([\s\S]*)$/i);
   return !!matched && asWhyWritten({ text: matched[1] ?? '' }) !== null;
 };
