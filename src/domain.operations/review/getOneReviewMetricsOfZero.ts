@@ -38,6 +38,9 @@ export const getOneReviewMetricsOfZero = (): StepReviewResult['metrics'] => {
       },
       // 'PT0S' is a compile-time-validated IsoDurationWords literal (rule.forbid.as-cast)
       time: 'PT0S',
+      // a run that called no brain has no thought to report and no look to count
+      thought: null,
+      look: null,
     },
   };
 };

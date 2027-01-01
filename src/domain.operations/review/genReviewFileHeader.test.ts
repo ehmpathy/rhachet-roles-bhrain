@@ -91,6 +91,8 @@ describe('genReviewFileHeader', () => {
               output: null,
               total: null,
             },
+            thought: null,
+            look: null,
             cost: { total: null },
             time: { total: '1s' },
             paths: PATHS_OF_TEST,

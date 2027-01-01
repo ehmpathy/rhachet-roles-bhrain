@@ -1,4 +1,5 @@
 import { asErrorHeadline } from '@src/domain.operations/review/asErrorHeadline';
+import { ReviewLooklessError } from '@src/domain.operations/review/ReviewLooklessError';
 import { ReviewOverflowRefusedError } from '@src/domain.operations/review/ReviewOverflowRefusedError';
 
 import type { PartitionFaultKind } from './asPartitionFaultKind';
@@ -25,10 +26,18 @@ export const asPartitionFaultRecoveryLines = (input: {
   const rerun = isRouteRun ? 're-arrive' : 'run the review again';
 
   // a transient fault clears on a re-run
+  // .note = a partition with no look may look on a later ask, yet a bare host is persistent,
+  //         so it is also told the lever that cures the host
   if (input.kind === 'transient')
     return [
       'every other partition kept its verdict above and below. the fault is transient, so',
       isRouteRun ? 're-arrive to re-run this lane.' : 'run the review again.',
+      ...(input.error instanceof ReviewLooklessError
+        ? [
+            'a re-run asks every partition again. if this partition answers with no look again,',
+            'choose another brain or host for it.',
+          ]
+        : []),
     ];
 
   // a malfunction of the review itself repeats on a re-run, so name it and its repair

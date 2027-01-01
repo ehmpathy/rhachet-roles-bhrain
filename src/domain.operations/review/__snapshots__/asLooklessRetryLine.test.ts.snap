@@ -1,0 +1,7 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`asLooklessRetryLine given: [case1] a lookless answer whose billed count was reported when: [t0] the retry line renders then: the line matches its snapshot 1`] = `"💥 MalfunctionError: the brain answered with no look, so its verdict is not counted (17 output tokens billed, provider PrimaLabs, generation gen-abc123); one retry"`;
+
+exports[`asLooklessRetryLine given: [case2] a lookless answer that billed exactly one output token when: [t0] the retry line renders then: the line matches its snapshot 1`] = `"💥 MalfunctionError: the brain answered with no look, so its verdict is not counted (1 output token billed, provider unknown, generation none); one retry"`;
+
+exports[`asLooklessRetryLine given: [case3] a lookless answer whose billed count was not reported when: [t0] the retry line renders then: the line matches its snapshot 1`] = `"💥 MalfunctionError: the brain answered with no look, so its verdict is not counted (— output tokens billed, provider unknown, generation none); one retry"`;

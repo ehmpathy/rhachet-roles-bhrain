@@ -74,6 +74,12 @@ describe('review.representative-clean.acceptance', () => {
         expect(asReviewMetricsExpectedBlock({ stdout: res.cli.stdout })).toMatchSnapshot();
       });
 
+      then('the metrics.realized block names the thought, and the look of the answer', () => {
+        // the counts are the brain's, so the lines are asserted by shape, never snapped
+        expect(res.cli.stdout).toMatch(/─ thought: (—|\d)/);
+        expect(res.cli.stdout).toMatch(/─ look: \d+ lines?, \d+ owed/);
+      });
+
       then('review contains no blockers', async () => {
         // nitpicks are acceptable; only blockers are not
         // check for actual blocker issues (# blocker.N:) not just the word in summary

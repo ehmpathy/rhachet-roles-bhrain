@@ -2,6 +2,7 @@ import { asErrorHeadline } from '@src/domain.operations/review/asErrorHeadline';
 import { isErrorOfBadRequest } from '@src/domain.operations/review/isErrorOfBadRequest';
 import { isErrorOfTransientBrainFault } from '@src/domain.operations/review/isErrorOfTransientBrainFault';
 import { ReviewBrainCallError } from '@src/domain.operations/review/ReviewBrainCallError';
+import { ReviewLooklessError } from '@src/domain.operations/review/ReviewLooklessError';
 import { ReviewTimeoutError } from '@src/domain.operations/review/ReviewTimeoutError';
 
 /**
@@ -59,12 +60,14 @@ const isPartitionFaultConstraint = (input: { error: unknown }): boolean =>
 /**
  * .what = whether a partition fault is transient — one a re-run may well clear
  * .why = only the brain's side fails by chance: a provider fault (`ReviewBrainCallError`,
- *        already retried once by `withOneRetryOnBrainCallFault`), a deadline the provider
- *        overran (`ReviewTimeoutError`), or a raw 5xx / rate limit / dropped socket
+ *        already retried once by `withOneRetryOnBrainCallFault`), a host that answered twice
+ *        with no look (`ReviewLooklessError`, which may look on a later ask), a deadline the
+ *        provider overran (`ReviewTimeoutError`), or a raw 5xx / rate limit / dropped socket
  *        (`isErrorOfTransientBrainFault`). every other fault is a malfunction of the review
  *        itself, and an honest section must not promise that a re-run clears it
  */
 const isPartitionFaultTransient = (input: { error: unknown }): boolean =>
   input.error instanceof ReviewBrainCallError ||
+  input.error instanceof ReviewLooklessError ||
   input.error instanceof ReviewTimeoutError ||
   isErrorOfTransientBrainFault({ error: input.error });

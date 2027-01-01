@@ -17,11 +17,9 @@ import { getAllTargetsOfPartition } from './partition/getAllTargetsOfPartition';
  * .why = the prior compiler is gone from the tree; its output, captured before the move,
  *        is the witness that the new layout sends the same content
  *
- * 🟡 .note = a migration witness, with a retire condition. it cannot be re-captured, so an
- *     edit to the instructions or the output contract that turns [case3] red retires it:
- *     delete [case3] then, never "fix" the fixture by hand — a hand edit would witness
- *     naught. [case4]'s prior-layout rows read a layout that still sits in log trees on
- *     disk; on such an edit, keep its per-layout parse and drop only its row equality
+ * 🟡 .note = the output contract gained `look` (#972), which changes only the output-format
+ *     section. so the witness compares blocks and every other section across the two
+ *     layouts, and leaves that one section out
  */
 const getOnePromptOfPriorLayout = (input: {
   of: 'whole' | 'partition';
@@ -30,18 +28,6 @@ const getOnePromptOfPriorLayout = (input: {
     path.join(DIR_OF_LAYOUT_FIXTURES, `prompt.${input.of}.before.md`),
     'utf8',
   );
-
-/**
- * .what = a prompt cut into its `## ` sections, each trimmed, sorted
- * .why = a reorder moves whole sections and the blank lines between them. trimmed and
- *        sorted, two prompts of the same content in a new order compare equal, and a
- *        section dropped, doubled, or altered by one byte does not
- */
-const getAllSectionsSorted = (input: { prompt: string }): string[] =>
-  input.prompt
-    .split(/\n(?=## )/)
-    .map((section) => section.trim())
-    .sort();
 
 /**
  * .what = every delimited block of a prompt — rubric, refs, conversation, and each target
@@ -59,6 +45,27 @@ const getAllBlocksSorted = (input: { prompt: string }): string[] =>
   ]
     .map((match) => match[0])
     .sort();
+
+/**
+ * .what = a prompt with the three known edits of the look contract reversed
+ * .why = the look contract is three edits in the output format: a paragraph, a json
+ *        field, and the no-issues line. reversed, today's prompt is comparable to the
+ *        prior, so the output format stays covered
+ */
+const asPromptWithoutLookContract = (input: { prompt: string }): string =>
+  input.prompt
+    .replace(/look first, then the verdict\.[^\n]*\n\n/, '')
+    .replace(/ {2}"look": \[\n[^\n]*\n {2}\],\n/, '')
+    .replace(
+      /if no issues found, output your look, then: `\{"look": \[[^\]]*\], /,
+      'if no issues found, output: `{',
+    );
+
+/**
+ * .what = every `## ` section of a prompt, sorted
+ */
+const getAllSectionsSorted = (input: { prompt: string }): string[] =>
+  input.prompt.split(/\n(?=## )/).sort();
 
 /**
  * .what = the `## ` header lines of a prompt, sorted
@@ -182,11 +189,22 @@ describe('compileReviewPrompt.layout', () => {
         expect(prompt).not.toEqual(prior);
       });
 
-      then('🔴 every section rides once, byte for byte the same', () => {
-        expect(getAllSectionsSorted({ prompt })).toEqual(
-          getAllSectionsSorted({ prompt: prior }),
+      then('🔴 every block rides once, byte for byte the same', () => {
+        expect(getAllBlocksSorted({ prompt })).toEqual(
+          getAllBlocksSorted({ prompt: prior }),
         );
       });
+
+      then(
+        '🔴 every section is the same, byte for byte, once the look contract is reversed',
+        () => {
+          expect(
+            getAllSectionsSorted({
+              prompt: asPromptWithoutLookContract({ prompt }),
+            }),
+          ).toEqual(getAllSectionsSorted({ prompt: prior }));
+        },
+      );
     });
 
     when('[t1] a partition run', () => {
@@ -305,23 +323,39 @@ describe('compileReviewPrompt.layout', () => {
         ),
       );
 
-      then('🔴 both layouts of one input read the same rows', () => {
-        for (const kind of ['whole', 'partition'] as const) {
-          const prior = asPromptSectionChars({
-            prompt: getOnePromptOfPriorLayout({ of: kind }),
-          })!.sections;
-          const today = asPromptSectionChars({
-            prompt: compileReviewPrompt(
+      // the look text lives in the output format only, and its growth is exact; every
+      // other section reads the same in both layouts of one input
+      (['whole', 'partition'] as const).forEach((kind) =>
+        then(
+          `both layouts of a ${kind} run read the same chars, but for the look contract`,
+          () => {
+            const prior = asPromptSectionChars({
+              prompt: getOnePromptOfPriorLayout({ of: kind }),
+            });
+            const promptOfToday = compileReviewPrompt(
               genReviewPromptLayoutInput({ of: kind }),
-            ).prompt,
-          })!.sections;
-          const { scaffold: scaffoldPrior, ...rowsPrior } = prior;
-          const { scaffold: scaffoldToday, ...rowsToday } = today;
-          expect(rowsToday).toEqual(rowsPrior);
-          expect(scaffoldToday).toBeGreaterThan(0);
-          expect(scaffoldPrior).toBeGreaterThan(0);
-        }
-      });
+            ).prompt;
+            const today = asPromptSectionChars({ prompt: promptOfToday });
+            expect(prior!.sections.scaffold).toBeGreaterThan(0);
+            expect(today!.sections.scaffold).toBeGreaterThan(0);
+
+            // the output format grew by exactly the chars of the three look edits
+            const deltaOfOutputFormat =
+              promptOfToday.length -
+              asPromptWithoutLookContract({ prompt: promptOfToday }).length;
+            expect(deltaOfOutputFormat).toBeGreaterThan(0);
+
+            // a partition run adds the one header that names the rest of the target, which
+            // the census reads as scaffold: the delta is that header, and a whole run adds none
+            const deltaOfScaffold = kind === 'partition' ? 87 : 0;
+            expect(today!.sections).toEqual({
+              ...prior!.sections,
+              scaffold: prior!.sections.scaffold + deltaOfScaffold,
+              outputFormat: prior!.sections.outputFormat + deltaOfOutputFormat,
+            });
+          },
+        ),
+      );
     });
   });
 });

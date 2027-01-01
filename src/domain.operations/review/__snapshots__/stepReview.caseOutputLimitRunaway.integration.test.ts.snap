@@ -14,10 +14,10 @@ exports[`stepReview — a reply that runs to the output limit given: [case4] the
    │  ├─ rules: 1
    │  └─ targets: 1
    ├─ tokens
-   │  ├─ estimate: 1,310
+   │  ├─ estimate: 1,436
    │  └─ context: 0.1%
    └─ cost
-      └─ estimate: $0.000655000
+      └─ estimate: $0.000718800
 
 🪵 logs
    ├─ scope: .log/bhrain/review/$STAMP/input.scope.json
@@ -29,6 +29,8 @@ exports[`stepReview — a reply that runs to the output limit given: [case4] the
 🔍 what do we have here then?
 ✨ metrics.realized
    ├─ spend: unmeasured 🟡 the brain reported no usage — unknown, not $0
+   ├─ thought: — (unmeasured)
+   ├─ look: 1 line, 1 owed
    └─ time
       └─ total: 1s
 

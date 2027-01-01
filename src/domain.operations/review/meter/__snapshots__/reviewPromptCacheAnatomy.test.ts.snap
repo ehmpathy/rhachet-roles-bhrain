@@ -4,30 +4,30 @@ exports[`reviewPromptCacheAnatomy given: [case1] the same reviewer, across conse
 {
   "prefixSurvival": {
     "round1 -> round2": {
-      "sharedBytes": 5805,
-      "sharedShare": "33.9%",
+      "sharedBytes": 6314,
+      "sharedShare": "35.8%",
     },
     "round2 -> round3": {
-      "sharedBytes": 5805,
-      "sharedShare": "30.2%",
+      "sharedBytes": 6314,
+      "sharedShare": "32.0%",
     },
   },
   "sectionOffsets": {
-    "conversation": 14642,
+    "conversation": 15145,
     "outputFormat": 3956,
-    "rules": 6905,
-    "target": 5627,
-    "totalBytes": 17117,
+    "rules": 7408,
+    "target": 6130,
+    "totalBytes": 17626,
   },
 }
 `;
 
 exports[`reviewPromptCacheAnatomy given: [case2] two different reviewers on the same stone and round when: [t0] the two lanes are compared then: the cross-lane share is snapped, so a claim can cite it 1`] = `
 {
-  "rulesAt": 6905,
-  "sharedBytes": 7040,
-  "sharedShareOfLaneA": "62.4%",
-  "totalBytes": 11286,
+  "rulesAt": 7408,
+  "sharedBytes": 7549,
+  "sharedShareOfLaneA": "64.0%",
+  "totalBytes": 11789,
 }
 `;
 
@@ -36,15 +36,15 @@ exports[`reviewPromptCacheAnatomy given: [case5] a realistic corpus, where few o
   "corpus": {
     "repairedPerRound": 1,
     "targets": 12,
-    "totalBytes": 30659,
+    "totalBytes": 31168,
   },
   "prior: conversation then target": {
-    "sharedBytes": 15638,
-    "sharedShare": "51.0%",
+    "sharedBytes": 16147,
+    "sharedShare": "51.8%",
   },
   "shipped: target then conversation": {
-    "sharedBytes": 15885,
-    "sharedShare": "51.8%",
+    "sharedBytes": 16394,
+    "sharedShare": "52.6%",
   },
 }
 `;
@@ -57,22 +57,22 @@ exports[`reviewPromptCacheAnatomy given: [case6] the WITHIN-target layout — ev
   },
   "scenario A — diff base HELD (the interleave wins)": {
     "prior: one diff per body": {
-      "sharedBytes": 17478,
-      "sharedShare": "56.9%",
+      "sharedBytes": 17987,
+      "sharedShare": "57.6%",
     },
     "shipped: bodies then diffs": {
-      "sharedBytes": 15885,
-      "sharedShare": "51.7%",
+      "sharedBytes": 16394,
+      "sharedShare": "52.4%",
     },
   },
   "scenario B — diff base MOVED (the shipped order wins)": {
     "prior: one diff per body": {
-      "sharedBytes": 5790,
-      "sharedShare": "18.9%",
+      "sharedBytes": 6299,
+      "sharedShare": "20.2%",
     },
     "shipped: bodies then diffs": {
-      "sharedBytes": 15885,
-      "sharedShare": "51.7%",
+      "sharedBytes": 16394,
+      "sharedShare": "52.4%",
     },
   },
 }

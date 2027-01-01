@@ -7,6 +7,7 @@ import type { ReviewRunMetricsExpected } from '@src/domain.objects/Reviewer/Revi
 import { asReviewRunMetricsRealized } from '@src/domain.operations/review/asReviewRunMetricsRealized';
 import { asReviewRunMetricsRealizedOfAsks } from '@src/domain.operations/review/asReviewRunMetricsRealizedOfAsks';
 import { asReviewRunSupplyOfAnswer } from '@src/domain.operations/review/asReviewRunSupplyOfAnswer';
+import { asReviewThoughtOfAnswer } from '@src/domain.operations/review/asReviewThoughtOfAnswer';
 import { NAME_OF_RUN_ARTIFACT } from '@src/domain.operations/review/asRunArtifactPath';
 import type { compileReviewPrompt } from '@src/domain.operations/review/compileReviewPrompt';
 import { formatReviewOutput } from '@src/domain.operations/review/formatReviewOutput';
@@ -16,6 +17,8 @@ import type { genTokenBreakdownReport } from '@src/domain.operations/review/genT
 import { getAllTopDirsByTokens } from '@src/domain.operations/review/getAllTopDirsByTokens';
 import { getOneReviewAnswerOfBrain } from '@src/domain.operations/review/getOneReviewAnswerOfBrain';
 import { getOneReviewBrainCallResidualMs } from '@src/domain.operations/review/getOneReviewBrainCallResidualMs';
+import { getOneReviewLookLinesCounted } from '@src/domain.operations/review/getOneReviewLookLinesCounted';
+import { getOneReviewLookLinesOwed } from '@src/domain.operations/review/getOneReviewLookLinesOwed';
 import type { getOneReviewScope } from '@src/domain.operations/review/getOneReviewScope';
 import type { ReviewPartitionOfTargets } from '@src/domain.operations/review/partition/getAllTargetsByPartition';
 import { genReviewRunMeet } from '@src/domain.operations/review/prime/genReviewRunMeet';
@@ -142,6 +145,7 @@ export const stepReviewOfCompiled = async (
   const {
     answer: reviewIssues,
     runaways,
+    lookless,
     faultsSwallowed,
   } = await withSpinner({
     message: '🔍 what do we have here then?',
@@ -155,6 +159,7 @@ export const stepReviewOfCompiled = async (
             msOfNow: Date.now(),
           }),
           msOfBound: brainCallTimeoutMs,
+          rulesCount: metricsExpected.files.rulesCount,
         },
         context,
       ),
@@ -169,12 +174,13 @@ export const stepReviewOfCompiled = async (
     time: metrics.cost.time,
   });
 
-  // fold in each ask that ran to the output limit first: it was billed in full, and the
-  // answer above carries only the ask that answered. weigh each fault the transient
-  // retry swallowed too: it may have been billed, with no figures reported
+  // sum in each ask that ran to the output limit first, and each that answered with no look:
+  // each was billed, and the answer above carries only the ask that answered. weigh each
+  // fault the transient retry swallowed too: it may have been billed, with no figures reported
   const metricsOfAsks = asReviewRunMetricsRealizedOfAsks({
     answered: metricsOfAnswer,
     runaways,
+    lookless,
     faults: faultsSwallowed,
     rates: brainSpec.cost.cash,
   });
@@ -189,6 +195,17 @@ export const stepReviewOfCompiled = async (
       meet,
       // who served the call, so a zero cache read can be told apart later
       supply: asReviewRunSupplyOfAnswer({ answer: reviewIssues }),
+      // how much of the output went to thought, or null where the host does not tell
+      thought: asReviewThoughtOfAnswer({ answer: reviewIssues }),
+      // the look the answer wrote, beside the look its rubric owed
+      look: {
+        lines: getOneReviewLookLinesCounted({
+          look: reviewIssues.output.look,
+        }),
+        owed: getOneReviewLookLinesOwed({
+          rulesCount: metricsExpected.files.rulesCount,
+        }),
+      },
       /**
        * .what = where to read what this prompt was MADE of
        * .why = 🔴 declared ONCE, beside the compile step that can know it. the

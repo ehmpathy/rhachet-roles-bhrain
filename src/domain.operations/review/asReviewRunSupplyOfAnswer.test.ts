@@ -1,4 +1,4 @@
-import { given, then } from 'test-fns';
+import { given, then, when } from 'test-fns';
 
 import { asReviewRunSupplyOfAnswer } from './asReviewRunSupplyOfAnswer';
 
@@ -17,6 +17,28 @@ const TEST_CASES = [
       },
     },
     expect: { provider: 'DeepSeek', generationId: 'gen-1759770000-abc' },
+  },
+  {
+    description:
+      'the endpoint tag of the hop that served is carried beside the host',
+    given: {
+      answer: {
+        supply: {
+          provider: 'PrimaLabs',
+          generationId: 'gen-3',
+          attempts: [
+            { tag: 'wafer/fp8', outcome: 'cutoff' },
+            { tag: 'primalabs/fp8', outcome: 'served' },
+          ],
+          choice: null,
+        },
+      },
+    },
+    expect: {
+      provider: 'PrimaLabs',
+      generationId: 'gen-3',
+      endpoint: 'primalabs/fp8',
+    },
   },
   {
     description: 'an answer with no supply (another brain) reads as unreported',
@@ -40,10 +62,12 @@ const TEST_CASES = [
 describe('asReviewRunSupplyOfAnswer', () => {
   TEST_CASES.map((thisCase) =>
     given(thisCase.description, () => {
-      then('it reads the supply fields by shape', () => {
-        expect(
-          asReviewRunSupplyOfAnswer({ answer: thisCase.given.answer }),
-        ).toEqual(thisCase.expect);
+      when('[t0] its supply is read', () => {
+        then('it reads the supply fields by shape', () => {
+          expect(
+            asReviewRunSupplyOfAnswer({ answer: thisCase.given.answer }),
+          ).toEqual(thisCase.expect);
+        });
       });
     }),
   );

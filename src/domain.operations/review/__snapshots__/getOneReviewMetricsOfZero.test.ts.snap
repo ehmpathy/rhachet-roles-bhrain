@@ -25,6 +25,8 @@ exports[`getOneReviewMetricsOfZero given: [case1] a run that called no brain whe
       "output": "$0.00",
       "total": "$0.00",
     },
+    "look": null,
+    "thought": null,
     "time": "PT0S",
     "tokens": {
       "input": 0,

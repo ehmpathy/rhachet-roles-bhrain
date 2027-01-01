@@ -1,6 +1,7 @@
 import { MalfunctionError } from 'helpful-errors';
 
 import { isErrorOfReplyCutAtOutputLimit } from '@src/domain.operations/review/isErrorOfReplyCutAtOutputLimit';
+import type { ReviewAskEvidence } from '@src/domain.operations/review/ReviewAskEvidence';
 
 /**
  * .what = runs a brain call, and asks once more if its reply was cut off at the output limit
@@ -25,8 +26,8 @@ import { isErrorOfReplyCutAtOutputLimit } from '@src/domain.operations/review/is
 export const withOutputLimitBrainRetry = async <T>(input: {
   operation: () => Promise<T>;
   signal: AbortSignal | null;
-  onRetry: (event: { error: unknown; evidence: ReviewRunawayEvidence }) => void;
-}): Promise<{ answer: T; runaways: ReviewRunawayEvidence[] }> => {
+  onRetry: (event: { error: unknown; evidence: ReviewAskEvidence }) => void;
+}): Promise<{ answer: T; runaways: ReviewAskEvidence[] }> => {
   // first ask
   const attemptFirst = await input.operation().then(
     (answer) => ({ answered: true as const, answer }),
@@ -67,23 +68,10 @@ export const withOutputLimitBrainRetry = async <T>(input: {
 };
 
 /**
- * .what = the evidence one runaway ask carries: who served it, and what it spent
- * .why = each runaway ask is billed in full. the run's realized metrics fold it in, and a
- *        malfunction names both, so each is auditable on the provider's activity page
- * .note = each field is null where the brain package did not report it — null states
- *         "unreported", never "none"
- */
-export interface ReviewRunawayEvidence {
-  provider: string | null;
-  generationId: string | null;
-  tokensOutput: number | null;
-}
-
-/**
  * .what = reads the runaway evidence off a cutoff fault's metadata
  * .why = the fault is untrusted input; each field is narrowed to its type or to null
  */
-const asCutoffEvidence = (input: { error: unknown }): ReviewRunawayEvidence => {
+const asCutoffEvidence = (input: { error: unknown }): ReviewAskEvidence => {
   // .note = the `as` reads field NAMES off a value `isErrorOfReplyCutAtOutputLimit` already
   //         proved carries an object `metadata`; each field is narrowed below
   const { metadata } = input.error as { metadata: Record<string, unknown> };

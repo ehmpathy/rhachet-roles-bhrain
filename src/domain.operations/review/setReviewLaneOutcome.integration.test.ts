@@ -28,10 +28,7 @@ const runWithStdout = async (
 describe('setReviewLaneOutcome', () => {
   given('[case1] a lane whose spend was measured', () => {
     const cwd = genTempDir({ slug: 'lane-outcome-measured' });
-    const logDir = path.join(
-      cwd,
-      '.log/bhrain/review/2026-10-08T00-00-00-000Z',
-    );
+    const logDir = path.join(cwd, '.log/bhrain/review/[time]');
 
     when('[t0] the lane ends', () => {
       const result = useThen('it writes and emits', async () =>
@@ -56,6 +53,8 @@ describe('setReviewLaneOutcome', () => {
               total: asIsoPriceHuman('$0.019'),
             },
             time: { seconds: 42 },
+            thought: null,
+            look: null,
           },
         }),
       );
@@ -68,7 +67,7 @@ describe('setReviewLaneOutcome', () => {
         expect(written).toEqual(
           genReviewFileHeader({
             paths: {
-              logsRelative: '.log/bhrain/review/2026-10-08T00-00-00-000Z',
+              logsRelative: '.log/bhrain/review/[time]',
               reviewRelative: '.reviews/peer/report.md',
             },
             summary: { blockersCount: 1, nitpicksCount: 2 },
@@ -93,10 +92,7 @@ describe('setReviewLaneOutcome', () => {
 
   given('[case2] a lane whose spend was unmeasured', () => {
     const cwd = genTempDir({ slug: 'lane-outcome-unmeasured' });
-    const logDir = path.join(
-      cwd,
-      '.log/bhrain/review/2026-10-08T00-00-01-000Z',
-    );
+    const logDir = path.join(cwd, '.log/bhrain/review/[time-next]');
 
     when('[t0] the lane ends', () => {
       const result = useThen('it writes and emits', async () =>
@@ -106,7 +102,13 @@ describe('setReviewLaneOutcome', () => {
           logDir,
           body: '',
           summary: { blockersCount: 0, nitpicksCount: 0 },
-          realized: { tokens: null, cost: null, time: { seconds: 7 } },
+          realized: {
+            tokens: null,
+            cost: null,
+            time: { seconds: 7 },
+            thought: null,
+            look: null,
+          },
         }),
       );
 

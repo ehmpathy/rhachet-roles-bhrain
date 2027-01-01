@@ -60,6 +60,12 @@ export interface ReviewRunMetricsRealized {
     provider: string | null;
     /** the id the router keeps for this one call, to audit it on its side */
     generationId: string | null;
+    /**
+     * the endpoint tag that served the call (the last hop of the floor walk), which names
+     * the served version of the brain beside the host: a tier is served in more than one
+     * dated version, and a box and ci may reach different ones. null where unreported
+     */
+    endpoint?: string | null;
   };
   /**
    * the filename of the peer artifact that records the prompt's composition
@@ -72,14 +78,17 @@ export interface ReviewRunMetricsRealized {
    */
   compiled: string | null;
   /**
-   * the asks whose reply ran to the output limit before the ask that answered
+   * the asks billed before the ask that answered, each with the cause of its retry: a reply
+   * that ran to the output limit, or an answer that showed no look
    *
-   * .why = each such ask was billed in full, and the brain's answer carries only the ask
-   *        that answered. their spend is ALREADY summed into `tokens` and `cost` above, so
-   *        a reader of the totals never under-reads the bill; this list attributes it
+   * .why = each such ask was billed, and the brain's answer carries only the ask that
+   *        answered. their spend is ALREADY summed into `tokens` and `cost` above, so a
+   *        reader of the totals never under-reads the bill; this list attributes it
    *
-   * .note = empty on a run with no runaway. absent on a file written before it existed,
-   *         which a reader treats as empty — such a run had no retry to fold
+   * .note = each entry names its `cause`, so a reader never mistakes a lookless ask for an
+   *         output-limit runaway. the field keeps its name, since a file on disk names it
+   * .note = empty on a run with no retry. absent on a file written before it existed,
+   *         which a reader treats as empty — such a run had no retry to sum
    */
   runaways: ReviewRunRunawayAsk[];
   /**
@@ -92,17 +101,66 @@ export interface ReviewRunMetricsRealized {
    *         a file written before it existed, which a reader treats as unknown
    */
   meet: ReviewRunMeet | null;
+  /**
+   * the output tokens the host spent on thought, as the host reported them
+   *
+   * .why = the done bar of #972: the run's record says how many tokens went to thought, or
+   *        that the host does not tell. a thought count of 0 and a host that reports none
+   *        are different facts, and only this field parts them
+   *
+   * .note = null where the host reported no thought count — a host that thinks but does
+   *         not tell reads null too. null means "unreported", never "none". absent on a
+   *         file written before it existed, which a reader treats as unreported
+   * .note = already inside `tokens.output`; this is a share of it, never an addend
+   */
+  thought: number | null;
+  /**
+   * the look lines the answer wrote, beside the lines its rubric owed
+   *
+   * .why = a shepherd who doubts a verdict reads how thin its look was. the look itself
+   *        rides the run's `output.response.json`, never the given
+   *
+   * .note = null on a run with no answer to read (a prime poke). absent on an older file
+   */
+  look: ReviewRunLook | null;
 }
 
 /**
- * .what = the spend of one ask whose reply ran to the output limit, with no verdict
+ * .what = the look of one answer: the lines it wrote, beside the lines its rubric owed
+ * .why = one named shape, so the record, the partition merge, and the stdout cannot drift on it
+ */
+export interface ReviewRunLook {
+  lines: number;
+  owed: number;
+}
+
+/**
+ * .what = why an ask was billed and then asked again
+ * .why = a reply cut at the output limit, an answer that showed no look, and an answer whose
+ *        host reported 0 thought are different causes with different cures; the record says
+ *        which put each ask on its list
+ */
+export type ReviewRunAskCause = 'output-limit' | 'lookless' | 'thoughtless';
+
+/**
+ * .what = the causes of the re-ask of `withLooklessBrainRetry`: the two that are not a cut reply
+ */
+export type ReviewRunAskCauseOfRetry = Exclude<
+  ReviewRunAskCause,
+  'output-limit'
+>;
+
+/**
+ * .what = the spend of one ask billed before the ask that answered, with no counted verdict
  * .why = its output tokens are what the provider billed; its prompt was the same prompt the
  *        answered ask sent, so its input is that count, priced at the full input rate off
  *        the brain's rate card — an upper bound, since a cache hit on it would have cost
  *        less. the meter must never under-report, so the unknown cache split is priced high
  */
 export interface ReviewRunRunawayAsk {
-  /** who served the runaway ask; null where the brain package did not report it */
+  /** why the ask was billed and asked again */
+  cause: ReviewRunAskCause;
+  /** who served the ask; null where the brain package did not report it */
   supply: {
     provider: string | null;
     generationId: string | null;
@@ -116,7 +174,8 @@ export interface ReviewRunRunawayAsk {
 }
 
 /**
- * .what = the one statement of how a runaway ask's figures were found
+ * .what = the one statement of how a billed ask's figures were found, for a runaway ask
+ *         (`cause: 'output-limit'`) and a lookless one (`cause: 'lookless'`) alike
  * .why = a literal type, so the artifact can never claim a different basis than the code
  */
 export const BASIS_OF_RUNAWAY_ASK =
@@ -137,4 +196,6 @@ export type ReviewRunMetricsRealizedRead = {
   compiled?: ReviewRunMetricsRealized['compiled'];
   runaways?: Partial<ReviewRunRunawayAsk>[];
   meet?: ReviewRunMetricsRealized['meet'];
+  thought?: ReviewRunMetricsRealized['thought'];
+  look?: ReviewRunMetricsRealized['look'];
 };

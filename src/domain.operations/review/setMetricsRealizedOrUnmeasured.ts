@@ -19,12 +19,12 @@ export const setMetricsRealizedOrUnmeasured = async (input: {
   /** the run's realized figures — what it returns, and the body of its artifact */
   realized: Omit<
     ReviewRunMetricsRealized,
-    'compiled' | 'supply' | 'runaways' | 'meet'
+    'compiled' | 'supply' | 'runaways' | 'meet' | 'thought' | 'look'
   >;
-  /** the fields only the artifact carries */
+  /** the fields only the artifact carries, plus `thought` and `look`, which the run's stdout reads too */
   record: Pick<
     ReviewRunMetricsRealized,
-    'compiled' | 'supply' | 'runaways' | 'meet'
+    'compiled' | 'supply' | 'runaways' | 'meet' | 'thought' | 'look'
   >;
   /** how many asks were billed with no reported spend; zero means measured */
   unmeasured: number;
@@ -40,8 +40,15 @@ export const setMetricsRealizedOrUnmeasured = async (input: {
     });
 
   // the figures the run returns and prints state the verdict the artifact does
+  // .note = `thought` and `look` ride with the figures, since the stdout renders them beside
+  // .note = thought is spend: an unmeasured ask may have thought that no figure counts, so the
+  //         thought is null there, as a split lane's merge nulls it (`getOneReviewResultOfPartitions`)
   return asReviewRunMetricsRealizedOfResult({
-    realized: input.realized,
+    realized: {
+      ...input.realized,
+      thought: measured ? input.record.thought : null,
+      look: input.record.look,
+    },
     measured,
   });
 };

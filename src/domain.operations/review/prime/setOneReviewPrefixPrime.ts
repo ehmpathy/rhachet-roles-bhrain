@@ -80,6 +80,9 @@ export const setOneReviewPrefixPrime = async (
       // a prime IS the meet's poke, never a lane that meets — so it files as `poke`, never
       // under the absent-record key a run that predates the field files under
       meet: 'poke',
+      // a poke is no review: it writes no look, and asks for no verdict to read thought from
+      thought: null,
+      look: null,
     },
   });
 

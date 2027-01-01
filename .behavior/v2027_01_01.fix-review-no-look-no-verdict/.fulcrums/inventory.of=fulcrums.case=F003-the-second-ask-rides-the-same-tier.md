@@ -2,7 +2,11 @@
 rework: clean
 revoke: two-way
 ---
-# F003 — the second ask rides the same tier, since no filter excludes a host
+# F003 — the second ask rides the same tier, on its twin slug (no filter excludes a host; the order moves)
+
+## .amended — by seed S003: the second ask leaves the host by an order change
+
+no filter names a host, but the order of hosts can change. `rhachet-brains-openrouter` lists `openrouter/deepseek/flash/floor&speed=min50tps&privacy=full&sort=throughput`, which tries the fastest host first where the default tries the cheapest. the re-ask rides that twin slug (`asSlugOfBrainTwin`, `genBrainOfTwin`). a brain with no twin, or one the package does not register, rides the same slug as before. owed: check by `supply.provider` that the twin meets another host, in the whole-path measure (arms C and D), which waits on PrimaLabs.
 
 ## .the fork
 
