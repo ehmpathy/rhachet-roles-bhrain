@@ -1,7 +1,7 @@
 ---
 from: self (5.3 i001 r002, r003, r004, r007)
 repo: ehmpathy/rhachet-roles-bhrain
-task: null
+task: dropped. the look, the re-ask and the record are proven at unit and integration grain, the bar of the issue is met, and none of these lists exposes a behavior issue; the open sign-off (F020) rides the fulcrum list
 hazardous: no
 pointless: no
 bothersome: no
