@@ -1,0 +1,1 @@
+{"tool":"Bash","command":"tree -L 2 .behavior/v2027_01_01.fix-review-no-look-no-verdict/refs; cat .behavior/v2027_01_01.fix-re","verdict":"blocked","reason":"*.guard"}
