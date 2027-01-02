@@ -31,13 +31,13 @@ jest.mock('@src/domain.operations/brain/genBrainOfTwin', () => ({
 /**
  * .what = the answer of a host that does not think: no look, an empty verdict
  */
-const ANSWER_LOOKLESS = { look: [], done: true, blockers: [], nitpicks: [] };
+const ANSWER_LOOKLESS = { seen: [], done: true, blockers: [], nitpicks: [] };
 
 /**
  * .what = the answer of a host that looked: a look line per rule, and one nitpick
  */
 const ANSWER_LOOKED = {
-  look: ['rule.name-the-actor: read paddleOut.ts, one nitpick'],
+  seen: ['rule.name-the-actor: read paddleOut.ts, one nitpick'],
   done: true,
   blockers: [],
   nitpicks: [
@@ -55,7 +55,7 @@ const ANSWER_LOOKED = {
  * .what = the answer of a host that looked and named no concern
  */
 const ANSWER_LOOKED_CLEAN = {
-  look: ['rule.name-the-actor: read paddleOut.ts, no concern'],
+  seen: ['rule.name-the-actor: read paddleOut.ts, no concern'],
   done: true,
   blockers: [],
   nitpicks: [],
@@ -92,15 +92,15 @@ const asMetrics = (input: { output: number; thought?: number }) =>
  * .what = a brain context whose first asks answer with no look, then answers with one
  *
  * .mock = the brain's `ask`, alone
- * .why = a lookless host cannot be summoned on demand: it is one provider's habit, sampled
+ * .why = an unseen host cannot be summoned on demand: it is one provider's habit, sampled
  *        (PrimaLabs, 17 and 19 output tokens, bhuild #875). every other layer runs real
  * .real = the live brain contract is exercised by `stepReview.integration.test.ts`
  *
  * .note = deliberate mutation, in a scoped zone: `asks` counts each call via push
  */
-const genBrainThatAnswersLookless = (input: {
-  lookless: number;
-  /** the asks, after the lookless ones, that look with an empty verdict and report 0 thought */
+const genBrainThatAnswersUnseen = (input: {
+  unseen: number;
+  /** the asks, after the unseen ones, that look with an empty verdict and report 0 thought */
   thoughtless: number;
   /** the ask that thinks names no concern */
   answerClean?: boolean;
@@ -112,9 +112,9 @@ const genBrainThatAnswersLookless = (input: {
     spec: atom.spec,
     ask: async () => {
       asks.push(`ask-${asks.length + 1}`);
-      if (asks.length <= input.lookless)
+      if (asks.length <= input.unseen)
         return { output: ANSWER_LOOKLESS, metrics: asMetrics({ output: 17 }) };
-      if (asks.length <= input.lookless + input.thoughtless)
+      if (asks.length <= input.unseen + input.thoughtless)
         return {
           output: ANSWER_LOOKED_CLEAN,
           metrics: asMetrics({ output: 1106, thought: 0 }),
@@ -150,7 +150,7 @@ const setOneFile = (input: { at: string; text: string }): void => {
  */
 const runOneReview = async (input: {
   slug: string;
-  lookless: number;
+  unseen: number;
   thoughtless?: number;
   answerClean?: boolean;
   /** the twin the re-ask may ride: the fake brain, none, or one that faults to boot */
@@ -165,8 +165,8 @@ const runOneReview = async (input: {
     at: path.join(cwd, 'src/paddleOut.ts'),
     text: 'export const paddleOut = 1;\n',
   });
-  const fake = genBrainThatAnswersLookless({
-    lookless: input.lookless,
+  const fake = genBrainThatAnswersUnseen({
+    unseen: input.unseen,
     thoughtless: input.thoughtless ?? 0,
     answerClean: input.answerClean ?? false,
   });
@@ -207,12 +207,12 @@ const runOneReview = async (input: {
  * .what = no look, no verdict: a lane whose brain shows no look is never counted as approved
  * .why = 🔴 CLAMP. a host that does not think answered a review "0 blockers" in 17 output
  *        tokens, and the answer counted as an approval (issue #972). the lane asks once
- *        more, and a second lookless answer malfunctions the lane, never approves it
+ *        more, and a second unseen answer malfunctions the lane, never approves it
  */
 describe('stepReview — a brain that answers with no look', () => {
-  given('[case1] the brain answers lookless once, then looks', () => {
+  given('[case1] the brain answers unseen once, then looks', () => {
     const run = useBeforeAll(async () =>
-      runOneReview({ slug: 'review-lookless-once', lookless: 1 }),
+      runOneReview({ slug: 'review-unseen-once', unseen: 1 }),
     );
 
     when('[t0] the review runs', () => {
@@ -222,9 +222,9 @@ describe('stepReview — a brain that answers with no look', () => {
         expect(run.asks.length).toEqual(2);
       });
 
-      then('the lookless ask is named on stderr, with its spend', () => {
+      then('the unseen ask is named on stderr, with its spend', () => {
         expect(run.stderr).toContain(
-          'the brain answered with no look, so its verdict is not counted',
+          'the brain answered with naught seen, so its verdict is not counted',
         );
         expect(run.stderr).toContain('17 output tokens billed');
         expect(run.stderr).toMatchSnapshot();
@@ -236,9 +236,9 @@ describe('stepReview — a brain that answers with no look', () => {
     });
   });
 
-  given('[case2] the brain answers lookless on every ask', () => {
+  given('[case2] the brain answers unseen on every ask', () => {
     const run = useBeforeAll(async () =>
-      runOneReview({ slug: 'review-lookless-always', lookless: 9 }),
+      runOneReview({ slug: 'review-unseen-always', unseen: 9 }),
     );
 
     when('[t0] the review runs', () => {
@@ -253,12 +253,12 @@ describe('stepReview — a brain that answers with no look', () => {
           const error = await getError(async () => {
             throw run.error;
           });
-          // .note = a ReviewLooklessError, never a ReviewBrainCallError: the partition
+          // .note = a ReviewUnseenError, never a ReviewBrainCallError: the partition
           //         retry re-asks only a provider fault, and this ask was already re-asked
           expect(error).toBeInstanceOf(MalfunctionError);
           expect(error).not.toBeInstanceOf(ReviewBrainCallError);
           expect(error.message).toContain(
-            'the brain answered with no look, and could not be asked again to look, so the lane has no verdict',
+            'the brain answered with naught seen, and could not be asked again to show what it saw, so the lane has no verdict',
           );
           expect(error.message).toMatchSnapshot();
         },
@@ -272,7 +272,7 @@ describe('stepReview — a brain that answers with no look', () => {
       const run = useBeforeAll(async () =>
         runOneReview({
           slug: 'review-thoughtless',
-          lookless: 0,
+          unseen: 0,
           thoughtless: 1,
         }),
       );
@@ -311,7 +311,7 @@ describe('stepReview — a brain that answers with no look', () => {
       const run = useBeforeAll(async () =>
         runOneReview({
           slug: 'review-thoughtless-clean',
-          lookless: 0,
+          unseen: 0,
           thoughtless: 1,
           answerClean: true,
         }),
@@ -343,7 +343,7 @@ describe('stepReview — a brain that answers with no look', () => {
       const run = useBeforeAll(async () =>
         runOneReview({
           slug: 'review-thoughtless-no-twin',
-          lookless: 0,
+          unseen: 0,
           thoughtless: 1,
           answerClean: true,
           twin: 'none',
@@ -367,7 +367,7 @@ describe('stepReview — a brain that answers with no look', () => {
       const run = useBeforeAll(async () =>
         runOneReview({
           slug: 'review-thoughtless-twin-fault',
-          lookless: 0,
+          unseen: 0,
           thoughtless: 1,
           answerClean: true,
           twin: 'faults',
@@ -386,13 +386,13 @@ describe('stepReview — a brain that answers with no look', () => {
 
   given('[case8] the brain looks on its first ask', () => {
     const run = useBeforeAll(async () =>
-      runOneReview({ slug: 'review-lookless-never', lookless: 0 }),
+      runOneReview({ slug: 'review-unseen-never', unseen: 0 }),
     );
 
     when('[t0] the review runs', () => {
       then('it asks once, with no retry aside', () => {
         expect(run.asks.length).toEqual(1);
-        expect(run.stderr).not.toContain('no look');
+        expect(run.stderr).not.toContain('naught seen');
         expect(run.result?.metrics.realized.tokens?.output).toEqual(1106);
       });
     });

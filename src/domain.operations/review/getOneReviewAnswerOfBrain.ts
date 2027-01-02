@@ -3,13 +3,13 @@ import type { Artifact } from 'rhachet-artifact';
 import type { GitFile } from 'rhachet-artifact-git';
 
 import { genBrainOfTwin } from '@src/domain.operations/brain/genBrainOfTwin';
-import { asLooklessRetryLine } from '@src/domain.operations/review/asLooklessRetryLine';
+import { asUnseenRetryLine } from '@src/domain.operations/review/asUnseenRetryLine';
 import { asOutputLimitRetryLine } from '@src/domain.operations/review/asOutputLimitRetryLine';
 import { asReviewBrainCallFault } from '@src/domain.operations/review/asReviewBrainCallFault';
 import { asRoleOfSharedPrefix } from '@src/domain.operations/review/asRoleOfSharedPrefix';
 import { schemaOfReviewOutput } from '@src/domain.operations/review/schemaOfReviewOutput';
 import { withDeadline } from '@src/domain.operations/review/withDeadline';
-import { withLooklessBrainRetry } from '@src/domain.operations/review/withLooklessBrainRetry';
+import { withUnseenBrainRetry } from '@src/domain.operations/review/withUnseenBrainRetry';
 import { withOutputLimitBrainRetry } from '@src/domain.operations/review/withOutputLimitBrainRetry';
 import { withTransientBrainRetry } from '@src/domain.operations/review/withTransientBrainRetry';
 
@@ -23,7 +23,7 @@ const DELAYS_OF_TRANSIENT_BRAIN_RETRY = [{ seconds: 10 }, { seconds: 30 }];
 /**
  * .what = asks the brain for one review verdict, under the lane's deadline, with each retry
  *         the lane permits — and returns the answer beside every billed ask it did not keep
- * .why = the ask is five policies deep (a deadline, a lookless retry, an output-limit retry,
+ * .why = the ask is five policies deep (a deadline, an unseen retry, an output-limit retry,
  *        a transient retry, a fault cast); behind one name, the review tail reads "ask the brain"
  *        rather than a nest to simulate (rule.forbid.decode-friction-in-orchestrators)
  *
@@ -36,11 +36,11 @@ const DELAYS_OF_TRANSIENT_BRAIN_RETRY = [{ seconds: 10 }, { seconds: 30 }];
  *           inside that deadline, before it may malfunction the lane
  *         - an answer with no look (an empty verdict, too few look lines, too few output
  *           tokens) asks once more, inside that deadline, and only while its `signal` stands; a
- *           second one, or a lapsed deadline, throws `ReviewLooklessError`, deliberately NOT
+ *           second one, or a lapsed deadline, throws `ReviewUnseenError`, deliberately NOT
  *           cast to the lane's brain call fault, so the partition retry never asks a third
  *           time
  *         - any fault that escapes is cast to the lane's brain call fault, except
- *           `ReviewLooklessError`, which escapes as is
+ *           `ReviewUnseenError`, which escapes as is
  * .note = the re-ask leaves the host (`genBrainOfTwin`): same tier, ordered to meet another host
  *         first; a brain with no twin rides the same slug
  * .note = `faultsSwallowed` is each fault the transient retry swallowed. a socket that closed
@@ -67,7 +67,7 @@ export const getOneReviewAnswerOfBrain = async (
   const faultsSwallowed: { error: unknown }[] = [];
 
   // ask under the deadline, through both retries
-  const { answer, runaways, lookless } = await withDeadline(
+  const { answer, runaways, unseen } = await withDeadline(
     {
       timeoutMs: input.timeoutMs,
       operation: async ({ signal }) => {
@@ -93,7 +93,7 @@ export const getOneReviewAnswerOfBrain = async (
           if (ask.attempt === 1)
             return await askWith({ brain: context.brain, signal });
 
-          // the re-ask leaves the host where a twin exists; a lookless chain rides the same
+          // the re-ask leaves the host where a twin exists; an unseen chain rides the same
           // brain where none does, for a resample is its only hope to look
           const brain = (await getTwin()) ?? context.brain;
 
@@ -151,19 +151,19 @@ export const getOneReviewAnswerOfBrain = async (
             throw asReviewBrainCallFault({ error });
           });
 
-        // no look, no verdict: a lookless answer is asked once more, then malfunctions
-        return await withLooklessBrainRetry({
+        // no look, no verdict: an unseen answer is asked once more, then malfunctions
+        return await withUnseenBrainRetry({
           rulesCount: input.rulesCount,
           signal,
           canMeetAnotherHost: async () => (await getTwin()) !== null,
           operation: askOnce,
           onRetry: ({ evidence, cause }) =>
-            console.error(asLooklessRetryLine({ evidence, cause })),
+            console.error(asUnseenRetryLine({ evidence, cause })),
         });
       },
     },
     { msOfBound: input.msOfBound },
   );
 
-  return { answer, runaways, lookless, faultsSwallowed };
+  return { answer, runaways, unseen, faultsSwallowed };
 };

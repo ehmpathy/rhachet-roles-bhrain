@@ -8,7 +8,7 @@ import type { ReviewAskEvidence } from '@src/domain.operations/review/ReviewAskE
  * .why = the first ask was billed. the run's realized metrics sum its spend in; the shared tail
  *        names its host and generation (`asBilledAskRetryLine`)
  */
-export const asLooklessRetryLine = (input: {
+export const asUnseenRetryLine = (input: {
   evidence: ReviewAskEvidence;
   cause?: ReviewRunAskCauseOfRetry;
 }): string =>
@@ -16,6 +16,6 @@ export const asLooklessRetryLine = (input: {
     cause:
       input.cause === 'thoughtless'
         ? 'the brain answered from a host that reported 0 thought, so its verdict is set aside'
-        : 'the brain answered with no look, so its verdict is not counted',
+        : 'the brain answered with naught seen, so its verdict is not counted',
     evidence: input.evidence,
   });

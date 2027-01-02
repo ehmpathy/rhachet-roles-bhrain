@@ -20,7 +20,7 @@ import type { ReviewAskEvidence } from '@src/domain.operations/review/ReviewAskE
 
 type ReviewRunMetricsRealizedTotals = Omit<
   ReviewRunMetricsRealized,
-  'compiled' | 'supply' | 'runaways' | 'meet' | 'thought' | 'look'
+  'compiled' | 'supply' | 'runaways' | 'meet' | 'thought' | 'seen'
 >;
 
 /**
@@ -48,7 +48,7 @@ export const asReviewRunMetricsRealizedOfAsks = (input: {
   answered: ReviewRunMetricsRealizedTotals;
   runaways: ReviewAskEvidence[];
   /** each ask set aside for no look, or for 0 thought, billed before the ask that answered */
-  lookless: { evidence: ReviewAskEvidence; cause: ReviewRunAskCauseOfRetry }[];
+  unseen: { evidence: ReviewAskEvidence; cause: ReviewRunAskCauseOfRetry }[];
   /** each fault a transient retry swallowed before the ask that answered */
   faults: { error: unknown }[];
   rates: BrainSpec['cost']['cash'];
@@ -66,7 +66,7 @@ export const asReviewRunMetricsRealizedOfAsks = (input: {
   // each billed ask, tagged with the cause of its retry
   const asksBilled = getAllAsksBilledTagged({
     runaways: input.runaways,
-    lookless: input.lookless,
+    unseen: input.unseen,
   });
 
   // price each ask whose output count was reported
@@ -100,7 +100,7 @@ export const asReviewRunMetricsRealizedOfAsks = (input: {
     // the wall time is over EVERY ask that answered, so the kept ask's time never stands alone
     time: asDurationOfAsks({
       answered: input.answered.time,
-      asks: input.lookless.flatMap(({ evidence }) => evidence.time ?? []),
+      asks: input.unseen.flatMap(({ evidence }) => evidence.time ?? []),
     }),
   };
   return { realized, runaways, unmeasured };
@@ -135,12 +135,12 @@ const asDurationOfAsks = (input: {
  */
 const getAllAsksBilledTagged = (input: {
   runaways: ReviewAskEvidence[];
-  lookless: { evidence: ReviewAskEvidence; cause: ReviewRunAskCauseOfRetry }[];
+  unseen: { evidence: ReviewAskEvidence; cause: ReviewRunAskCauseOfRetry }[];
 }): { evidence: ReviewAskEvidence; cause: ReviewRunAskCause }[] => [
   ...input.runaways.flatMap((evidence) => [
     { evidence, cause: 'output-limit' as const },
   ]),
-  ...input.lookless,
+  ...input.unseen,
 ];
 
 /**
@@ -168,7 +168,7 @@ const getAllAsksBilledPriced = (input: {
   );
 
 /**
- * .what = prices one billed ask (a runaway or a lookless one) off the brain's rate card
+ * .what = prices one billed ask (a runaway or an unseen one) off the brain's rate card
  * .why = one named cast, so the fold reads "price this ask" rather than a multiply to simulate
  */
 const asReviewRunRunawayAsk = (input: {

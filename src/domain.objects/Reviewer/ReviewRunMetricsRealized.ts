@@ -85,7 +85,7 @@ export interface ReviewRunMetricsRealized {
    *        answered. their spend is ALREADY summed into `tokens` and `cost` above, so a
    *        reader of the totals never under-reads the bill; this list attributes it
    *
-   * .note = each entry names its `cause`, so a reader never mistakes a lookless ask for an
+   * .note = each entry names its `cause`, so a reader never mistakes an unseen ask for an
    *         output-limit runaway. the field keeps its name, since a file on disk names it
    * .note = empty on a run with no retry. absent on a file written before it existed,
    *         which a reader treats as empty — such a run had no retry to sum
@@ -122,14 +122,14 @@ export interface ReviewRunMetricsRealized {
    *
    * .note = null on a run with no answer to read (a prime poke). absent on an older file
    */
-  look: ReviewRunLook | null;
+  seen: ReviewRunSeen | null;
 }
 
 /**
  * .what = the look of one answer: the lines it wrote, beside the lines its rubric owed
  * .why = one named shape, so the record, the partition merge, and the stdout cannot drift on it
  */
-export interface ReviewRunLook {
+export interface ReviewRunSeen {
   lines: number;
   owed: number;
 }
@@ -140,10 +140,10 @@ export interface ReviewRunLook {
  *        host reported 0 thought are different causes with different cures; the record says
  *        which put each ask on its list
  */
-export type ReviewRunAskCause = 'output-limit' | 'lookless' | 'thoughtless';
+export type ReviewRunAskCause = 'output-limit' | 'unseen' | 'thoughtless';
 
 /**
- * .what = the causes of the re-ask of `withLooklessBrainRetry`: the two that are not a cut reply
+ * .what = the causes of the re-ask of `withUnseenBrainRetry`: the two that are not a cut reply
  */
 export type ReviewRunAskCauseOfRetry = Exclude<
   ReviewRunAskCause,
@@ -175,7 +175,7 @@ export interface ReviewRunRunawayAsk {
 
 /**
  * .what = the one statement of how a billed ask's figures were found, for a runaway ask
- *         (`cause: 'output-limit'`) and a lookless one (`cause: 'lookless'`) alike
+ *         (`cause: 'output-limit'`) and an unseen one (`cause: 'unseen'`) alike
  * .why = a literal type, so the artifact can never claim a different basis than the code
  */
 export const BASIS_OF_RUNAWAY_ASK =
@@ -197,5 +197,5 @@ export type ReviewRunMetricsRealizedRead = {
   runaways?: Partial<ReviewRunRunawayAsk>[];
   meet?: ReviewRunMetricsRealized['meet'];
   thought?: ReviewRunMetricsRealized['thought'];
-  look?: ReviewRunMetricsRealized['look'];
+  seen?: ReviewRunMetricsRealized['seen'];
 };

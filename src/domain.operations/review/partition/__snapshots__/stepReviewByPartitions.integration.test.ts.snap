@@ -193,12 +193,12 @@ exports[`stepReviewByPartitions given: [case9] a split whose one partition answe
 
 # blocker.1 — this partition did not review
 
-💥 MalfunctionError: the partition failed before it returned a verdict: the brain answered with no look, and could not be asked again to look, so the lane has no verdict. a verdict with no look is never counted.
+💥 MalfunctionError: the partition failed before it returned a verdict: the brain answered with naught seen, and could not be asked again to show what it saw, so the lane has no verdict. a verdict with naught seen is never counted.
 
 an unread verdict cannot be assumed clean, so it counts as one blocker.
 every other partition kept its verdict above and below. the fault is transient, so
 re-arrive to re-run this lane.
-a re-run asks every partition again. if this partition answers with no look again,
+a re-run asks every partition again. if this partition answers with naught seen again,
 choose another brain or host for it.
 "
 `;

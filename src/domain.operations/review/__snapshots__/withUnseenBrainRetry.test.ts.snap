@@ -1,0 +1,16 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`withUnseenBrainRetry given: [case7] a unseen answer that lands after the deadline bills no new ask when: [t0] the retry runs then: it proves the scene 1`] = `
+"💥 MalfunctionError: the brain answered with naught seen, and could not be asked again to show what it saw, so the lane has no verdict. a verdict with naught seen is never counted.
+
+{
+  "asks": [
+    {
+      "provider": "PrimaLabs",
+      "generationId": "gen-1",
+      "tokensOutput": 17
+    }
+  ],
+  "hint": "re-arrive to ask again; if a lane answers with naught seen round after round, choose another brain or host for it"
+}"
+`;

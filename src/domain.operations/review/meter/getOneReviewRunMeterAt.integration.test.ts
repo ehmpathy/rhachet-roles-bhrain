@@ -71,7 +71,7 @@ const setOneReviewLogDir = async (input: {
       runaways: [],
       meet: 'skipped.lone',
       thought: null,
-      look: null,
+      seen: null,
     };
     await fs.writeFile(
       path.join(dir, 'metrics.realized.json'),

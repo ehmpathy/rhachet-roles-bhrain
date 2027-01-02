@@ -1,6 +1,6 @@
 import { asIsoPriceHuman, priceSum } from 'iso-price';
 
-import type { ReviewRunLook } from '@src/domain.objects/Reviewer/ReviewRunMetricsRealized';
+import type { ReviewRunSeen } from '@src/domain.objects/Reviewer/ReviewRunMetricsRealized';
 import type { StepReviewResult } from '@src/domain.operations/review/StepReviewResult';
 
 import { getOneSecondsOfPartitionRuns } from './getOneSecondsOfPartitionRuns';
@@ -99,7 +99,7 @@ export const getOneReviewResultOfPartitions = (input: {
           spend.tokens === null
             ? null
             : getOneThoughtOfRuns({ runs: input.results }),
-        look: getOneLookOfRuns({
+        seen: getOneLookOfRuns({
           runs: input.results,
           partitionsFailed: input.faults.ofPour.length,
         }),
@@ -142,21 +142,21 @@ const getOneLookOfRuns = (input: {
   runs: StepReviewResult[];
   /** how many partitions failed before they returned a result */
   partitionsFailed: number;
-}): ReviewRunLook | null => {
+}): ReviewRunSeen | null => {
   if (input.partitionsFailed > 0 || input.runs.length === 0) return null;
   const looks = input.runs.flatMap((result) =>
-    result.metrics.realized.look === null ? [] : [result.metrics.realized.look],
+    result.metrics.realized.seen === null ? [] : [result.metrics.realized.seen],
   );
   // a partition that reported no look voids the lane's
   if (looks.length < input.runs.length) return null;
   return {
     lines: getOneSumOfRuns({
       runs: input.runs,
-      pick: (result) => result.metrics.realized.look?.lines ?? 0,
+      pick: (result) => result.metrics.realized.seen?.lines ?? 0,
     }),
     owed: getOneSumOfRuns({
       runs: input.runs,
-      pick: (result) => result.metrics.realized.look?.owed ?? 0,
+      pick: (result) => result.metrics.realized.seen?.owed ?? 0,
     }),
   };
 };

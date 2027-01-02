@@ -82,7 +82,7 @@ export const setOneReviewPrefixPrime = async (
       meet: 'poke',
       // a poke is no review: it writes no look, and asks for no verdict to read thought from
       thought: null,
-      look: null,
+      seen: null,
     },
   });
 

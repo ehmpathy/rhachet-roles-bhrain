@@ -35,7 +35,7 @@ const asRunOfSpend = (input: {
             },
       time: { seconds: 1 },
       thought: null,
-      look: null,
+      seen: null,
     },
   },
 });

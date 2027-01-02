@@ -19,12 +19,12 @@ export const setMetricsRealizedOrUnmeasured = async (input: {
   /** the run's realized figures — what it returns, and the body of its artifact */
   realized: Omit<
     ReviewRunMetricsRealized,
-    'compiled' | 'supply' | 'runaways' | 'meet' | 'thought' | 'look'
+    'compiled' | 'supply' | 'runaways' | 'meet' | 'thought' | 'seen'
   >;
-  /** the fields only the artifact carries, plus `thought` and `look`, which the run's stdout reads too */
+  /** the fields only the artifact carries, plus `thought` and `seen`, which the run's stdout reads too */
   record: Pick<
     ReviewRunMetricsRealized,
-    'compiled' | 'supply' | 'runaways' | 'meet' | 'thought' | 'look'
+    'compiled' | 'supply' | 'runaways' | 'meet' | 'thought' | 'seen'
   >;
   /** how many asks were billed with no reported spend; zero means measured */
   unmeasured: number;
@@ -47,7 +47,7 @@ export const setMetricsRealizedOrUnmeasured = async (input: {
     realized: {
       ...input.realized,
       thought: measured ? input.record.thought : null,
-      look: input.record.look,
+      seen: input.record.seen,
     },
     measured,
   });

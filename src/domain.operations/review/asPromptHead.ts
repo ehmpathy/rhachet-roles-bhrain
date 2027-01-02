@@ -2,7 +2,7 @@ import {
   MARKER_OF_OUTPUT_FORMAT,
   MARKER_OF_TARGET,
 } from './getOneHeadMarkerOffsets';
-import { LOOK_EXAMPLE_TEXT } from './getOneReviewLookLinesCounted';
+import { SEEN_EXAMPLE_TEXT } from './getOneReviewSeenLinesCounted';
 
 /**
  * .what = the prompt's shared head — every block that the lanes of one level send
@@ -116,12 +116,12 @@ IMPORTANT: output your review as text directly. do not use any tools to write fi
 
 note: the "locations" array must contain ONLY paths from the <target> section. never include rule file paths in locations.
 
-look first, then the verdict. write "look" before "blockers" and "nitpicks". it is one line per rule file that bears on the target, in the form \`<rule>: <the parts of the target you checked> — <what you saw>\`. a clean target still owes its look: say what you checked and what you saw. a verdict with no look is not counted.
+what you saw comes first, then the verdict. write "seen" before "blockers" and "nitpicks". it is one line per rule file that bears on the target, in the form \`<rule>: <the parts of the target you checked> — <what you saw>\`. a clean target still owes its seen lines: say what you checked and what you saw. a verdict with no seen lines is not counted.
 
 \`\`\`json
 {
-  "look": [
-    "path/to/rule.md: ${LOOK_EXAMPLE_TEXT}"
+  "seen": [
+    "path/to/rule.md: ${SEEN_EXAMPLE_TEXT}"
   ],
   "done": true,
   "blockers": [
@@ -153,7 +153,7 @@ look first, then the verdict. write "look" before "blockers" and "nitpicks". it 
 
 IMPORTANT: every violation MUST include a "snippet" with the actual code from the target file that violates the rule. copy the exact code so the reader can identify the violation.
 
-if no issues found, output your look, then: \`{"look": ["path/to/rule.md: <parts checked> — <what you saw>"], "done": true, "blockers": [], "nitpicks": []}\`
+if no issues found, output what you saw, then: \`{"seen": ["path/to/rule.md: <parts checked> — <what you saw>"], "done": true, "blockers": [], "nitpicks": []}\`
 
 ${MARKER_OF_TARGET} (REVIEW THIS SECTION ONLY)
 

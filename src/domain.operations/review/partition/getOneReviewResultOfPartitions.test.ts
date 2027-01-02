@@ -2,7 +2,7 @@ import { BadRequestError } from 'helpful-errors';
 import { asIsoPriceHuman } from 'iso-price';
 import { given, then, when } from 'test-fns';
 
-import type { ReviewRunLook } from '@src/domain.objects/Reviewer/ReviewRunMetricsRealized';
+import type { ReviewRunSeen } from '@src/domain.objects/Reviewer/ReviewRunMetricsRealized';
 import { ReviewTimeoutError } from '@src/domain.operations/review/ReviewTimeoutError';
 import type { StepReviewResult } from '@src/domain.operations/review/StepReviewResult';
 
@@ -20,7 +20,7 @@ const asResult = (input: {
   /** the thought tokens of the run, or null where its host does not tell */
   thought?: number | null;
   /** the look lines the run wrote beside the lines it owed, or null */
-  look?: ReviewRunLook | null;
+  seen?: ReviewRunSeen | null;
 }): StepReviewResult => ({
   outcome: 'reviewed',
   review: { formatted: '' },
@@ -61,7 +61,7 @@ const asResult = (input: {
             },
       time: { seconds: input.seconds },
       thought: input.thought ?? null,
-      look: input.look ?? null,
+      seen: input.seen ?? null,
     },
   },
 });
@@ -77,13 +77,13 @@ describe('getOneReviewResultOfPartitions', () => {
             ...base,
             blockersCount: 0,
             thought: 300,
-            look: { lines: 2, owed: 3 },
+            seen: { lines: 2, owed: 3 },
           }),
           asResult({
             ...base,
             blockersCount: 0,
             thought: 500,
-            look: { lines: 3, owed: 3 },
+            seen: { lines: 3, owed: 3 },
           }),
         ],
         primed: null,
@@ -94,7 +94,7 @@ describe('getOneReviewResultOfPartitions', () => {
         expect(merged.metrics.realized.thought).toEqual(800);
       });
       then('the look lines and the lines owed each sum', () => {
-        expect(merged.metrics.realized.look).toEqual({ lines: 5, owed: 6 });
+        expect(merged.metrics.realized.seen).toEqual({ lines: 5, owed: 6 });
       });
     });
 
@@ -122,16 +122,16 @@ describe('getOneReviewResultOfPartitions', () => {
           asResult({
             ...base,
             blockersCount: 0,
-            look: { lines: 2, owed: 2 },
+            seen: { lines: 2, owed: 2 },
           }),
-          asResult({ ...base, blockersCount: 0, look: null }),
+          asResult({ ...base, blockersCount: 0, seen: null }),
         ],
         primed: null,
         faults: { ofPour: [], ofSpend: [] },
       });
 
       then('the lane look is null, as the lane thought is', () => {
-        expect(merged.metrics.realized.look).toEqual(null);
+        expect(merged.metrics.realized.seen).toEqual(null);
       });
     });
 
@@ -141,7 +141,7 @@ describe('getOneReviewResultOfPartitions', () => {
           asResult({
             ...base,
             blockersCount: 0,
-            look: { lines: 2, owed: 2 },
+            seen: { lines: 2, owed: 2 },
           }),
         ],
         primed: null,
@@ -152,7 +152,7 @@ describe('getOneReviewResultOfPartitions', () => {
       });
 
       then('the look is null: the failed partition owed lines too', () => {
-        expect(merged.metrics.realized.look).toEqual(null);
+        expect(merged.metrics.realized.seen).toEqual(null);
       });
     });
   });

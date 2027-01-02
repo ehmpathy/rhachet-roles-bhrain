@@ -24,3 +24,5 @@
 | F020 | a lane owes at most two look lines, since the host writes two and none writes three (amends F002) | clean | two-way | built; awaits the council | 70% |
 | F021 | a faulted optional ask keeps the lane's spend unmeasured (disputes i011 r010 blocker.3) | dirty | two-way | built; awaits the council | 60% |
 | F022 | the layout witness retires its whole-run section comparison, as its own note declares for a contract change | clean | two-way | built; awaits the council | 75% |
+| F023 | the `seen` count lives in the record, never the lane stdout (S004) | clean | two-way | built; awaits the council | 80% |
+| F024 | the json schema does not refuse an empty seen list yet; the guard stays (S004) | clean | two-way | open; a want | 60% |

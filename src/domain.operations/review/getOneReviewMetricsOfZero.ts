@@ -40,7 +40,7 @@ export const getOneReviewMetricsOfZero = (): StepReviewResult['metrics'] => {
       time: 'PT0S',
       // a run that called no brain has no thought to report and no look to count
       thought: null,
-      look: null,
+      seen: null,
     },
   };
 };

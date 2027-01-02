@@ -13,7 +13,7 @@ import { stepReview } from './stepReview';
  * .what = the verdict the fake brain returns, the same on every ask
  */
 const VERDICT = {
-  look: ['read the files, each rule is met'],
+  seen: ['read the files, each rule is met'],
   done: true,
   blockers: [],
   nitpicks: [],

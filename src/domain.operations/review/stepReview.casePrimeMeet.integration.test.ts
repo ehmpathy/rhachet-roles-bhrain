@@ -22,7 +22,7 @@ import { stepReview } from './stepReview';
  * .why = this suite grades the prime meet ahead of the brain call, never the verdict
  */
 const VERDICT = {
-  look: ['read the files, each rule is met'],
+  seen: ['read the files, each rule is met'],
   done: true,
   blockers: [],
   nitpicks: [],

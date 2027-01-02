@@ -2,7 +2,7 @@ import { BadRequestError, ConstraintError } from 'helpful-errors';
 import { given, then, when } from 'test-fns';
 
 import { ReviewBrainCallError } from '@src/domain.operations/review/ReviewBrainCallError';
-import { ReviewLooklessError } from '@src/domain.operations/review/ReviewLooklessError';
+import { ReviewUnseenError } from '@src/domain.operations/review/ReviewUnseenError';
 import { ReviewOverflowRefusedError } from '@src/domain.operations/review/ReviewOverflowRefusedError';
 import { ReviewTimeoutError } from '@src/domain.operations/review/ReviewTimeoutError';
 
@@ -49,7 +49,7 @@ describe('asPartitionFaultSection', () => {
 
   given('[case2] a host that answered twice with no look', () => {
     when('[t0] the section renders', () => {
-      const error = new ReviewLooklessError({ asks: [] });
+      const error = new ReviewUnseenError({ asks: [] });
       const section = asPartitionFaultSection({
         error,
         faults: [{ error }],

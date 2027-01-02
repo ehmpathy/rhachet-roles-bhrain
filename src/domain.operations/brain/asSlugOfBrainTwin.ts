@@ -10,7 +10,7 @@ const SEGMENT_OF_FLOOR_FASTEST = `${SEGMENT_OF_FLOOR}&sort=throughput`;
 
 /**
  * .what = the slug of a twin that meets the same brain on another host first, or null
- * .why = a lookless answer came from the host the tier tried first (the cheapest). the second
+ * .why = an unseen answer came from the host the tier tried first (the cheapest). the second
  *        ask rides the same tier, ordered by throughput, so it tries the fastest host first
  *        where the default tried the cheapest. no filter names a host; only the order moves
  *

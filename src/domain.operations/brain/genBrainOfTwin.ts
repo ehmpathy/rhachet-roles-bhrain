@@ -6,7 +6,7 @@ import { genReviewBrain } from '@src/domain.operations/brain/genReviewBrain';
 
 /**
  * .what = the brain a re-ask may ride to meet another host: the twin, or null where none exists
- * .why = a lookless answer came from the host the tier tried first. the second ask leaves that
+ * .why = an unseen answer came from the host the tier tried first. the second ask leaves that
  *        host by an order change alone; no filter names a host
  *
  * .note = null where the brain has no slug, its slug has no twin, or the package does not

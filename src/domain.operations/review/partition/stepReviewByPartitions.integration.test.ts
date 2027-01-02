@@ -4,7 +4,7 @@ import * as path from 'path';
 import { genTempDir, given, then, useThen, when } from 'test-fns';
 
 import { ReviewBrainCallError } from '@src/domain.operations/review/ReviewBrainCallError';
-import { ReviewLooklessError } from '@src/domain.operations/review/ReviewLooklessError';
+import { ReviewUnseenError } from '@src/domain.operations/review/ReviewUnseenError';
 import { ReviewOverflowRefusedError } from '@src/domain.operations/review/ReviewOverflowRefusedError';
 import type { StepReviewInput } from '@src/domain.operations/review/StepReviewInput';
 import type { StepReviewResult } from '@src/domain.operations/review/StepReviewResult';
@@ -86,7 +86,7 @@ const asRunOneFake =
           },
           time: { seconds: 30 },
           thought: null,
-          look: null,
+          seen: null,
         },
       },
     };
@@ -589,7 +589,7 @@ describe('stepReviewByPartitions', () => {
   given(
     '[case9] a split whose one partition answers twice with no look',
     () => {
-      const cwd = genTempDir({ slug: 'review-by-partitions-lookless' });
+      const cwd = genTempDir({ slug: 'review-by-partitions-unseen' });
       const seen: StepReviewInput[] = [];
 
       when('[t0] the split runs', () => {
@@ -636,7 +636,7 @@ describe('stepReviewByPartitions', () => {
                 // the docs partition's brain shows no look on both asks
                 runOne: async (review) => {
                   if (review.partition?.name === 'docs')
-                    throw new ReviewLooklessError({ asks: [] });
+                    throw new ReviewUnseenError({ asks: [] });
                   return runOneFake(review);
                 },
               },
@@ -652,13 +652,13 @@ describe('stepReviewByPartitions', () => {
         });
 
         then(
-          '🔴 the lookless partition counts as one blocker beside its peer’s kept verdict, never as an approval',
+          '🔴 the unseen partition counts as one blocker beside its peer’s kept verdict, never as an approval',
           () => {
             expect(run.result.summary.blockersCount).toEqual(3);
             expect(run.merged).toContain(
               '# blocker.1 — this partition did not review',
             );
-            expect(run.merged).toContain('the brain answered with no look');
+            expect(run.merged).toContain('the brain answered with naught seen');
             // the remedy is the error's own: a host that skipped its look may look on a re-run
             expect(run.merged).toContain('re-arrive to re-run this lane');
             expect(run.merged).not.toContain('will not fix it');

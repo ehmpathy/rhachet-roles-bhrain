@@ -47,7 +47,7 @@ describe('asReviewRunMetricsRealizedOfAsks', () => {
         const folded = asReviewRunMetricsRealizedOfAsks({
           answered: ANSWERED,
           runaways: [],
-          lookless: [],
+          unseen: [],
           faults: [],
           rates: RATES,
         });
@@ -64,7 +64,7 @@ describe('asReviewRunMetricsRealizedOfAsks', () => {
       runaways: [
         { provider: 'InferenceNet', generationId: 'gen-a', tokensOutput: 1000 },
       ],
-      lookless: [],
+      unseen: [],
       faults: [],
       rates: RATES,
     });
@@ -126,18 +126,18 @@ describe('asReviewRunMetricsRealizedOfAsks', () => {
     });
   });
 
-  given('[case3] one lookless ask with its output count reported', () => {
+  given('[case3] one unseen ask with its output count reported', () => {
     const folded = asReviewRunMetricsRealizedOfAsks({
       answered: ANSWERED,
       runaways: [],
-      lookless: [
+      unseen: [
         {
           evidence: {
             provider: 'PrimaLabs',
             generationId: 'gen-l',
             tokensOutput: 17,
           },
-          cause: 'lookless',
+          cause: 'unseen',
         },
       ],
       faults: [],
@@ -145,9 +145,9 @@ describe('asReviewRunMetricsRealizedOfAsks', () => {
     });
 
     when('[t0] the asks are folded', () => {
-      then('the lookless ask is billed and tagged with its own cause', () => {
+      then('the unseen ask is billed and tagged with its own cause', () => {
         expect(folded.runaways).toHaveLength(1);
-        expect(folded.runaways[0]?.cause).toEqual('lookless');
+        expect(folded.runaways[0]?.cause).toEqual('unseen');
         expect(folded.runaways[0]?.tokens.output).toEqual(17);
         expect(folded.runaways[0]?.supply).toEqual({
           provider: 'PrimaLabs',
@@ -172,7 +172,7 @@ describe('asReviewRunMetricsRealizedOfAsks', () => {
             runaways: [
               { provider: null, generationId: null, tokensOutput: null },
             ],
-            lookless: [],
+            unseen: [],
             faults: [],
             rates: RATES,
           });
@@ -193,7 +193,7 @@ describe('asReviewRunMetricsRealizedOfAsks', () => {
             const folded = asReviewRunMetricsRealizedOfAsks({
               answered: ANSWERED,
               runaways: [],
-              lookless: [],
+              unseen: [],
               faults: [
                 {
                   error: Object.assign(new Error('terminated'), {
@@ -218,7 +218,7 @@ describe('asReviewRunMetricsRealizedOfAsks', () => {
           const folded = asReviewRunMetricsRealizedOfAsks({
             answered: ANSWERED,
             runaways: [],
-            lookless: [],
+            unseen: [],
             faults: [
               {
                 error: Object.assign(new BadRequestError('429 rate limited'), {

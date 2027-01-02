@@ -17,8 +17,8 @@ import type { genTokenBreakdownReport } from '@src/domain.operations/review/genT
 import { getAllTopDirsByTokens } from '@src/domain.operations/review/getAllTopDirsByTokens';
 import { getOneReviewAnswerOfBrain } from '@src/domain.operations/review/getOneReviewAnswerOfBrain';
 import { getOneReviewBrainCallResidualMs } from '@src/domain.operations/review/getOneReviewBrainCallResidualMs';
-import { getOneReviewLookLinesCounted } from '@src/domain.operations/review/getOneReviewLookLinesCounted';
-import { getOneReviewLookLinesOwed } from '@src/domain.operations/review/getOneReviewLookLinesOwed';
+import { getOneReviewSeenLinesCounted } from '@src/domain.operations/review/getOneReviewSeenLinesCounted';
+import { getOneReviewSeenLinesOwed } from '@src/domain.operations/review/getOneReviewSeenLinesOwed';
 import type { getOneReviewScope } from '@src/domain.operations/review/getOneReviewScope';
 import type { ReviewPartitionOfTargets } from '@src/domain.operations/review/partition/getAllTargetsByPartition';
 import { genReviewRunMeet } from '@src/domain.operations/review/prime/genReviewRunMeet';
@@ -145,7 +145,7 @@ export const stepReviewOfCompiled = async (
   const {
     answer: reviewIssues,
     runaways,
-    lookless,
+    unseen,
     faultsSwallowed,
   } = await withSpinner({
     message: '🔍 what do we have here then?',
@@ -174,13 +174,13 @@ export const stepReviewOfCompiled = async (
     time: metrics.cost.time,
   });
 
-  // sum in each ask that ran to the output limit first, and each that answered with no look:
+  // sum in each ask that ran to the output limit first, and each that answered with no seen:
   // each was billed, and the answer above carries only the ask that answered. weigh each
   // fault the transient retry swallowed too: it may have been billed, with no figures reported
   const metricsOfAsks = asReviewRunMetricsRealizedOfAsks({
     answered: metricsOfAnswer,
     runaways,
-    lookless,
+    unseen,
     faults: faultsSwallowed,
     rates: brainSpec.cost.cash,
   });
@@ -198,11 +198,11 @@ export const stepReviewOfCompiled = async (
       // how much of the output went to thought, or null where the host does not tell
       thought: asReviewThoughtOfAnswer({ answer: reviewIssues }),
       // the look the answer wrote, beside the look its rubric owed
-      look: {
-        lines: getOneReviewLookLinesCounted({
-          look: reviewIssues.output.look,
+      seen: {
+        lines: getOneReviewSeenLinesCounted({
+          seen: reviewIssues.output.seen,
         }),
-        owed: getOneReviewLookLinesOwed({
+        owed: getOneReviewSeenLinesOwed({
           rulesCount: metricsExpected.files.rulesCount,
         }),
       },

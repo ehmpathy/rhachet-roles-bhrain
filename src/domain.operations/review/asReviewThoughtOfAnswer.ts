@@ -10,8 +10,8 @@ import type { ReviewRunMetricsRealized } from '@src/domain.objects/Reviewer/Revi
  *        and is read here by shape, never by an `as` cast. any other brain yields null
  *
  * .note = a host that thinks but does not tell reads null too. null means "unreported", never
- *         "none" — so a null never proves a lack of look, and the lookless test reads output
- *         tokens, which every host reports (`isReviewAnswerLookless`)
+ *         "none" — so a null never proves a lack of look, and the unseen test reads output
+ *         tokens, which every host reports (`isReviewAnswerUnseen`)
  */
 export const asReviewThoughtOfAnswer = (input: {
   answer: object;

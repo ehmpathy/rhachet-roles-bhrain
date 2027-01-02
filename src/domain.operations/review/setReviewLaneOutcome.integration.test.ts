@@ -54,7 +54,7 @@ describe('setReviewLaneOutcome', () => {
             },
             time: { seconds: 42 },
             thought: null,
-            look: null,
+            seen: null,
           },
         }),
       );
@@ -107,7 +107,7 @@ describe('setReviewLaneOutcome', () => {
             cost: null,
             time: { seconds: 7 },
             thought: null,
-            look: null,
+            seen: null,
           },
         }),
       );

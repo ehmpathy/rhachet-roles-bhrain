@@ -10,7 +10,7 @@ export const WORDS_OF_LOOK_LINE_MIN = 3;
  * .why = the prompt and the counter read one constant, so a host that copies the example
  *        earns no look line
  */
-export const LOOK_EXAMPLE_TEXT =
+export const SEEN_EXAMPLE_TEXT =
   'the parts of the target you checked — what you saw in them';
 
 /**
@@ -23,8 +23,8 @@ export const LOOK_EXAMPLE_TEXT =
  * .note = a line that copies the prompt's placeholder (`<what you saw>`) counts as no line: it
  *         says naught seen, however many words it has
  */
-export const getOneReviewLookLinesCounted = (input: {
-  look: string[];
+export const getOneReviewSeenLinesCounted = (input: {
+  seen: string[];
 }): number => {
   // the rule path before the first colon supplies no word, and no word of it counts where the
   // said part echoes it; a line with no colon says naught
@@ -37,9 +37,9 @@ export const getOneReviewLookLinesCounted = (input: {
   // a dash of any kind reads as a space, so an echo of the example with another dash is an echo
   const asWithoutDashes = (text: string): string =>
     text.replace(/[-–—]/g, ' ').replace(/\s+/g, ' ');
-  const example = asWithoutDashes(LOOK_EXAMPLE_TEXT.toLowerCase());
+  const example = asWithoutDashes(SEEN_EXAMPLE_TEXT.toLowerCase());
 
-  const saidWithWords = input.look
+  const saidWithWords = input.seen
     .flatMap((line) => [line.trim().toLowerCase()])
     .filter((line) => !asSaid(line).includes('<what you saw>'))
     .filter((line) => !asWithoutDashes(asSaid(line)).includes(example))

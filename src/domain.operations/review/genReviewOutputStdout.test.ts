@@ -21,7 +21,6 @@ describe('genReviewOutputStdout', () => {
           total: '21s',
         },
         thought: null,
-        look: null,
         paths: {
           logsRelative: '.log/bhrain/review/[time]',
           reviewRelative: 'review-output.md',
@@ -69,7 +68,6 @@ describe('genReviewOutputStdout', () => {
           total: '15s',
         },
         thought: null,
-        look: null,
         paths: {
           logsRelative: '.log/bhrain/review/[time]',
           reviewRelative: 'review-output.md',
@@ -110,7 +108,6 @@ describe('genReviewOutputStdout', () => {
           total: '18s',
         },
         thought: null,
-        look: null,
         paths: {
           logsRelative: '.log/bhrain/review/[time]',
           reviewRelative: 'review-output.md',
@@ -148,7 +145,6 @@ describe('genReviewOutputStdout', () => {
           total: '10s',
         },
         thought: null,
-        look: null,
         paths: {
           logsRelative: '.log/bhrain/review/[time]',
           reviewRelative: 'output.md',
@@ -189,7 +185,6 @@ describe('genReviewOutputStdout', () => {
           total: '12s',
         },
         thought: null,
-        look: null,
         paths: {
           logsRelative: '.log/bhrain/review/[time]',
           reviewRelative: 'output.md',
@@ -227,7 +222,6 @@ describe('genReviewOutputStdout', () => {
           total: '25s',
         },
         thought: null,
-        look: null,
         paths: {
           logsRelative: '.log/bhrain/review/[time]',
           reviewRelative: 'full-review.md',
@@ -274,7 +268,6 @@ describe('genReviewOutputStdout', () => {
           total: '2m 30s',
         },
         thought: null,
-        look: null,
         paths: {
           logsRelative: '.log/bhrain/review/[time]',
           reviewRelative: 'large-review.md',
@@ -308,7 +301,6 @@ describe('genReviewOutputStdout', () => {
           total: '1s',
         },
         thought: null,
-        look: null,
         paths: {
           logsRelative: '.log/bhrain/review/[time]',
           reviewRelative: 'review.md',
@@ -363,7 +355,6 @@ describe('genReviewOutputStdout', () => {
           total: '1s',
         },
         thought: null,
-        look: null,
         paths: {
           logsRelative: '.log/bhrain/review/[time]',
           reviewRelative: 'review.md',
@@ -417,7 +408,6 @@ describe('genReviewOutputStdout', () => {
           total: '1s',
         },
         thought: null,
-        look: null,
         paths: {
           logsRelative: '.log/bhrain/review/[time]',
           reviewRelative: 'review.md',
@@ -436,7 +426,7 @@ describe('genReviewOutputStdout', () => {
     });
   });
 
-  given('[case11] the record of thought and look (#972)', () => {
+  given('[case11] the record of thought (#972)', () => {
     const shared = {
       tokens: {
         input: 41380,
@@ -458,7 +448,6 @@ describe('genReviewOutputStdout', () => {
       const stdout = genReviewOutputStdout({
         ...shared,
         thought: 2871,
-        look: { lines: 4, owed: 2 },
       });
 
       then('matches snapshot', () => {
@@ -469,8 +458,8 @@ describe('genReviewOutputStdout', () => {
         expect(stdout).toContain('├─ thought: 2,871');
       });
 
-      then('the look renders its lines beside the lines owed', () => {
-        expect(stdout).toContain('├─ look: 4 lines, 2 owed');
+      then('the seen lines stay in the run record, off the lane stdout', () => {
+        expect(stdout).not.toContain('seen');
       });
     });
 
@@ -478,7 +467,6 @@ describe('genReviewOutputStdout', () => {
       const stdout = genReviewOutputStdout({
         ...shared,
         thought: null,
-        look: { lines: 1, owed: 1 },
       });
 
       then('matches snapshot', () => {
@@ -493,26 +481,6 @@ describe('genReviewOutputStdout', () => {
       then('an unreported thought never fires the unmeasured key', () => {
         expect(stdout).not.toContain('unmeasured, not zero');
       });
-
-      then('a line counts in the singular', () => {
-        expect(stdout).toContain('├─ look: 1 line, 1 owed');
-      });
-    });
-
-    when('[t2] no look was read', () => {
-      const stdout = genReviewOutputStdout({
-        ...shared,
-        thought: null,
-        look: null,
-      });
-
-      then('the look line is omitted', () => {
-        expect(stdout).not.toContain('look:');
-      });
-
-      then('the stdout matches its snapshot', () => {
-        expect(stdout).toMatchSnapshot();
-      });
     });
 
     when(
@@ -523,29 +491,24 @@ describe('genReviewOutputStdout', () => {
           tokens: asReviewOutputTokensOfRealized({ tokens: null }),
           cost: { total: null },
           thought: 2871,
-          look: { lines: 4, owed: 2 },
         });
 
         then('matches snapshot', () => {
           expect(stdout).toMatchSnapshot();
         });
 
-        then(
-          'the thought and the look ride beside the unmeasured spend',
-          () => {
-            expect(stdout).toContain(
-              'unknown, not $0\n   ├─ thought: 2,871\n   ├─ look: 4 lines, 2 owed',
-            );
-          },
-        );
+        then('the thought rides beside the unmeasured spend', () => {
+          expect(stdout).toContain(
+            'unknown, not $0\n   ├─ thought: 2,871',
+          );
+        });
       },
     );
 
-    when('[t4] a host reports a thought of zero, with a look that read', () => {
+    when('[t4] a host reports a thought of zero', () => {
       const stdout = genReviewOutputStdout({
         ...shared,
         thought: 0,
-        look: { lines: 2, owed: 2 },
       });
 
       then('matches snapshot', () => {
@@ -555,22 +518,6 @@ describe('genReviewOutputStdout', () => {
       then('the zero renders as a count, never as "does not tell"', () => {
         expect(stdout).toContain('├─ thought: 0');
         expect(stdout).not.toContain('host does not tell');
-      });
-    });
-
-    when('[t5] an answer with many output tokens wrote no counted look', () => {
-      const stdout = genReviewOutputStdout({
-        ...shared,
-        thought: 2871,
-        look: { lines: 0, owed: 2 },
-      });
-
-      then('matches snapshot', () => {
-        expect(stdout).toMatchSnapshot();
-      });
-
-      then('the zero lines render beside the lines owed', () => {
-        expect(stdout).toContain('├─ look: 0 lines, 2 owed');
       });
     });
   });

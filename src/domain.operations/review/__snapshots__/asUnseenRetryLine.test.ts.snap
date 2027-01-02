@@ -1,0 +1,25 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`asUnseenRetryLine given: [case1] an unseen answer whose billed count was reported when: [t0] the retry line renders then: the line matches its snapshot 1`] = `
+"💥 MalfunctionError: the brain answered with naught seen, so its verdict is not counted
+   ├─ 17 output tokens billed
+   ├─ provider: PrimaLabs
+   ├─ generation: gen-abc123
+   └─ one retry"
+`;
+
+exports[`asUnseenRetryLine given: [case2] an unseen answer that billed exactly one output token when: [t0] the retry line renders then: the line matches its snapshot 1`] = `
+"💥 MalfunctionError: the brain answered with naught seen, so its verdict is not counted
+   ├─ 1 output token billed
+   ├─ provider: unknown
+   ├─ generation: none
+   └─ one retry"
+`;
+
+exports[`asUnseenRetryLine given: [case3] an unseen answer whose billed count was not reported when: [t0] the retry line renders then: the line matches its snapshot 1`] = `
+"💥 MalfunctionError: the brain answered with naught seen, so its verdict is not counted
+   ├─ — output tokens billed
+   ├─ provider: unknown
+   ├─ generation: none
+   └─ one retry"
+`;

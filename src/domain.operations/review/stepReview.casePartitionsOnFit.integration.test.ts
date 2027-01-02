@@ -17,7 +17,7 @@ import { stepReview } from './stepReview';
  *        declaration's own fault
  */
 const VERDICT = {
-  look: ['read the files, each rule is met'],
+  seen: ['read the files, each rule is met'],
   done: true,
   blockers: [],
   nitpicks: [

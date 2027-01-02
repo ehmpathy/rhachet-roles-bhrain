@@ -54,10 +54,10 @@ const getAllBlocksSorted = (input: { prompt: string }): string[] =>
  */
 const asPromptWithoutLookContract = (input: { prompt: string }): string =>
   input.prompt
-    .replace(/look first, then the verdict\.[^\n]*\n\n/, '')
-    .replace(/ {2}"look": \[\n[^\n]*\n {2}\],\n/, '')
+    .replace(/what you saw comes first, then the verdict\.[^\n]*\n\n/, '')
+    .replace(/ {2}"seen": \[\n[^\n]*\n {2}\],\n/, '')
     .replace(
-      /if no issues found, output your look, then: `\{"look": \[[^\]]*\], /,
+      /if no issues found, output what you saw, then: `\{"seen": \[[^\]]*\], /,
       'if no issues found, output: `{',
     );
 

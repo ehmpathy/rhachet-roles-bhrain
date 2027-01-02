@@ -1,5 +1,5 @@
 import { asErrorHeadline } from '@src/domain.operations/review/asErrorHeadline';
-import { ReviewLooklessError } from '@src/domain.operations/review/ReviewLooklessError';
+import { ReviewUnseenError } from '@src/domain.operations/review/ReviewUnseenError';
 import { ReviewOverflowRefusedError } from '@src/domain.operations/review/ReviewOverflowRefusedError';
 
 import type { PartitionFaultKind } from './asPartitionFaultKind';
@@ -32,9 +32,9 @@ export const asPartitionFaultRecoveryLines = (input: {
     return [
       'every other partition kept its verdict above and below. the fault is transient, so',
       isRouteRun ? 're-arrive to re-run this lane.' : 'run the review again.',
-      ...(input.error instanceof ReviewLooklessError
+      ...(input.error instanceof ReviewUnseenError
         ? [
-            'a re-run asks every partition again. if this partition answers with no look again,',
+            'a re-run asks every partition again. if this partition answers with naught seen again,',
             'choose another brain or host for it.',
           ]
         : []),

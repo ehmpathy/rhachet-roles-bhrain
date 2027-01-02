@@ -1,4 +1,4 @@
-import type { ReviewRunLook } from '@src/domain.objects/Reviewer/ReviewRunMetricsRealized';
+import type { ReviewRunSeen } from '@src/domain.objects/Reviewer/ReviewRunMetricsRealized';
 import { asCountHuman } from '@src/domain.operations/review/asCountHuman';
 import { MARK_OF_ABSENT } from '@src/domain.operations/review/meter/asFigureHuman';
 import { asCountedNoun } from '@src/utils/asCountedNoun';
@@ -47,8 +47,6 @@ export const genReviewOutputStdout = (input: {
    *         and a host that spent zero tokens on thought are different facts
    */
   thought: number | null;
-  /** the look lines the answer wrote beside the lines its rubric owed; null where no look was read */
-  look: ReviewRunLook | null;
   cost: {
     /**
      * null where the spend is unmeasured — it renders absent, never as a number
@@ -102,7 +100,7 @@ export const genReviewOutputStdout = (input: {
 
   return `
 ✨ metrics.realized
-${asSpendLines({ tokens: input.tokens, thought: input.thought, look: input.look, cost: input.cost }).join('\n')}
+${asSpendLines({ tokens: input.tokens, thought: input.thought, cost: input.cost }).join('\n')}
    └─ time
       └─ total: ${input.time.total}
 
@@ -166,7 +164,6 @@ const asSpendLines = (input: {
     total: number | null;
   };
   thought: number | null;
-  look: ReviewRunLook | null;
   cost: { total: string | null };
 }): string[] => {
   // collapse to one row where every figure is absent
@@ -180,13 +177,12 @@ const asSpendLines = (input: {
   const isSpendUnmeasured =
     figuresOfTokens.every((figure) => figure === null) &&
     input.cost.total === null;
-  // 🔴 the look is a fact of the answer, so it rides even where spend is unmeasured; the thought is spend, so a run arrives here with it null (`setMetricsRealizedOrUnmeasured`), and the renderer prints what it is given
+  // the thought is spend, so a run arrives here with it null (`setMetricsRealizedOrUnmeasured`), and the renderer prints what it is given
   if (isSpendUnmeasured)
     return [
       `   ├─ ${LINE_OF_SPEND_UNMEASURED}`,
       // a null here names the run's unmeasured spend, never a host that does not tell
       `   ├─ thought: ${asTokenCountOrNull({ of: input.thought }) ?? `${MARK_OF_ABSENT} (unmeasured)`}`,
-      ...asLookLines({ look: input.look }),
     ];
 
   // otherwise render each branch, its absent figures keyed once
@@ -222,7 +218,6 @@ const asSpendLines = (input: {
         },
       ],
     }),
-    ...asLookLines({ look: input.look }),
     '   ├─ cost',
     ...asFigureBranchLines({
       rows: [{ label: 'total', figure: input.cost.total }],
@@ -238,20 +233,6 @@ const asSpendLines = (input: {
 const asThoughtFigure = (input: { thought: number | null }): string =>
   asTokenCountOrNull({ of: input.thought }) ??
   `${MARK_OF_ABSENT} (host does not tell)`;
-
-/**
- * .what = the one line that says how thin or full the look was, or none where no look was read
- * .why = a shepherd who doubts a verdict reads `look: 4 lines, 2 owed` and knows it was earned
- */
-const asLookLines = (input: { look: ReviewRunLook | null }): string[] => {
-  if (input.look === null) return [];
-  const lines = asCountedNoun({
-    count: input.look.lines,
-    one: 'line',
-    many: 'lines',
-  });
-  return [`   ├─ look: ${lines}, ${input.look.owed} owed`];
-};
 
 /**
  * .what = a token count at full precision, or null where unmeasured

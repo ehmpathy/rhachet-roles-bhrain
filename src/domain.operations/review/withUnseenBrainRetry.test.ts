@@ -2,18 +2,18 @@ import { MalfunctionError, UnexpectedCodePathError } from 'helpful-errors';
 import { getError, given, then, when } from 'test-fns';
 
 import { ReviewBrainCallError } from '@src/domain.operations/review/ReviewBrainCallError';
-import { ReviewLooklessError } from '@src/domain.operations/review/ReviewLooklessError';
+import { ReviewUnseenError } from '@src/domain.operations/review/ReviewUnseenError';
 import { ReviewTimeoutError } from '@src/domain.operations/review/ReviewTimeoutError';
-import { withLooklessBrainRetry } from '@src/domain.operations/review/withLooklessBrainRetry';
+import { withUnseenBrainRetry } from '@src/domain.operations/review/withUnseenBrainRetry';
 
 const asAnswer = (input: {
-  look: string[];
+  seen: string[];
   blockers: unknown[];
   tokensOutput: number;
 }) => ({
   answer: {
     output: {
-      look: input.look,
+      seen: input.seen,
       blockers: input.blockers,
       nitpicks: [],
     },
@@ -23,9 +23,9 @@ const asAnswer = (input: {
   runaways: [],
 });
 
-const LOOKLESS = asAnswer({ look: [], blockers: [], tokensOutput: 17 });
+const LOOKLESS = asAnswer({ seen: [], blockers: [], tokensOutput: 17 });
 const LOOKED = asAnswer({
-  look: ['a: x — y'],
+  seen: ['a: x — y'],
   blockers: [],
   tokensOutput: 400,
 });
@@ -72,12 +72,12 @@ const scene = (description: string, prove: () => Promise<void>) => {
   });
 };
 
-describe('withLooklessBrainRetry', () => {
+describe('withUnseenBrainRetry', () => {
   scene(
     'a first answer that looked but reports 0 thought is asked again',
     async () => {
       const { calls, operation } = asOperation([THOUGHTLESS, LOOKED]);
-      const result = await withLooklessBrainRetry({
+      const result = await withUnseenBrainRetry({
         rulesCount: 1,
         signal: null,
         canMeetAnotherHost: async () => true,
@@ -85,8 +85,8 @@ describe('withLooklessBrainRetry', () => {
         onRetry: () => {},
       });
       expect(calls.attempts).toEqual([1, 2]);
-      expect(result.lookless).toHaveLength(1);
-      expect(result.lookless[0]?.cause).toEqual('thoughtless');
+      expect(result.unseen).toHaveLength(1);
+      expect(result.unseen[0]?.cause).toEqual('thoughtless');
     },
   );
 
@@ -101,7 +101,7 @@ describe('withLooklessBrainRetry', () => {
         },
       };
       const { calls, operation } = asOperation([NAMED]);
-      const result = await withLooklessBrainRetry({
+      const result = await withUnseenBrainRetry({
         rulesCount: 1,
         signal: null,
         canMeetAnotherHost: async () => true,
@@ -110,13 +110,13 @@ describe('withLooklessBrainRetry', () => {
       });
       expect(calls.count).toEqual(1);
       expect(result.answer.output.blockers).toEqual(['a blocker']);
-      expect(result.lookless).toEqual([]);
+      expect(result.unseen).toEqual([]);
     },
   );
 
   scene('a first answer that looked is counted, with no re-ask', async () => {
     const { calls, operation } = asOperation([LOOKED]);
-    const result = await withLooklessBrainRetry({
+    const result = await withUnseenBrainRetry({
       rulesCount: 1,
       signal: null,
       canMeetAnotherHost: async () => true,
@@ -124,16 +124,16 @@ describe('withLooklessBrainRetry', () => {
       onRetry: () => {},
     });
     expect(calls.count).toEqual(1);
-    expect(result.lookless).toEqual([]);
+    expect(result.unseen).toEqual([]);
   });
 
   scene(
-    'a lookless first answer is asked again, and the second is counted',
+    'a unseen first answer is asked again, and the second is counted',
     async () => {
       const { calls, operation } = asOperation([LOOKLESS, LOOKED]);
       // .note = deliberate mutation, in a scoped zone: `onRetry` reports each retry via push
       const events: unknown[] = [];
-      const result = await withLooklessBrainRetry({
+      const result = await withUnseenBrainRetry({
         rulesCount: 1,
         signal: null,
         canMeetAnotherHost: async () => true,
@@ -143,8 +143,8 @@ describe('withLooklessBrainRetry', () => {
       expect(calls.count).toEqual(2);
       expect(calls.attempts).toEqual([1, 2]);
       expect(events).toHaveLength(1);
-      expect(result.answer.output.look).toEqual(['a: x — y']);
-      expect(result.lookless).toEqual([
+      expect(result.answer.output.seen).toEqual(['a: x — y']);
+      expect(result.unseen).toEqual([
         {
           evidence: {
             provider: 'PrimaLabs',
@@ -152,18 +152,18 @@ describe('withLooklessBrainRetry', () => {
             tokensOutput: 17,
             time: null,
           },
-          cause: 'lookless',
+          cause: 'unseen',
         },
       ]);
     },
   );
 
   scene(
-    'a lookless second answer malfunctions, and names both asks',
+    'a unseen second answer malfunctions, and names both asks',
     async () => {
       const { calls, operation } = asOperation([LOOKLESS, LOOKLESS]);
       const error = await getError(
-        withLooklessBrainRetry({
+        withUnseenBrainRetry({
           rulesCount: 1,
           signal: null,
           canMeetAnotherHost: async () => true,
@@ -173,7 +173,7 @@ describe('withLooklessBrainRetry', () => {
       );
       expect(calls.count).toEqual(2);
       expect(error).toBeInstanceOf(MalfunctionError);
-      expect(error.message).toContain('answered with no look');
+      expect(error.message).toContain('answered with naught seen');
       if (!(error instanceof MalfunctionError)) throw error;
       expect(error.metadata?.asks).toHaveLength(2);
     },
@@ -181,9 +181,9 @@ describe('withLooklessBrainRetry', () => {
 
   scene('an answer that names a blocker is never asked again', async () => {
     const { calls, operation } = asOperation([
-      asAnswer({ look: [], blockers: [{}], tokensOutput: 17 }),
+      asAnswer({ seen: [], blockers: [{}], tokensOutput: 17 }),
     ]);
-    await withLooklessBrainRetry({
+    await withUnseenBrainRetry({
       rulesCount: 4,
       signal: null,
       canMeetAnotherHost: async () => true,
@@ -194,13 +194,13 @@ describe('withLooklessBrainRetry', () => {
   });
 
   scene(
-    'a lookless answer that lands after the deadline bills no new ask',
+    'a unseen answer that lands after the deadline bills no new ask',
     async () => {
       const { calls, operation } = asOperation([LOOKLESS, LOOKED]);
       const controller = new AbortController();
       controller.abort();
       const error = await getError(
-        withLooklessBrainRetry({
+        withUnseenBrainRetry({
           rulesCount: 1,
           signal: controller.signal,
           canMeetAnotherHost: async () => true,
@@ -209,7 +209,7 @@ describe('withLooklessBrainRetry', () => {
         }),
       );
       expect(calls.count).toEqual(1);
-      expect(error).toBeInstanceOf(ReviewLooklessError);
+      expect(error).toBeInstanceOf(ReviewUnseenError);
       expect(error.message).toMatchSnapshot();
     },
   );
@@ -219,7 +219,7 @@ describe('withLooklessBrainRetry', () => {
       const { calls, operation } = asOperation([THOUGHTLESS, LOOKED]);
       const controller = new AbortController();
       controller.abort();
-      const result = await withLooklessBrainRetry({
+      const result = await withUnseenBrainRetry({
         rulesCount: 1,
         signal: controller.signal,
         canMeetAnotherHost: async () => true,
@@ -228,7 +228,7 @@ describe('withLooklessBrainRetry', () => {
       });
       expect(calls.count).toEqual(1);
       expect(result.answer).toBe(THOUGHTLESS.answer);
-      expect(result.lookless).toEqual([]);
+      expect(result.unseen).toEqual([]);
     },
   );
 
@@ -236,7 +236,7 @@ describe('withLooklessBrainRetry', () => {
     'a twin that faults on a brain call keeps the first answer',
     async () => {
       const calls = { count: 0 };
-      const result = await withLooklessBrainRetry({
+      const result = await withUnseenBrainRetry({
         rulesCount: 1,
         signal: null,
         canMeetAnotherHost: async () => true,
@@ -248,14 +248,14 @@ describe('withLooklessBrainRetry', () => {
       });
       expect(calls.count).toEqual(2);
       expect(result.answer).toBe(THOUGHTLESS.answer);
-      expect(result.lookless).toEqual([]);
+      expect(result.unseen).toEqual([]);
     },
   );
 
   scene('any other fault of the twin rethrows', async () => {
     const calls = { count: 0 };
     const error = await getError(
-      withLooklessBrainRetry({
+      withUnseenBrainRetry({
         rulesCount: 1,
         signal: null,
         canMeetAnotherHost: async () => true,
@@ -270,10 +270,10 @@ describe('withLooklessBrainRetry', () => {
   });
 
   scene(
-    'a lookless second answer keeps the first, and bills the second',
+    'a unseen second answer keeps the first, and bills the second',
     async () => {
       const { calls, operation } = asOperation([THOUGHTLESS, LOOKLESS]);
-      const result = await withLooklessBrainRetry({
+      const result = await withUnseenBrainRetry({
         rulesCount: 1,
         signal: null,
         canMeetAnotherHost: async () => true,
@@ -282,8 +282,8 @@ describe('withLooklessBrainRetry', () => {
       });
       expect(calls.count).toEqual(2);
       expect(result.answer).toBe(THOUGHTLESS.answer);
-      expect(result.lookless).toHaveLength(1);
-      expect(result.lookless[0]?.cause).toEqual('lookless');
+      expect(result.unseen).toHaveLength(1);
+      expect(result.unseen[0]?.cause).toEqual('unseen');
     },
   );
 
@@ -292,7 +292,7 @@ describe('withLooklessBrainRetry', () => {
     async () => {
       const { calls, operation } = asOperation([THOUGHTLESS]);
       const events: unknown[] = [];
-      const result = await withLooklessBrainRetry({
+      const result = await withUnseenBrainRetry({
         rulesCount: 1,
         signal: null,
         canMeetAnotherHost: async () => false,
@@ -306,10 +306,10 @@ describe('withLooklessBrainRetry', () => {
   );
 
   scene(
-    'a lookless first answer is asked again, though no other host is met',
+    'a unseen first answer is asked again, though no other host is met',
     async () => {
       const { calls, operation } = asOperation([LOOKLESS, LOOKED]);
-      const result = await withLooklessBrainRetry({
+      const result = await withUnseenBrainRetry({
         rulesCount: 1,
         signal: null,
         canMeetAnotherHost: async () => false,
@@ -317,7 +317,7 @@ describe('withLooklessBrainRetry', () => {
         onRetry: () => {},
       });
       expect(calls.count).toEqual(2);
-      expect(result.answer.output.look).toEqual(['a: x — y']);
+      expect(result.answer.output.seen).toEqual(['a: x — y']);
     },
   );
 
@@ -325,7 +325,7 @@ describe('withLooklessBrainRetry', () => {
     'a twin that faults to boot keeps the thoughtless first answer, with one ask',
     async () => {
       const { calls, operation } = asOperation([THOUGHTLESS]);
-      const result = await withLooklessBrainRetry({
+      const result = await withUnseenBrainRetry({
         rulesCount: 1,
         signal: null,
         canMeetAnotherHost: async () => {
@@ -342,7 +342,7 @@ describe('withLooklessBrainRetry', () => {
   scene('a fault of another class at the twin boot rethrows', async () => {
     const { operation } = asOperation([THOUGHTLESS]);
     const error = await getError(
-      withLooklessBrainRetry({
+      withUnseenBrainRetry({
         rulesCount: 1,
         signal: null,
         canMeetAnotherHost: async () => {
@@ -359,7 +359,7 @@ describe('withLooklessBrainRetry', () => {
     'a re-ask that lapses its deadline keeps the thoughtless first answer',
     async () => {
       const calls = { count: 0 };
-      const result = await withLooklessBrainRetry({
+      const result = await withUnseenBrainRetry({
         rulesCount: 1,
         signal: null,
         canMeetAnotherHost: async () => true,

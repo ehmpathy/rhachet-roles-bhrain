@@ -18,8 +18,8 @@ export const asBilledAskRetryLine = (input: {
 }): string =>
   [
     `💥 MalfunctionError: ${input.cause}`,
-    `(${asTokensBilledPhrase({ tokensOutput: input.evidence.tokensOutput })},`,
-    `provider ${input.evidence.provider ?? 'unknown'},`,
-    `generation ${input.evidence.generationId ?? 'none'});`,
-    'one retry',
-  ].join(' ');
+    `   ├─ ${asTokensBilledPhrase({ tokensOutput: input.evidence.tokensOutput })}`,
+    `   ├─ provider: ${input.evidence.provider ?? 'unknown'}`,
+    `   ├─ generation: ${input.evidence.generationId ?? 'none'}`,
+    '   └─ one retry',
+  ].join('\n');
