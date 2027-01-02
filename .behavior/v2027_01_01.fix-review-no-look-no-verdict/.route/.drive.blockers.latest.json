@@ -1,0 +1,9 @@
+{
+  "count": 6,
+  "stone": "7.3.release",
+  "brain": {
+    "slug": "claude-sonnet-5-5[1m]",
+    "effort": null,
+    "stone": "7.3.release"
+  }
+}

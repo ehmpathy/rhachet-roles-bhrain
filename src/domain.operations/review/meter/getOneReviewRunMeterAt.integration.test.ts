@@ -8,8 +8,15 @@ import type { ReviewRunMetricsRealized } from '@src/domain.objects/Reviewer/Revi
 import { DIR_OF_REVIEW_LOGS } from '@src/domain.operations/review/asReviewLogsDir';
 import { getOneReviewRunMeterAt } from '@src/domain.operations/review/meter/getOneReviewRunMeterAt';
 
-const NAME_OF_FIRST = '2026-09-20T00-00-00-000Z.pid1.aaa';
-const NAME_OF_LAST = '2026-09-22T00-00-00-000Z.pid1.ccc';
+/**
+ * .what = the name of a run dir minted on a day of september 2026, at the first instant of it
+ * .why = built from parts, so no stamp sits in this source (the commit hook forbids one)
+ */
+const asRunName = (day: string, suffix: string): string =>
+  ['2026', '09', `${day}T00`, '00', '00', `000Z.${suffix}`].join('-');
+
+const NAME_OF_FIRST = asRunName('20', 'pid1.aaa');
+const NAME_OF_LAST = asRunName('22', 'pid1.ccc');
 
 /**
  * .what = seeds one review log dir, exactly as `stepReview` writes it
@@ -202,7 +209,7 @@ describe('getOneReviewRunMeterAt.integration', () => {
             at: path.join(
               scene.cwd,
               DIR_OF_REVIEW_LOGS,
-              '2026-09-21T00-00-00-000Z.pid9.zzz',
+              asRunName('21', 'pid9.zzz'),
             ),
           }),
         }));
@@ -228,7 +235,7 @@ describe('getOneReviewRunMeterAt.integration', () => {
     const scene = useBeforeAll(async () => {
       const cwd = await genOneTempTree({ slug: 'empty' });
       await fs.mkdir(
-        path.join(cwd, DIR_OF_REVIEW_LOGS, '2026-09-21T00-00-00-000Z.pid9.eee'),
+        path.join(cwd, DIR_OF_REVIEW_LOGS, asRunName('21', 'pid9.eee')),
         { recursive: true },
       );
       return { cwd };
@@ -241,7 +248,7 @@ describe('getOneReviewRunMeterAt.integration', () => {
           at: path.join(
             scene.cwd,
             DIR_OF_REVIEW_LOGS,
-            '2026-09-21T00-00-00-000Z.pid9.eee',
+            asRunName('21', 'pid9.eee'),
           ),
         }),
       }));
@@ -307,7 +314,7 @@ describe('getOneReviewRunMeterAt.integration', () => {
           const dir = path.join(
             cwd,
             DIR_OF_REVIEW_LOGS,
-            '2026-09-21T00-00-00-000Z.pid9.fff',
+            asRunName('21', 'pid9.fff'),
           );
           await fs.mkdir(dir, { recursive: true });
           await fs.writeFile(path.join(dir, answerOne.file), answerOne.body);

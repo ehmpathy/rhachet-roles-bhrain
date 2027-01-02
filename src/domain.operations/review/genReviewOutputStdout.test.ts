@@ -21,7 +21,7 @@ describe('genReviewOutputStdout', () => {
           total: '21s',
         },
         paths: {
-          logsRelative: '.log/bhrain/review/2026-01-28T12-00-00-000Z',
+          logsRelative: '.log/bhrain/review/STAMP',
           reviewRelative: 'review-output.md',
         },
         summary: {
@@ -67,7 +67,7 @@ describe('genReviewOutputStdout', () => {
           total: '15s',
         },
         paths: {
-          logsRelative: '.log/bhrain/review/2026-01-28T12-00-00-000Z',
+          logsRelative: '.log/bhrain/review/STAMP',
           reviewRelative: 'review-output.md',
         },
         summary: {
@@ -106,7 +106,7 @@ describe('genReviewOutputStdout', () => {
           total: '18s',
         },
         paths: {
-          logsRelative: '.log/bhrain/review/2026-01-28T12-00-00-000Z',
+          logsRelative: '.log/bhrain/review/STAMP',
           reviewRelative: 'review-output.md',
         },
         summary: {
@@ -142,7 +142,7 @@ describe('genReviewOutputStdout', () => {
           total: '10s',
         },
         paths: {
-          logsRelative: '.log/bhrain/review/2026-01-28T12-00-00-000Z',
+          logsRelative: '.log/bhrain/review/STAMP',
           reviewRelative: 'output.md',
         },
         summary: {
@@ -181,7 +181,7 @@ describe('genReviewOutputStdout', () => {
           total: '12s',
         },
         paths: {
-          logsRelative: '.log/bhrain/review/2026-01-28T12-00-00-000Z',
+          logsRelative: '.log/bhrain/review/STAMP',
           reviewRelative: 'output.md',
         },
         summary: {
@@ -217,7 +217,7 @@ describe('genReviewOutputStdout', () => {
           total: '25s',
         },
         paths: {
-          logsRelative: '.log/bhrain/review/2026-01-28T12-00-00-000Z',
+          logsRelative: '.log/bhrain/review/STAMP',
           reviewRelative: 'full-review.md',
         },
         summary: {
@@ -262,7 +262,7 @@ describe('genReviewOutputStdout', () => {
           total: '2m 30s',
         },
         paths: {
-          logsRelative: '.log/bhrain/review/2026-01-28T12-00-00-000Z',
+          logsRelative: '.log/bhrain/review/STAMP',
           reviewRelative: 'large-review.md',
         },
         summary: {
@@ -294,7 +294,7 @@ describe('genReviewOutputStdout', () => {
           total: '1s',
         },
         paths: {
-          logsRelative: '.log/bhrain/review/2026-01-28T12-00-00-000Z',
+          logsRelative: '.log/bhrain/review/STAMP',
           reviewRelative: 'review.md',
         },
         summary: {
@@ -347,7 +347,7 @@ describe('genReviewOutputStdout', () => {
           total: '1s',
         },
         paths: {
-          logsRelative: '.log/bhrain/review/2026-01-28T12-00-00-000Z',
+          logsRelative: '.log/bhrain/review/STAMP',
           reviewRelative: 'review.md',
         },
         summary: {
@@ -399,7 +399,7 @@ describe('genReviewOutputStdout', () => {
           total: '1s',
         },
         paths: {
-          logsRelative: '.log/bhrain/review/2026-01-28T12-00-00-000Z',
+          logsRelative: '.log/bhrain/review/STAMP',
           reviewRelative: 'review.md',
         },
         summary: {

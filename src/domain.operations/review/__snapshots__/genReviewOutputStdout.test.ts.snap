@@ -16,7 +16,7 @@ exports[`genReviewOutputStdout given: [case1] all good - no issues when: [t0] ge
 🦉 not even a vole
 
 🔍 review
-   ├─ logs: .log/bhrain/review/2026-01-28T12-00-00-000Z
+   ├─ logs: .log/bhrain/review/STAMP
    ├─ review: review-output.md
    └─ summary
       ├─ 0 blockers
@@ -40,7 +40,7 @@ exports[`genReviewOutputStdout given: [case2] blockers only when: [t0] single bl
 🦉 needs your talons
 
 🔍 review
-   ├─ logs: .log/bhrain/review/2026-01-28T12-00-00-000Z
+   ├─ logs: .log/bhrain/review/STAMP
    ├─ review: review-output.md
    └─ summary
       ├─ 1 blocker 🔴
@@ -63,7 +63,7 @@ exports[`genReviewOutputStdout given: [case2] blockers only when: [t1] multiple 
 🦉 needs your talons
 
 🔍 review
-   ├─ logs: .log/bhrain/review/2026-01-28T12-00-00-000Z
+   ├─ logs: .log/bhrain/review/STAMP
    ├─ review: review-output.md
    └─ summary
       ├─ 3 blockers 🔴
@@ -86,7 +86,7 @@ exports[`genReviewOutputStdout given: [case3] nitpicks only when: [t0] single ni
 🦉 just a few hoots
 
 🔍 review
-   ├─ logs: .log/bhrain/review/2026-01-28T12-00-00-000Z
+   ├─ logs: .log/bhrain/review/STAMP
    ├─ review: output.md
    └─ summary
       ├─ 0 blockers
@@ -109,7 +109,7 @@ exports[`genReviewOutputStdout given: [case3] nitpicks only when: [t1] multiple 
 🦉 just a few hoots
 
 🔍 review
-   ├─ logs: .log/bhrain/review/2026-01-28T12-00-00-000Z
+   ├─ logs: .log/bhrain/review/STAMP
    ├─ review: output.md
    └─ summary
       ├─ 0 blockers
@@ -132,7 +132,7 @@ exports[`genReviewOutputStdout given: [case4] both blockers and nitpicks when: [
 🦉 needs your talons
 
 🔍 review
-   ├─ logs: .log/bhrain/review/2026-01-28T12-00-00-000Z
+   ├─ logs: .log/bhrain/review/STAMP
    ├─ review: full-review.md
    └─ summary
       ├─ 2 blockers 🔴
@@ -155,7 +155,7 @@ exports[`genReviewOutputStdout given: [case5] large token counts when: [t0] numb
 🦉 needs your talons
 
 🔍 review
-   ├─ logs: .log/bhrain/review/2026-01-28T12-00-00-000Z
+   ├─ logs: .log/bhrain/review/STAMP
    ├─ review: large-review.md
    └─ summary
       ├─ 10 blockers 🔴
@@ -171,7 +171,7 @@ exports[`genReviewOutputStdout given: [case6] a run whose spend is unmeasured wh
 🦉 just a few hoots
 
 🔍 review
-   ├─ logs: .log/bhrain/review/2026-01-28T12-00-00-000Z
+   ├─ logs: .log/bhrain/review/STAMP
    ├─ review: review.md
    └─ summary
       ├─ 0 blockers
@@ -196,7 +196,7 @@ exports[`genReviewOutputStdout given: [case7] a run whose spend is PARTLY unmeas
 🦉 not even a vole
 
 🔍 review
-   ├─ logs: .log/bhrain/review/2026-01-28T12-00-00-000Z
+   ├─ logs: .log/bhrain/review/STAMP
    ├─ review: review.md
    └─ summary
       ├─ 0 blockers
