@@ -28,10 +28,7 @@ const runWithStdout = async (
 describe('setReviewLaneOutcome', () => {
   given('[case1] a lane whose spend was measured', () => {
     const cwd = genTempDir({ slug: 'lane-outcome-measured' });
-    const logDir = path.join(
-      cwd,
-      '.log/bhrain/review/STAMP-00-000Z',
-    );
+    const logDir = path.join(cwd, '.log/bhrain/review/STAMP-00-000Z');
 
     when('[t0] the lane ends', () => {
       const result = useThen('it writes and emits', async () =>
@@ -93,10 +90,7 @@ describe('setReviewLaneOutcome', () => {
 
   given('[case2] a lane whose spend was unmeasured', () => {
     const cwd = genTempDir({ slug: 'lane-outcome-unmeasured' });
-    const logDir = path.join(
-      cwd,
-      '.log/bhrain/review/STAMP-01-000Z',
-    );
+    const logDir = path.join(cwd, '.log/bhrain/review/STAMP-01-000Z');
 
     when('[t0] the lane ends', () => {
       const result = useThen('it writes and emits', async () =>
