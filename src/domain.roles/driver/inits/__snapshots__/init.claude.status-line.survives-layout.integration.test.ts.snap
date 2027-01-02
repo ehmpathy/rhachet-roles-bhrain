@@ -25,11 +25,7 @@ exports[`init.claude.status-line.survives-layout.integration given: [case1] a re
 `;
 
 exports[`init.claude.status-line.survives-layout.integration given: [case2] a statusLine written where the published init wrote it, a real settings.json when: [t0] rhachet lays out the brain dir again then: the layout pass output matches the snapshot: rhachet init --hooks - layout pass over a stray real settings.json 1`] = `
-"🧠 brain://repo=ambient
-   └─ replaced
-      └─ .claude/settings.json → settings.of.grove.json — a real file was here; its content is gone, rhachet owns this name (keep durable allows in a role or ~/.claude/settings.json)
-
-🔭 search for linked roles with hooks...
+"🔭 search for linked roles with hooks...
    └─ bhrain/driver
 
 🪝 apply hooks to brains...
@@ -57,10 +53,7 @@ exports[`init.claude.status-line.survives-layout.integration given: [case3] a dr
 `;
 
 exports[`init.claude.status-line.survives-layout.integration given: [case4] a repo with driver unlinked, driven through the real rhachet init --roles when: [t0] the human links driver then: the framed init block matches the snapshot: rhachet init --roles driver - status line bound 1`] = `
-"🧠 brain://repo=ambient
-   └─ linked
-      └─ .claude → .agent/.actors/actor.via.repo=ambient/brain/.claude
-
+"
 🔧 init 1 role(s)...
 
 📚 link role repo=bhrain/role=driver
@@ -113,6 +106,8 @@ exports[`init.claude.status-line.survives-layout.integration given: [case4] a re
 ✨ 1 role(s) initialized
 
 🧠 brain://repo=ambient
+   ├─ linked
+   │  └─ .claude → .agent/.actors/actor.via.repo=ambient/brain/.claude
    └─ boot.md
       └─ created — 1 role
 
@@ -193,10 +188,7 @@ exports[`init.claude.status-line.survives-layout.integration given: [case4] a re
 `;
 
 exports[`init.claude.status-line.survives-layout.integration given: [case5] rhachet init --roles meets a state a human must fix, each time with driver unlinked first when: [t0] the grove holds the statusLine of the human then: the framed init block matches the snapshot: rhachet init --roles driver - grove line kept 1`] = `
-"🧠 brain://repo=ambient
-   └─ linked
-      └─ .claude → .agent/.actors/actor.via.repo=ambient/brain/.claude
-
+"
 🔧 init 1 role(s)...
 
 📚 link role repo=bhrain/role=driver
@@ -250,6 +242,8 @@ exports[`init.claude.status-line.survives-layout.integration given: [case5] rhac
 ✨ 1 role(s) initialized
 
 🧠 brain://repo=ambient
+   ├─ linked
+   │  └─ .claude → .agent/.actors/actor.via.repo=ambient/brain/.claude
    └─ boot.md
       └─ created — 1 role
 
@@ -311,21 +305,15 @@ exports[`init.claude.status-line.survives-layout.integration given: [case5] rhac
 ✨ 1 role(s) linked
 ✨ 1 role(s) initialized
 
-✗ brain://repo=ambient not synced
-   ├─ ✋ ConstraintError: settings file is not valid json
-   ├─ path = $REPO/.agent/.actors/actor.via.repo=ambient/brain/.claude/settings.of.repo.json
-   ├─ cause = SyntaxError: Unexpected end of JSON input
-   └─ hint = open $REPO/.agent/.actors/actor.via.repo=ambient/brain/.claude/settings.of.repo.json, fix the json at the parse error, then rerun
+💡 tip
+   ├─ declare these roles in .agent/actors.yml, and \`rhx init\` reads them
+   └─ see https://github.com/ehmpathy/rhachet/blob/main/.agent/repo=.this/role=user/briefs/actors/howto.author-actors-yml.md
+
 "
 `;
 
 exports[`init.claude.status-line.survives-layout.integration given: [case5] rhachet init --roles meets a state a human must fix, each time with driver unlinked first when: [t2] the repo carries an old real .claude dir then: the framed init block matches the snapshot: rhachet init --roles driver - old real claude dir 1`] = `
-"🧠 brain://repo=ambient
-   ├─ linked
-   │  └─ .claude → .agent/.actors/actor.via.repo=ambient/brain/.claude
-   └─ replaced
-      └─ .claude/settings.json → settings.of.grove.json — a real file was here; its content is gone, rhachet owns this name (keep durable allows in a role or ~/.claude/settings.json)
-
+"
 🔧 init 1 role(s)...
 
 📚 link role repo=bhrain/role=driver
@@ -378,6 +366,10 @@ exports[`init.claude.status-line.survives-layout.integration given: [case5] rhac
 ✨ 1 role(s) initialized
 
 🧠 brain://repo=ambient
+   ├─ moved
+   │  └─ .claude/settings.json → .agent/.actors/actor.via.repo=ambient/brain/.claude/settings.json
+   ├─ linked
+   │  └─ .claude → .agent/.actors/actor.via.repo=ambient/brain/.claude
    └─ boot.md
       └─ created — 1 role
 
@@ -439,7 +431,7 @@ exports[`init.claude.status-line.survives-layout.integration given: [case5] rhac
 ✨ 1 role(s) linked
 ✨ 1 role(s) initialized
 
-✗ brain://repo=ambient not synced
+✗ brain://repo=ambient/boot.md not written
    ├─ ✋ ConstraintError: settings.of.repo.json must be a real file
    ├─ path = $REPO/.agent/.actors/actor.via.repo=ambient/brain/.claude/settings.of.repo.json
    ├─ found = a symlink to $HOME/elsewhere.json

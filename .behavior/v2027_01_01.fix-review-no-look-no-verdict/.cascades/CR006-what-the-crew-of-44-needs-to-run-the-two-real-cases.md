@@ -15,7 +15,7 @@ a comment on ehmpathy/rhachet-brains-openrouter#44, for the crew that builds the
 
 ## the rig
 
-- `rhx bench.review-look.js`, at `.agent/repo=.this/role=any/skills/bench.review-look.js` on branch `beav/fix-review-no-look-no-verdict` of ehmpathy/rhachet-roles-bhrain
+- `rhx bench.review-look.js`, at `.agent/repo=.this/role=any/skills/bench.review-look.js` as it stood at commit `0e3a0c9a` of ehmpathy/rhachet-roles-bhrain (the file left the branch after; read it there with `rhx git.repo.get lines --in ehmpathy/rhachet-roles-bhrain --ref 0e3a0c9a --paths '.agent/repo=.this/role=any/skills/bench.review-look.js'`)
 - key: `rhx keyrack unlock --owner ehmpath --env test`; the rig reads `OPENROUTER_API_KEY` from it
 - it re-sends the prompt a review logged, straight to the router, and writes one jsonl line per run (host, thought tokens, output tokens, blockers, cost)
 
