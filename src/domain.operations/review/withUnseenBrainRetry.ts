@@ -2,12 +2,12 @@ import type { IsoDuration } from 'iso-time';
 
 import type { ReviewRunAskCauseOfRetry } from '@src/domain.objects/Reviewer/ReviewRunMetricsRealized';
 import { asReviewRunSupplyOfAnswer } from '@src/domain.operations/review/asReviewRunSupplyOfAnswer';
-import { isReviewAnswerUnseen } from '@src/domain.operations/review/isReviewAnswerUnseen';
 import { isReviewAnswerThoughtless } from '@src/domain.operations/review/isReviewAnswerThoughtless';
+import { isReviewAnswerUnseen } from '@src/domain.operations/review/isReviewAnswerUnseen';
 import type { ReviewAskEvidence } from '@src/domain.operations/review/ReviewAskEvidence';
 import { ReviewBrainCallError } from '@src/domain.operations/review/ReviewBrainCallError';
-import { ReviewUnseenError } from '@src/domain.operations/review/ReviewUnseenError';
 import { ReviewTimeoutError } from '@src/domain.operations/review/ReviewTimeoutError';
+import { ReviewUnseenError } from '@src/domain.operations/review/ReviewUnseenError';
 
 /**
  * the answer shape this retry reads: the verdict, and the output tokens that wrote it

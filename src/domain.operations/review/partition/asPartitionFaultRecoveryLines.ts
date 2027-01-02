@@ -1,6 +1,6 @@
 import { asErrorHeadline } from '@src/domain.operations/review/asErrorHeadline';
-import { ReviewUnseenError } from '@src/domain.operations/review/ReviewUnseenError';
 import { ReviewOverflowRefusedError } from '@src/domain.operations/review/ReviewOverflowRefusedError';
+import { ReviewUnseenError } from '@src/domain.operations/review/ReviewUnseenError';
 
 import type { PartitionFaultKind } from './asPartitionFaultKind';
 

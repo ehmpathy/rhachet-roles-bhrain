@@ -4,8 +4,8 @@ import * as path from 'path';
 import { genTempDir, given, then, useThen, when } from 'test-fns';
 
 import { ReviewBrainCallError } from '@src/domain.operations/review/ReviewBrainCallError';
-import { ReviewUnseenError } from '@src/domain.operations/review/ReviewUnseenError';
 import { ReviewOverflowRefusedError } from '@src/domain.operations/review/ReviewOverflowRefusedError';
+import { ReviewUnseenError } from '@src/domain.operations/review/ReviewUnseenError';
 import type { StepReviewInput } from '@src/domain.operations/review/StepReviewInput';
 import type { StepReviewResult } from '@src/domain.operations/review/StepReviewResult';
 

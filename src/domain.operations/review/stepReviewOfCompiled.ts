@@ -17,9 +17,9 @@ import type { genTokenBreakdownReport } from '@src/domain.operations/review/genT
 import { getAllTopDirsByTokens } from '@src/domain.operations/review/getAllTopDirsByTokens';
 import { getOneReviewAnswerOfBrain } from '@src/domain.operations/review/getOneReviewAnswerOfBrain';
 import { getOneReviewBrainCallResidualMs } from '@src/domain.operations/review/getOneReviewBrainCallResidualMs';
+import type { getOneReviewScope } from '@src/domain.operations/review/getOneReviewScope';
 import { getOneReviewSeenLinesCounted } from '@src/domain.operations/review/getOneReviewSeenLinesCounted';
 import { getOneReviewSeenLinesOwed } from '@src/domain.operations/review/getOneReviewSeenLinesOwed';
-import type { getOneReviewScope } from '@src/domain.operations/review/getOneReviewScope';
 import type { ReviewPartitionOfTargets } from '@src/domain.operations/review/partition/getAllTargetsByPartition';
 import { genReviewRunMeet } from '@src/domain.operations/review/prime/genReviewRunMeet';
 import type { StepReviewResult } from '@src/domain.operations/review/StepReviewResult';

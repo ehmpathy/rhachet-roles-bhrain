@@ -31,24 +31,21 @@ describe('asUnseenRetryLine', () => {
     });
   });
 
-  given(
-    '[case2] an unseen answer that billed exactly one output token',
-    () => {
-      when('[t0] the retry line renders', () => {
-        const line = asUnseenRetryLine({
-          evidence: { provider: null, generationId: null, tokensOutput: 1 },
-        });
-
-        then('🔴 the noun agrees with the count', () => {
-          expect(line).toContain('├─ 1 output token billed');
-        });
-
-        then('the line matches its snapshot', () => {
-          expect(line).toMatchSnapshot();
-        });
+  given('[case2] an unseen answer that billed exactly one output token', () => {
+    when('[t0] the retry line renders', () => {
+      const line = asUnseenRetryLine({
+        evidence: { provider: null, generationId: null, tokensOutput: 1 },
       });
-    },
-  );
+
+      then('🔴 the noun agrees with the count', () => {
+        expect(line).toContain('├─ 1 output token billed');
+      });
+
+      then('the line matches its snapshot', () => {
+        expect(line).toMatchSnapshot();
+      });
+    });
+  });
 
   given('[case3] an unseen answer whose billed count was not reported', () => {
     when('[t0] the retry line renders', () => {

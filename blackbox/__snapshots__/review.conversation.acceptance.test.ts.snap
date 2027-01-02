@@ -7,10 +7,10 @@ exports[`review.conversation.acceptance given: [case1] a prior conversation thre
    │  ├─ conversation: 2
    │  └─ targets: 1
    ├─ tokens
-   │  ├─ estimate: 2,174
+   │  ├─ estimate: 2,181
    │  └─ context: 0.2%
    └─ cost
-      └─ estimate: $0.001086200"
+      └─ estimate: $0.001090300"
 `;
 
 exports[`review.conversation.acceptance given: [case2] --conversation and --refs supplied together when: [t0] review runs with both flags, attempt 1 then: the metrics.expected block matches its snapshot (computed before the brain) 1`] = `
@@ -21,8 +21,8 @@ exports[`review.conversation.acceptance given: [case2] --conversation and --refs
    │  ├─ conversation: 2
    │  └─ targets: 1
    ├─ tokens
-   │  ├─ estimate: 2,348
+   │  ├─ estimate: 2,355
    │  └─ context: 0.2%
    └─ cost
-      └─ estimate: $0.001174400"
+      └─ estimate: $0.001178500"
 `;

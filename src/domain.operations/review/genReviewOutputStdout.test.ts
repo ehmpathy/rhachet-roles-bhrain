@@ -498,9 +498,7 @@ describe('genReviewOutputStdout', () => {
         });
 
         then('the thought rides beside the unmeasured spend', () => {
-          expect(stdout).toContain(
-            'unknown, not $0\n   ├─ thought: 2,871',
-          );
+          expect(stdout).toContain('unknown, not $0\n   ├─ thought: 2,871');
         });
       },
     );

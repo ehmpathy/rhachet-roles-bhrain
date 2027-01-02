@@ -2,8 +2,8 @@ import { asErrorHeadline } from '@src/domain.operations/review/asErrorHeadline';
 import { isErrorOfBadRequest } from '@src/domain.operations/review/isErrorOfBadRequest';
 import { isErrorOfTransientBrainFault } from '@src/domain.operations/review/isErrorOfTransientBrainFault';
 import { ReviewBrainCallError } from '@src/domain.operations/review/ReviewBrainCallError';
-import { ReviewUnseenError } from '@src/domain.operations/review/ReviewUnseenError';
 import { ReviewTimeoutError } from '@src/domain.operations/review/ReviewTimeoutError';
+import { ReviewUnseenError } from '@src/domain.operations/review/ReviewUnseenError';
 
 /**
  * .what = the four kinds of partition fault, by what clears each

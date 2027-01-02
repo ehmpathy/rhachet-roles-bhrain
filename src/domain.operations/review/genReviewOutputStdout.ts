@@ -1,4 +1,3 @@
-import type { ReviewRunSeen } from '@src/domain.objects/Reviewer/ReviewRunMetricsRealized';
 import { asCountHuman } from '@src/domain.operations/review/asCountHuman';
 import { MARK_OF_ABSENT } from '@src/domain.operations/review/meter/asFigureHuman';
 import { asCountedNoun } from '@src/utils/asCountedNoun';

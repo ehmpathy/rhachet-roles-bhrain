@@ -2,9 +2,9 @@ import { BadRequestError, ConstraintError } from 'helpful-errors';
 import { given, then, when } from 'test-fns';
 
 import { ReviewBrainCallError } from '@src/domain.operations/review/ReviewBrainCallError';
-import { ReviewUnseenError } from '@src/domain.operations/review/ReviewUnseenError';
 import { ReviewOverflowRefusedError } from '@src/domain.operations/review/ReviewOverflowRefusedError';
 import { ReviewTimeoutError } from '@src/domain.operations/review/ReviewTimeoutError';
+import { ReviewUnseenError } from '@src/domain.operations/review/ReviewUnseenError';
 
 import { asPartitionFaultSection } from './asPartitionFaultSection';
 

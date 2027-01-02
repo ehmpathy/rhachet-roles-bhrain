@@ -3,15 +3,15 @@ import type { Artifact } from 'rhachet-artifact';
 import type { GitFile } from 'rhachet-artifact-git';
 
 import { genBrainOfTwin } from '@src/domain.operations/brain/genBrainOfTwin';
-import { asUnseenRetryLine } from '@src/domain.operations/review/asUnseenRetryLine';
 import { asOutputLimitRetryLine } from '@src/domain.operations/review/asOutputLimitRetryLine';
 import { asReviewBrainCallFault } from '@src/domain.operations/review/asReviewBrainCallFault';
 import { asRoleOfSharedPrefix } from '@src/domain.operations/review/asRoleOfSharedPrefix';
+import { asUnseenRetryLine } from '@src/domain.operations/review/asUnseenRetryLine';
 import { schemaOfReviewOutput } from '@src/domain.operations/review/schemaOfReviewOutput';
 import { withDeadline } from '@src/domain.operations/review/withDeadline';
-import { withUnseenBrainRetry } from '@src/domain.operations/review/withUnseenBrainRetry';
 import { withOutputLimitBrainRetry } from '@src/domain.operations/review/withOutputLimitBrainRetry';
 import { withTransientBrainRetry } from '@src/domain.operations/review/withTransientBrainRetry';
+import { withUnseenBrainRetry } from '@src/domain.operations/review/withUnseenBrainRetry';
 
 /**
  * .what = the waits between asks of a brain call that faulted transiently

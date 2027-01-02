@@ -2,8 +2,8 @@ import { MalfunctionError, UnexpectedCodePathError } from 'helpful-errors';
 import { getError, given, then, when } from 'test-fns';
 
 import { ReviewBrainCallError } from '@src/domain.operations/review/ReviewBrainCallError';
-import { ReviewUnseenError } from '@src/domain.operations/review/ReviewUnseenError';
 import { ReviewTimeoutError } from '@src/domain.operations/review/ReviewTimeoutError';
+import { ReviewUnseenError } from '@src/domain.operations/review/ReviewUnseenError';
 import { withUnseenBrainRetry } from '@src/domain.operations/review/withUnseenBrainRetry';
 
 const asAnswer = (input: {
