@@ -1,6 +1,5 @@
 import { asIsoPriceHuman, priceSum } from 'iso-price';
 
-import type { ReviewRunSeen } from '@src/domain.objects/Reviewer/ReviewRunMetricsRealized';
 import type { StepReviewResult } from '@src/domain.operations/review/StepReviewResult';
 
 import { getOneSecondsOfPartitionRuns } from './getOneSecondsOfPartitionRuns';
@@ -94,70 +93,8 @@ export const getOneReviewResultOfPartitions = (input: {
             results: input.results,
           }),
         },
-        // thought is spend: it follows the spend rule, so a billed fault voids it too
-        thought:
-          spend.tokens === null
-            ? null
-            : getOneThoughtOfRuns({ runs: input.results }),
-        seen: getOneLookOfRuns({
-          runs: input.results,
-          partitionsFailed: input.faults.ofPour.length,
-        }),
       },
     },
-  };
-};
-
-/**
- * .what = the thought tokens of a split lane: the sum of its partitions', or null where any
- *         partition's host does not tell
- * .why = a sum over the partitions that told would read low, and a low figure reads as a
- *        precise one. null means "unreported", the same verdict a lone host gives
- * .note = it sums the partitions' results alone, never the prime's: the prime is a poke of one
- *         output token whose thought no review reads, so the lane's thought is the thought of
- *         the reviews, beside tokens and cost that include the prime's billed spend
- */
-const getOneThoughtOfRuns = (input: {
-  runs: StepReviewResult[];
-}): number | null => {
-  if (input.runs.length === 0) return null;
-  // a null from any partition nulls the sum
-  return input.runs.reduce<number | null>(
-    (sum, result) =>
-      sum === null || result.metrics.realized.thought === null
-        ? null
-        : sum + result.metrics.realized.thought,
-    0,
-  );
-};
-
-/**
- * .what = the look of a split lane: the lines its partitions wrote, beside the lines they owed
- * .why = a shepherd reads one figure for the lane, so it follows the rule the thought follows:
- *        a partition that failed, or that reported no look, voids it. a sum over the partitions
- *        that looked would read a partial look as the lane's whole one, with `owed` short by
- *        the share of each that never answered
- */
-const getOneLookOfRuns = (input: {
-  runs: StepReviewResult[];
-  /** how many partitions failed before they returned a result */
-  partitionsFailed: number;
-}): ReviewRunSeen | null => {
-  if (input.partitionsFailed > 0 || input.runs.length === 0) return null;
-  const looks = input.runs.flatMap((result) =>
-    result.metrics.realized.seen === null ? [] : [result.metrics.realized.seen],
-  );
-  // a partition that reported no look voids the lane's
-  if (looks.length < input.runs.length) return null;
-  return {
-    lines: getOneSumOfRuns({
-      runs: input.runs,
-      pick: (result) => result.metrics.realized.seen?.lines ?? 0,
-    }),
-    owed: getOneSumOfRuns({
-      runs: input.runs,
-      pick: (result) => result.metrics.realized.seen?.owed ?? 0,
-    }),
   };
 };
 

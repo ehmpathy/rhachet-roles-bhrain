@@ -5,7 +5,6 @@ import { genTempDir, given, then, useThen, when } from 'test-fns';
 
 import { ReviewBrainCallError } from '@src/domain.operations/review/ReviewBrainCallError';
 import { ReviewOverflowRefusedError } from '@src/domain.operations/review/ReviewOverflowRefusedError';
-import { ReviewUnseenError } from '@src/domain.operations/review/ReviewUnseenError';
 import type { StepReviewInput } from '@src/domain.operations/review/StepReviewInput';
 import type { StepReviewResult } from '@src/domain.operations/review/StepReviewResult';
 
@@ -85,8 +84,6 @@ const asRunOneFake =
             total: asIsoPriceHuman('USD 0.031'),
           },
           time: { seconds: 30 },
-          thought: null,
-          seen: null,
         },
       },
     };
@@ -586,92 +583,6 @@ describe('stepReviewByPartitions', () => {
     });
   });
 
-  given(
-    '[case9] a split whose one partition answers twice with no look',
-    () => {
-      const cwd = genTempDir({ slug: 'review-by-partitions-unseen' });
-      const seen: StepReviewInput[] = [];
-
-      when('[t0] the split runs', () => {
-        const run = useThen('it merges a fault section', async () => {
-          const runOneFake = asRunOneFake({ cwd, seen });
-          const spyErr = jest
-            .spyOn(console, 'error')
-            .mockImplementation(() => {});
-          const spyLog = jest
-            .spyOn(console, 'log')
-            .mockImplementation(() => {});
-          try {
-            const result = await stepReviewByPartitions(
-              {
-                review: {
-                  rules: 'rules/*.md',
-                  output: OUTPUT,
-                  focus: 'push',
-                  goal: 'exhaustive',
-                  partitions: ['src=src/**', 'docs=readme.md'],
-                },
-                partitions: [
-                  {
-                    name: 'src',
-                    globs: ['src/**'],
-                    common: [],
-                    narrow: ['src/a.ts'],
-                    commonGraded: [],
-                  },
-                  {
-                    name: 'docs',
-                    globs: ['readme.md'],
-                    common: [],
-                    narrow: ['readme.md'],
-                    commonGraded: [],
-                  },
-                ],
-                logDir: path.join(cwd, '.log/whole'),
-                clock: asClockOfTest(),
-                cwd,
-                route: ROUTE,
-              },
-              {
-                // the docs partition's brain shows no look on both asks
-                runOne: async (review) => {
-                  if (review.partition?.name === 'docs')
-                    throw new ReviewUnseenError({ asks: [] });
-                  return runOneFake(review);
-                },
-              },
-            );
-            return {
-              result,
-              merged: fs.readFileSync(path.join(cwd, OUTPUT), 'utf-8'),
-            };
-          } finally {
-            spyErr.mockRestore();
-            spyLog.mockRestore();
-          }
-        });
-
-        then(
-          '🔴 the unseen partition counts as one blocker beside its peer’s kept verdict, never as an approval',
-          () => {
-            expect(run.result.summary.blockersCount).toEqual(3);
-            expect(run.merged).toContain(
-              '# blocker.1 — this partition did not review',
-            );
-            expect(run.merged).toContain('the brain answered with naught seen');
-            // the remedy is the error's own: a host that skipped its look may look on a re-run
-            expect(run.merged).toContain('re-arrive to re-run this lane');
-            expect(run.merged).not.toContain('will not fix it');
-          },
-        );
-
-        then('the merged report matches the snapshot', () => {
-          expect(run.merged).toMatchSnapshot();
-        });
-      });
-    },
-  );
-
   /**
    * .what = runs a two-partition split whose every partition overflows alone
    * .why = the lane-wide refusal must read the same shape on a route run and a hand run, and
@@ -911,8 +822,8 @@ describe('stepReviewByPartitions', () => {
           expect(run.stdout).not.toMatch(/│ {2}├─ input: \d/);
           expect(run.stdout).not.toMatch(/│ {2}├─ cache\.(set|get): \d/);
           // the whole realized spend collapses into one row, so no token branch renders there
-          expect(run.stdout).toMatch(
-            /✨ metrics\.realized\n {3}├─ spend: unmeasured 🟡 the brain reported no usage — unknown, not \$0\n {3}├─ thought: — \(unmeasured\)\n {3}└─ time/,
+          expect(run.stdout).toContain(
+            '✨ metrics.realized\n   ├─ spend: unmeasured 🟡 the brain reported no usage — unknown, not $0\n   └─ time',
           );
         },
       );

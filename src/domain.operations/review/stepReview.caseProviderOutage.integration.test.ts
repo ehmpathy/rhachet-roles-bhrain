@@ -108,4 +108,62 @@ describe('stepReview — a provider outage', () => {
       });
     });
   });
+
+  /**
+   * .what = #972: every host the adapter tried reported 0 thought, so the adapter refuses
+   * .why = 🔴 the thought promise (rhachet-brains-openrouter#44) turns a host that did not
+   *        think into a host fault; when none is left, the ask rejects. that rejection must
+   *        reach the lane as a malfunction, and never as a tally of "0 blockers"
+   */
+  given('[case2] a review whose every host failed to think', () => {
+    const run = useBeforeAll(async () => {
+      const cwd = genTempDir({ slug: 'review-no-host-thought', git: true });
+      setOneFile({
+        at: path.join(cwd, 'rules/rule.name-the-actor.md'),
+        text: '# rule.name-the-actor\n\nname the actor, then the act.\n',
+      });
+      setOneFile({
+        at: path.join(cwd, 'src/paddleOut.ts'),
+        text: 'export const paddleOut = () => "the wave was caught";\n',
+      });
+
+      const brain = await genTestBrainContext({ brain: DEFAULT_TEST_BRAIN });
+      jest
+        .spyOn(brain.brain.choice, 'ask')
+        .mockRejectedValue(
+          new Error(
+            'no host kept the thought promise: PrimaLabs reported 0 thought tokens',
+          ),
+        );
+
+      const error = await getError(
+        stepReview(
+          {
+            rules: 'rules/**/*.md',
+            paths: 'src/**/*.ts',
+            output: path.join(cwd, 'review.md'),
+            focus: 'push',
+            goal: 'representative',
+            cwd,
+          },
+          { brain },
+        ),
+      );
+      return { error, cwd };
+    });
+
+    when('[t0] the run fails', () => {
+      then('🔴 it is a malfunction, with the adapter cause named', () => {
+        expect(run.error).toBeInstanceOf(ReviewBrainCallError);
+        expect(run.error.message).toContain('💥 MalfunctionError:');
+        expect(run.error.message).toContain('reported 0 thought tokens');
+      });
+
+      then('🔴 no review output reads as an approval', () => {
+        const at = path.join(run.cwd, 'review.md');
+        const text = fs.existsSync(at) ? fs.readFileSync(at, 'utf-8') : '';
+        expect(text).not.toContain('0 blockers');
+      });
+    });
+  });
 });

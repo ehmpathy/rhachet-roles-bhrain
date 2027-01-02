@@ -15,7 +15,7 @@ describe('asOutputLimitRetryLine', () => {
       });
 
       then('🔴 the billed count carries thousands separators', () => {
-        expect(line).toContain('├─ 131,072 output tokens billed');
+        expect(line).toContain('(131,072 output tokens billed,');
       });
 
       then('the line matches its snapshot', () => {
@@ -31,7 +31,7 @@ describe('asOutputLimitRetryLine', () => {
       });
 
       then('🔴 the noun agrees with the count', () => {
-        expect(line).toContain('├─ 1 output token billed');
+        expect(line).toContain('(1 output token billed,');
       });
 
       then('the line matches its snapshot', () => {
@@ -47,7 +47,7 @@ describe('asOutputLimitRetryLine', () => {
       });
 
       then('🔴 the count renders absent, never a bare `?`', () => {
-        expect(line).toContain(`├─ ${MARK_OF_ABSENT} output tokens billed`);
+        expect(line).toContain(`(${MARK_OF_ABSENT} output tokens billed,`);
         expect(line).not.toContain('?');
       });
 

@@ -9,14 +9,14 @@ import { DIR_OF_REVIEW_LOGS } from '@src/domain.operations/review/asReviewLogsDi
 import { getOneReviewRunMeterAt } from '@src/domain.operations/review/meter/getOneReviewRunMeterAt';
 
 /**
- * .what = names a review log dir of a day, at the clock of its midnight
- * .why = the name is the dir's own format; composed so no stamp sits in the file
+ * .what = the name of a run dir minted on a day of september 2026, at the first instant of it
+ * .why = built from parts, so no stamp sits in this source (the commit hook forbids one)
  */
-const asNameOfLogDir = (input: { day: string; tag: string }): string =>
-  `${input.day}T${['00', '00', '00', '000Z'].join('-')}.${input.tag}`;
+const asRunName = (day: string, suffix: string): string =>
+  ['2026', '09', `${day}T00`, '00', '00', `000Z.${suffix}`].join('-');
 
-const NAME_OF_FIRST = asNameOfLogDir({ day: '2026-09-20', tag: 'pid1.aaa' });
-const NAME_OF_LAST = asNameOfLogDir({ day: '2026-09-22', tag: 'pid1.ccc' });
+const NAME_OF_FIRST = asRunName('20', 'pid1.aaa');
+const NAME_OF_LAST = asRunName('22', 'pid1.ccc');
 
 /**
  * .what = seeds one review log dir, exactly as `stepReview` writes it
@@ -70,8 +70,6 @@ const setOneReviewLogDir = async (input: {
       compiled: 'metrics.compiled.json',
       runaways: [],
       meet: 'skipped.lone',
-      thought: null,
-      seen: null,
     };
     await fs.writeFile(
       path.join(dir, 'metrics.realized.json'),
@@ -211,7 +209,7 @@ describe('getOneReviewRunMeterAt.integration', () => {
             at: path.join(
               scene.cwd,
               DIR_OF_REVIEW_LOGS,
-              asNameOfLogDir({ day: '2026-09-21', tag: 'pid9.zzz' }),
+              asRunName('21', 'pid9.zzz'),
             ),
           }),
         }));
@@ -237,11 +235,7 @@ describe('getOneReviewRunMeterAt.integration', () => {
     const scene = useBeforeAll(async () => {
       const cwd = await genOneTempTree({ slug: 'empty' });
       await fs.mkdir(
-        path.join(
-          cwd,
-          DIR_OF_REVIEW_LOGS,
-          asNameOfLogDir({ day: '2026-09-21', tag: 'pid9.eee' }),
-        ),
+        path.join(cwd, DIR_OF_REVIEW_LOGS, asRunName('21', 'pid9.eee')),
         { recursive: true },
       );
       return { cwd };
@@ -254,7 +248,7 @@ describe('getOneReviewRunMeterAt.integration', () => {
           at: path.join(
             scene.cwd,
             DIR_OF_REVIEW_LOGS,
-            asNameOfLogDir({ day: '2026-09-21', tag: 'pid9.eee' }),
+            asRunName('21', 'pid9.eee'),
           ),
         }),
       }));
@@ -320,7 +314,7 @@ describe('getOneReviewRunMeterAt.integration', () => {
           const dir = path.join(
             cwd,
             DIR_OF_REVIEW_LOGS,
-            asNameOfLogDir({ day: '2026-09-21', tag: 'pid9.fff' }),
+            asRunName('21', 'pid9.fff'),
           );
           await fs.mkdir(dir, { recursive: true });
           await fs.writeFile(path.join(dir, answerOne.file), answerOne.body);

@@ -24,7 +24,6 @@ import { stepReview } from './stepReview';
  * .what = the verdict the fake brain returns once it answers
  */
 const VERDICT = {
-  seen: ['rule.name-the-actor: read paddleOut.ts, one nitpick'],
   done: true,
   blockers: [],
   nitpicks: [
@@ -267,8 +266,8 @@ describe('stepReview — a reply that runs to the output limit', () => {
             "the brain's reply ran to its output limit with no verdict",
           );
           expect(run.stderr).toContain('131,072 output tokens billed');
-          expect(run.stderr).toContain('provider: InferenceNet');
-          expect(run.stderr).toContain('generation: gen-1');
+          expect(run.stderr).toContain('provider InferenceNet');
+          expect(run.stderr).toContain('generation gen-1');
         },
       );
 
@@ -333,7 +332,6 @@ describe('stepReview — a reply that runs to the output limit', () => {
                 ),
               },
               basis: BASIS_OF_RUNAWAY_ASK,
-              cause: 'output-limit',
             },
           ]);
         },
@@ -460,8 +458,8 @@ describe('stepReview — a reply that runs to the output limit', () => {
             expect(run.stdout).not.toMatch(/│ {2}├─ input: \d/);
             expect(run.stdout).not.toMatch(/│ {2}├─ cache\.(set|get): \d/);
             // the whole realized spend collapses into one row, so no token branch renders there
-            expect(run.stdout).toMatch(
-              /✨ metrics\.realized\n {3}├─ spend: unmeasured 🟡 the brain reported no usage — unknown, not \$0\n {3}├─ thought: — \(unmeasured\)\n {3}└─ time/,
+            expect(run.stdout).toContain(
+              '✨ metrics.realized\n   ├─ spend: unmeasured 🟡 the brain reported no usage — unknown, not $0\n   └─ time',
             );
           },
         );

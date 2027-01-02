@@ -47,7 +47,6 @@ describe('asReviewRunMetricsRealizedOfAsks', () => {
         const folded = asReviewRunMetricsRealizedOfAsks({
           answered: ANSWERED,
           runaways: [],
-          unseen: [],
           faults: [],
           rates: RATES,
         });
@@ -64,7 +63,6 @@ describe('asReviewRunMetricsRealizedOfAsks', () => {
       runaways: [
         { provider: 'InferenceNet', generationId: 'gen-a', tokensOutput: 1000 },
       ],
-      unseen: [],
       faults: [],
       rates: RATES,
     });
@@ -90,7 +88,6 @@ describe('asReviewRunMetricsRealizedOfAsks', () => {
           asIsoPriceHuman('USD 0.003000'),
         );
         expect(folded.runaways[0]?.basis).toEqual(BASIS_OF_RUNAWAY_ASK);
-        expect(folded.runaways[0]?.cause).toEqual('output-limit');
         expect(folded.runaways[0]?.supply).toEqual({
           provider: 'InferenceNet',
           generationId: 'gen-a',
@@ -126,43 +123,7 @@ describe('asReviewRunMetricsRealizedOfAsks', () => {
     });
   });
 
-  given('[case3] one unseen ask with its output count reported', () => {
-    const folded = asReviewRunMetricsRealizedOfAsks({
-      answered: ANSWERED,
-      runaways: [],
-      unseen: [
-        {
-          evidence: {
-            provider: 'PrimaLabs',
-            generationId: 'gen-l',
-            tokensOutput: 17,
-          },
-          cause: 'unseen',
-        },
-      ],
-      faults: [],
-      rates: RATES,
-    });
-
-    when('[t0] the asks are folded', () => {
-      then('the unseen ask is billed and tagged with its own cause', () => {
-        expect(folded.runaways).toHaveLength(1);
-        expect(folded.runaways[0]?.cause).toEqual('unseen');
-        expect(folded.runaways[0]?.tokens.output).toEqual(17);
-        expect(folded.runaways[0]?.supply).toEqual({
-          provider: 'PrimaLabs',
-          generationId: 'gen-l',
-        });
-      });
-
-      then('the totals bill both asks', () => {
-        expect(folded.realized.tokens.output).toEqual(50 + 17);
-        expect(folded.unmeasured).toEqual(0);
-      });
-    });
-  });
-
-  given('[case4] a runaway ask whose output count was not reported', () => {
+  given('[case3] a runaway ask whose output count was not reported', () => {
     when('[t0] the asks are folded', () => {
       then(
         'it is counted as unmeasured, so the caller can refuse a low total',
@@ -172,7 +133,6 @@ describe('asReviewRunMetricsRealizedOfAsks', () => {
             runaways: [
               { provider: null, generationId: null, tokensOutput: null },
             ],
-            unseen: [],
             faults: [],
             rates: RATES,
           });
@@ -184,7 +144,7 @@ describe('asReviewRunMetricsRealizedOfAsks', () => {
   });
 
   given(
-    '[case5] a socket drop the transient retry swallowed before the answer',
+    '[case4] a socket drop the transient retry swallowed before the answer',
     () => {
       when('[t0] the asks are folded', () => {
         then(
@@ -193,7 +153,6 @@ describe('asReviewRunMetricsRealizedOfAsks', () => {
             const folded = asReviewRunMetricsRealizedOfAsks({
               answered: ANSWERED,
               runaways: [],
-              unseen: [],
               faults: [
                 {
                   error: Object.assign(new Error('terminated'), {
@@ -211,14 +170,13 @@ describe('asReviewRunMetricsRealizedOfAsks', () => {
   );
 
   given(
-    '[case6] a refusal the transient retry swallowed before the answer',
+    '[case5] a refusal the transient retry swallowed before the answer',
     () => {
       when('[t0] the asks are folded', () => {
         then('it stays measured — no brain billed a refusal', () => {
           const folded = asReviewRunMetricsRealizedOfAsks({
             answered: ANSWERED,
             runaways: [],
-            unseen: [],
             faults: [
               {
                 error: Object.assign(new BadRequestError('429 rate limited'), {

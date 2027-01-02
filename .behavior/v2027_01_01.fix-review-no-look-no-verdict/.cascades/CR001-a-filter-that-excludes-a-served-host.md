@@ -1,7 +1,7 @@
 ---
 from: self
 repo: ehmpathy/rhachet-brains-openrouter
-task: null
+task: ehmpathy/rhachet-brains-openrouter#44
 ---
 # what is owed
 

@@ -15,7 +15,6 @@ import { stepReview } from './stepReview';
  * .what = the verdict the fake brain returns once it answers
  */
 const VERDICT = {
-  seen: ['rule.name-the-actor: read paddleOut.ts, it is met'],
   done: true,
   blockers: [],
   nitpicks: [],

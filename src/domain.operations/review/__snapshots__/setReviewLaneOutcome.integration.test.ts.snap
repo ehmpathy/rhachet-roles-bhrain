@@ -7,7 +7,6 @@ exports[`setReviewLaneOutcome given: [case1] a lane whose spend was measured whe
    │  ├─ cache.set: 200
    │  ├─ cache.get: 3,000
    │  ├─ output: 400
-   │  ├─ thought: — (host does not tell)
    │  └─ total: 4,600
    ├─ cost
    │  └─ total: $0.019
@@ -17,7 +16,7 @@ exports[`setReviewLaneOutcome given: [case1] a lane whose spend was measured whe
 🦉 needs your talons
 
 🔍 review
-   ├─ logs: .log/bhrain/review/[time]
+   ├─ logs: .log/bhrain/review/STAMP-00-000Z
    ├─ review: .reviews/peer/report.md
    └─ summary
       ├─ 1 blocker 🔴
@@ -27,14 +26,13 @@ exports[`setReviewLaneOutcome given: [case1] a lane whose spend was measured whe
 exports[`setReviewLaneOutcome given: [case2] a lane whose spend was unmeasured when: [t0] the lane ends then: the tally matches its snapshot 1`] = `
 "✨ metrics.realized
    ├─ spend: unmeasured 🟡 the brain reported no usage — unknown, not $0
-   ├─ thought: — (unmeasured)
    └─ time
       └─ total: 7s
 
 🦉 not even a vole
 
 🔍 review
-   ├─ logs: .log/bhrain/review/[time-next]
+   ├─ logs: .log/bhrain/review/STAMP-01-000Z
    ├─ review: .reviews/peer/report.md
    └─ summary
       ├─ 0 blockers

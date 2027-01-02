@@ -28,7 +28,10 @@ const runWithStdout = async (
 describe('setReviewLaneOutcome', () => {
   given('[case1] a lane whose spend was measured', () => {
     const cwd = genTempDir({ slug: 'lane-outcome-measured' });
-    const logDir = path.join(cwd, '.log/bhrain/review/[time]');
+    const logDir = path.join(
+      cwd,
+      '.log/bhrain/review/STAMP-00-000Z',
+    );
 
     when('[t0] the lane ends', () => {
       const result = useThen('it writes and emits', async () =>
@@ -53,8 +56,6 @@ describe('setReviewLaneOutcome', () => {
               total: asIsoPriceHuman('$0.019'),
             },
             time: { seconds: 42 },
-            thought: null,
-            seen: null,
           },
         }),
       );
@@ -67,7 +68,7 @@ describe('setReviewLaneOutcome', () => {
         expect(written).toEqual(
           genReviewFileHeader({
             paths: {
-              logsRelative: '.log/bhrain/review/[time]',
+              logsRelative: '.log/bhrain/review/STAMP-00-000Z',
               reviewRelative: '.reviews/peer/report.md',
             },
             summary: { blockersCount: 1, nitpicksCount: 2 },
@@ -92,7 +93,10 @@ describe('setReviewLaneOutcome', () => {
 
   given('[case2] a lane whose spend was unmeasured', () => {
     const cwd = genTempDir({ slug: 'lane-outcome-unmeasured' });
-    const logDir = path.join(cwd, '.log/bhrain/review/[time-next]');
+    const logDir = path.join(
+      cwd,
+      '.log/bhrain/review/STAMP-01-000Z',
+    );
 
     when('[t0] the lane ends', () => {
       const result = useThen('it writes and emits', async () =>
@@ -102,13 +106,7 @@ describe('setReviewLaneOutcome', () => {
           logDir,
           body: '',
           summary: { blockersCount: 0, nitpicksCount: 0 },
-          realized: {
-            tokens: null,
-            cost: null,
-            time: { seconds: 7 },
-            thought: null,
-            seen: null,
-          },
+          realized: { tokens: null, cost: null, time: { seconds: 7 } },
         }),
       );
 

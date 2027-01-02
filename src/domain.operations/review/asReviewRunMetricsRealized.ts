@@ -18,7 +18,7 @@ export const asReviewRunMetricsRealized = (input: {
   time: ReviewRunMetricsRealized['time'];
 }): Omit<
   ReviewRunMetricsRealized,
-  'compiled' | 'supply' | 'runaways' | 'meet' | 'thought' | 'seen'
+  'compiled' | 'supply' | 'runaways' | 'meet'
 > => {
   // 🔴 the annotation is the LINK to the read side — an inferred literal here
   // let a rename change the json keys with no compile error anywhere

@@ -166,11 +166,6 @@ change. the real `0/0` counts (never a faked abstain) keep `rule.forbid.failhide
 | `0 blockers` + `0 nitpicks` | detected, clean | approved |
 | `3 blockers` + `1 nitpick` | detected, issues | rejected (blocks per thresholds) |
 | only one dimension, or none | undetected | `💥 malfunction` (blocks) |
-| `0 blockers` + `0 nitpicks`, and no look | a count with no look | asked once more; a second answer with no look = `💥 malfunction` (blocks) |
-
-## .no look, no verdict
-
-`rhx review` asks each rubric for a `look`: one line per rule that says which rule and what was seen, in words. a line counts with at least 3 words; dots, a bare "ok", or one line said again count as no line. an empty verdict with fewer look lines than `min(rules, 2)` and under 256 output tokens is lookless. a host that reports 0 thought on an empty verdict is asked once more too, on the twin slug, which meets another host first; where no twin exists, the first answer is kept. a lookless lane is never counted as approved; a lane whose second answer also has no look is a `💥 malfunction`.
 
 ## .enforcement
 

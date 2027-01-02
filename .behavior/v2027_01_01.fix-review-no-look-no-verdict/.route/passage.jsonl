@@ -658,3 +658,4 @@
 {"stone":"7.3.release","status":"inflight","reason":"inflight: the approval of pull 973; nothing is sent or released before it"}
 {"stone":"7.3.release","status":"inflight","reason":"inflight: the approval of pull 973; nothing is sent or released before it"}
 {"stone":"7.3.release","status":"inflight","reason":"inflight: the approval of pull 973; nothing is sent or released before it"}
+{"stone":"7.3.release","status":"inflight","reason":"inflight: the approval of pull 973 after the commander review changes (seen, no stdout line, treestruct error); nothing is sent or released before it"}

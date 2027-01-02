@@ -12,19 +12,14 @@ import { stepReview } from './stepReview';
 /**
  * .what = the verdict the fake brain returns, the same on every ask
  */
-const VERDICT = {
-  seen: ['read the files, each rule is met'],
-  done: true,
-  blockers: [],
-  nitpicks: [],
-};
+const VERDICT = { done: true, blockers: [], nitpicks: [] };
 
 /**
  * .what = the metrics the fake brain reports, the same on every ask
  */
 const METRICS = {
   size: {
-    tokens: { input: 100, output: 300, cache: { get: 0, set: 0 } },
+    tokens: { input: 100, output: 10, cache: { get: 0, set: 0 } },
     chars: { input: 400, output: 40, cache: { get: 0, set: 0 } },
   },
   cost: {

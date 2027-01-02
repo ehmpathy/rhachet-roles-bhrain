@@ -65,7 +65,6 @@ export const setReviewLaneOutcome = async (input: {
       tokens: asReviewOutputTokensOfRealized({
         tokens: input.realized.tokens,
       }),
-      thought: input.realized.thought,
       cost: { total: input.realized.cost?.total ?? null },
       time: { total: asDurationInWords(input.realized.time) },
       paths,

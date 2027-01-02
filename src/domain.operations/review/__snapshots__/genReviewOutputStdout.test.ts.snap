@@ -7,7 +7,6 @@ exports[`genReviewOutputStdout given: [case1] all good - no issues when: [t0] ge
    │  ├─ cache.set: 0
    │  ├─ cache.get: 192
    │  ├─ output: 17
-   │  ├─ thought: — (host does not tell)
    │  └─ total: 2,469
    ├─ cost
    │  └─ total: $0.000481
@@ -17,7 +16,7 @@ exports[`genReviewOutputStdout given: [case1] all good - no issues when: [t0] ge
 🦉 not even a vole
 
 🔍 review
-   ├─ logs: .log/bhrain/review/[time]
+   ├─ logs: .log/bhrain/review/STAMP
    ├─ review: review-output.md
    └─ summary
       ├─ 0 blockers
@@ -32,7 +31,6 @@ exports[`genReviewOutputStdout given: [case2] blockers only when: [t0] single bl
    │  ├─ cache.set: 100
    │  ├─ cache.get: 0
    │  ├─ output: 250
-   │  ├─ thought: — (host does not tell)
    │  └─ total: 3,350
    ├─ cost
    │  └─ total: $0.001234
@@ -42,7 +40,7 @@ exports[`genReviewOutputStdout given: [case2] blockers only when: [t0] single bl
 🦉 needs your talons
 
 🔍 review
-   ├─ logs: .log/bhrain/review/[time]
+   ├─ logs: .log/bhrain/review/STAMP
    ├─ review: review-output.md
    └─ summary
       ├─ 1 blocker 🔴
@@ -56,7 +54,6 @@ exports[`genReviewOutputStdout given: [case2] blockers only when: [t1] multiple 
    │  ├─ cache.set: 100
    │  ├─ cache.get: 0
    │  ├─ output: 500
-   │  ├─ thought: — (host does not tell)
    │  └─ total: 3,600
    ├─ cost
    │  └─ total: $0.002500
@@ -66,7 +63,7 @@ exports[`genReviewOutputStdout given: [case2] blockers only when: [t1] multiple 
 🦉 needs your talons
 
 🔍 review
-   ├─ logs: .log/bhrain/review/[time]
+   ├─ logs: .log/bhrain/review/STAMP
    ├─ review: review-output.md
    └─ summary
       ├─ 3 blockers 🔴
@@ -80,7 +77,6 @@ exports[`genReviewOutputStdout given: [case3] nitpicks only when: [t0] single ni
    │  ├─ cache.set: 0
    │  ├─ cache.get: 500
    │  ├─ output: 100
-   │  ├─ thought: — (host does not tell)
    │  └─ total: 2,600
    ├─ cost
    │  └─ total: $0.000800
@@ -90,7 +86,7 @@ exports[`genReviewOutputStdout given: [case3] nitpicks only when: [t0] single ni
 🦉 just a few hoots
 
 🔍 review
-   ├─ logs: .log/bhrain/review/[time]
+   ├─ logs: .log/bhrain/review/STAMP
    ├─ review: output.md
    └─ summary
       ├─ 0 blockers
@@ -104,7 +100,6 @@ exports[`genReviewOutputStdout given: [case3] nitpicks only when: [t1] multiple 
    │  ├─ cache.set: 0
    │  ├─ cache.get: 500
    │  ├─ output: 200
-   │  ├─ thought: — (host does not tell)
    │  └─ total: 2,700
    ├─ cost
    │  └─ total: $0.001000
@@ -114,7 +109,7 @@ exports[`genReviewOutputStdout given: [case3] nitpicks only when: [t1] multiple 
 🦉 just a few hoots
 
 🔍 review
-   ├─ logs: .log/bhrain/review/[time]
+   ├─ logs: .log/bhrain/review/STAMP
    ├─ review: output.md
    └─ summary
       ├─ 0 blockers
@@ -128,7 +123,6 @@ exports[`genReviewOutputStdout given: [case4] both blockers and nitpicks when: [
    │  ├─ cache.set: 200
    │  ├─ cache.get: 100
    │  ├─ output: 800
-   │  ├─ thought: — (host does not tell)
    │  └─ total: 5,100
    ├─ cost
    │  └─ total: $0.005000
@@ -138,7 +132,7 @@ exports[`genReviewOutputStdout given: [case4] both blockers and nitpicks when: [
 🦉 needs your talons
 
 🔍 review
-   ├─ logs: .log/bhrain/review/[time]
+   ├─ logs: .log/bhrain/review/STAMP
    ├─ review: full-review.md
    └─ summary
       ├─ 2 blockers 🔴
@@ -152,7 +146,6 @@ exports[`genReviewOutputStdout given: [case5] large token counts when: [t0] numb
    │  ├─ cache.set: 50,000
    │  ├─ cache.get: 25,000
    │  ├─ output: 5,000
-   │  ├─ thought: — (host does not tell)
    │  └─ total: 205,000
    ├─ cost
    │  └─ total: $0.150000
@@ -162,7 +155,7 @@ exports[`genReviewOutputStdout given: [case5] large token counts when: [t0] numb
 🦉 needs your talons
 
 🔍 review
-   ├─ logs: .log/bhrain/review/[time]
+   ├─ logs: .log/bhrain/review/STAMP
    ├─ review: large-review.md
    └─ summary
       ├─ 10 blockers 🔴
@@ -172,14 +165,13 @@ exports[`genReviewOutputStdout given: [case5] large token counts when: [t0] numb
 exports[`genReviewOutputStdout given: [case6] a run whose spend is unmeasured when: [t0] the run returns no tokens and no cost then: matches snapshot 1`] = `
 "✨ metrics.realized
    ├─ spend: unmeasured 🟡 the brain reported no usage — unknown, not $0
-   ├─ thought: — (unmeasured)
    └─ time
       └─ total: 1s
 
 🦉 just a few hoots
 
 🔍 review
-   ├─ logs: .log/bhrain/review/[time]
+   ├─ logs: .log/bhrain/review/STAMP
    ├─ review: review.md
    └─ summary
       ├─ 0 blockers
@@ -193,7 +185,6 @@ exports[`genReviewOutputStdout given: [case7] a run whose spend is PARTLY unmeas
    │  ├─ cache.set: 0
    │  ├─ cache.get: 4,800
    │  ├─ output: —
-   │  ├─ thought: — (host does not tell)
    │  ├─ total: —
    │  └─ — = unmeasured, not zero
    ├─ cost
@@ -205,99 +196,10 @@ exports[`genReviewOutputStdout given: [case7] a run whose spend is PARTLY unmeas
 🦉 not even a vole
 
 🔍 review
-   ├─ logs: .log/bhrain/review/[time]
+   ├─ logs: .log/bhrain/review/STAMP
    ├─ review: review.md
    └─ summary
       ├─ 0 blockers
       ├─ 0 nitpicks
       └─ all good 👍"
-`;
-
-exports[`genReviewOutputStdout given: [case11] the record of thought (#972) when: [t0] a thinker reports its thought then: matches snapshot 1`] = `
-"✨ metrics.realized
-   ├─ tokens
-   │  ├─ input: 41,380
-   │  ├─ cache.set: 0
-   │  ├─ cache.get: 38,912
-   │  ├─ output: 3,204
-   │  ├─ thought: 2,871
-   │  └─ total: 83,496
-   ├─ cost
-   │  └─ total: $0.004127
-   └─ time
-      └─ total: 48s
-
-🦉 needs your talons
-
-🔍 review
-   ├─ logs: .log/bhrain/review/[time]
-   ├─ review: review.md
-   └─ summary
-      ├─ 1 blocker 🔴
-      └─ 0 nitpicks"
-`;
-
-exports[`genReviewOutputStdout given: [case11] the record of thought (#972) when: [t1] a bare host reports no thought then: matches snapshot 1`] = `
-"✨ metrics.realized
-   ├─ tokens
-   │  ├─ input: 41,380
-   │  ├─ cache.set: 0
-   │  ├─ cache.get: 38,912
-   │  ├─ output: 3,204
-   │  ├─ thought: — (host does not tell)
-   │  └─ total: 83,496
-   ├─ cost
-   │  └─ total: $0.004127
-   └─ time
-      └─ total: 48s
-
-🦉 needs your talons
-
-🔍 review
-   ├─ logs: .log/bhrain/review/[time]
-   ├─ review: review.md
-   └─ summary
-      ├─ 1 blocker 🔴
-      └─ 0 nitpicks"
-`;
-
-exports[`genReviewOutputStdout given: [case11] the record of thought (#972) when: [t3] the spend is unmeasured, and the host reported its thought then: matches snapshot 1`] = `
-"✨ metrics.realized
-   ├─ spend: unmeasured 🟡 the brain reported no usage — unknown, not $0
-   ├─ thought: 2,871
-   └─ time
-      └─ total: 48s
-
-🦉 needs your talons
-
-🔍 review
-   ├─ logs: .log/bhrain/review/[time]
-   ├─ review: review.md
-   └─ summary
-      ├─ 1 blocker 🔴
-      └─ 0 nitpicks"
-`;
-
-exports[`genReviewOutputStdout given: [case11] the record of thought (#972) when: [t4] a host reports a thought of zero then: matches snapshot 1`] = `
-"✨ metrics.realized
-   ├─ tokens
-   │  ├─ input: 41,380
-   │  ├─ cache.set: 0
-   │  ├─ cache.get: 38,912
-   │  ├─ output: 3,204
-   │  ├─ thought: 0
-   │  └─ total: 83,496
-   ├─ cost
-   │  └─ total: $0.004127
-   └─ time
-      └─ total: 48s
-
-🦉 needs your talons
-
-🔍 review
-   ├─ logs: .log/bhrain/review/[time]
-   ├─ review: review.md
-   └─ summary
-      ├─ 1 blocker 🔴
-      └─ 0 nitpicks"
 `;

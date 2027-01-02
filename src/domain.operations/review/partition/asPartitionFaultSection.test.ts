@@ -4,7 +4,6 @@ import { given, then, when } from 'test-fns';
 import { ReviewBrainCallError } from '@src/domain.operations/review/ReviewBrainCallError';
 import { ReviewOverflowRefusedError } from '@src/domain.operations/review/ReviewOverflowRefusedError';
 import { ReviewTimeoutError } from '@src/domain.operations/review/ReviewTimeoutError';
-import { ReviewUnseenError } from '@src/domain.operations/review/ReviewUnseenError';
 
 import { asPartitionFaultSection } from './asPartitionFaultSection';
 
@@ -47,28 +46,7 @@ describe('asPartitionFaultSection', () => {
     });
   });
 
-  given('[case2] a host that answered twice with no look', () => {
-    when('[t0] the section renders', () => {
-      const error = new ReviewUnseenError({ asks: [] });
-      const section = asPartitionFaultSection({
-        error,
-        faults: [{ error }],
-        partitionsTotal: 2,
-        route: ROUTE,
-      });
-
-      then('it advises a re-run, as the error hint does', () => {
-        expect(section).toContain('re-arrive to re-run this lane');
-        expect(section).not.toContain('will not fix it');
-      });
-
-      then('it matches snapshot', () => {
-        expect(section).toMatchSnapshot();
-      });
-    });
-  });
-
-  given('[case3] one partition of two refuses on an overflow', () => {
+  given('[case2] one partition of two refuses on an overflow', () => {
     when('[t0] the section renders', () => {
       const error = asOverflow();
       const section = asPartitionFaultSection({
@@ -107,7 +85,7 @@ describe('asPartitionFaultSection', () => {
     });
   });
 
-  given('[case4] every partition refuses on the same overflow', () => {
+  given('[case3] every partition refuses on the same overflow', () => {
     when('[t0] the section renders', () => {
       const faults = [{ error: asOverflow() }, { error: asOverflow() }];
       const section = asPartitionFaultSection({
@@ -141,7 +119,7 @@ describe('asPartitionFaultSection', () => {
     });
   });
 
-  given('[case5] every partition refuses, on two different constraints', () => {
+  given('[case4] every partition refuses, on two different constraints', () => {
     when('[t0] the section renders', () => {
       const faults = [
         { error: asOverflow() },
@@ -177,7 +155,7 @@ describe('asPartitionFaultSection', () => {
 
   // .note = clamp: the overflow was once read off the message, so a reword at the throw site
   //         would silently drop the partition fix. the narrow is on the TYPE
-  given('[case6] a plain refusal whose message reads like an overflow', () => {
+  given('[case5] a plain refusal whose message reads like an overflow', () => {
     when('[t0] the section renders', () => {
       const error = new BadRequestError('prompt exceeds 75% of context window');
       const section = asPartitionFaultSection({
@@ -209,7 +187,7 @@ describe('asPartitionFaultSection', () => {
 
   // .note = clamp: a buffer overrun of our own git read was once told "the fault is transient,
   //         so re-arrive" — a re-arrive repeats it exactly. only the brain side is transient
-  given('[case7] a malfunction of the review itself (a buffer overrun)', () => {
+  given('[case6] a malfunction of the review itself (a buffer overrun)', () => {
     when('[t0] the section renders', () => {
       const error = Object.assign(new Error('spawnSync /bin/sh ENOBUFS'), {
         code: 'ENOBUFS',
@@ -246,7 +224,7 @@ describe('asPartitionFaultSection', () => {
     });
   });
 
-  given('[case8] a raw dropped socket from the brain', () => {
+  given('[case7] a raw dropped socket from the brain', () => {
     when('[t0] the section renders', () => {
       const error = Object.assign(new Error('socket hang up'), {
         code: 'ECONNRESET',
@@ -271,7 +249,7 @@ describe('asPartitionFaultSection', () => {
     });
   });
 
-  given('[case9] a brain call that overran its deadline', () => {
+  given('[case8] a brain call that overran its deadline', () => {
     when('[t0] the section renders', () => {
       const error = new ReviewTimeoutError({ timeoutMs: 60_000 });
       const section = asPartitionFaultSection({
@@ -295,7 +273,7 @@ describe('asPartitionFaultSection', () => {
 
   // .note = clamp: a hand run (`rhx review --partition ...`, no route bound) was once told to
   //         re-arrive and to declare its set on a route guard — both dead ends with no route
-  given('[case10] a hand run, with no route bound', () => {
+  given('[case9] a hand run, with no route bound', () => {
     when('[t0] a transient fault renders', () => {
       const error = new ReviewBrainCallError({
         error: new Error('terminated'),

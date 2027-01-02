@@ -39,13 +39,6 @@ export const genReviewOutputStdout = (input: {
      */
     total: number | null;
   };
-  /**
-   * the output tokens that went to thought — a count, or null where the host does not tell
-   *
-   * .note = null renders `host does not tell`, never `0`: a host that reports no thought count
-   *         and a host that spent zero tokens on thought are different facts
-   */
-  thought: number | null;
   cost: {
     /**
      * null where the spend is unmeasured — it renders absent, never as a number
@@ -99,7 +92,7 @@ export const genReviewOutputStdout = (input: {
 
   return `
 ✨ metrics.realized
-${asSpendLines({ tokens: input.tokens, thought: input.thought, cost: input.cost }).join('\n')}
+${asSpendLines({ tokens: input.tokens, cost: input.cost }).join('\n')}
    └─ time
       └─ total: ${input.time.total}
 
@@ -162,7 +155,6 @@ const asSpendLines = (input: {
     output: number | null;
     total: number | null;
   };
-  thought: number | null;
   cost: { total: string | null };
 }): string[] => {
   // collapse to one row where every figure is absent
@@ -176,13 +168,7 @@ const asSpendLines = (input: {
   const isSpendUnmeasured =
     figuresOfTokens.every((figure) => figure === null) &&
     input.cost.total === null;
-  // the thought is spend, so a run arrives here with it null (`setMetricsRealizedOrUnmeasured`), and the renderer prints what it is given
-  if (isSpendUnmeasured)
-    return [
-      `   ├─ ${LINE_OF_SPEND_UNMEASURED}`,
-      // a null here names the run's unmeasured spend, never a host that does not tell
-      `   ├─ thought: ${asTokenCountOrNull({ of: input.thought }) ?? `${MARK_OF_ABSENT} (unmeasured)`}`,
-    ];
+  if (isSpendUnmeasured) return [`   ├─ ${LINE_OF_SPEND_UNMEASURED}`];
 
   // otherwise render each branch, its absent figures keyed once
   return [
@@ -206,12 +192,6 @@ const asSpendLines = (input: {
           figure: asTokenCountOrNull({ of: input.tokens.output }),
         },
         {
-          // 🔴 an unreported count is not an unmeasured spend: it renders its own words, so the
-          //    branch's `unmeasured, not zero` key never fires for a host that just does not tell
-          label: 'thought',
-          figure: asThoughtFigure({ thought: input.thought }),
-        },
-        {
           label: 'total',
           figure: asTokenCountOrNull({ of: input.tokens.total }),
         },
@@ -223,15 +203,6 @@ const asSpendLines = (input: {
     }),
   ];
 };
-
-/**
- * .what = the thought figure: the count at full precision, or the words of a host that does not tell
- * .why = one statement of the fallback, so a branch that lacks spend and a branch that has it
- *        read an unreported thought the same way
- */
-const asThoughtFigure = (input: { thought: number | null }): string =>
-  asTokenCountOrNull({ of: input.thought }) ??
-  `${MARK_OF_ABSENT} (host does not tell)`;
 
 /**
  * .what = a token count at full precision, or null where unmeasured

@@ -31,30 +31,5 @@ export const asReviewRunSupplyOfAnswer = (input: {
     'generationId' in supply && typeof supply.generationId === 'string'
       ? supply.generationId
       : null;
-  const endpoint = asEndpointOfServe({
-    attempts: 'attempts' in supply ? supply.attempts : null,
-  });
-  return endpoint === null
-    ? { provider, generationId }
-    : { provider, generationId, endpoint };
-};
-
-/**
- * .what = the tag of the hop that served, from the floor walk
- */
-const asEndpointOfServe = (input: { attempts: unknown }): string | null => {
-  if (!Array.isArray(input.attempts)) return null;
-  const served = input.attempts.filter(
-    (hop: unknown) =>
-      typeof hop === 'object' &&
-      hop !== null &&
-      'outcome' in hop &&
-      hop.outcome === 'served' &&
-      'tag' in hop &&
-      typeof hop.tag === 'string',
-  );
-  const last: unknown = served[served.length - 1];
-  if (typeof last !== 'object' || last === null || !('tag' in last))
-    return null;
-  return typeof last.tag === 'string' ? last.tag : null;
+  return { provider, generationId };
 };

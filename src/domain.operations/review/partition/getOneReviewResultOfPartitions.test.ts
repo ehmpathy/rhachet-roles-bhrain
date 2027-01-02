@@ -2,7 +2,6 @@ import { BadRequestError } from 'helpful-errors';
 import { asIsoPriceHuman } from 'iso-price';
 import { given, then, when } from 'test-fns';
 
-import type { ReviewRunSeen } from '@src/domain.objects/Reviewer/ReviewRunMetricsRealized';
 import { ReviewTimeoutError } from '@src/domain.operations/review/ReviewTimeoutError';
 import type { StepReviewResult } from '@src/domain.operations/review/StepReviewResult';
 
@@ -17,10 +16,6 @@ const asResult = (input: {
   /** null where the run's spend is unmeasured */
   costTotal: string | null;
   seconds: number;
-  /** the thought tokens of the run, or null where its host does not tell */
-  thought?: number | null;
-  /** the look lines the run wrote beside the lines it owed, or null */
-  seen?: ReviewRunSeen | null;
 }): StepReviewResult => ({
   outcome: 'reviewed',
   review: { formatted: '' },
@@ -60,103 +55,11 @@ const asResult = (input: {
               total: asIsoPriceHuman(input.costTotal),
             },
       time: { seconds: input.seconds },
-      thought: input.thought ?? null,
-      seen: input.seen ?? null,
     },
   },
 });
 
 describe('getOneReviewResultOfPartitions', () => {
-  given('[case0] partitions whose hosts tell their thought and look', () => {
-    const base = { windowPercent: 50, costTotal: 'USD 0.10', seconds: 10 };
-
-    when('[t0] every partition tells its thought', () => {
-      const merged = getOneReviewResultOfPartitions({
-        results: [
-          asResult({
-            ...base,
-            blockersCount: 0,
-            thought: 300,
-            seen: { lines: 2, owed: 3 },
-          }),
-          asResult({
-            ...base,
-            blockersCount: 0,
-            thought: 500,
-            seen: { lines: 3, owed: 3 },
-          }),
-        ],
-        primed: null,
-        faults: { ofPour: [], ofSpend: [] },
-      });
-
-      then('the thought sums', () => {
-        expect(merged.metrics.realized.thought).toEqual(800);
-      });
-      then('the look lines and the lines owed each sum', () => {
-        expect(merged.metrics.realized.seen).toEqual({ lines: 5, owed: 6 });
-      });
-    });
-
-    when('[t1] one partition host does not tell its thought', () => {
-      const merged = getOneReviewResultOfPartitions({
-        results: [
-          asResult({ ...base, blockersCount: 0, thought: 300 }),
-          asResult({ ...base, blockersCount: 0, thought: null }),
-        ],
-        primed: null,
-        faults: { ofPour: [], ofSpend: [] },
-      });
-
-      then(
-        '🔴 the lane thought is null, never a low sum over the hosts that told',
-        () => {
-          expect(merged.metrics.realized.thought).toEqual(null);
-        },
-      );
-    });
-
-    when('[t2] one partition reports a look and one does not', () => {
-      const merged = getOneReviewResultOfPartitions({
-        results: [
-          asResult({
-            ...base,
-            blockersCount: 0,
-            seen: { lines: 2, owed: 2 },
-          }),
-          asResult({ ...base, blockersCount: 0, seen: null }),
-        ],
-        primed: null,
-        faults: { ofPour: [], ofSpend: [] },
-      });
-
-      then('the lane look is null, as the lane thought is', () => {
-        expect(merged.metrics.realized.seen).toEqual(null);
-      });
-    });
-
-    when('[t3] every partition looked, and one more partition failed', () => {
-      const merged = getOneReviewResultOfPartitions({
-        results: [
-          asResult({
-            ...base,
-            blockersCount: 0,
-            seen: { lines: 2, owed: 2 },
-          }),
-        ],
-        primed: null,
-        faults: {
-          ofPour: [{ error: new ReviewTimeoutError({ timeoutMs: 1000 }) }],
-          ofSpend: [],
-        },
-      });
-
-      then('the look is null: the failed partition owed lines too', () => {
-        expect(merged.metrics.realized.seen).toEqual(null);
-      });
-    });
-  });
-
   given('[case1] two partitions of one lane', () => {
     const merged = getOneReviewResultOfPartitions({
       results: [
@@ -365,14 +268,12 @@ describe('getOneReviewResultOfPartitions', () => {
             windowPercent: 60,
             costTotal: 'USD 0.04',
             seconds: 30,
-            thought: 300,
           }),
           asResult({
             blockersCount: 0,
             windowPercent: 45,
             costTotal: 'USD 0.04',
             seconds: 45,
-            thought: 400,
           }),
         ],
         primed: null,
@@ -386,12 +287,6 @@ describe('getOneReviewResultOfPartitions', () => {
         then('the partition that timed out counts as one blocker', () => {
           expect(merged.summary.blockersCount).toEqual(1);
         });
-        then(
-          '🔴 the lane thought is unknown, as the spend is — never the 700 of the two that returned',
-          () => {
-            expect(merged.metrics.realized.thought).toEqual(null);
-          },
-        );
         then(
           '🔴 the lane cost is unknown — never the $0.08 of the two that returned, which would read low',
           () => {

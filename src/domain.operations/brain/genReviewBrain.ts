@@ -1,4 +1,4 @@
-import type { BrainAtom, BrainChoice, BrainRepl, ContextBrain } from 'rhachet';
+import type { BrainChoice, ContextBrain } from 'rhachet';
 
 import { asBrainLookupFault } from '@src/domain.operations/brain/asBrainLookupFault';
 import { CREDS_OF_REVIEW_BRAIN } from '@src/domain.operations/brain/CREDS_OF_REVIEW_BRAIN';
@@ -22,21 +22,14 @@ import { CREDS_OF_REVIEW_BRAIN } from '@src/domain.operations/brain/CREDS_OF_REV
  */
 export const genReviewBrain = async (input: {
   choice: string;
-  creds?: { keyrack: { owner: string; env: 'test' | 'prep' | 'prod' } };
-  /** a test door: the atoms to register, so a test needs no peer to have registered them */
-  brains?: { atoms: BrainAtom[]; repls: BrainRepl[] };
 }): Promise<{ brain: ContextBrain<BrainChoice> }> => {
-  // boot it under the one creds every review brain shares, unless a test names its own env
+  // boot it under the one creds every review brain shares
   const { genContextBrain } = await import('rhachet/brains');
-  try {
-    // awaited in a try, since a call with named atoms answers without a promise
-    const brain = await genContextBrain({
-      ...(input.brains ? { brains: input.brains } : {}),
-      choice: input.choice,
-      creds: input.creds ?? CREDS_OF_REVIEW_BRAIN,
-    });
-    return { brain };
-  } catch (error: unknown) {
+  const brain = await genContextBrain({
+    choice: input.choice,
+    creds: CREDS_OF_REVIEW_BRAIN,
+  }).catch((error: unknown) => {
     throw asBrainLookupFault({ error, choice: input.choice });
-  }
+  });
+  return { brain };
 };

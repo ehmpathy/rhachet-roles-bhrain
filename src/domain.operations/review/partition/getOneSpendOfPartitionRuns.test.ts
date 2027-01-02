@@ -34,8 +34,6 @@ const asRunOfSpend = (input: {
               total: asIsoPriceHuman(input.total),
             },
       time: { seconds: 1 },
-      thought: null,
-      seen: null,
     },
   },
 });

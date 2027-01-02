@@ -1,11 +1,8 @@
 import { asIsoPriceHuman, priceMultiply, priceSum } from 'iso-price';
-import { type IsoDuration, toMilliseconds } from 'iso-time';
 import type { BrainSpec } from 'rhachet/brains';
 
 import {
   BASIS_OF_RUNAWAY_ASK,
-  type ReviewRunAskCause,
-  type ReviewRunAskCauseOfRetry,
   type ReviewRunMetricsRealized,
   type ReviewRunRunawayAsk,
 } from '@src/domain.objects/Reviewer/ReviewRunMetricsRealized';
@@ -16,17 +13,16 @@ import { getOneReviewCostsSummed } from '@src/domain.operations/review/getOneRev
 import { getOneReviewTokensOfPrompt } from '@src/domain.operations/review/getOneReviewTokensOfPrompt';
 import { getOneReviewTokensSummed } from '@src/domain.operations/review/getOneReviewTokensSummed';
 import { isFaultOfUnbilledCall } from '@src/domain.operations/review/isFaultOfUnbilledCall';
-import type { ReviewAskEvidence } from '@src/domain.operations/review/ReviewAskEvidence';
+import type { ReviewRunawayEvidence } from '@src/domain.operations/review/withOutputLimitBrainRetry';
 
 type ReviewRunMetricsRealizedTotals = Omit<
   ReviewRunMetricsRealized,
-  'compiled' | 'supply' | 'runaways' | 'meet' | 'thought' | 'seen'
+  'compiled' | 'supply' | 'runaways' | 'meet'
 >;
 
 /**
  * .what = a run's realized figures over EVERY ask it billed: the ask that answered, plus
- *         each ask before it that was billed and not kept: a reply that ran to the output
- *         limit, or an answer that showed no look
+ *         each ask whose reply ran to the output limit before it
  * .why = a runaway ask bills its whole output limit and returns no answer, so the brain's
  *        answer carries only the ask that answered. a meter that read that answer alone
  *        would under-report the run by the runaway's spend — 131,072 output tokens a time
@@ -46,9 +42,7 @@ type ReviewRunMetricsRealizedTotals = Omit<
  */
 export const asReviewRunMetricsRealizedOfAsks = (input: {
   answered: ReviewRunMetricsRealizedTotals;
-  runaways: ReviewAskEvidence[];
-  /** each ask set aside for no look, or for 0 thought, billed before the ask that answered */
-  unseen: { evidence: ReviewAskEvidence; cause: ReviewRunAskCauseOfRetry }[];
+  runaways: ReviewRunawayEvidence[];
   /** each fault a transient retry swallowed before the ask that answered */
   faults: { error: unknown }[];
   rates: BrainSpec['cost']['cash'];
@@ -63,25 +57,24 @@ export const asReviewRunMetricsRealizedOfAsks = (input: {
     tokens: asReviewTokensFromRealized({ tokens: input.answered.tokens }),
   });
 
-  // each billed ask, tagged with the cause of its retry
-  const asksBilled = getAllAsksBilledTagged({
-    runaways: input.runaways,
-    unseen: input.unseen,
-  });
-
-  // price each ask whose output count was reported
-  const runaways = getAllAsksBilledPriced({
-    asksBilled,
-    tokensPrompt,
-    rates: input.rates,
-  });
+  // price each runaway whose output count was reported
+  const runaways = input.runaways
+    .filter((evidence) => evidence.tokensOutput !== null)
+    .map((evidence) =>
+      asReviewRunRunawayAsk({
+        evidence,
+        tokensPrompt,
+        tokensOutput: evidence.tokensOutput ?? 0,
+        rates: input.rates,
+      }),
+    );
   // an ask is unmeasured where it was billed with no reported spend: a runaway with no
   // output count, or a swallowed fault that may have been billed
   const faultsBillable = input.faults.filter(
     (fault) => !isFaultOfUnbilledCall(fault),
   );
   const unmeasured =
-    asksBilled.length - runaways.length + faultsBillable.length;
+    input.runaways.length - runaways.length + faultsBillable.length;
 
   // sum the runaways into the answered totals through the one token fold; the runaway
   // input lands on the full-rate axis, since its cache split is unreported
@@ -97,83 +90,17 @@ export const asReviewRunMetricsRealizedOfAsks = (input: {
     cost: getOneReviewCostsSummed({
       costs: [input.answered.cost, ...runaways.map(asReviewCostOfRunawayAsk)],
     }),
-    // the wall time is over EVERY ask that answered, so the kept ask's time never stands alone
-    time: asDurationOfAsks({
-      answered: input.answered.time,
-      asks: input.unseen.flatMap(({ evidence }) => evidence.time ?? []),
-    }),
+    time: input.answered.time,
   };
   return { realized, runaways, unmeasured };
 };
 
 /**
- * .what = the wall time of the answered ask plus each set-aside ask that reported its own
- * .why = a run that set an ask aside spent that ask's minutes too; a total that read the kept
- *        ask alone would read low, and the meter reads this time as a bound
- * .note = no set-aside time leaves the answered time as is, so a run with no set-aside ask
- *         reads exactly as before
- */
-const asDurationOfAsks = (input: {
-  answered: IsoDuration;
-  asks: IsoDuration[];
-}): IsoDuration =>
-  input.asks.length === 0
-    ? input.answered
-    : {
-        seconds:
-          [input.answered, ...input.asks].reduce(
-            (total, time) => total + toMilliseconds(time),
-            0,
-          ) / 1000,
-      };
-
-/**
- * .what = each billed ask that was not kept, tagged with the cause of its retry
- * .why = one named step, so the fold reads "tag each ask" rather than a nest to simulate
- * .note = `flatMap` over a one-element array is the tag-and-keep-order form this module uses
- *         for a tag each entry earns once
- */
-const getAllAsksBilledTagged = (input: {
-  runaways: ReviewAskEvidence[];
-  unseen: { evidence: ReviewAskEvidence; cause: ReviewRunAskCauseOfRetry }[];
-}): { evidence: ReviewAskEvidence; cause: ReviewRunAskCause }[] => [
-  ...input.runaways.flatMap((evidence) => [
-    { evidence, cause: 'output-limit' as const },
-  ]),
-  ...input.unseen,
-];
-
-/**
- * .what = each billed ask priced off the rate card, for the asks whose output count was reported
- * .why = an ask with no output count cannot be priced, so it is skipped here and counted in
- *        `unmeasured` by the caller
- */
-const getAllAsksBilledPriced = (input: {
-  asksBilled: { evidence: ReviewAskEvidence; cause: ReviewRunAskCause }[];
-  tokensPrompt: number;
-  rates: BrainSpec['cost']['cash'];
-}): ReviewRunRunawayAsk[] =>
-  input.asksBilled.flatMap(({ evidence, cause }) =>
-    evidence.tokensOutput === null
-      ? []
-      : [
-          asReviewRunRunawayAsk({
-            evidence,
-            cause,
-            tokensPrompt: input.tokensPrompt,
-            tokensOutput: evidence.tokensOutput,
-            rates: input.rates,
-          }),
-        ],
-  );
-
-/**
- * .what = prices one billed ask (a runaway or an unseen one) off the brain's rate card
+ * .what = prices one runaway ask off the brain's rate card
  * .why = one named cast, so the fold reads "price this ask" rather than a multiply to simulate
  */
 const asReviewRunRunawayAsk = (input: {
-  evidence: ReviewAskEvidence;
-  cause: ReviewRunAskCause;
+  evidence: ReviewRunawayEvidence;
   tokensPrompt: number;
   tokensOutput: number;
   rates: BrainSpec['cost']['cash'];
@@ -187,7 +114,6 @@ const asReviewRunRunawayAsk = (input: {
     by: input.tokensOutput,
   });
   return {
-    cause: input.cause,
     supply: {
       provider: input.evidence.provider,
       generationId: input.evidence.generationId,

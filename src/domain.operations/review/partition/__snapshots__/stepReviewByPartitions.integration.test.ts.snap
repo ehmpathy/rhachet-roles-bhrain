@@ -7,7 +7,6 @@ exports[`stepReviewByPartitions given: [case1] an overflowed lane split into two
    │  ├─ cache.set: 0
    │  ├─ cache.get: 2,700
    │  ├─ output: 150
-   │  ├─ thought: — (host does not tell)
    │  └─ total: 3,150
    ├─ cost
    │  └─ total: $0.093
@@ -112,7 +111,6 @@ this partition refused with the lane — the cause and its fix are stated once, 
 exports[`stepReviewByPartitions given: [case7] a split whose one partition has an unmeasured spend when: [t0] the split runs then: the merged stdout matches the snapshot 1`] = `
 "✨ metrics.realized
    ├─ spend: unmeasured 🟡 the brain reported no usage — unknown, not $0
-   ├─ thought: — (unmeasured)
    └─ time
       └─ total: 30s
 
@@ -167,38 +165,5 @@ this partition refused with the lane — the cause and its fix are stated once, 
 
 an unread verdict cannot be assumed clean, so it counts as one blocker.
 this partition refused with the lane — the cause and its fix are stated once, above.
-"
-`;
-
-exports[`stepReviewByPartitions given: [case9] a split whose one partition answers twice with no look when: [t0] the split runs then: the merged report matches the snapshot 1`] = `
-"🦉 needs your talons
-   ├─ logs: .log/whole
-   ├─ review: .behavior/v2026_10_04.feat/.reviews/peer/5.3.verification._.review.i003.ee09cef13102f22c3a.r001._.given.by_peer.repo-rules.report.md
-   └─ summary
-      ├─ 3 blockers 🔴
-      └─ 1 nitpick 🟠
-
----
-## partition: src
-
-- targets: 1 narrow target
-- review: .behavior/v2026_10_04.feat/.reviews/peer/.partition=1.src/5.3.verification._.review.i003.ee09cef13102f22c3a.r001._.given.by_peer.repo-rules.report.md
-
-- blocker in src
-
-## partition: docs
-
-- targets: 1 narrow target
-- review: (none — the partition failed; see below)
-
-# blocker.1 — this partition did not review
-
-💥 MalfunctionError: the partition failed before it returned a verdict: the brain answered with naught seen, and could not be asked again to show what it saw, so the lane has no verdict. a verdict with naught seen is never counted.
-
-an unread verdict cannot be assumed clean, so it counts as one blocker.
-every other partition kept its verdict above and below. the fault is transient, so
-re-arrive to re-run this lane.
-a re-run asks every partition again. if this partition answers with naught seen again,
-choose another brain or host for it.
 "
 `;
